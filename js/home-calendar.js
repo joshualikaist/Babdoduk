@@ -73,7 +73,7 @@
     (archiveEvents || []).forEach(add);
     Object.keys(days).forEach(function (day) {
       days[day].sort(function (a, b) {
-        return String(a.ev.startAt || '').localeCompare(String(b.ev.startAt || '')) || a.ev.id.localeCompare(b.ev.id);
+        return (b.active - a.active) || String(a.ev.startAt || '').localeCompare(String(b.ev.startAt || '')) || a.ev.id.localeCompare(b.ev.id);
       });
     });
     return days;
@@ -467,7 +467,7 @@
     if (part) meta.push(esc(part));
     // The gift mark joins the muted line when the bold line is a dish or a deadline.
     if (F.hasGiveaway(ev) && (item.food || F.isDeadlineOnly(ev))) meta.push('<span class="hc-ev-gift">' + GIFT + esc(t('home.cal.ev.gift', '경품')) + '</span>');
-    if (item.active && F.signUp(ev).required === 'true') meta.push(esc(t('home.cal.ev.reg', '사전 신청')));
+    if (item.active && F.signUp(ev).required === 'true') meta.push(esc(t('home.cal.ev.reg', '신청 필요')));
     // Only an extracted audience gets a line of its own on the collapsed row; a plain eligibility stays in the details.
     var who = ev.audience ? whoText(ev) : '';
     return '<span class="hc-ev-sub"><span class="hc-ev-title" id="homeCalEvTitle' + i + '">' + esc(ev.title) + '</span>' +
@@ -514,16 +514,16 @@
     var joinUrl = item.active ? safeHref(sign.join) : '';   // an ended meeting is a record, not an invitation
     if (joinUrl) {
       actions.push('<a class="btn ' + (regUrl ? 'btn-secondary' : 'btn-primary') + ' hc-ev-apply" href="' + esc(joinUrl) + '" target="_blank" rel="noopener">' +
-        esc(t('home.cal.ev.join', '온라인 참여')) + ' <span aria-hidden="true">↗</span>' + newTab + '</a>');
+        esc(t('home.cal.ev.join', '온라인 참여')) + newTab + '</a>');
     }
     if (regUrl) {
       actions.push('<a class="btn btn-primary hc-ev-apply" href="' + esc(regUrl) + '" target="_blank" rel="noopener">' +
-        esc(t('home.cal.ev.apply', '신청하기')) + ' <span aria-hidden="true">↗</span>' + newTab + '</a>');
+        esc(t('home.cal.ev.apply', '신청하기')) + newTab + '</a>');
     }
     var source = publicSourceUrl(ev);
     if (source) {
       actions.push('<a class="hc-ev-link" href="' + esc(source) + '" target="_blank" rel="noopener">' +
-        esc(t('home.cal.ev.original', '원문 보기')) + ' <span aria-hidden="true">↗</span>' + newTab + '</a>');
+        esc(t('home.cal.ev.original', '원문 보기')) + newTab + '</a>');
     }
     if (actions.length) rows.push('<p class="hc-ev-actions">' + actions.join('') + '</p>');
     var via = sourceKey(ev);
@@ -636,7 +636,7 @@
     els.answer.removeAttribute('data-i18n');
     els.answer.textContent = text;
     els.all.removeAttribute('data-i18n');
-    els.all.textContent = state.status === 'error' ? t('home.cal.hub', '꽁밥 페이지 →') : t('home.cal.all', '전체 일정 →');
+    els.all.textContent = state.status === 'error' ? t('home.cal.hub', '꽁밥 페이지') : t('home.cal.all', '전체 일정 보기');
     var published = state.status === 'ready' && F.toKst(state.live.generatedAt);
     els.published.textContent = published
       ? fill(t('home.free.asOf', '마지막 변경 {time}'), { time: dateLabel(F.ymd(published)) + ' ' + hm(published) }) : '';

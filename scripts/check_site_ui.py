@@ -1720,7 +1720,7 @@ def home_wc_promo(page):
         visible = page.locator(".home-wc-count").inner_text().strip()
         check(shot["shown"] and shot["title"] == "🏆 밥도둑 먹방 월드컵" and shot["states"] == ["10/16 오픈!"]
               and shot["count"] == "D-2 · 1일 2시간 남음" and visible == full, (width, "before the launch", shot, visible))
-        check(shot["soon"] and shot["soon"]["href"] == "event.html" and shot["soon"]["text"] == "자세히 보기 →" and not shot["live"],
+        check(shot["soon"] and shot["soon"]["href"] == "event.html" and shot["soon"]["text"] == "자세히 보기" and not shot["live"],
               (width, "links to the news page", shot))
         check(not any(shot["photos"]) and shot["photoSrc"] == [None, None] and len(shot["photoBlur"]) == 2 and all(b >= 3 for b in shot["photoBlur"]),
               (width, "two blurred placeholders, no dish photo before the launch", shot["photos"], shot["photoSrc"], shot["photoBlur"]))
@@ -1747,7 +1747,7 @@ def home_wc_promo(page):
     page.locator("#langToggle").click()
     shot = page.evaluate(SNAP)
     check(shot["title"] == "🏆 Food World Cup" and shot["states"] == ["Opens Oct 16!"] and shot["count"] == "D-2 · 1d 2h left"
-          and shot["soon"]["text"] == "Preview →" and shot["overflow"] <= 0, ("English before the launch", shot))
+          and shot["soon"]["text"] == "Preview" and shot["overflow"] <= 0, ("English before the launch", shot))
     page.clock.set_fixed_time(WC_RUNNING)
     page.reload(wait_until="networkidle")
     shot = page.evaluate(SNAP)
