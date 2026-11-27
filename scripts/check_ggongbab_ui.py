@@ -1403,7 +1403,7 @@ def run_checks(preview=False):
             assert page.locator(".gg-sub").first.evaluate("el => getComputedStyle(el).overflow") == "hidden"
             assert page.locator(".gg-detail").first.is_hidden()
             row = page.locator(".gg-card:not(.is-featured)").first.bounding_box()
-            assert row["height"] <= 112, row
+            assert row["height"] <= 131, row  # 112 + a second title line (panel fix 2026-11-28)
             report["checks"] += 3
             page.screenshot(path=str(OUT / f"ggongbab-{width}x{height}.png"))
             report["fixture"][f"{width}x{height}"] = r
@@ -1415,7 +1415,7 @@ def run_checks(preview=False):
             assert page.locator(".gg-card").count() == 10
             assert page.locator('[data-id="fixture-7"] .gg-sub').evaluate(
                 "el => { const title = el.querySelector('.gg-title'), where = el.querySelector('.gg-where');"
-                " return title.scrollWidth > title.clientWidth && el.clientHeight <= 40"
+                " return title.getBoundingClientRect().height <= 40 && el.clientHeight <= 60"
                 " && where.scrollWidth <= where.clientWidth && where.getBoundingClientRect().top >= title.getBoundingClientRect().bottom; }")
             toggle = page.locator('[data-id="fixture-8"] .gg-card-toggle')
             toggle.click()

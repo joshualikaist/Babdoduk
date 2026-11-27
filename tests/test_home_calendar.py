@@ -207,6 +207,69 @@ def test_today_with_events_is_selected_and_counted(browser):
     context.close()
 
 
+def test_next_food_row_follows_the_answer_on_phones_when_today_is_empty(browser):
+    # Panel review 2026-11-28: with nothing today the answer was only a date; the event itself sat below the month grid.
+    context, page, errors = open_home(browser, size=(360, 800))
+    soon = page.locator("#homeCalSoon")
+    assert soon.is_visible()
+    text = soon.inner_text()
+    assert "12:00" in text and "첫수융합포럼" in text
+    assert page.locator("#homeCalAnswer").bounding_box()["y"] < soon.bounding_box()["y"] < page.locator("#homeCalGrid").bounding_box()["y"]
+    assert soon.bounding_box()["height"] <= 24  # one line in the flow ...
+    assert soon.locator("button").bounding_box()["height"] >= 44  # ... and a full touch target
+    grid = page.locator("#homeCalGrid .hc-grid").bounding_box()
+    assert grid["y"] + grid["height"] <= 800  # the calendar still ends inside the first phone screen
+    soon.locator("button").click()
+    assert page.locator(".hc-ev.is-open .hc-ev-title").inner_text() == "첫수융합포럼"
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360 and not errors
+    context.close()
+    context, page, _ = open_home(browser, size=(1440, 900))
+    assert page.locator("#homeCalSoon").is_hidden()  # wide screens already show the day beside the month
+    context.close()
+
+
+def test_next_food_row_steps_aside_when_it_would_push_the_calendar_off_the_first_screen(browser):
+    # check_site_ui.py asserts the month grid ends inside a 360x800 screen; the row is extra and must not break that.
+    context, page, _ = open_home(browser, size=(360, 800))
+    page.evaluate("document.querySelector('#homeCalSoon').hidden = false")
+    bottom_with_row = page.evaluate("(() => { const r = document.querySelector('#homeCalGrid .hc-grid').getBoundingClientRect(); return r.bottom + scrollY; })()")
+    context.close()
+    tight = int(bottom_with_row) - 6  # a screen where the grid only fits without the row (the row is about 22 px)
+    context, page, _ = open_home(browser, size=(360, tight))
+    assert page.locator("#homeCalSoon").is_hidden()
+    grid = page.locator("#homeCalGrid .hc-grid").bounding_box()
+    assert grid["y"] + grid["height"] <= tight
+    page.set_viewport_size({"width": 360, "height": tight + 120})
+    page.wait_for_function("document.querySelector('#homeCalSoon').offsetHeight > 0")
+    assert page.locator("#homeCalSoon").is_visible()
+    context.close()
+
+
+def test_next_food_row_is_absent_when_today_has_food_or_nothing_is_scheduled(browser):
+    today = ev("lunch", "2026-10-01T12:00:00+09:00", "2026-10-01T13:00:00+09:00")
+    context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": [today, FORUM]})
+    assert page.locator("#homeCalSoon").is_hidden() and page.locator("#homeCalSoon").inner_text() == ""
+    context.close()
+    context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": []},
+                                 archive={"windowDays": 30, "events": []})
+    assert page.locator("#homeCalSoon").is_hidden()
+    context.close()
+
+
+def test_a_place_that_already_names_the_room_is_said_once(browser):
+    # The lunch concert's location is {"name": "KAIST 문지캠퍼스 L 강의동 로비", "building": "", "room": "L 강의동 로비"}.
+    concert = ev("concert", "2026-10-07T12:00:00+09:00", "2026-10-07T13:00:00+09:00", title="런치 콘서트",
+                 location={"name": "KAIST 문지캠퍼스 L 강의동 로비", "building": "", "room": "L 강의동 로비"})
+    context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": [concert, FORUM]})
+    meta = page.locator(".hc-ev-meta").first.inner_text()
+    assert meta.count("L 강의동 로비") == 1 and "KAIST 문지캠퍼스" in meta, meta
+    context.close()
+    # A room that is not part of the name is still added after the building.
+    context, page, _ = open_home(browser)
+    assert "창의학습관(E11)" in page.locator(".hc-ev-meta").first.inner_text() or "E11 101호" in page.locator(".hc-ev-meta").first.inner_text()
+    context.close()
+
+
 @pytest.mark.parametrize("future, expected", [
     (True, "오늘 일정은 끝났어요 · 다음 10월 7일 (수)"),
     (False, "오늘 일정은 끝났어요"),

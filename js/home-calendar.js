@@ -112,6 +112,8 @@
     var room = String(loc.room || '').trim();
     var code = (building.match(/\(([A-Z]{1,3}\d{1,3}[A-Z]?)\)/) || [])[1] || (BUILDING_CODE.test(building) ? building : '');
     var head = code || building || String(loc.name || '').trim();
+    // A name such as "KAIST 문지캠퍼스 L 강의동 로비" already ends with the room: say it once.
+    if (room && head.indexOf(room) >= 0) room = '';
     return [head, room].filter(Boolean).join(' ');
   }
   function fullPlace(loc) {
@@ -207,6 +209,7 @@
     month: document.getElementById('homeCalGrid'),
     day: document.getElementById('homeCalDay'),
     next: document.getElementById('homeCalNext'),
+    soon: document.getElementById('homeCalSoon'),
     all: document.getElementById('homeCalAll'),
     published: document.getElementById('homeCalPublished'),
     live: document.getElementById('homeCalLive')
@@ -525,7 +528,7 @@
   window.addEventListener('resize', function () {
     if (fitQueued) return;
     fitQueued = true;
-    requestAnimationFrame(function () { fitQueued = false; fitScroll(); });
+    requestAnimationFrame(function () { fitQueued = false; fitScroll(); fitSoon(); });
   });
   function renderNext() {
     var after = state.selected > state.todayIso ? state.selected : state.todayIso;
@@ -556,6 +559,44 @@
     els.next.innerHTML = html + '</ul>';
     els.next.hidden = false;
   }
+  // Phones only (CSS): when today has no free food the answer line is followed by the next event itself (time,
+  // dish, title) on one line, so the first screen says what is coming without opening the list below the month
+  // grid. One compact row, not a card: the grid must still end inside the first phone screen. Panel review
+  // 2026-11-28. A tap opens that event in the list.
+  function renderSoon() {
+    var a = state.status === 'ready' ? answerFor(state.days, state.todayIso) : null;
+    var found = null;
+    if (a && a.date && (a.kind === 'next' || a.kind === 'endedNext')) {
+      (state.days[a.date] || []).some(function (item) {
+        if (item.active && item.food) { found = item; return true; }
+        return false;
+      });
+    }
+    if (!found) {
+      els.soon.hidden = true;
+      els.soon.innerHTML = '';
+      return;
+    }
+    var start = F.toKst(found.ev.startAt);
+    els.soon.innerHTML = '<button type="button" class="hc-soon-row" data-hc-go="' + a.date + '" data-hc-ev="' + esc(found.ev.id) + '">' +
+      '<span class="hc-soon-time">' + esc(start ? hm(start) : t('home.cal.ev.timeTbd', '시간 미정')) + '</span> ' +
+      dishHtml(found.ev, 'hc-soon-dish') + ' <span class="hc-soon-name">' + esc(found.ev.title) + '</span></button>';
+    els.soon.hidden = false;
+  }
+  // The month grid must end inside the first phone screen (docs/HOME_CALENDAR.md, a checked rule). The next-event row
+  // is extra, so on a short screen where it alone would push the grid out, it steps aside.
+  function fitSoon() {
+    if (els.soon.hidden) return;
+    var grid = els.month.querySelector('.hc-grid');
+    if (!grid) return;
+    var bottom = function () { return grid.getBoundingClientRect().bottom + window.pageYOffset; };
+    els.soon.classList.remove('is-tight');
+    var withRow = bottom();
+    if (withRow <= window.innerHeight) return;
+    els.soon.classList.add('is-tight');
+    // Keep the row hidden only if that is what lets the grid fit; on a screen too short either way it stays.
+    if (bottom() > window.innerHeight) els.soon.classList.remove('is-tight');
+  }
   function renderHead() {
     els.today.textContent = dateLabel(state.todayIso);
     var kind = state.status;
@@ -578,9 +619,11 @@
   }
   function render() {
     renderHead();
+    renderSoon();
     renderGrid();
     renderDay();
     renderNext();
+    fitSoon();
     if (state.status === 'ready') emitDay();
   }
 

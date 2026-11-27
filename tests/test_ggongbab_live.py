@@ -582,14 +582,17 @@ def test_phone_listing_keeps_the_place_on_its_own_line(browser):
           const t = title.getBoundingClientRect(), w = where.getBoundingClientRect();
           return {id: el.dataset.id, featured: el.hasAttribute('data-featured'), card: el.getBoundingClientRect().height,
                   deadline: !!el.querySelector('.gg-time.is-deadline'),
-                  titleHeight: t.height, titleCut: title.scrollWidth > title.clientWidth,
+                  titleHeight: t.height, titleCut: title.scrollHeight > title.clientHeight + 1,
                   whereHeight: w.height, whereCut: where.scrollWidth > where.clientWidth,
                   below: w.top >= t.bottom - 0.5, where: where.textContent.trim()};
         })""")
-        assert rows and all(r["titleHeight"] <= 20 and r["whereHeight"] <= 20 for r in rows), rows
+        # Owner-ranked panel fix 2026-11-28: the title may use two lines (it was cut at one); the place stays on its own line.
+        assert rows and all(r["titleHeight"] <= 40 and r["whereHeight"] <= 20 for r in rows), rows
         assert all(r["below"] and r["where"] and not r["where"].startswith("·") and not r["whereCut"] for r in rows), rows
-        assert all(r["card"] <= 112 for r in rows if not r["featured"] and not r["deadline"]), rows
-        assert next(r for r in rows if r["id"] == "long")["titleCut"], rows
+        assert all(r["card"] <= 131 for r in rows if not r["featured"] and not r["deadline"]), rows  # 112 + one more title line (19)
+        long_row = next(r for r in rows if r["id"] == "long")
+        if width < 768:  # two lines on a phone, then cut; the wide list has room and need not cut it
+            assert long_row["titleCut"] and long_row["titleHeight"] > 20, rows
         assert next(r for r in rows if r["id"] == "long")["where"] == "E11 · 101호", rows
         open_card(page, "long")
         opened = card(page, "long").locator(".gg-title").evaluate("el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().height > 20")

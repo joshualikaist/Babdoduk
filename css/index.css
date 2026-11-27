@@ -873,6 +873,54 @@ html[data-wc-phase="soon"] .home-wc-photo {
   color: var(--color-ink-muted);
 }
 
+.home-cal-soon {
+  margin: 2px 0 0;
+}
+
+.home-cal-soon[hidden],
+.home-cal-soon.is-tight {
+  display: none;
+}
+
+/* One line tall in the flow, 44 px tall to touch: the padding is taken back with the negative margin. */
+.hc-soon-row {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: -12px 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.hc-soon-row:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.hc-soon-time,
+.hc-soon-dish {
+  font-weight: 800;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .home-cal-soon {
+    display: none;
+  }
+}
+
 .home-cal-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

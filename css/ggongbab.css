@@ -84,9 +84,10 @@
 .gg-gift-badge { display:inline-flex; align-items:center; gap:2px; height:22px; padding:0 7px; border-radius:999px; border:1px solid #ddd6fe; background:#f5f3ff; color:#6d28d9; font-size:12px; font-weight:700; line-height:16px; white-space:nowrap; }
 .gg-sub { margin-top:2px; font-size:13px; font-weight:500; line-height:19px; color:#6e6e73; word-break:keep-all; overflow-wrap:anywhere; overflow:hidden; }
 .gg-title,.gg-where { display:block; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
-.gg-title { font:inherit; color:inherit; }
+.gg-title { font:inherit; color:inherit; white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; }
 .gg-where.is-unknown { color:#86868b; }
 .gg-card.is-open .gg-title,.gg-card.is-open .gg-where { white-space:normal; overflow:visible; }
+.gg-card.is-open .gg-title { display:block; -webkit-line-clamp:unset; line-clamp:unset; }
 .gg-reg-badge { grid-column:3; display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:999px; border:1px solid var(--color-divider); background:#f3f0ea; color:var(--color-ink); font-size:12px; font-weight:700; line-height:16px; white-space:nowrap; }
 .gg-row-reg { grid-column:3; position:relative; z-index:1; display:inline-flex; align-items:center; min-height:44px; margin:-11px -6px; padding:0 6px; font-size:13px; font-weight:800; line-height:22px; color:var(--color-accent); text-decoration:none; white-space:nowrap; }
 .gg-row-reg:hover { text-decoration:underline; text-underline-offset:3px; }
