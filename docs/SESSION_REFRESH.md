@@ -10,9 +10,10 @@ tabs that are already logged in, and measures whether it helps.
 `scripts/ggongbab/session_refresh.py`, started every two hours by a user timer (action `session-refresh` of
 `scripts/windows/ggongbab_workers.py`). In the Ops Chrome, over the loopback CDP client of the other ops tools:
 
-1. **Portal:** presses the Portal's own **새로고침** button, the to-do widget's `fn_refresh()` (it asks the Portal
-   again for the mail, e-document, library, KAI Help, reservation, survey and education counts). The button is found
-   by its exact handler and label; the only script ever run in the page is that one click.
+1. **Portal:** reloads the Portal tab as it is (`Page.reload`), the browser's own refresh button (F5), which is the
+   refresh the owner meant (2026-12-01). The first version (2026-11-30) pressed the to-do widget's `fn_refresh()`
+   instead; that did not help: the session still ended at 18:09, 4 h 26 min after the 13:42 login. Nothing in the
+   page is clicked and no script is run in it.
 2. **Dooray:** reloads the mail tab as it is (`Page.reload`, no address of its own), the same operation the
    workers already use to restore a discarded tab. Dooray's inbox has no labelled refresh control (generated class
    names), so nothing in it is clicked.
@@ -28,7 +29,7 @@ or answer anything of the MFA (docs/PORTAL_EASY_LOGIN_ASSIST.md stays as it is, 
   that touched a tab, or a fifteenth in 24 hours, does nothing (`SESSION_REFRESH_TOO_SOON`).
 * It takes the Easy Login lock, so it never runs during a login attempt (`SESSION_REFRESH_BUSY`). It does nothing while
   the ops are switched off (`ops-control.json`, `SESSION_REFRESH_OPS_DISABLED`).
-* Fixed reason codes only, in `.local/ops-session-refresh.log` (`SESSION_REFRESH_PORTAL_PRESSED`, `..._PORTAL_NO_BUTTON`,
+* Fixed reason codes only, in `.local/ops-session-refresh.log` (`SESSION_REFRESH_PORTAL_RELOADED`,
   `..._PORTAL_NO_TAB`, `..._PORTAL_LOGGED_OUT`, `..._PORTAL_SESSION_ENDED`, `..._MAIL_RELOADED`, `..._MAIL_NO_TAB`,
   `..._MAIL_LOGGED_OUT`, `..._MAIL_SESSION_ENDED`, `..._BROWSER_UNAVAILABLE`). The state file
   `.local/session-refresh-state.json` holds timestamps, those codes and `minutes_since_login` only.

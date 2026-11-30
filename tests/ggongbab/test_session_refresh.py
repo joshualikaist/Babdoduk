@@ -88,21 +88,20 @@ def local(tmp_path):
     return local
 
 
-def test_a_logged_in_portal_gets_its_refresh_button_pressed_and_the_mail_tab_reloaded(local):
+def test_a_logged_in_portal_and_the_mail_tab_are_both_reloaded(local):
     both = [CHROME, PORTAL, MAIL]
     codes, browser, clock = run(local, both)
-    assert codes == ["SESSION_REFRESH_PORTAL_PRESSED", "SESSION_REFRESH_MAIL_RELOADED"]
+    assert codes == ["SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_MAIL_RELOADED"]
     assert browser.attached == ["p", "m"] and browser.closed
-    assert browser.expressions == [("s-p", sr.PRESS_JS)] and browser.reloads == ["s-m"]
+    assert browser.expressions == [] and browser.reloads == ["s-p", "s-m"]
     assert clock.slept == [sr.PORTAL_SETTLE_SECONDS, sr.MAIL_SETTLE_SECONDS]
 
 
-def test_the_only_script_ever_run_in_the_page_is_the_one_fixed_click(local):
-    # No value from the page or the state is ever put into it, and it finds the button by its exact handler and label.
-    assert sr.PRESS_JS.count("fn_refresh()") == 1 and "새로고침" in sr.PRESS_JS and sr.PRESS_JS.count(".click()") == 1
-    assert "%" not in sr.PRESS_JS and "{" in sr.PRESS_JS and "${" not in sr.PRESS_JS
-    for forbidden in ("location", "cookie", "localStorage", "fetch", "XMLHttpRequest", "submit", "value =", "navigate"):
-        assert forbidden not in sr.PRESS_JS
+def test_no_script_is_ever_run_in_a_page(local):
+    # Since 2026-12-01 both tabs are only reloaded (the browser's own refresh, F5); nothing is clicked or evaluated.
+    assert not hasattr(sr, "PRESS_JS")
+    _, browser, _ = run(local, [PORTAL, MAIL])
+    assert browser.expressions == []
 
 
 def test_a_login_or_verification_page_is_never_touched(local):
@@ -120,22 +119,16 @@ def test_missing_tabs_are_only_reported(local):
     assert browser.attached == []
 
 
-def test_a_portal_page_without_the_button_is_left_alone_and_the_mail_tab_is_still_reloaded(local):
-    codes, browser, _ = run(local, [PORTAL, MAIL], browser=Browser(button=False))
-    assert codes == ["SESSION_REFRESH_PORTAL_NO_BUTTON", "SESSION_REFRESH_MAIL_RELOADED"]
-    assert browser.reloads == ["s-m"]
-
-
 def test_a_session_that_ended_during_the_refresh_is_reported_as_ended(local):
     codes, _, _ = run(local, [PORTAL, MAIL], [PORTAL_LOGIN, IDP])
     assert codes == ["SESSION_REFRESH_PORTAL_SESSION_ENDED", "SESSION_REFRESH_MAIL_SESSION_ENDED"]
 
 
 def test_it_runs_at_most_once_in_100_minutes_and_fourteen_times_a_day(local):
-    assert run(local, [PORTAL, MAIL])[0][0] == "SESSION_REFRESH_PORTAL_PRESSED"
+    assert run(local, [PORTAL, MAIL])[0][0] == "SESSION_REFRESH_PORTAL_RELOADED"
     codes, browser, _ = run(local, [PORTAL, MAIL], now=NOW + 99 * 60)
     assert codes == ["SESSION_REFRESH_TOO_SOON"] and browser.attached == []
-    assert run(local, [PORTAL, MAIL], now=NOW + 2 * 3600)[0][0] == "SESSION_REFRESH_PORTAL_PRESSED"
+    assert run(local, [PORTAL, MAIL], now=NOW + 2 * 3600)[0][0] == "SESSION_REFRESH_PORTAL_RELOADED"
     state = read_json(local / sr.STATE, {})
     state["runs"] = [NOW - 1000 * i - 6000 for i in range(sr.DAILY_MAX)]
     atomic_json(local / sr.STATE, state)
@@ -146,7 +139,7 @@ def test_the_session_age_of_every_run_is_kept_so_the_effect_can_be_measured(loca
     run(local, [PORTAL, MAIL])
     last = read_json(local / sr.STATE, {})["last"]
     assert last["minutes_since_login"] == 120 and last["at"] == NOW
-    assert last["codes"] == ["SESSION_REFRESH_PORTAL_PRESSED", "SESSION_REFRESH_MAIL_RELOADED"]
+    assert last["codes"] == ["SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_MAIL_RELOADED"]
     # No state holds a cookie, token, address or page text: only timestamps, minutes and fixed codes.
     assert set(read_json(local / sr.STATE, {})) == {"runs", "last"} and set(last) == {"at", "codes", "minutes_since_login"}
 

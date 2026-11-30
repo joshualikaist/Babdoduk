@@ -4,13 +4,15 @@
 The Portal's session ended about 4 h 26 min after every login (2026-11-18..30), and the owner cannot approve a
 new login while asleep (03:00-10:00). The owner's own remedy is to press the refresh button now and then. Every
 two hours this does what a person would, in the Ops Chrome, on tabs that are already logged in:
-  1. the Portal's own 새로고침 button (the to-do widget's `fn_refresh()`), found by that exact handler and label;
+  1. a reload of the Portal tab as it is (`Page.reload`, the browser's own refresh button or F5). The first
+     version pressed the to-do widget's `fn_refresh()` instead; on 2026-11-30 the session still ended 4 h 26 min
+     after login, and the owner pointed out that the refresh they meant is the browser's (2026-12-01);
   2. a reload of the Dooray mail tab as it is (`Page.reload`, no address of its own).
 Whether this lengthens the session is measured, not assumed: the state file keeps the minutes since the last
 login for every press, and docs/SESSION_REFRESH.md says how to read it.
 
 It never types, never navigates anywhere, never opens a tab, never touches a login or verification page, never
-reads or stores a cookie, token or password, and never clicks anything but that one button. A tab that shows a
+reads or stores a cookie, token or password, and never clicks anything. A tab that shows a
 login page is left alone (the Easy Login assist and the owner handle that). Only fixed reason codes are logged.
 """
 from __future__ import annotations
@@ -28,16 +30,11 @@ LOG = "ops-session-refresh.log"
 PORTAL_HOST = "portal.kaist.ac.kr"
 MIN_GAP_SECONDS = 100 * 60      # the timer fires every two hours; a stray extra run within 100 minutes does nothing
 DAILY_MAX = 14                  # twelve timer runs a day, a little room for manual ones
-PORTAL_SETTLE_SECONDS = 6       # the widget asks the Portal for its counts; wait before looking at the tab again
+PORTAL_SETTLE_SECONDS = 10      # a reloaded Portal main page settles; wait before looking at the tab again
 MAIL_SETTLE_SECONDS = 20        # a reloaded Dooray inbox settles about this long (docs/GGONGBAB_RESIDENT_OPS.md)
 
-# The one click: the Portal's refresh button, found by its exact handler and label. Nothing else is ever clicked.
-PRESS_JS = ("(() => { const b = [...document.querySelectorAll('button')].find((e) => "
-            "e.getAttribute('onclick') === 'fn_refresh()' && (e.textContent || '').trim() === '새로고침'); "
-            "if (!b) return false; b.click(); return true; })()")
-
 CODES = frozenset({
-    "SESSION_REFRESH_PORTAL_PRESSED", "SESSION_REFRESH_PORTAL_NO_BUTTON", "SESSION_REFRESH_PORTAL_NO_TAB",
+    "SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_PORTAL_NO_TAB",
     "SESSION_REFRESH_PORTAL_LOGGED_OUT", "SESSION_REFRESH_PORTAL_SESSION_ENDED",
     "SESSION_REFRESH_MAIL_RELOADED", "SESSION_REFRESH_MAIL_NO_TAB", "SESSION_REFRESH_MAIL_LOGGED_OUT",
     "SESSION_REFRESH_MAIL_SESSION_ENDED",
@@ -47,7 +44,7 @@ CODES = frozenset({
 
 
 def portal_tab(pages: list[dict]) -> tuple[str, Optional[dict]]:
-    """('press', tab) for a Portal page that is not a login page, ('out', None) when the Portal or its SSO shows a
+    """('reload', tab) for a Portal page that is not a login page, ('out', None) when the Portal or its SSO shows a
     login page and there is no such tab, ('none', None) otherwise."""
     state = "none"
     for tab in pages:
@@ -57,7 +54,7 @@ def portal_tab(pages: list[dict]) -> tuple[str, Optional[dict]]:
             continue
         kind = page_kind(url)
         if (parts.hostname or "").lower() == PORTAL_HOST and kind == "":
-            return "press", tab
+            return "reload", tab
         if kind in ("portal_login", "sso_view", "sso_mfa"):
             state = "out"
     return state, None
@@ -128,13 +125,11 @@ def refresh(local: Path, port: int, *, mail_host: str, targets, cdp, now=time.ti
         try:
             with cdp(port) as client:
                 if portal is not None:
-                    if Page(client, portal["id"]).evaluate(PRESS_JS) is True:
-                        sleep(PORTAL_SETTLE_SECONDS)
-                        after, _ = portal_tab(targets(port))
-                        codes.append("SESSION_REFRESH_PORTAL_PRESSED" if after == "press"
-                                     else "SESSION_REFRESH_PORTAL_SESSION_ENDED")
-                    else:
-                        codes.append("SESSION_REFRESH_PORTAL_NO_BUTTON")
+                    Page(client, portal["id"]).reload()
+                    sleep(PORTAL_SETTLE_SECONDS)
+                    after, _ = portal_tab(targets(port))
+                    codes.append("SESSION_REFRESH_PORTAL_RELOADED" if after == "reload"
+                                 else "SESSION_REFRESH_PORTAL_SESSION_ENDED")
                 if mail is not None:
                     Page(client, mail["id"]).reload()
                     sleep(MAIL_SETTLE_SECONDS)
