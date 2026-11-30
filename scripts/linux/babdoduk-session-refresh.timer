@@ -1,0 +1,10 @@
+[Unit]
+Description=Every two hours: refresh the Portal and Dooray sessions (docs/SESSION_REFRESH.md)
+
+[Timer]
+# 00:07, 02:07, ... 22:07 Seoul time, around the clock: the owner is asleep from 03:00 to 10:00.
+OnCalendar=*-*-* 00/2:07:00
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target
