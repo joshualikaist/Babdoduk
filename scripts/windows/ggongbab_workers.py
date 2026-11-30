@@ -272,7 +272,7 @@ def main(argv=None):
     parser.add_argument("action", choices=("watch", "worker", "enable", "stop", "status", "recover", "dooray-once", "check",
                                            "radar", "radar-once", "radar-recheck", "radar-enable", "radar-disable",
                                            "radar-allow-unread", "radar-dispatch-on", "radar-dispatch-off", "mail-lookup",
-                                           "alerts", "easy-login", "ig-check", "ig-radar", "ig-radar-once",
+                                           "alerts", "easy-login", "session-refresh", "ig-check", "ig-radar", "ig-radar-once",
                                            "telegram-notes", "ops-agent", "ops-agent-enable", "ops-agent-disable",
                                            "ops-agent-status", *OPS_BROWSER_ACTIONS))
     parser.add_argument("--recover-stale", action="store_true")
@@ -372,6 +372,11 @@ def main(argv=None):
             # the Telegram bot with --requested when the owner asks (🔑 or "로그인").
             from ggongbab.easy_login import run_assist
             return run_assist(ROOT, requested=args.requested)
+        elif args.action == "session-refresh":
+            # The Portal's own refresh button and a reload of the Dooray tab, every two hours by a user timer
+            # (docs/SESSION_REFRESH.md).
+            from ggongbab.session_refresh import run as session_refresh
+            return session_refresh(ROOT)
         elif args.action in OPS_BROWSER_ACTIONS:
             if args.action.startswith("legacy-") and args.role is None:
                 raise OpsError("OPS_CONFIGURATION_REQUIRED")

@@ -53,7 +53,8 @@ LIST or the Dooray Radar reports that it needs a login), and only these steps:
 
 * At most one attempt per 30 minutes and six per day; a code that expires unanswered counts. The
   Portal's session ended about 4 h 26 min after each login (2026-11-18..21), so a waking day needs
-  four logins, and a failed attempt counts too.
+  four logins, and a failed attempt counts too. A two-hourly press of the Portal's own refresh button is tried
+  against that limit in `docs/SESSION_REFRESH.md`.
 * No automatic attempt from 01:00 to 08:00 KST (`QUIET_HOURS`): a code then only expires unanswered.
   The first check after 08:00 sends one. The owner's own request works at any hour.
 * After two unanswered attempts in a row it pauses for three hours (`UNANSWERED_PAUSE_SECONDS`) or until

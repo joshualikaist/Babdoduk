@@ -1,0 +1,14 @@
+[Unit]
+Description=Babdoduk: press the Portal's refresh button and reload the Dooray tab (docs/SESSION_REFRESH.md)
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Babdoduk-ops
+ExecStart=%h/Babdoduk-ops/.venv/bin/python %h/Babdoduk-ops/scripts/windows/ggongbab_workers.py session-refresh
+TimeoutStartSec=120
+Environment=PYTHONUNBUFFERED=1
+# No privilege gain, files it writes are this user's only, and its own /tmp.
+NoNewPrivileges=yes
+UMask=0077
+PrivateTmp=yes
