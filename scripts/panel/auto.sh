@@ -40,10 +40,22 @@ if token and chat:
     print(send_text(os.environ["MSG"][:4000], token, chat))
 PY
 }
-fail() { phase failed; echo "FAIL: $1"; tg "⚠️ 가상 평가단 실행이 안 됐어요.
+fail() {
+  phase failed; echo "FAIL: $1"
+  # A finished review is paid work: never ask for a new run while its result still sits in the work folder.
+  if [ -s "${cap:-/nonexistent}/result.json" ]; then
+    tg "⚠️ 가상 평가단의 결과를 올리지 못했어요.
 $1
 
-Claude에게 '평가단 다시 돌려줘'라고 말해 주세요."; exit 1; }
+평가는 끝났고 결과는 ${dir:-작업 폴더}에 남아 있어요. 다시 돌리지 말고 Claude에게 '평가 결과 올려줘'라고 말해 주세요."
+  else
+    tg "⚠️ 가상 평가단 실행이 안 됐어요.
+$1
+
+Claude에게 '평가단 다시 돌려줘'라고 말해 주세요."
+  fi
+  exit 1
+}
 
 git -C "$REPO" fetch -q origin || fail "실험 사이트 코드를 확인하지 못했어요."
 lab=$(git -C "$REPO" rev-parse origin/lab)
@@ -55,6 +67,13 @@ git -C "$REPO" worktree add -q --detach "$dir" origin/lab || fail "작업 폴더
 echo "$dir" >> "$STATE/worktrees"
 cap="$dir/.local/panel/$name"
 cd "$dir"
+
+# The capture reads the deployed lab site, but a lab push is deployed only a minute or two later: a review pressed
+# right after a push (13:36 on 2026-11-30) photographed the previous build. Wait for the newest commit's deployment,
+# at most two minutes, then say in the report when it was not ready.
+echo "== deploy $(date)"
+deploy=$("$PY" "$CODE/scripts/panel/deploy_wait.py" --sha "$lab" --repo-dir "$REPO" --timeout 120) || deploy=unknown
+echo "deploy: $deploy"
 
 echo "== capture $(date)"
 "$PY" scripts/panel/capture.py --out "$cap" > "$STATE/capture.log" 2>&1 || {
@@ -110,13 +129,16 @@ if ! "$PY" scripts/check_all.py --quick > "$STATE/check.log" 2>&1; then
   fail "빠른 검사에 실패했어요. 결과를 실험 사이트에 올리지 않았어요."
 fi
 git fetch -q origin || fail "실험 브랜치 확인에 실패했어요."
-# Only generated-data movement may be integrated unattended. Source movement needs a fresh review.
+# Lab moved while the review ran. The result only adds data/panel files, so it is merged on top and published
+# either way; discarding a finished paid review is worse than a note. When lab moved by anything but generated
+# data, the review saw the build before the change: the report says so (2026-11-30: the owner's own lab push
+# during the run made the runner drop a finished review and ask for a second paid run).
+moved=""
 if ! git merge-base --is-ancestor origin/lab HEAD; then
   others=$(git log --format='%an' HEAD..origin/lab | grep -v '^babdoduk-content-bot$' || true)
-  [ -n "$others" ] && fail "평가 중 실험 사이트 코드가 바뀌었어요. 결과 게시를 보류했어요."
   paths=$(git diff --name-only "$lab" origin/lab | grep -v '^data/' || true)
-  [ -n "$paths" ] && fail "평가 중 코드가 바뀌었어요. 결과 게시를 보류했어요."
-  git merge -q --no-edit origin/lab || fail "새 데이터를 합치지 못했어요."
+  if [ -n "$others" ] || [ -n "$paths" ]; then moved="$(git rev-parse --short origin/lab)"; fi
+  git merge -q --no-edit origin/lab || fail "새 평가 결과를 최신 실험 사이트와 합치지 못했어요(겹치는 파일이 있어요)."
 fi
 git push -q git@github-motar:joshualikaist/Babdoduk.git HEAD:lab || fail "평가 결과 업로드에 실패했어요."
 echo "$lab" > "$STATE/reviewed"
@@ -129,6 +151,8 @@ else
 fi
 check="빠른 검사 통과 · 실험 사이트에 결과를 올렸어요"
 [ "$partial" = 1 ] && check="$check"$'\n'"⚠️ 평가가 중간에 멈춰서 일부만 올렸어요(평가자 지적과 비판자 1차 판정까지). 서로 의견·최종 판정은 없어요."
+[ -n "$moved" ] && check="$check"$'\n'"⚠️ 평가하는 동안 실험 사이트 코드가 바뀌었어요(${lab:0:7} → $moved). 이 평가는 바뀌기 전 화면을 본 거예요."
+case "$deploy" in timeout*|failed*) check="$check"$'\n'"⚠️ 화면을 찍을 때 실험 사이트 배포(${lab:0:7})가 아직 끝나지 않았어요. 이전 배포를 본 평가일 수 있어요." ;; esac
 msg=$("$PY" - "$dir/data/panel/latest.json" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8"))

@@ -52,9 +52,17 @@ The ops PC does the five steps above after an authenticated request. The runner 
   no task branch. It captures lab, runs the explicitly Sonnet-only workflow from the approved checkout,
   publishes `data/panel/`, commits only those paths, and runs the quick gates. It then pushes the results
   directly to lab (owner authorization 2026-11-26) and sends the existing Telegram summary with the lab
-  page link. A source change on lab during the review stops publication; only content-bot data movement
-  may be merged unattended. Pushes are ordinary, never forced, using the existing owner SSH alias
-  `github-motar`. State and logs: `~/Babdoduk-ops/.local/panel-auto/`.
+  page link. When lab moved during the review (the owner's own lab push, or generated data), the finished
+  result is merged on top and still published: it only adds `data/panel/` files, and a source change is
+  reported in Telegram as "reviewed the build before the change". Only a result that cannot be merged stops
+  (2026-11-30: the old rule dropped a finished paid review because the owner pushed during it). Pushes are
+  ordinary, never forced, using the existing owner SSH alias `github-motar`. State and logs:
+  `~/Babdoduk-ops/.local/panel-auto/`. When a run fails after the reviewers finished, the work folder keeps
+  `result.json` and Telegram says not to start a second paid run.
+* **Deployment wait.** The capture reads the deployed lab site, which serves the previous build for a minute or
+  two after a push. `scripts/panel/deploy_wait.py` asks GitHub for the newest `origin/lab` commit's public
+  deployment status ("Vercel – babdoduk-lab") for at most two minutes before capturing; a late or failed
+  deployment is stated in Telegram. An unreadable status never blocks a run.
 * The runner sets `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0`. Without it headless Claude Code stops background
   work 10 minutes after its last turn, and the first button run (22:47 KST on 2026-11-26) ended without a result
   after about ten minutes of reviewing.
@@ -84,6 +92,12 @@ The ops PC does the five steps above after an authenticated request. The runner 
   `claude setup-token` and keeps the token in `~/.config/babdoduk/credentials/claude-oauth-token`
   (owner-only file). Without it the editor's sign-in is used, which expires every few weeks; when sign-in
   fails, Telegram says to run `panel-login`.
+* **Page states** (`js/panel-live.js`, `js/panel-control.js`). The control state sets three steps shown under the
+  button: screens (`starting`), reviewers (`running`), saving (`publishing`). A feed counts as this review's own
+  when it is not the run the page held at the request and was written within 12 minutes. Until then the old
+  record is dimmed as "준비 중". After the reviewers finish, the runner still saves and checks for one to three
+  minutes: that is the "정리 중" state with the finished record fully shown, not "준비 중" (2026-11-30: the page
+  looked stuck over a frozen record).
 * The optional local preview service is disabled. `babdoduk-panel-relay.service` publishes progress
   on lab without starting a paid review.
 
