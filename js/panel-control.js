@@ -5,6 +5,7 @@
   var button = document.getElementById('pnStart');
   var message = document.getElementById('pnControlStatus');
   var login = document.getElementById('pnControlLogin');
+  var steps = document.getElementById('pnSteps');
   var lab = location.hostname === 'babdoduk-lab.vercel.app';
   var state = null, failed = false, sending = false, pending = null, pendingAt = 0, notice = '', announced = null;
 
@@ -32,9 +33,22 @@
     root.setAttribute('data-state', failed ? 'offline' : pending ? 'requested' : code || 'loading');
     // The live view needs to know a review is on its way, so it does not show the last stopped run as current.
     var working = busy || !!pending || sending;
-    if (working !== announced) {
-      announced = working;
-      document.dispatchEvent(new CustomEvent('babdoduk-panel-busy', { detail: { busy: working } }));
+    // The step is what the runner reports: capturing screens (starting), the reviewers (running), saving (publishing).
+    // Before the runner has answered, a requested review is still at the first step.
+    var stage = busy ? code : '';
+    var step = !working ? 0 : stage === 'publishing' ? 3 : stage === 'running' ? 2 : 1;
+    if (steps) {
+      steps.hidden = !working;
+      Array.prototype.forEach.call(steps.children, function (item, index) {
+        var state = index + 1 < step ? 'done' : index + 1 === step ? 'current' : 'todo';
+        item.setAttribute('data-state', state);
+        if (state === 'current') item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+      });
+    }
+    var signal = working + ':' + stage;
+    if (signal !== announced) {
+      announced = signal;
+      document.dispatchEvent(new CustomEvent('babdoduk-panel-busy', { detail: { busy: working, state: stage } }));
     }
   }
   function poll() {

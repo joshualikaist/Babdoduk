@@ -12,7 +12,10 @@
   var data = null, live = false, speed = 10, clock = 0, playing = false, shown = 0, timer = null, last = 0;
   var panes = {}, phaseLine = null, clockLine = null, playBtn = null;
   var badge = null, leadLine = null, updatedAt = 0, feedFailed = false, revision = '';
-  var limitUntil = null, busy = false;
+  var limitUntil = null, busy = false, phase = '', baseRun = null;
+  // A whole run (10 minute limit) plus saving its results ends inside this window, so a feed written longer ago
+  // cannot belong to the review that is running now.
+  var RUN_MS = 12 * 60 * 1000;
 
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ko'; }
   function t(key, vars) {
@@ -155,11 +158,16 @@
     var limited = live && limitUntil && Date.parse(limitUntil) > Date.now();
     // A review was requested or is running, but the page still holds the previous run (the screens are being
     // captured for about two minutes before the first reviewer speaks): say so instead of "connection lost".
-    var preparing = busy && !limited && (live ? disconnected : shown >= data.events.length);
-    root.setAttribute('data-connection', preparing ? 'preparing' : disconnected ? 'stale' : (live ? 'live' : 'replay'));
-    badge.classList.toggle('pn-live-badge--on', live && !disconnected && !preparing);
-    badge.textContent = t(preparing ? 'panel.live.prepare' : disconnected ? 'panel.live.disconnected' : (live ? 'panel.live.on' : 'panel.live.replay'));
+    // Once the reviewers have finished, the runner still saves and checks the results for a few minutes. That is
+    // not "preparing": the record on screen is this review's own (owner 2026-11-30: the page looked stuck).
+    var saving = busy && !limited && phase === 'publishing';
+    var preparing = busy && !limited && !saving && !ownRun() && (live ? disconnected : shown >= data.events.length);
+    var wrapping = !preparing && busy && !limited && (saving || (!live && shown >= data.events.length));
+    root.setAttribute('data-connection', preparing ? 'preparing' : wrapping ? 'wrapping' : disconnected ? 'stale' : (live ? 'live' : 'replay'));
+    badge.classList.toggle('pn-live-badge--on', live && !disconnected && !preparing && !wrapping);
+    badge.textContent = t(preparing ? 'panel.live.prepare' : wrapping ? 'panel.live.wrapping' : disconnected ? 'panel.live.disconnected' : (live ? 'panel.live.on' : 'panel.live.replay'));
     if (disconnected) text = t('panel.live.stale');
+    if (wrapping) text = t('panel.live.finishedSaving');
     if (preparing) text = t('panel.live.preparing');
     if (limited) {
       root.setAttribute('data-connection', 'limited');
@@ -169,15 +177,15 @@
         timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'
       }) });
     }
-    leadLine.textContent = t(preparing ? 'panel.live.leadPreparing' : !live ? 'panel.live.leadReplay' : (limited ? 'panel.live.leadLimited'
-      : (disconnected ? 'panel.live.leadStale' : 'panel.live.leadLive')));
+    leadLine.textContent = t(preparing ? 'panel.live.leadPreparing' : wrapping ? 'panel.live.leadWrapping' : !live ? 'panel.live.leadReplay'
+      : (limited ? 'panel.live.leadLimited' : (disconnected ? 'panel.live.leadStale' : 'panel.live.leadLive')));
     Object.keys(panes).forEach(function (id) {
       var p = panes[id];
-      var status = live && (disconnected || limited) && p.state === 'work' ? (preparing ? 'wait' : 'paused') : p.state;
+      var status = live && (disconnected || limited || wrapping) && p.state === 'work' ? (preparing ? 'wait' : 'paused') : p.state;
       p.status.setAttribute('data-status', status);
       p.status.textContent = t('panel.live.' + status);
     });
-    if (!live && shown >= data.events.length) text = t('panel.live.finished');
+    if (!live && shown >= data.events.length) text = t(wrapping ? 'panel.live.finishedSaving' : 'panel.live.finished');
     if (phaseLine.textContent !== text) phaseLine.textContent = text;
     clockLine.textContent = live ? minutes(data.end) : minutes(clock) + ' / ' + minutes(data.end);
     if (playBtn) playBtn.textContent = t(playing ? 'panel.live.pause' : 'panel.live.play');
@@ -280,8 +288,17 @@
     });
   }
 
+  // The feed is this review's own when it is not the run the page held when the review was requested and was
+  // written within one run's time limit. Otherwise it is the last review, however finished it looks.
+  function ownRun() {
+    var age = Date.now() - updatedAt;
+    return !!(data && data.run && data.run !== baseRun && updatedAt && age > -30000 && age < RUN_MS);
+  }
   document.addEventListener('babdoduk-panel-busy', function (e) {
+    var was = busy;
     busy = !!(e.detail && e.detail.busy);
+    phase = busy && e.detail && typeof e.detail.state === 'string' ? e.detail.state : '';
+    if (busy && !was) baseRun = (data && data.run) || null;
     if (data) paint();
   });
   document.addEventListener('babdoduk-lang', function () {

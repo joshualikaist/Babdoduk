@@ -313,6 +313,61 @@ def test_a_requested_review_shows_preparing_instead_of_the_old_stopped_run(brows
     context.close()
 
 
+def test_a_finished_new_review_is_being_saved_not_prepared_and_the_steps_follow_the_runner(browser):
+    # Owner 2026-11-30: the reviewers finished within two minutes, but the runner kept saving and checking for three
+    # more. The page then said "준비 중 · 아래 기록은 지난 평가예요" over a frozen record and looked stuck.
+    state = [{'state': 'starting', 'updatedAt': '2026-11-26T06:00:00+00:00', 'requestId': 'b' * 8}]
+    current = [body(complete=True, at='2026-11-26T03:00:00+00:00')]
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW,
+                                       control=lambda request: (200, state[0]))
+    root = page.locator('#pnLive')
+    step = page.locator('#pnSteps li[aria-current="step"]')
+    page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'preparing'")
+    assert page.locator('#pnSteps').is_visible() and step.inner_text() == '화면 준비'
+    assert page.locator('#pnSteps li[data-state="todo"]').count() == 2
+    # The reviewers are starting: the last review is still the one on screen.
+    state[0] = {**state[0], 'state': 'running'}
+    page.clock.fast_forward(5000)
+    page.wait_for_function("document.querySelector('#pnSteps li[aria-current=step]').textContent === '평가'")
+    assert root.get_attribute('data-connection') == 'preparing'
+    # The new review finished before the runner did: its own finished record is shown as saving, not as preparing.
+    fresh = body(complete=True)
+    fresh['timeline']['run'] = 'fedcba9876543210'
+    current[0] = fresh
+    page.clock.fast_forward(5000)
+    page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'wrapping'")
+    assert page.locator('.pn-live-badge').inner_text() == '정리 중'
+    assert '새 평가를 준비하고 있어요' not in root.inner_text() and '결과를 정리해서 실험 사이트에 올리는 중' in root.inner_text()
+    assert root.locator('.pn-line').count() > 2 and root.locator('.pn-term-body').first.evaluate('e => getComputedStyle(e).opacity') == '1'
+    state[0] = {**state[0], 'state': 'publishing'}
+    page.clock.fast_forward(5000)
+    page.wait_for_function("document.querySelector('#pnSteps li[aria-current=step]').textContent === '결과 정리'")
+    assert root.get_attribute('data-connection') == 'wrapping'
+    assert page.locator('#pnSteps li[data-state="done"]').count() == 2
+    assert '결과를 정리해서 올리고 있어요' in page.locator('#pnControlStatus').inner_text()
+    state[0] = {**state[0], 'state': 'complete'}
+    page.clock.fast_forward(5000)
+    page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'replay'")
+    assert page.locator('#pnSteps').is_hidden()
+    assert errors == []
+    context.close()
+
+
+def test_publishing_with_an_unfinished_feed_is_saving_not_a_lost_connection(browser):
+    # A run cut off at ten minutes never marks its feed complete; while its results are saved the page must not
+    # report a lost connection or keep the reviewers "working".
+    state = {'state': 'publishing', 'updatedAt': '2026-11-26T06:00:00+00:00', 'requestId': 'c' * 8}
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: body(), now=NOW,
+                                       control=lambda request: (200, state))
+    page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'wrapping'")
+    page.clock.fast_forward(95000)
+    page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'wrapping'")
+    assert '연결 확인 필요' not in page.locator('#pnLive').inner_text()
+    assert page.locator('.pn-term-status[data-status="work"]').count() == 0
+    assert errors == []
+    context.close()
+
+
 def test_the_panel_has_one_designer_and_one_developer_and_the_api_still_accepts_older_runs():
     # Owner 2026-11-26: cut from two designers and two developers to one each to save usage.
     assert [p['id'] for p in relay.live.PANES] == ['designer1', 'developer1', 'copy1', 'founder1', 'critic']

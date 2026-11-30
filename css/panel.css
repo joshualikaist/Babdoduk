@@ -12,6 +12,19 @@
 .pn-control-status { margin: 0; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
 .pn-control-copy a { display: inline-block; padding: 10px 0; min-height: 44px; }
 .pn-control-copy a[hidden] { display: none; }
+/* Three steps of a review: the current one keeps pulsing so a long step never looks stuck. */
+.pn-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; counter-reset: pn-step; }
+.pn-steps[hidden] { display: none; }
+.pn-steps li { counter-increment: pn-step; display: inline-flex; align-items: center; gap: 6px; min-height: 28px;
+  padding: 0 12px 0 8px; border-radius: 999px; font-size: 13px; font-weight: 800; background: #f1efe9; color: #4a463f; }
+.pn-steps li::before { content: counter(pn-step); display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; font-size: 11px; }
+.pn-steps li[data-state="done"] { background: #dcfce7; color: #14532d; }
+.pn-steps li[data-state="done"]::before { content: "✓"; }
+.pn-steps li[data-state="current"] { background: #fef3c7; color: #78350f; }
+.pn-steps li[data-state="current"]::before { animation: pn-step-pulse 1.2s ease-in-out infinite; }
+@keyframes pn-step-pulse { 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .pn-steps li[data-state="current"]::before { animation: none; } }
 
 .pn-head { display: grid; gap: 12px; }
 .pn-meta { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-accent, #be185d); font-variant-numeric: tabular-nums; }
@@ -89,6 +102,7 @@
 .pn-live-badge--on { background: #dcfce7; color: #14532d; }
 #pnLive[data-connection="preparing"] .pn-live-badge { background: #fef3c7; color: #78350f; }
 #pnLive[data-connection="preparing"] .pn-term-body { opacity: .4; }
+#pnLive[data-connection="wrapping"] .pn-live-badge { background: #e0f2fe; color: #0c4a6e; }
 .pn-live-lead { margin: 0; font-size: 15px; line-height: 1.6; color: var(--color-ink-muted, #625d54); }
 .pn-live-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .pn-live-phase { margin: 0; font-size: 16px; font-weight: 800; }

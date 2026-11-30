@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=71967c9f54" />
-  <link rel="stylesheet" href="css/panel.css?v=2dade45e82" />
+  <link rel="stylesheet" href="css/panel.css?v=7dbd317556" />
 </head>
 <body class="pn-body">
   <header class="site-nav" role="banner">
@@ -56,6 +56,11 @@
       <div class="pn-control-copy">
         <p class="pn-control-status" id="pnControlStatus" role="status" data-i18n="panel.control.loading">평가 시작 상태를 확인하고 있어요.</p>
         <a id="pnControlLogin" href="my.html?next=panel" hidden data-i18n="panel.control.login">로그인하러 가기</a>
+        <ol class="pn-steps" id="pnSteps" hidden aria-label="평가 진행 단계" data-i18n-aria-key="panel.control.steps">
+          <li data-state="todo" data-i18n="panel.control.step1">화면 준비</li>
+          <li data-state="todo" data-i18n="panel.control.step2">평가</li>
+          <li data-state="todo" data-i18n="panel.control.step3">결과 정리</li>
+        </ol>
       </div>
     </section>
     <section class="pn-live" id="pnLive" aria-labelledby="pnLiveTitle" hidden></section>
@@ -176,7 +181,7 @@
         'panel.control.login': '로그인하러 가기',
         'panel.control.offline': '운영 컴퓨터에 연결하지 못했어요. 연결이 돌아오면 다시 시작할 수 있어요.',
         'panel.control.operatorOnly': '이 계정은 평가를 시작할 권한이 없어요. 본인 계정으로 로그인해 주세요.',
-        'panel.control.publishing': '평가 결과를 정리하고 있어요. 완료되면 이 화면과 텔레그램으로 알려 드려요.',
+        'panel.control.publishing': '평가가 끝났어요. 결과를 정리해서 올리고 있어요. 1~3분쯤 걸리고, 완료되면 이 화면과 텔레그램으로 알려 드려요.',
         'panel.control.ready': '버튼을 누르면 소넷 평가자들이 지금 실험 사이트를 살펴봐요. 진행 상황은 아래에 나타나요.',
         'panel.control.requested': '시작 요청을 보냈어요. 운영 컴퓨터가 받았는지 확인하고 있어요.',
         'panel.control.requesting': '시작 요청 중…',
@@ -184,6 +189,10 @@
         'panel.control.signin': '평가를 시작하려면 본인 계정으로 로그인해 주세요.',
         'panel.control.start': '평가 시작!',
         'panel.control.starting': '평가할 화면을 준비하고 있어요. 잠시 뒤 아래에 새 평가가 나타나요.',
+        'panel.control.step1': '화면 준비',
+        'panel.control.step2': '평가',
+        'panel.control.step3': '결과 정리',
+        'panel.control.steps': '평가 진행 단계',
         'panel.control.unconfirmed': '시작 요청이 접수됐는지 확인하지 못했어요. 상태를 확인한 뒤 다시 눌러 주세요.',
         'panel.count': '대화 {n}개',
         'panel.decision': '토론 후 결론: {text}',
@@ -211,11 +220,13 @@
         'panel.live.doneLine': '✔ 이 단계 끝',
         'panel.live.end': '끝까지 보기',
         'panel.live.finished': '평가가 끝났어요',
+        'panel.live.finishedSaving': '평가가 끝났어요 · 결과를 올리는 중',
         'panel.live.leadLimited': '사용량 한도가 풀리기를 기다리고 있어요. 마지막으로 받은 평가 기록을 보여 드려요.',
         'panel.live.leadLive': '지금 진행 중인 평가예요. 평가자마다 칸 하나씩, 5초마다 새 기록을 확인해요.',
         'panel.live.leadPreparing': '새 평가를 준비하고 있어요. 아래 기록은 지난 평가예요.',
         'panel.live.leadReplay': '지난 평가를 평가자마다 칸 하나씩 다시 보여 줘요. 실제로 걸린 시간 그대로 재생할 수도 있어요.',
         'panel.live.leadStale': '마지막으로 받은 평가 기록이에요. 새 기록이 도착하면 다시 보여 드려요.',
+        'panel.live.leadWrapping': '평가가 끝났어요. 결과를 정리해서 실험 사이트에 올리는 중이에요. 1~3분쯤 걸려요.',
         'panel.live.limited': '사용량 한도 대기',
         'panel.live.log': '{name}의 작업 기록',
         'panel.live.on': '실시간',
@@ -234,6 +245,7 @@
         'panel.live.title': '평가 화면',
         'panel.live.wait': '대기',
         'panel.live.work': '작업 중',
+        'panel.live.wrapping': '정리 중',
         'panel.loading': '평가를 불러오는 중',
         'panel.members': '평가자',
         'panel.meta': '{at} 평가 · 화면 {pages}개, {views}장 · 지적 {total}개 (인정 {accept}, 기각 {reject})',
@@ -311,7 +323,7 @@
         'panel.control.login': 'Go to sign in',
         'panel.control.offline': 'Cannot reach the operations computer. You can start when the connection returns.',
         'panel.control.operatorOnly': 'This account cannot start reviews. Sign in with the owner account.',
-        'panel.control.publishing': 'Preparing the results. When ready, they will appear here and on Telegram.',
+        'panel.control.publishing': 'The review is over. Saving and publishing the results takes one to three minutes; they will appear here and on Telegram.',
         'panel.control.ready': 'Press to have the Sonnet reviewers inspect the current lab site. Follow their progress below.',
         'panel.control.requested': 'Request sent. Waiting for the operations computer to acknowledge it.',
         'panel.control.requesting': 'Requesting…',
@@ -319,6 +331,10 @@
         'panel.control.signin': 'Sign in with the owner account to start a review.',
         'panel.control.start': 'Start review!',
         'panel.control.starting': 'Preparing the site captures. The new review will appear below shortly.',
+        'panel.control.step1': 'Preparing screens',
+        'panel.control.step2': 'Reviewing',
+        'panel.control.step3': 'Saving results',
+        'panel.control.steps': 'Review steps',
         'panel.control.unconfirmed': 'The start request was not acknowledged. Check the status, then try again.',
         'panel.count': '{n} threads',
         'panel.decision': 'After discussion: {text}',
@@ -346,11 +362,13 @@
         'panel.live.doneLine': '✔ Step done',
         'panel.live.end': 'Jump to the end',
         'panel.live.finished': 'The review is over',
+        'panel.live.finishedSaving': 'The review is over · saving the results',
         'panel.live.leadLimited': 'Waiting for the usage limit to reset. These are the last available review steps.',
         'panel.live.leadLive': 'Follow the current review, one pane per reviewer. New steps are checked every 5 seconds.',
         'panel.live.leadPreparing': 'A new review is being prepared. The records below are from the previous review.',
         'panel.live.leadReplay': 'The last review, replayed with one pane per reviewer. You can also play it at its real pace.',
         'panel.live.leadStale': 'These are the last available review steps. New steps will appear when the connection recovers.',
+        'panel.live.leadWrapping': 'The review is over. The results are being saved to the lab site, which takes one to three minutes.',
         'panel.live.limited': 'Waiting for usage reset',
         'panel.live.log': '{name}\'s work log',
         'panel.live.on': 'Live',
@@ -369,6 +387,7 @@
         'panel.live.title': 'Review screen',
         'panel.live.wait': 'Waiting',
         'panel.live.work': 'Working',
+        'panel.live.wrapping': 'Saving',
         'panel.loading': 'Loading the review',
         'panel.members': 'Reviewers',
         'panel.meta': 'Reviewed {at} · {pages} pages, {views} shots · {total} findings ({accept} accepted, {reject} rejected)',
@@ -399,8 +418,8 @@
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
   <script src="js/babdoduk-account.js?v=cb87a0a005"></script>
-  <script src="js/panel-control.js?v=63690ae0cd"></script>
-  <script src="js/panel-live.js?v=3a19acce91"></script>
+  <script src="js/panel-control.js?v=a5973baff0"></script>
+  <script src="js/panel-live.js?v=bb28d60016"></script>
   <script src="js/panel.js?v=d4b3ba9c3a"></script>
 </body>
 </html>
