@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "\"영양제 5개 이상 드시나요\"…전문의가 \"당장 줄이라\" 조언한 이유",
-    "summary": "강주연 인턴 기자 = 영양제를 여러 종류 복용한다고 수명이 늘어나는 것은 아니며 오히려 과도한 섭취는 부작용과 약물 간 상호작용을 일으킬 수 있다는 전문의의 지적이 나왔다.",
     "source": "뉴시스",
-    "sourceId": "news-newsis-health",
-    "candidateId": "c_7e4cb3ef6d2400b2",
     "url": "https://www.newsis.com/view/NISX20261125_0003882503",
     "medium": "news",
-    "discoveredAt": "2026-11-29T17:43:34+09:00",
-    "publishedAt": "2026-11-29T00:00:00+09:00",
     "image": "https://image.newsis.com/2026/11/25/NISI20261125_0002302311_web.jpg?rnd=20261125161408",
+    "category": "trend",
+    "publishedAt": "2026-11-29T00:00:00+09:00",
+    "discoveredAt": "2026-11-29T17:43:34+09:00",
+    "sourceId": "news-newsis-health",
+    "candidateId": "c_7e4cb3ef6d2400b2",
     "imageSource": "feed_html",
+    "summary": "강주연 인턴 기자 = 영양제를 여러 종류 복용한다고 수명이 늘어나는 것은 아니며 오히려 과도한 섭취는 부작용과 약물 간 상호작용을 일으킬 수 있다는 전문의의 지적이 나왔다.",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "corroborated"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,70 +28,70 @@
       "items": [
         {
           "title": "‘22kg 감량’ 이혜정 “10kg 다시 쪘다”⋯‘이것’ 끊기 너무 어려웠다고?",
-          "summary": "22kg을 감량했던 이혜정은 당시보다 얼마나 늘었느냐는 질문에 “10kg”이라고 답했다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_789e39d83352076f",
           "url": "https://kormedi.com/2913517/",
           "medium": "news",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
           "publishedAt": "2026-11-29T08:05:00+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_789e39d83352076f",
+          "summary": "22kg을 감량했던 이혜정은 당시보다 얼마나 늘었느냐는 질문에 “10kg”이라고 답했다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "이젠 초콜릿이 비만약?…‘먹는 마운자로’ 성분 담은 초콜릿 등장",
-          "summary": "미국 원격진료 업체 저니 헬스가 일라이 릴리가 출시한 먹는 비만약 '파운다요' 성분이 든 초콜릿을 출시했다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b9336bd61611748f",
           "url": "https://kormedi.com/2914494/",
           "medium": "news",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
           "publishedAt": "2026-11-29T12:01:00+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b9336bd61611748f",
+          "summary": "미국 원격진료 업체 저니 헬스가 일라이 릴리가 출시한 먹는 비만약 '파운다요' 성분이 든 초콜릿을 출시했다.",
           "trendEvidence": [
             "explicit_source_claim"
           ]
         },
         {
           "title": "국산 건기식 소재 71종·특허기술 106건 한눈에…농진청, 기술이전·사업화 촉진",
-          "summary": "국내 건강기능식품 기업들이 국산 농식품 자원을 활용한 기능성 소재의 특허정보와 연구개발 진행 상황, 기술성숙도, 사업화 가능성 등을 한눈에 비교하고 선택할 수 있는 기술정보 플랫폼이 마련됐다.연구기관에 축적된…",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_5b936c73d7bec7c5",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36485",
           "medium": "news",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
           "publishedAt": "2026-11-29T20:00:00+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_5b936c73d7bec7c5",
+          "summary": "국내 건강기능식품 기업들이 국산 농식품 자원을 활용한 기능성 소재의 특허정보와 연구개발 진행 상황, 기술성숙도, 사업화 가능성 등을 한눈에 비교하고 선택할 수 있는 기술정보 플랫폼이 마련됐다.연구기관에 축적된…",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "입냄새부터 변비까지… ‘수분 부족할 때’ 나타나는 변화 6가지",
-          "summary": "몸에 수분이 부족하면 갈증을 느끼거나 소변 색이 짙어진다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_c62e73af209b6b24",
           "url": "https://health.chosun.com/site/data/html_dir/2026/11/27/2026112702008.html",
           "medium": "news",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
           "publishedAt": "2026-11-29T14:00:00+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_c62e73af209b6b24",
+          "summary": "몸에 수분이 부족하면 갈증을 느끼거나 소변 색이 짙어진다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "‘대학생 천원의 아침밥’, 내년 570만 식 지원…정부 지원단가 3000원으로 인상",
-          "summary": "농림축산식품부가 내년도 ‘대학생 천원의 아침밥’ 사업 지원식수를 570만 식으로 늘리고, 정부 지원단가를 1식당 3000원으로 올린다.농식품부는 대학생의 쌀 중심 식습관 형성과 쌀 소비 기반 마련을 위해…",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_bb64ed6ed92c106c",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121122",
           "medium": "news",
-          "discoveredAt": "2026-11-24T19:52:37+09:00",
           "publishedAt": "2026-11-24T20:18:45+09:00",
+          "discoveredAt": "2026-11-24T19:52:37+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_bb64ed6ed92c106c",
+          "summary": "농림축산식품부가 내년도 ‘대학생 천원의 아침밥’ 사업 지원식수를 570만 식으로 늘리고, 정부 지원단가를 1식당 3000원으로 올린다.농식품부는 대학생의 쌀 중심 식습관 형성과 쌀 소비 기반 마련을 위해…",
           "trendEvidence": [
             "corroborated"
           ]
@@ -103,60 +103,60 @@
       "items": [
         {
           "title": "히포크라테스 수프 만들기｜유퀴즈 심영순 채소탕 재료와 끓이는 법",
-          "summary": "요즘 건강한 식단에 관심 있는 분들 사이에서 히포크라테스 수프가 다시 주목 받고 있습니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_e7601f910add1fbe",
           "url": "https://cultureagora.tistory.com/484",
           "medium": "blog",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T17:00:16+09:00",
           "image": "https://blog.kakaocdn.net/dn/w1ylx/dJMcah01fgO/pPPOhSDpwTuNjNKYGrakm0/tfile.png",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-11-29T17:00:16+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_e7601f910add1fbe",
+          "imageSource": "feed_html",
+          "summary": "요즘 건강한 식단에 관심 있는 분들 사이에서 히포크라테스 수프가 다시 주목 받고 있습니다."
         },
         {
           "title": "시래기 된장국 황금레시피｜들깨가루 넣어 구수하고 부드럽게 끓이는 법",
-          "summary": "찬바람이 불기 시작하면 따뜻하고 구수한 된장국이 생각나요.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_3d74f24e08ec9d0f",
           "url": "https://cultureagora.tistory.com/459",
           "medium": "blog",
+          "publishedAt": "2026-11-28T18:00:12+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-28T18:00:12+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_3d74f24e08ec9d0f",
+          "summary": "찬바람이 불기 시작하면 따뜻하고 구수한 된장국이 생각나요."
         },
         {
           "title": "신상출시 편스토랑 야노시호 쌀누룩간장 연두부 샐러드드레싱 만드는 법",
-          "summary": "347회 신상출시 편스토랑에서 야노시호는 만능 조미료인 쌀누룩간장과 쌀누룩소금을 활용한 초간단 연두부와 샐러드드레싱 만드는 법을 공개했는데요.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_6aa874127a1d2461",
           "url": "https://seon1982.tistory.com/4171",
           "medium": "blog",
+          "publishedAt": "2026-11-29T00:00:20+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T00:00:20+09:00"
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_6aa874127a1d2461",
+          "summary": "347회 신상출시 편스토랑에서 야노시호는 만능 조미료인 쌀누룩간장과 쌀누룩소금을 활용한 초간단 연두부와 샐러드드레싱 만드는 법을 공개했는데요."
         },
         {
           "title": "볶아 먹으면 더 좋은 채소 3가지, 애호박·가지·꽈리고추의 영양 이야기",
-          "summary": "볶아 먹으면 더 좋은 채소 3가지, 애호박·가지·꽈리고추의 영양 이야기 채소는 무조건 생으로 먹어야 좋다고 생각하시나요?",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_e418d7ca016f7a29",
           "url": "https://heysukim114.tistory.com/entry/%EB%B3%B6%EC%95%84-%EB%A8%B9%EC%9C%BC%EB%A9%B4-%EB%8D%94-%EC%A2%8B%EC%9D%80-%EC%B1%84%EC%86%8C-3%EA%B0%80%EC%A7%80-%EC%95%A0%ED%98%B8%EB%B0%95%C2%B7%EA%B0%80%EC%A7%80%C2%B7%EA%BD%88%EB%A6%AC%EA%B3%A0%EC%B6%94%EC%9D%98-%EC%98%81%EC%96%91-%EC%9D%B4%EC%95%BC%EA%B8%B0",
           "medium": "blog",
+          "publishedAt": "2026-11-29T00:00:03+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T00:00:03+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_e418d7ca016f7a29",
+          "summary": "볶아 먹으면 더 좋은 채소 3가지, 애호박·가지·꽈리고추의 영양 이야기 채소는 무조건 생으로 먹어야 좋다고 생각하시나요?"
         },
         {
           "title": "15 Leftover Turkey Recipes",
-          "summary": "Got a mountain of leftover turkey sitting in the fridge and no idea what to make with it?",
           "source": "Budget Bytes",
-          "sourceId": "blog-budgetbytes",
-          "candidateId": "c_7271b73e893a1fe4",
           "url": "https://www.budgetbytes.com/leftover-turkey-recipes/",
           "medium": "blog",
+          "publishedAt": "2026-11-27T23:30:00+09:00",
           "discoveredAt": "2026-11-28T17:56:19+09:00",
-          "publishedAt": "2026-11-27T23:30:00+09:00"
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_7271b73e893a1fe4",
+          "summary": "Got a mountain of leftover turkey sitting in the fridge and no idea what to make with it?"
         }
       ]
     },
@@ -165,60 +165,60 @@
       "items": [
         {
           "title": "빅뱅 태양은 집밥파…배달 음식이 영양 불균형 부른다? [1분 Q&A]",
-          "summary": "직장생활을 하다 보니 평일에는 외식을 하고 주말에는 배달 음식으로 끼니를 해결하는데요.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_16ed15fee00c86b0",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=70681",
           "medium": "news",
-          "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-30T01:00:00+09:00",
           "image": "https://cdn.news.hidoc.co.kr/news/thumbnail/202611/70681_94307_3450_v150.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-11-30T01:00:00+09:00",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_16ed15fee00c86b0",
+          "imageSource": "source_page_og",
+          "summary": "직장생활을 하다 보니 평일에는 외식을 하고 주말에는 배달 음식으로 끼니를 해결하는데요."
         },
         {
           "title": "“아침마다 먹으니 살 빠졌다” 30kg 감량 야옹이 작가… 공개한 ‘다이어트 식단’",
-          "summary": "다이어트는 누구에게나 쉽지 않지만, 출산 후에는 늘어난 체중을 감량해야 해 더욱 어려움을 겪기 쉽다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_6f2335ac0cd6960a",
           "url": "https://health.chosun.com/site/data/html_dir/2026/11/26/2026112603364.html",
           "medium": "news",
+          "publishedAt": "2026-11-29T03:00:00+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T03:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_6f2335ac0cd6960a",
+          "summary": "다이어트는 누구에게나 쉽지 않지만, 출산 후에는 늘어난 체중을 감량해야 해 더욱 어려움을 겪기 쉽다."
         },
         {
           "title": "“신장에 부담”… 응급의학과 교수가 경고한 ‘의외의 영양소’ 단백질",
-          "summary": "다이어트와 건강 관리를 위해 매일 단백질을 챙겨 먹는 사람이 많다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_6f49eb68c914dd89",
           "url": "https://health.chosun.com/site/data/html_dir/2026/11/20/2026112001314.html",
           "medium": "news",
+          "publishedAt": "2026-11-22T01:00:00+09:00",
           "discoveredAt": "2026-11-22T16:58:34+09:00",
-          "publishedAt": "2026-11-22T01:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_6f49eb68c914dd89",
+          "summary": "다이어트와 건강 관리를 위해 매일 단백질을 챙겨 먹는 사람이 많다."
         },
         {
           "title": "“3분 걷기도 힘들었다”…한가인 건강 되찾은 비결은",
-          "summary": "한가인은 저혈압으로 몸이 안 좋았다가 달리기를 하면서 건강이 많이 호전되었다고 밝혔다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_4096d701eea79560",
           "url": "https://kormedi.com/2914362/",
           "medium": "news",
+          "publishedAt": "2026-11-29T07:05:00+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T07:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_4096d701eea79560",
+          "summary": "한가인은 저혈압으로 몸이 안 좋았다가 달리기를 하면서 건강이 많이 호전되었다고 밝혔다."
         },
         {
           "title": "의사가 추천한 ‘과메기+미역’ 조합⋯조심해야 하는 사람은?",
-          "summary": "과메기는 꽁치나 청어를 차가운 바닷바람에 얼렸다 녹이기를 거듭하며 말린 음식이다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_7815d08540101291",
           "url": "https://kormedi.com/2913733/",
           "medium": "news",
+          "publishedAt": "2026-11-27T07:03:00+09:00",
           "discoveredAt": "2026-11-27T18:35:45+09:00",
-          "publishedAt": "2026-11-27T07:03:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_7815d08540101291",
+          "summary": "과메기는 꽁치나 청어를 차가운 바닷바람에 얼렸다 녹이기를 거듭하며 말린 음식이다."
         }
       ]
     },
@@ -227,36 +227,36 @@
       "items": [
         {
           "title": "혈당 관리의 복병…갑자기 혈당 급상승시키는 뜻밖의 원인",
-          "summary": "잠이 부족하면 포도당을 대사하는 능력에 영향이 미쳐 혈당을 급격하게 상승시킬 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_87026e0dc69d6c84",
           "url": "https://kormedi.com/2914765/",
           "medium": "news",
+          "publishedAt": "2026-11-29T11:05:00+09:00",
           "discoveredAt": "2026-11-29T17:43:34+09:00",
-          "publishedAt": "2026-11-29T11:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_87026e0dc69d6c84",
+          "summary": "잠이 부족하면 포도당을 대사하는 능력에 영향이 미쳐 혈당을 급격하게 상승시킬 수 있다."
         },
         {
           "title": "50세 야노 시호, 탱탱 피부 비결?… 뜻밖의 ‘천연 보톡스’ 뭐길래",
-          "summary": "동안 미모의 야노 시호는 보톡스를 맞는 대신 쌀누룩을 활용해 피부 관리를 한다고 밝혔다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_27ec9c035cf9b16f",
           "url": "https://kormedi.com/2914379/",
           "medium": "news",
+          "publishedAt": "2026-11-27T16:18:27+09:00",
           "discoveredAt": "2026-11-27T18:35:45+09:00",
-          "publishedAt": "2026-11-27T16:18:27+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_27ec9c035cf9b16f",
+          "summary": "동안 미모의 야노 시호는 보톡스를 맞는 대신 쌀누룩을 활용해 피부 관리를 한다고 밝혔다."
         },
         {
           "title": "수능 다가온다… ‘기억력·집중력 높이는’ 음식 5가지",
-          "summary": "공부를 할 때나 시험을 볼 때는 두뇌가 최상의 컨디션을 유지할 수 있는 음식을 섭취하는 게 도움이 된다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_ee49d71478263e3c",
           "url": "https://health.chosun.com/site/data/html_dir/2026/10/27/2026102703391.html",
           "medium": "news",
+          "publishedAt": "2026-10-28T04:30:00+09:00",
           "discoveredAt": "2026-10-28T15:47:07+09:00",
-          "publishedAt": "2026-10-28T04:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_ee49d71478263e3c",
+          "summary": "공부를 할 때나 시험을 볼 때는 두뇌가 최상의 컨디션을 유지할 수 있는 음식을 섭취하는 게 도움이 된다."
         }
       ]
     }
