@@ -1,9 +1,47 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T20:05:33+09:00",
+  "generatedAt": "2026-12-01T03:49:07+09:00",
   "timezone": "Asia/Seoul",
-  "count": 12,
+  "count": 13,
   "events": [
+    {
+      "id": "3da8d3e8-418f-4ab2-90e5-899261cd6631",
+      "title": "생명과학과 간식 이벤트",
+      "summary": "생명과학과 가을학기 과비 납부자를 대상으로 육회비빔밥 또는 우삼겹 비빔밥을 제공하는 기말고사 간식 이벤트입니다. 준비된 수량이 소진되면 조기 마감될 수 있습니다.",
+      "startAt": "2026-12-01T16:30:00+09:00",
+      "endAt": "2026-12-01T19:30:00+09:00",
+      "dateText": "12월 1일 (화)",
+      "timeText": "16:30부터 19:30까지",
+      "location": {
+        "name": "생명과학과 과방",
+        "building": "E6",
+        "room": "4층"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "육회비빔밥과 우삼겹 비빔밥(택 1)",
+        "source": "text"
+      },
+      "organizer": "생명과학과 학생회",
+      "eligibility": "",
+      "registration": {
+        "required": "unknown",
+        "deadline": null,
+        "url": ""
+      },
+      "confidence": 0.99,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "가을학기 과비 납부자",
+        "basis": "stated"
+      }
+    },
     {
       "id": "48afa694-a64a-459f-9c06-09caf6b5d306",
       "title": "2027 KAIST 융합 의과학기술 프로그램(KAIMED) 설명회",
