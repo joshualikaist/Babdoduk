@@ -11,13 +11,17 @@ One surface (`section#homeCal`), right below the hero copy:
 * **Answer line** (today's status only):
   `오늘 2개 · 12:00부터` · `오늘은 없어요 · 다음 10월 7일 (수)` ·
   `오늘 일정은 끝났어요 · 다음 …` · `오늘 일정은 끝났어요` · `예정된 꽁밥이 없어요`.
+* **One-line row under the answer (phones only)**: time, dish and title of today's first free food, or the next
+  day's when today has none (panel reviews 2026-11-28 and 2026-11-30: on phones today's list began at the bottom
+  edge of the first screen). Tapping it opens that event. It steps aside (`fitSoon`) on a screen too short to
+  keep the month grid inside the first screen, which stays the checked rule.
 * **Month grid**: seven columns, Sunday first (일 월 화 수 목 금 토; EN Sun … Sat), as on a
   wall calendar (owner decision, 2026-10-01). The cafeteria week and the hub's "이번 주" keep their
   own Monday–Sunday logic. 4–6 rows; other-month days are muted.
 * **Selected day**: that date's events, one row each, as the hub's (2026-11-05, owner "시간 | 행사 /
   세부내용(작은 글씨, 연하게)", the food in bold): the time in its own column (`종료` under it once over), the
   dish in bold (`BabdodukFreeFood.dishLabel`, words only; a giveaway-only row reads `🎁 경품`, a
-  deadline-only one its deadline), then one small muted line of title · place · session · 🎁 경품 · 사전 신청.
+  deadline-only one its deadline), then one small muted line of title · place · session · 🎁 경품 · 신청 필요 (the same words as the free-food list; 2026-11-30, the panel found three names for one mark).
   A transparent button covers the row and is named by the title.
   From four listings on (2026-11-05, owner "4개 이상부터는 스크롤바 설치해줘"), the list scrolls inside a
   box as tall as three closed rows plus 40 px of the fourth, so more below shows (`SCROLL_FROM`,

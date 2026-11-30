@@ -428,7 +428,7 @@
     if (place) meta.push(esc(place));
     if (part) meta.push(esc(part));
     if (F.hasGiveaway(ev) && (item.food || F.isDeadlineOnly(ev))) meta.push('<span class="hc-ev-gift">' + GIFT + esc(t('home.cal.ev.gift', '경품')) + '</span>');
-    if (item.active && F.signUp(ev).required === 'true') meta.push(esc(t('home.cal.ev.reg', '사전 신청')));
+    if (item.active && F.signUp(ev).required === 'true') meta.push(esc(t('home.cal.ev.reg', '신청 필요')));
     var who = ev.audience ? whoText(ev) : '';
     return '<span class="hc-ev-sub"><span class="hc-ev-title" id="homeCalEvTitle' + i + '">' + esc(ev.title) + '</span>' +
       (meta.length ? '<span class="hc-ev-meta"> · ' + meta.join(' · ') + '</span>' : '') + '</span>' +
@@ -566,8 +566,11 @@
   function renderSoon() {
     var a = state.status === 'ready' ? answerFor(state.days, state.todayIso) : null;
     var found = null;
-    if (a && a.date && (a.kind === 'next' || a.kind === 'endedNext')) {
-      (state.days[a.date] || []).some(function (item) {
+    // Today's first free food when there is one (2026-11-30: the panel found today's list pushed below the month
+    // on phones), otherwise the next day's.
+    var day = a && (a.kind === 'today' ? state.todayIso : (a.kind === 'next' || a.kind === 'endedNext') ? a.date : null);
+    if (day) {
+      (state.days[day] || []).some(function (item) {
         if (item.active && item.food) { found = item; return true; }
         return false;
       });
@@ -578,7 +581,7 @@
       return;
     }
     var start = F.toKst(found.ev.startAt);
-    els.soon.innerHTML = '<button type="button" class="hc-soon-row" data-hc-go="' + a.date + '" data-hc-ev="' + esc(found.ev.id) + '">' +
+    els.soon.innerHTML = '<button type="button" class="hc-soon-row" data-hc-go="' + day + '" data-hc-ev="' + esc(found.ev.id) + '">' +
       '<span class="hc-soon-time">' + esc(start ? hm(start) : t('home.cal.ev.timeTbd', '시간 미정')) + '</span> ' +
       dishHtml(found.ev, 'hc-soon-dish') + ' <span class="hc-soon-name">' + esc(found.ev.title) + '</span></button>';
     els.soon.hidden = false;

@@ -245,14 +245,21 @@ def test_next_food_row_steps_aside_when_it_would_push_the_calendar_off_the_first
     context.close()
 
 
-def test_next_food_row_is_absent_when_today_has_food_or_nothing_is_scheduled(browser):
-    today = ev("lunch", "2026-10-01T12:00:00+09:00", "2026-10-01T13:00:00+09:00")
-    context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": [today, FORUM]})
-    assert page.locator("#homeCalSoon").is_hidden() and page.locator("#homeCalSoon").inner_text() == ""
+def test_todays_first_free_food_is_the_row_when_today_has_food_and_nothing_shows_without_events(browser):
+    # Panel review 2026-11-30: on phones today's list began at the bottom edge of the first screen, below the month.
+    today = ev("lunch", "2026-10-01T12:00:00+09:00", "2026-10-01T13:00:00+09:00", title="오늘 점심 행사")
+    context, page, errors = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": [today, FORUM]})
+    soon = page.locator("#homeCalSoon")
+    assert soon.is_visible() and "12:00" in soon.inner_text() and "오늘 점심 행사" in soon.inner_text()
+    assert soon.bounding_box()["y"] < page.locator("#homeCalGrid").bounding_box()["y"]
+    grid = page.locator("#homeCalGrid .hc-grid").bounding_box()
+    assert grid["y"] + grid["height"] <= 844
+    soon.locator("button").click()
+    assert page.locator(".hc-ev.is-open .hc-ev-title").inner_text() == "오늘 점심 행사" and not errors
     context.close()
     context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": []},
                                  archive={"windowDays": 30, "events": []})
-    assert page.locator("#homeCalSoon").is_hidden()
+    assert page.locator("#homeCalSoon").is_hidden() and page.locator("#homeCalSoon").inner_text() == ""
     context.close()
 
 
@@ -614,7 +621,7 @@ def test_giveaway_rows_name_no_food_and_lead_with_a_deadline(browser):
     cell(page, "2026-10-09").click()
     assert page.locator(".hc-ev-time").all_inner_texts() == [""]
     assert page.locator(".hc-ev-head").all_inner_texts() == ["신청 마감 23:59"]
-    assert [m.lstrip(" ·") for m in page.locator(".hc-ev-meta").all_inner_texts()] == ["E11 101호 · 🎁 경품 · 사전 신청"]
+    assert [m.lstrip(" ·") for m in page.locator(".hc-ev-meta").all_inner_texts()] == ["E11 101호 · 🎁 경품 · 신청 필요"]
     page.locator(".hc-ev-btn").click()
     detail = page.locator(".hc-ev-detail").inner_text()
     assert detail.startswith("신청 마감 23:59 · 창의학습관(E11) 101호") and "신청 마감 · " not in detail
@@ -703,7 +710,7 @@ def test_a_deadline_only_draw_on_the_last_day_is_live_until_its_deadline(browser
     cell(page, "2026-10-31").click()
     heads = page.locator(".hc-ev-head").all_inner_texts()
     meta = [m.lstrip(" ·") for m in page.locator(".hc-ev-meta").all_inner_texts()]
-    assert "신청 마감 23:59" in heads and "E11 101호 · 🎁 경품 · 사전 신청" in meta, (heads, meta)
+    assert "신청 마감 23:59" in heads and "E11 101호 · 🎁 경품 · 신청 필요" in meta, (heads, meta)
     page.locator("[data-hc-step='1']").click()
     assert page.locator(".hc-month-title").inner_text() == "11월"
     assert cell(page, "2026-11-01").get_attribute("aria-current") is None
@@ -726,7 +733,7 @@ def test_a_meeting_link_is_join_online_not_a_sign_up(browser):
     assert detail.locator("a.hc-ev-apply").count() == 1
     assert detail.locator("a.hc-ev-apply").get_attribute("href") == zoom
     assert "온라인 참여" in detail.inner_text() and "신청하기" not in detail.inner_text()
-    assert "사전 신청" not in lecture_item.locator(".hc-ev-row").inner_text()
+    assert "신청 필요" not in lecture_item.locator(".hc-ev-row").inner_text()
     form_row.click()
     form = page.locator("#" + form_row.get_attribute("aria-controls"))
     assert "신청하기" in form.inner_text() and "온라인 참여" not in form.inner_text()
