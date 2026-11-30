@@ -1,10 +1,38 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T01:45:23+09:00",
+  "generatedAt": "2026-11-30T15:49:30+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 66,
+  "count": 67,
   "events": [
+    {
+      "id": "6ff69c36-e6f6-4ba5-8c82-20b780a7f701",
+      "title": "캠퍼스를 잇는 런치 콘서트 <영화 음악과 클래식>",
+      "summary": "KAIST 문지캠퍼스 L 강의동 로비에서 영화 음악과 클래식 공연이 열립니다. 사전예약자 선착순 200명에게 공연 종료 후 런치박스를 제공합니다.",
+      "startAt": "2026-11-30T12:00:00+09:00",
+      "endAt": null,
+      "dateText": "11월 30일 (Mon)",
+      "timeText": "12:00",
+      "location": {
+        "name": "KAIST 문지캠퍼스 L 강의동 로비",
+        "building": "",
+        "room": "L 강의동 로비"
+      },
+      "food": {
+        "provided": "true",
+        "type": "lunchbox",
+        "description": "사전예약자 선착순 200명께 공연 종료 후 런치박스를 제공",
+        "source": "text"
+      },
+      "organizer": "KAIST 문화행사",
+      "eligibility": "사전예약자 선착순 200명",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ]
+    },
     {
       "id": "4959510d-f83c-405a-807f-e8b854558879",
       "title": "2026년 충청권역 Pre-TeX Corps(프리텍스코어)",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T01:45:23+09:00",
+  "generatedAt": "2026-11-30T15:49:30+09:00",
   "timezone": "Asia/Seoul",
   "count": 12,
   "events": [
@@ -44,40 +44,6 @@
         "text": "KAIST 구성원",
         "basis": "stated"
       }
-    },
-    {
-      "id": "6ff69c36-e6f6-4ba5-8c82-20b780a7f701",
-      "title": "캠퍼스를 잇는 런치 콘서트 <영화 음악과 클래식>",
-      "summary": "KAIST 문지캠퍼스 L 강의동 로비에서 영화 음악과 클래식 공연이 열립니다. 사전예약자 선착순 200명에게 공연 종료 후 런치박스를 제공합니다.",
-      "startAt": "2026-11-30T12:00:00+09:00",
-      "endAt": null,
-      "dateText": "11월 30일 (Mon)",
-      "timeText": "12:00",
-      "location": {
-        "name": "KAIST 문지캠퍼스 L 강의동 로비",
-        "building": "",
-        "room": "L 강의동 로비"
-      },
-      "food": {
-        "provided": "true",
-        "type": "lunchbox",
-        "description": "사전예약자 선착순 200명께 공연 종료 후 런치박스를 제공",
-        "source": "text"
-      },
-      "organizer": "KAIST 문화행사",
-      "eligibility": "사전예약자 선착순 200명",
-      "registration": {
-        "required": "true",
-        "deadline": null,
-        "url": "https://forms.gle/oMbbV5kYR6hbiapb6"
-      },
-      "confidence": 0.99,
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ]
     },
     {
       "id": "1fbfee27-ae35-4bee-a72a-2a128685e817",
@@ -467,6 +433,44 @@
       ],
       "audience": {
         "text": "학생·교수·교직원 누구나",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "fd0d1220-d711-4281-bce7-ce724b55dea2",
+      "title": "2026 가을학기 기말고사 간식이벤트",
+      "summary": "전산학부 주전공생과 과비를 납부한 복수·부전공 학생을 대상으로 쉑버거, 감자튀김, 콜라 또는 비건용 퀴즈노스 샐러드를 배부하는 행사이다. 사전 신청자 수령 후 남은 간식은 현장에서 선착순으로 배부한다.",
+      "startAt": "2026-12-08T18:00:00+09:00",
+      "endAt": "2026-12-08T19:00:00+09:00",
+      "dateText": "12월 8일(화)",
+      "timeText": "18시 ~ 18시 30분(신청자 상품 수령), 18시 30분 ~ 19시(현장 선착순 간식 배부)",
+      "location": {
+        "name": "신학관 1층",
+        "building": "N13-1",
+        "room": "1층"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "SHAKE SHACK 쉑버거 + 프라이 + 콜라; 비건을 위한 퀴즈노스 샐러드 선택지",
+        "source": "text"
+      },
+      "organizer": "전산학부 집행위원회 <TREE>",
+      "eligibility": "주전공생 전원 + 과비를 납부한 복수·부전공생",
+      "registration": {
+        "required": "true",
+        "deadline": null,
+        "url": "https://stuco.cs.kaist.ac.kr/survey/40e8cc8e-867b-4f84-9878-09c5c2079458"
+      },
+      "confidence": 0.99,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "전산학부 주전공생 및 과비를 납부한 복수·부전공생",
         "basis": "stated"
       }
     }
