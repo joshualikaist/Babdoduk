@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T22:18:59+09:00",
+  "generatedAt": "2026-12-01T22:49:53+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 71,
+  "count": 72,
   "events": [
+    {
+      "id": "3da8d3e8-418f-4ab2-90e5-899261cd6631",
+      "title": "생명과학과 간식 이벤트",
+      "summary": "생명과학과 가을학기 과비 납부자를 대상으로 육회비빔밥 또는 우삼겹 비빔밥을 제공하는 기말고사 간식 이벤트입니다. 준비된 수량이 소진되면 조기 마감될 수 있습니다.",
+      "startAt": "2026-12-01T16:30:00+09:00",
+      "endAt": "2026-12-01T19:30:00+09:00",
+      "dateText": "12월 1일 (화)",
+      "timeText": "16:30부터 19:30까지",
+      "location": {
+        "name": "생명과학과 과방",
+        "building": "E6",
+        "room": "4층"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "육회비빔밥과 우삼겹 비빔밥(택 1)",
+        "source": "text"
+      },
+      "organizer": "생명과학과 학생회",
+      "eligibility": "",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "가을학기 과비 납부자",
+        "basis": "stated"
+      }
+    },
     {
       "id": "bb3248c5-2382-411b-b949-b88221510f12",
       "title": "2026 가을학기 기말고사 간식이벤트",
