@@ -28,6 +28,11 @@ concurrency:
 
 jobs:
   tests:
+    name: ${{ matrix.part == 'suite' && 'tests' || 'site-ui' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [suite, site-ui]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -43,5 +48,5 @@ jobs:
             requirements-ggongbab.txt
       - name: Install the test dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Full checks (parallel tests, then the site UI matrix)
-        run: python scripts/check_all.py --ci
+      - name: Required checks for this independent runner
+        run: python scripts/check_all.py --ci --part ${{ matrix.part }}

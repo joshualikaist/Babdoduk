@@ -85,6 +85,15 @@ def test_ci_runs_every_existing_ci_gate_and_readds_the_one_deselected_test():
     assert "tests" in ci["tests"]
 
 
+def test_independent_ci_parts_cover_exactly_the_same_gates_once_each():
+    full = check_all.stages(quick=False, ci=True)
+    suite = check_all.stages(quick=False, ci=True, part="suite")
+    matrix = check_all.stages(quick=False, ci=True, part="site-ui")
+    assert suite + matrix == full
+    assert [name for name, _ in suite] == ["chrome sync", "content", "tests"]
+    assert [name for name, _ in matrix] == ["site UI"]
+
+
 def test_worker_count_follows_the_selected_files_without_losing_full_suite_parallelism(monkeypatch):
     monkeypatch.setattr(check_all.os, "cpu_count", lambda: 16)
     monkeypatch.setattr(check_all.importlib.util, "find_spec", lambda name: object())
@@ -95,6 +104,20 @@ def test_worker_count_follows_the_selected_files_without_losing_full_suite_paral
     assert check_all.workers() == ["-n", "2"]
     monkeypatch.setattr(check_all.importlib.util, "find_spec", lambda name: None)
     assert check_all.workers() == []
+
+
+def test_large_browser_and_dynamic_parameter_files_keep_parallel_workers(monkeypatch, tmp_path):
+    monkeypatch.setattr(check_all.os, "cpu_count", lambda: 16)
+    monkeypatch.setattr(check_all.importlib.util, "find_spec", lambda name: object())
+    file = tmp_path / "test_selected.py"
+    file.write_text("\n".join(f"def test_{n}(): pass" for n in range(32)))
+    assert check_all.workers([file]) == ["-n", "4"]
+    file.write_text("\n".join(f"def test_{n}(browser): pass" for n in range(3)))
+    assert check_all.workers([file]) == ["-n", "3"]
+    file.write_text("@pytest.mark.parametrize('n', list_of_cases)\ndef test_matrix(n): pass")
+    assert check_all.workers([file]) == ["-n", "8"]
+    file.write_text("@pytest.mark.parametrize('n', [1,2,3])\ndef test_matrix(n): pass")
+    assert check_all.workers([file]) == []
 
 
 def test_plan_prints_selected_commands_without_running_gates(monkeypatch, capsys):

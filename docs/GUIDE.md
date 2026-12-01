@@ -70,7 +70,7 @@ python scripts\check_ggongbab_ui.py --serve   # http://127.0.0.1:8000 — 루프
 python scripts\check_all.py --changed --plan   # Inspect the selected checks without running them
 python scripts\check_all.py --changed          # During editing: affected tests, sync and content
 python scripts\check_all.py --quick            # Before a lab push: the full quick gate
-python scripts\ci_status.py <commit> --wait --expect tests  # Read the exact commit's remote gates
+python scripts\ci_status.py <commit> --wait --expect tests --expect site-ui  # Read both remote gates
 python scripts\check_all.py                    # Before production: every gate, once each
 python scripts\check_real_fonts.py              # 별도: 실제 웹 폰트로 가로 넘침 확인 (네트워크 필요, PASS/FAIL/SKIP)
 ```
