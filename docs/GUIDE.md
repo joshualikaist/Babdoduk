@@ -67,11 +67,11 @@
 
 ```powershell
 python scripts\check_ggongbab_ui.py --serve   # http://127.0.0.1:8000 — 루프백 전용, .local/·디렉터리 목록 차단
-python -m pytest tests -q                       # 단위·계약·UI 테스트 (사이트 UI 전체 검사 포함)
-python scripts\validate_content.py              # 생성 JSON 검증
-python scripts\sync_site_chrome.py --check     # 모든 페이지의 내비·푸터가 shared/ 원본과 같은지
-python scripts\check_site_ui.py                 # 공개 페이지 × 5개 폭, 한·영 구조와 실패 상태, 공통 chrome 가디언·시각 기준
-python scripts\check_ggongbab_ui.py             # 오늘의 꽁밥 fixture·본편·지난 기록 검사
+python scripts\check_all.py --changed --plan   # Inspect the selected checks without running them
+python scripts\check_all.py --changed          # During editing: affected tests, sync and content
+python scripts\check_all.py --quick            # Before a lab push: the full quick gate
+python scripts\ci_status.py <commit> --wait --expect tests  # Read the exact commit's remote gates
+python scripts\check_all.py                    # Before production: every gate, once each
 python scripts\check_real_fonts.py              # 별도: 실제 웹 폰트로 가로 넘침 확인 (네트워크 필요, PASS/FAIL/SKIP)
 ```
 

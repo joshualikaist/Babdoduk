@@ -1,0 +1,59 @@
+# Development cycle audit (2026-12-01)
+
+Owner request: inspect all branches and reduce the time and repetition between an edit and a verified
+result, including a language change if it helps. This pass keeps Python and JavaScript: the measured
+costs were process startup, serialized checks and browser waits, rather than a demonstrated hot loop.
+
+## Branch inventory
+
+Audit base: `origin/lab` at `2a9a03cc0e8076900bfeb136caf4d030e48eaad4`. All 11 local branch heads and
+3 remote branch heads were compared, using ancestry and patch equivalence where histories diverged.
+The owner's original checkout is clean but old (`main` at `c30f8d2`); changes were made in an isolated
+detached worktree from current lab, preserving the owner's no-extra-task-branch preference.
+
+| Branches | Finding | Action |
+| --- | --- | --- |
+| `origin/lab`, `origin/main` | Production has 28 separately published data-bot commits absent by ancestry on lab; no missing production source commit | Preserve the publication history; no whole-branch promotion |
+| `agent/claude/footer-no-contact`, `agent/claude/openai-showcase`, `agent/claude/push-sender-fix` | Already ancestors of lab | No reapplication |
+| `release/1122` | All 24 commits absent by ancestry are patch-equivalent to existing lab changes | No repeated integration |
+| `release/1124`, `release/1125`, `release/footer-1118`, `release/google-1118`, `release/links-1126`, `origin/release/1112` | Already ancestors of lab | Keep the references; no deletion or rebase |
+| `agent/codex/followups-1113` | Two non-equivalent commits: browser-payload/helper work and a guarded rate-limit migration | Do not merge an old feature/migration bundle into the cycle-time fix; the migration remains a separate protected task |
+
+Existing task/release references, other worktrees, stashes and user edits are preserved. This task changes
+no database migration, collector, secret or production deployment. Only the read-only tests workflow's execution and download-cache
+configuration changes; schedules, triggers, permissions and visual baselines stay as before.
+
+## Implemented changes
+
+* `scripts/check_all.py --changed` starts at most one worker per selected file, capped at eight. A single
+  file runs directly, while full-suite parallelism remains. `--plan` shows the selection and commands
+  without running checks or claiming a pass.
+* `scripts/check_all.py --ci` runs the same coverage as the previous tests workflow: chrome sync, content,
+  the full pytest suite with only the site-UI matrix deselected, then that exact matrix test separately.
+  This lets the remaining tests run in parallel without competing with the matrix's own browser workers.
+  The production command still also runs the standalone food-hub gate. No assertion, fixture or tested
+  viewport is dropped. Pytest retains its configured options; successful summaries include test counts.
+* The tests workflow calls `--ci` and caches package downloads against both requirements files. Results
+  are never cached, and every run still installs the pinned dependencies and executes the checks.
+* `scripts/ci_status.py --wait --expect tests` prints changed states while waiting and requires the named
+  suite to appear. A completed failure returns immediately while unrelated jobs continue. Missing or
+  pending jobs still return incomplete, and the bounded wait uses a monotonic clock.
+
+## Controlled local measurements
+
+Same Python, checkout and inputs; before and after run sequentially. These measure verification-tool
+overhead rather than visitor-facing site speed.
+
+| Operation | Before | After | Reduction |
+| --- | ---: | ---: | ---: |
+| One selected test file, same tests | 1.329 s (8 workers) | 0.394 s (direct) | 70% |
+
+For context, the three preceding successful remote tests workflows took 604, 614 and 532 seconds from
+start to completion. Their duration includes installation and runner load. The new workflow's actual
+timing must be observed after deployment; the local measurements do not establish a remote speedup.
+
+Validation and exact final remote state are recorded in the task handoff. Relevant regressions are
+covered by `tests/test_check_all.py` and `tests/test_ci_status.py`.
+
+References: [worker-count configuration](https://pytest-xdist.readthedocs.io/en/stable/distribution.html),
+[dependency download caching](https://github.com/actions/setup-python/blob/main/docs/advanced-usage.md#caching-packages).
