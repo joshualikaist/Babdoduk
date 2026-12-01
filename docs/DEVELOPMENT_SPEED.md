@@ -26,17 +26,18 @@ configuration changes; schedules, triggers, permissions and visual baselines sta
 
 ## Implemented changes
 
-* `scripts/check_all.py --changed` starts at most one worker per selected file, capped at eight. A single
-  file runs directly, while full-suite parallelism remains. `--plan` shows the selection and commands
+* `scripts/check_all.py --changed` sizes workers to the selected tests, capped at eight. Small unit files
+  run directly; large files, browser tests and dynamic parameter matrices retain parallelism. `--plan` shows the selection and commands
   without running checks or claiming a pass.
 * `scripts/check_all.py --ci` runs the same coverage as the previous tests workflow: chrome sync, content,
   the full pytest suite with only the site-UI matrix deselected, then that exact matrix test separately.
-  This lets the remaining tests run in parallel without competing with the matrix's own browser workers.
+  CI runs `--part suite` and `--part site-ui` on independent machines concurrently. This avoids both
+  resource competition and waiting for the other part; the union of the two parts is exactly `--ci`.
   The production command still also runs the standalone food-hub gate. No assertion, fixture or tested
   viewport is dropped. Pytest retains its configured options; successful summaries include test counts.
 * The tests workflow calls `--ci` and caches package downloads against both requirements files. Results
   are never cached, and every run still installs the pinned dependencies and executes the checks.
-* `scripts/ci_status.py --wait --expect tests` prints changed states while waiting and requires the named
+* `scripts/ci_status.py --wait --expect tests --expect site-ui` prints changed states while waiting and requires the named
   suite to appear. A completed failure returns immediately while unrelated jobs continue. Missing or
   pending jobs still return incomplete, and the bounded wait uses a monotonic clock.
 * Panel capture retains ten pages, three devices, serial performance measurements, the GET/HEAD-only
@@ -57,6 +58,8 @@ synthetic server, so these measure tool overhead rather than live-site speed or 
 For context, the three preceding successful remote tests workflows took 604, 614 and 532 seconds from
 start to completion. Their duration includes installation and runner load. The new workflow's actual
 timing must be observed after deployment; the local measurements do not establish a remote speedup.
+The first version still ran the two stages sequentially in one runner and took around nine minutes,
+which led to the final two-runner split. Exact final timings are in the handoff.
 
 Validation and exact final remote state are recorded in the task handoff. Relevant regressions are
 covered by `tests/test_check_all.py`, `tests/test_ci_status.py` and `tests/test_panel_capture.py`. Synthetic

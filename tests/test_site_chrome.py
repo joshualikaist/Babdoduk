@@ -137,7 +137,9 @@ def test_every_pull_request_runs_the_tests_and_the_content_validator():
     import check_all
     workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
     assert "on:\n  pull_request:\n  push:" in workflow
-    assert "run: python scripts/check_all.py --ci\n" in workflow
+    assert "run: python scripts/check_all.py --ci --part ${{ matrix.part }}\n" in workflow
+    assert "part: [suite, site-ui]" in workflow and "fail-fast: false" in workflow
+    assert "name: ${{ matrix.part == 'suite' && 'tests' || 'site-ui' }}" in workflow
     gates = dict(check_all.stages(quick=False, ci=True))
     assert set(gates) == {"chrome sync", "content", "tests", "site UI"}
     assert gates["content"][1:] == ["scripts/validate_content.py"]
@@ -146,6 +148,8 @@ def test_every_pull_request_runs_the_tests_and_the_content_validator():
     # The full matrix is scheduled separately, never silently excluded from CI coverage.
     assert gates["tests"][-2:] == ["--deselect", check_all.SITE_UI_TEST]
     assert gates["site UI"][:4] == [sys.executable, "-m", "pytest", check_all.SITE_UI_TEST]
+    assert (check_all.stages(quick=False, ci=True, part="suite") +
+            check_all.stages(quick=False, ci=True, part="site-ui")) == list(gates.items())
     assert all("-k" not in cmd and "--ignore" not in cmd for cmd in gates.values())
     assert "cache-dependency-path: |\n            requirements-dev.txt\n            requirements-ggongbab.txt" in workflow
     assert "paths-ignore:\n      - 'data/**'\n      - 'research/**'" in workflow

@@ -30,6 +30,7 @@ container and the owner's Windows PC, not for this Linux PC, and ui-guardian com
 from __future__ import annotations
 
 import argparse
+import ast
 import importlib.util
 import os
 import re
@@ -90,13 +91,42 @@ def choose_python(argv):
     return lacking
 
 
+def selected_load(paths):
+    cases, browser = 0, False
+    for path in paths:
+        try:
+            tree = ast.parse((ROOT / path).read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        except (SyntaxError, UnicodeError):
+            return None
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) or not node.name.startswith("test_"):
+                continue
+            browser |= any(arg.arg in ("browser", "page") for arg in node.args.args + node.args.kwonlyargs)
+            size = 1
+            for decorator in node.decorator_list:
+                if (isinstance(decorator, ast.Call) and isinstance(decorator.func, ast.Attribute)
+                        and decorator.func.attr == "parametrize"):
+                    try:
+                        size *= len(ast.literal_eval(decorator.args[1]))
+                    except (ValueError, TypeError, IndexError):
+                        return None  # Dynamic parameter matrices keep the existing parallel budget.
+            cases += size
+    return cases, browser
+
+
 def workers(only=None):
     if importlib.util.find_spec("xdist") is None:
         return []
     count = min(8, max(2, (os.cpu_count() or 4) - 2))
     if only is not None:
-        count = min(count, len(only))
-    # Starting eight interpreters to run one small file is slower than running it directly.
+        load = selected_load(only)
+        if load is not None:
+            cases, browser = load
+            budget = cases if browser else (cases + 7) // 8 if cases >= 16 else len(only)
+            count = min(count, max(len(only), budget))
+    # Small unit files avoid startup overhead; large/browser/parameter matrices stay parallel.
     return ["-n", str(count)] if count > 1 else []
 
 
@@ -160,7 +190,7 @@ def select_tests(changed, root=ROOT):
     return sorted(chosen), f"{len(chosen)} test files for {len(changed)} changed paths"
 
 
-def stages(quick, only=None, ci=False):
+def stages(quick, only=None, ci=False, part=None):
     """The checks to run. only: a list of test files (the --changed selection); [] runs no tests."""
     py = sys.executable
     out = [
@@ -174,6 +204,10 @@ def stages(quick, only=None, ci=False):
         out.append(("site UI", [py, "-m", "pytest", SITE_UI_TEST, "-p", "no:cacheprovider"]))
         if not ci:
             out.append(("food hub UI", [py, "scripts/check_ggongbab_ui.py"]))
+    if part == "suite":
+        return [(name, cmd) for name, cmd in out if name != "site UI"]
+    if part == "site-ui":
+        return [(name, cmd) for name, cmd in out if name == "site UI"]
     return out
 
 
@@ -184,10 +218,13 @@ def main(argv=None):
     mode.add_argument("--quick", action="store_true", help="before a lab push: no site-UI or food-hub browser run")
     mode.add_argument("--changed", action="store_true", help="while working: only the tests for what this branch changed")
     mode.add_argument("--ci", action="store_true", help="the existing CI gates, with parallel tests and a separate site-UI stage")
+    parser.add_argument("--part", choices=("suite", "site-ui"), help="CI only: split the same gates across independent runners")
     parser.add_argument("--plan", action="store_true", help="print the selected commands without executing checks")
     parser.add_argument("--base", default="origin/lab", help="what --changed compares against (default origin/lab)")
     parser.add_argument("--visual", action="store_true", help="also compare the chrome screenshots (needs this platform's baselines)")
     args = parser.parse_args(argv)
+    if args.part and not args.ci:
+        parser.error("--part requires --ci")
     choose_python(argv)
     env = dict(os.environ)
     if not args.visual:
@@ -204,7 +241,7 @@ def main(argv=None):
                 print(f"    {Path(f).relative_to(ROOT)}", flush=True)
     results = []
     began = time.time()
-    for name, cmd in stages(args.quick or args.changed, only, ci=args.ci):
+    for name, cmd in stages(args.quick or args.changed, only, ci=args.ci, part=args.part):
         if args.plan:
             import shlex
             print(f"{name}: {shlex.join(cmd)}", flush=True)
@@ -228,7 +265,7 @@ def main(argv=None):
     if args.changed and not failed:
         print("before a lab push: python scripts/check_all.py --quick")
     elif args.quick and not failed:
-        print("the full suite with the site-UI run follows on GitHub after the push: python scripts/ci_status.py <commit>")
+        print("after the push: python scripts/ci_status.py <commit> --wait --expect tests --expect site-ui")
     return 1 if failed else 0
 
 

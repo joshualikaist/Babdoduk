@@ -12,8 +12,8 @@ after every change took about 20 minutes, mostly the site-UI run done twice and 
 | --- | --- | --- | --- |
 | While working on a change | `python scripts/check_all.py --changed` | chrome sync, content, and only the test files that name a changed file, a page that loads a changed script or stylesheet, or a changed module; a shared file (`site.css`, `site.js`, `shared/`, `conftest.py`, ...) or a source file no test names runs the quick set instead | seconds to ~1 min |
 | Before a push to `lab` | `python scripts/check_all.py --quick` | chrome sync, content, every test except the full site-UI run, on parallel workers (`pytest-xdist`) | ~1 min |
-| CI | `python scripts/check_all.py --ci` | The same CI coverage: sync, content, parallel tests, then the site-UI test separately | depends on runner |
-| After the push | `python scripts/ci_status.py <commit> --wait --expect tests` | Require the tests job to appear; report changed states and return immediately on a failed job | read only |
+| CI | `python scripts/check_all.py --ci --part suite` and `--ci --part site-ui` | The same gates split across two independent runners, concurrently | depends on runner |
+| After the push | `python scripts/ci_status.py <commit> --wait --expect tests --expect site-ui` | Require both jobs to appear; report changed states and return immediately on a failed job | read only |
 | Before a production release (and its handoff) | `python scripts/check_all.py` | the five gates below, once each; the site-UI groups side by side | ~4 min |
 
 `check_all.py` first checks that its Python has `pytest-xdist`, `pypdfium2` and `playwright`. Without
@@ -24,9 +24,11 @@ is missing, it reruns itself with the first Python that has them all: `$BABDODUK
 missing (`pip install -r requirements-dev.txt -r requirements-ggongbab.txt`) and carries on.
 
 Use `--changed --plan` to inspect the affected test files and commands without executing checks.
-A single selected file runs directly; multiple selected files use at most one worker per file, capped
-at eight. Full-suite parallelism stays enabled. `--ci` runs exactly the gates previously run by the tests
-workflow: the one site-UI test excluded from the bulk suite is always run in its own stage. The full
+A small selected unit file runs directly. Larger files, browser tests and dynamic parameter matrices
+retain parallel workers, capped at eight. Full-suite parallelism stays enabled. `--ci` runs exactly the
+gates previously run by the tests workflow: the one site-UI test excluded from the bulk suite is always
+run in its own stage. The workflow runs the two `--part` selections on separate machines, so their
+browser workers do not compete and the matrix need not wait for the bulk suite. The full
 production gate still also runs the standalone food-hub checker. No assertion or fixture is removed.
 The workflow caches dependency downloads using both requirements files; it never caches test results.
 
