@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T10:58:36+09:00",
+  "generatedAt": "2026-12-01T20:15:42+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 69,
+  "count": 70,
   "events": [
+    {
+      "id": "48afa694-a64a-459f-9c06-09caf6b5d306",
+      "title": "2027 KAIST 융합 의과학기술 프로그램(KAIMED) 설명회",
+      "summary": "KAIST 학사과정 재학생을 대상으로 KAIMED 이수생을 모집하며 프로그램 설명회를 개최한다. 설명회 현장참석자에게 햄버거 세트 및 기념품을 제공한다.",
+      "startAt": "2026-12-01T17:00:00+09:00",
+      "endAt": null,
+      "dateText": "2026. 12. 1.(화)",
+      "timeText": "17:00",
+      "location": {
+        "name": "KI 빌딩 Matrix Hall",
+        "building": "KI빌딩",
+        "room": "Matrix Hall"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "햄버거 세트",
+        "source": "text"
+      },
+      "organizer": "의과학대학원",
+      "eligibility": "KAIST 학사과정 재학생",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "KAIST 학사과정 재학생",
+        "basis": "stated"
+      }
+    },
     {
       "id": "1fbfee27-ae35-4bee-a72a-2a128685e817",
       "title": "ME Career Day",
