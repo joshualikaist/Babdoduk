@@ -144,12 +144,29 @@ def test_the_contact_label_is_a_chrome_string_in_both_languages():
 
 
 def test_every_pull_request_runs_the_tests_and_the_content_validator():
+    import check_all
     workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
     assert "on:\n  pull_request:\n  push:" in workflow
-    for step in ("python -m pytest tests -q", "python scripts/validate_content.py",
-                 "python scripts/sync_site_chrome.py --check"):
-        assert f"run: {step}\n" in workflow, step
-    # Content-bot data pushes do not run it; a code push to any working branch does.
+    assert "run: python scripts/check_all.py --ci --part ${{ matrix.part }}\n" in workflow
+    assert "part: [suite, site-ui]" in workflow and "fail-fast: false" in workflow
+    assert "name: ${{ matrix.part == 'suite' && 'test-suite' || 'site-ui' }}" in workflow
+    aggregate = workflow[workflow.index("  tests:\n"):]
+    assert "if: always()" in aggregate and "needs: checks" in aggregate
+    assert "CHECKS_RESULT: ${{ needs.checks.result }}" in aggregate
+    assert 'run: test "$CHECKS_RESULT" = success' in aggregate
+    assert "continue-on-error" not in workflow
+    gates = dict(check_all.stages(quick=False, ci=True))
+    assert set(gates) == {"chrome sync", "content", "tests", "site UI"}
+    assert gates["content"][1:] == ["scripts/validate_content.py"]
+    assert gates["chrome sync"][1:] == ["scripts/sync_site_chrome.py", "--check"]
+    assert gates["tests"][:4] == [sys.executable, "-m", "pytest", "tests"]
+    # The full matrix is scheduled separately, never silently excluded from CI coverage.
+    assert gates["tests"][-2:] == ["--deselect", check_all.SITE_UI_TEST]
+    assert gates["site UI"][:4] == [sys.executable, "-m", "pytest", check_all.SITE_UI_TEST]
+    assert (check_all.stages(quick=False, ci=True, part="suite") +
+            check_all.stages(quick=False, ci=True, part="site-ui")) == list(gates.items())
+    assert all("-k" not in cmd and "--ignore" not in cmd for cmd in gates.values())
+    assert "cache-dependency-path: |\n            requirements-dev.txt\n            requirements-ggongbab.txt" in workflow
     assert "paths-ignore:\n      - 'data/**'\n      - 'research/**'" in workflow
     assert "permissions:\n  contents: read" in workflow and "secrets." not in workflow and "schedule:" not in workflow
     # Only the screenshot comparison is left to ui-guardian, by name; nothing else is skipped.

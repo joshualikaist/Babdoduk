@@ -27,7 +27,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
+  checks:
+    name: ${{ matrix.part == 'suite' && 'test-suite' || 'site-ui' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [suite, site-ui]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -37,11 +42,23 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            requirements-ggongbab.txt
       - name: Install the test dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: Test suite
-        run: python -m pytest tests -q
-      - name: Committed generated data validates
-        run: python scripts/validate_content.py
-      - name: Shared nav, footer and chrome strings are in sync
-        run: python scripts/sync_site_chrome.py --check
+      - name: Required checks for this independent runner
+        run: python scripts/check_all.py --ci --part ${{ matrix.part }}
+
+  tests:
+    # Keep the existing required check green only when BOTH matrix parts succeeded.
+    if: always()
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every check partition
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: test "$CHECKS_RESULT" = success
