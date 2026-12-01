@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-03",
   "dateLabel": "12월 3일",
-  "fetchedAt": "2026-12-01T05:17:17+09:00",
+  "fetchedAt": "2026-12-01T18:46:17+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -126,7 +126,7 @@
           "오픈피자토스트 (1, 2, 5, 6, 10)",
           "우동국물 (5, 6)",
           "단무지",
-          "양배추샐러드&드레싱 (1, 6)"
+          "과일샐러드&드레싱 (1, 6)"
         ],
         "price": "6,500원",
         "kcal": "850 kcal"
