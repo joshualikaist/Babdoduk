@@ -28,6 +28,11 @@ the session's larger default model used about 50 million tokens before it was st
    https://babdoduk-lab.vercel.app in Korean on the three devices (GET only) and writes `shots/*.jpg` and
    `facts.json` (headings, visible text, small tap targets, overflow, console errors, timings). Every
    reviewer reads this one capture.
+   Capture waits for network quiet, font readiness and two rendered frames, instead of an extra fixed
+   800 ms on each of 30 views (owner's cycle-time task, 2026-12-01). The same pages, devices, GET-only
+   guard, facts and screenshots remain; font readiness has an eight-second bound and fails that view
+   explicitly rather than silently capturing unstable text. This does not parallelize performance
+   measurements or start another model call.
 2. Run `scripts/panel/workflow.js` with the Claude Code Workflow tool, `args` = `{"repo": <worktree>,
    "capture": <run folder>}`: Review (four reviews) → Critic (merge and judge) → Discuss (four reviewers comment on the
    eight strongest findings) → Verdict (final judgement and top 10). Nine agents per run. There is no reply round.

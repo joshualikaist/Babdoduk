@@ -97,7 +97,14 @@ def capture(base: str, out: Path) -> dict:
                         page.wait_for_load_state("networkidle", timeout=8000)
                     except Exception:
                         pass
-                    page.wait_for_timeout(800)
+                    # networkidle already waits for a quiet network. Wait for the resource that can
+                    # still change text metrics, then two painted frames instead of another fixed
+                    # 800 ms per view (24 seconds across the unchanged 30-view matrix).
+                    page.evaluate("""() => Promise.race([
+                      document.fonts.ready.then(() => new Promise(resolve =>
+                        requestAnimationFrame(() => requestAnimationFrame(resolve)))),
+                      new Promise((_, reject) => setTimeout(() => reject(new Error('fonts not ready')), 8000))
+                    ])""")
                     facts = page.evaluate(FACTS, bool(opts.get("is_mobile")))
                     shot = shots / f"{page_name[:-5]}-{device}.jpg"
                     height = min(facts["height"], MAX_SHOT_HEIGHT)

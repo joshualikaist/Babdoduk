@@ -4,6 +4,7 @@
 
     python scripts/check_all.py --changed  while working: only the tests that load what this branch changed
     python scripts/check_all.py --quick    before pushing to lab (about 1 minute)
+    python scripts/check_all.py --ci       the CI suite, parallel tests then the site-UI gate
     python scripts/check_all.py            the five gates, before a production release (about 5 minutes)
 
 Changed: shared chrome in sync, content valid, and the test files that name a changed file, a page that loads
@@ -89,10 +90,14 @@ def choose_python(argv):
     return lacking
 
 
-def workers():
+def workers(only=None):
     if importlib.util.find_spec("xdist") is None:
         return []
-    return ["-n", str(min(8, max(2, (os.cpu_count() or 4) - 2)))]
+    count = min(8, max(2, (os.cpu_count() or 4) - 2))
+    if only is not None:
+        count = min(count, len(only))
+    # Starting eight interpreters to run one small file is slower than running it directly.
+    return ["-n", str(count)] if count > 1 else []
 
 
 def git_lines(*args):
@@ -155,7 +160,7 @@ def select_tests(changed, root=ROOT):
     return sorted(chosen), f"{len(chosen)} test files for {len(changed)} changed paths"
 
 
-def stages(quick, only=None):
+def stages(quick, only=None, ci=False):
     """The checks to run. only: a list of test files (the --changed selection); [] runs no tests."""
     py = sys.executable
     out = [
@@ -164,12 +169,11 @@ def stages(quick, only=None):
     ]
     targets = ["tests"] if only is None else [str(Path(f).relative_to(ROOT)) if Path(f).is_absolute() else str(f) for f in only]
     if targets:
-        out.append(("tests", [py, "-m", "pytest", *targets, "-q", "-p", "no:cacheprovider", *workers(), "--deselect", SITE_UI_TEST]))
+        out.append(("tests", [py, "-m", "pytest", *targets, "-p", "no:cacheprovider", *workers(only), "--deselect", SITE_UI_TEST]))
     if not quick:
-        out += [
-            ("site UI", [py, "-m", "pytest", SITE_UI_TEST, "-q", "-p", "no:cacheprovider"]),
-            ("food hub UI", [py, "scripts/check_ggongbab_ui.py"]),
-        ]
+        out.append(("site UI", [py, "-m", "pytest", SITE_UI_TEST, "-p", "no:cacheprovider"]))
+        if not ci:
+            out.append(("food hub UI", [py, "scripts/check_ggongbab_ui.py"]))
     return out
 
 
@@ -179,6 +183,8 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--quick", action="store_true", help="before a lab push: no site-UI or food-hub browser run")
     mode.add_argument("--changed", action="store_true", help="while working: only the tests for what this branch changed")
+    mode.add_argument("--ci", action="store_true", help="the existing CI gates, with parallel tests and a separate site-UI stage")
+    parser.add_argument("--plan", action="store_true", help="print the selected commands without executing checks")
     parser.add_argument("--base", default="origin/lab", help="what --changed compares against (default origin/lab)")
     parser.add_argument("--visual", action="store_true", help="also compare the chrome screenshots (needs this platform's baselines)")
     args = parser.parse_args(argv)
@@ -198,7 +204,11 @@ def main(argv=None):
                 print(f"    {Path(f).relative_to(ROOT)}", flush=True)
     results = []
     began = time.time()
-    for name, cmd in stages(args.quick or args.changed, only):
+    for name, cmd in stages(args.quick or args.changed, only, ci=args.ci):
+        if args.plan:
+            import shlex
+            print(f"{name}: {shlex.join(cmd)}", flush=True)
+            continue
         start = time.time()
         proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
         took = time.time() - start
@@ -206,9 +216,14 @@ def main(argv=None):
         results.append((name, proc.returncode, took))
         mark = "ok" if proc.returncode == 0 else f"FAILED (exit {proc.returncode})"
         print(f"{name:12s} {mark:18s} {took:5.0f}s", flush=True)
+        if not proc.returncode and name in ("tests", "site UI") and tail:
+            print("    " + tail[-1], flush=True)
         if proc.returncode:
             print("\n".join("    " + line for line in tail[-25:]), flush=True)
     failed = [name for name, code, _ in results if code]
+    if args.plan:
+        print("plan only: no checks were executed")
+        return 0
     print(f"{'total':12s} {'FAILED: ' + ', '.join(failed) if failed else 'all passed':18s} {time.time() - began:5.0f}s")
     if args.changed and not failed:
         print("before a lab push: python scripts/check_all.py --quick")
