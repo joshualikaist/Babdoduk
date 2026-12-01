@@ -33,6 +33,8 @@ configuration changes; schedules, triggers, permissions and visual baselines sta
   the full pytest suite with only the site-UI matrix deselected, then that exact matrix test separately.
   CI runs `--part suite` and `--part site-ui` on independent machines concurrently. This avoids both
   resource competition and waiting for the other part; the union of the two parts is exactly `--ci`.
+  The existing `tests` status is an aggregate that succeeds only when both partitions succeed, so an
+  existing required-check rule cannot accept a green bulk suite while the matrix is red or missing.
   The production command still also runs the standalone food-hub gate. No assertion, fixture or tested
   viewport is dropped. Pytest retains its configured options; successful summaries include test counts.
 * The tests workflow calls `--ci` and caches package downloads against both requirements files. Results
@@ -58,7 +60,7 @@ synthetic server, so these measure tool overhead rather than live-site speed or 
 For context, the three preceding successful remote tests workflows took 604, 614 and 532 seconds from
 start to completion. Their duration includes installation and runner load. The new workflow's actual
 timing must be observed after deployment; the local measurements do not establish a remote speedup.
-The first version still ran the two stages sequentially in one runner and took around nine minutes,
+The first version still ran the two stages sequentially in one runner and took 455 seconds (7m35s),
 which led to the final two-runner split. Exact final timings are in the handoff.
 
 Validation and exact final remote state are recorded in the task handoff. Relevant regressions are

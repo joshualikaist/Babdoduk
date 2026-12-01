@@ -27,8 +27,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
-    name: ${{ matrix.part == 'suite' && 'tests' || 'site-ui' }}
+  checks:
+    name: ${{ matrix.part == 'suite' && 'test-suite' || 'site-ui' }}
     strategy:
       fail-fast: false
       matrix:
@@ -50,3 +50,15 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Required checks for this independent runner
         run: python scripts/check_all.py --ci --part ${{ matrix.part }}
+
+  tests:
+    # Keep the existing required check green only when BOTH matrix parts succeeded.
+    if: always()
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every check partition
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+        run: test "$CHECKS_RESULT" = success

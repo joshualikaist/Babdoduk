@@ -139,7 +139,12 @@ def test_every_pull_request_runs_the_tests_and_the_content_validator():
     assert "on:\n  pull_request:\n  push:" in workflow
     assert "run: python scripts/check_all.py --ci --part ${{ matrix.part }}\n" in workflow
     assert "part: [suite, site-ui]" in workflow and "fail-fast: false" in workflow
-    assert "name: ${{ matrix.part == 'suite' && 'tests' || 'site-ui' }}" in workflow
+    assert "name: ${{ matrix.part == 'suite' && 'test-suite' || 'site-ui' }}" in workflow
+    aggregate = workflow[workflow.index("  tests:\n"):]
+    assert "if: always()" in aggregate and "needs: checks" in aggregate
+    assert "CHECKS_RESULT: ${{ needs.checks.result }}" in aggregate
+    assert 'run: test "$CHECKS_RESULT" = success' in aggregate
+    assert "continue-on-error" not in workflow
     gates = dict(check_all.stages(quick=False, ci=True))
     assert set(gates) == {"chrome sync", "content", "tests", "site UI"}
     assert gates["content"][1:] == ["scripts/validate_content.py"]
