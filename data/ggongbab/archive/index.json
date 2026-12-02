@@ -1,10 +1,70 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T14:10:21+09:00",
+  "generatedAt": "2026-12-02T18:04:06+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 72,
+  "count": 73,
   "events": [
+    {
+      "id": "632b8723-d7d0-49fb-bb3b-2c98f9bced26",
+      "title": "[카카오 AI 돛 X KAIST] 창업세미나 '미래를 향해, 가능성의 항해'",
+      "summary": "카카오 AI 돛 창업세미나로, AI 기술 트렌드와 창업 인사이트 및 카카오의 창업지원 프로그램을 소개한다. 참석자 전원에게 런치박스와 기념품을 제공한다.",
+      "startAt": "2026-12-02T12:00:00+09:00",
+      "endAt": "2026-12-02T14:00:00+09:00",
+      "dateText": "2026년 12월 2일(수)",
+      "timeText": "12:00~14:00",
+      "location": {
+        "name": "크래프톤 SoC 빌딩",
+        "building": "E3-5",
+        "room": "210호 대형강의실"
+      },
+      "food": {
+        "provided": "true",
+        "type": "lunchbox",
+        "description": "런치박스(점심 식사)",
+        "source": "text"
+      },
+      "organizer": "카카오 AI 돛",
+      "eligibility": "AI 및 기술 창업에 관심 있는 KAIST 학부생, 대학원생, 연구원 및 예비 창업자; 선착순 100명",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "AI 및 기술 창업에 관심 있는 KAIST 학부생, 대학원생, 연구원 및 예비 창업자",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "40375e40-f990-435f-af46-3b6639432a20",
+      "title": "첫수융합포럼",
+      "summary": "원자력및양자공학과와 뇌인지과학과가 공동 개최하는 융합포럼으로, 영어로 진행되며 Tracing the Mind: From Molecules to Behavior를 주제로 한다. 간식이 제공된다.",
+      "startAt": "2026-12-02T12:00:00+09:00",
+      "endAt": "2026-12-02T13:00:00+09:00",
+      "dateText": "2026년 12월 2일(수)",
+      "timeText": "12:00~13:00",
+      "location": {
+        "name": "창의학습관",
+        "building": "E11",
+        "room": "101호"
+      },
+      "food": {
+        "provided": "true",
+        "type": "snack",
+        "description": "간식",
+        "source": "text"
+      },
+      "organizer": "원자력및양자공학과와 뇌인지과학과",
+      "eligibility": "",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ]
+    },
     {
       "id": "3da8d3e8-418f-4ab2-90e5-899261cd6631",
       "title": "생명과학과 간식 이벤트",
@@ -2491,38 +2551,6 @@
       ],
       "audience": {
         "text": "KAIST 학사과정생",
-        "basis": "stated"
-      }
-    },
-    {
-      "id": "ef9595e6-fc91-447c-b6f9-706f86f02198",
-      "title": "Towards Cross-Context Studies of Ethical, Legal, and Social Issues Unique to New Alternative Methods in Biomedical Research",
-      "summary": "KAIST와 미시간주립대학교가 공동 개최하는 과학철학 워크숍으로, 생의학 연구의 새로운 대안적 방법(NAMs)의 윤리적·법적·사회적 쟁점을 논의한다. 현장 및 온라인(Zoom)으로 참여할 수 있다.",
-      "startAt": "2026-11-02T09:00:00+09:00",
-      "endAt": "2026-11-02T17:15:00+09:00",
-      "dateText": "2026년 11월 2일(월)",
-      "timeText": "09:00–17:15",
-      "location": {
-        "name": "KAIST 본원",
-        "building": "N4",
-        "room": "국제세미나실(1433호)"
-      },
-      "food": {
-        "provided": "true",
-        "type": "refreshment",
-        "description": "다과",
-        "source": "text"
-      },
-      "organizer": "KAIST 디지털인문사회과학부, KAIST 디지털인문사회과학센터, KAIST AI철학 연구센터, 미시간주립대학교 철학과",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "audience": {
-        "text": "과학자, 정책입안자, 학생",
         "basis": "stated"
       }
     }
