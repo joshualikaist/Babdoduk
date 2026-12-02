@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T13:34:24+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "저당·고단백 두유 1위 ‘매일두유’, 새 얼굴에 배우 박진영 발탁",
+    "summary": "매일유업이 저당·고단백 두유 브랜드 ‘매일두유’의 새 광고모델로 배우 박진영을 발탁하고 이달부터 본격적인 브랜드 캠페인을 전개한다.",
+    "source": "식품음료신문",
+    "sourceId": "news-thinkfood",
+    "candidateId": "c_9e3ffbefdabe3c70",
+    "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201780",
+    "medium": "news",
+    "discoveredAt": "2026-12-02T13:34:24+09:00",
+    "publishedAt": "2026-12-02T09:30:56+09:00",
+    "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201780_202510_3046.jpg",
+    "imageSource": "feed_html",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "corroborated"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "日 스낵 1위 감자스틱 ‘자가리코’, 출시 30일만 초도 물량 완판",
+          "summary": "해태제과는 국내 선보인 일본 가루비의 ‘자가리코 사라다맛’이 출시 한 달 만에 초도 물량 52만 봉지가 완판되며 15억 원의 매출을 올렸다고 밝혔다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_1d2ad581eb52aaf4",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201783",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T09:49:07+09:00",
+          "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201783_202512_493.png",
+          "imageSource": "feed_html",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "sales_data"
+          ]
+        },
+        {
+          "title": "단백질부터 에너지·수분 관리까지… 식품업계, ‘퍼포먼스 푸드’ 선택지 넓힌다",
+          "summary": "건강한 삶을 추구하는 웰니스 트렌드가 지속되면서 운동과 식생활을 통해 일상에서 건강을 관리하려는 소비자가 늘고 있다.",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_9a7a47c0a2cd9a0c",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36548",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T17:47:00+09:00",
+          "image": "http://www.foodicon.co.kr/news/photo/202612/36548_55654_5849.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“맛있다고 자꾸 마시면 간 망가진다?”⋯술만큼 조심해야 할 ‘이 음료’",
+          "summary": "염증 등으로 간세포가 망가지면 AST와 ALT 같은 간세포 안에 존재하는 효소들이 피로 흘러나와 수치가 오른다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_9ab6b0c2ddc08528",
+          "url": "https://kormedi.com/2916637/",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T12:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“라면 끓일 때 ‘이 음식’ 넣었더니?”…혈당 부담 덜고 단백질 함량은 ‘쑥’, 뭐길래? / “의대 안 가길 잘 했네”… 대기업 CEO 이공계 전성시대, 현실은? / 카페인부터 제로슈거까지… 에너지 음료 소비 트렌드는 변화 중",
+          "summary": "“라면 끓일 때 ‘이 음식’ 넣었더니?”…혈당 부담 덜고 단백질 함량은 ‘쑥’, 뭐길래?",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_eec4a04847755758",
+          "url": "https://kormedi.com/2916588/",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T06:00:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim"
+          ]
+        },
+        {
+          "title": "\"제로슈거 먹으면 살 빠질까?\"…과거 연구 보니",
+          "summary": "살을 빼기 위해 설탕이 들어간 음료나 간식 대신 대체감미료를 사용한 '제로 슈거(Zero Sugar)' 식품을 선택하는 소비자들이 있다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_861ec911879d524a",
+          "url": "https://www.newsis.com/view/NISX20261201_0003891022",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-12-02T01:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "단감 쏨땀 만들기｜가을 제철 과일로 만드는 태국식 파파야 샐러드 레시피",
+          "summary": "가을 제철 과일인 단감을 넣어 만드는 태국식 쏨땀입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_95f4d88da36e23f3",
+          "url": "https://cultureagora.tistory.com/472",
+          "medium": "blog",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T07:00:07+09:00"
+        },
+        {
+          "title": "백김치 담그는 방법 김장하고 남은 절임 배추 백김치 담그는 법 레시피",
+          "summary": "김장하고 남은 아니 남겨 둔 절임 배추로 백김치를 담았습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_0b787e51e7b0d03e",
+          "url": "https://twins0807.tistory.com/entry/%EB%B0%B1%EA%B9%80%EC%B9%98-%EB%8B%B4%EA%B7%B8%EB%8A%94-%EB%B0%A9%EB%B2%95-%EA%B9%80%EC%9E%A5%ED%95%98%EA%B3%A0-%EB%82%A8%EC%9D%80-%EC%A0%88%EC%9E%84-%EB%B0%B0%EC%B6%94-%EB%B0%B1%EA%B9%80%EC%B9%98-%EB%8B%B4%EA%B7%B8%EB%8A%94-%EB%B2%95-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-12-01T20:34:37+09:00"
+        },
+        {
+          "title": "매일 먹어도 좋은 집밥 반찬, 나물반찬 4가지 한번에 만들기",
+          "summary": "매일 먹어도 좋은 집밥 반찬, 나물반찬 4가지 한번에 만들기 나이가 들수록 우리 집 식탁에서 빠지지 않는 반찬이 바로 나물입니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_afbc148de348e2e4",
+          "url": "https://heysukim114.tistory.com/entry/%EB%B0%98%EC%B0%AC-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%82%A0-10",
+          "medium": "blog",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-12-01T00:00:35+09:00"
+        },
+        {
+          "title": "치킨보다 100배 더 맛있습니다.",
+          "summary": "닭다리주물럭을 만들어 보자 [재료] 닭다리살 500g, 양파 1/2개 [만드는 법] 1. 닭다리살 500g에 설탕 2스푼, 진간장 2스푼, 고추장 2스푼, 고춧가루 1스푼, 다진 마늘 1스푼, 후추를 넣고 버무려…",
+          "source": "자취요리신",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_b0d2ba7cdf9a50cb",
+          "url": "https://www.youtube.com/watch?v=EPV94ewozd8",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-12-01T19:43:33+09:00"
+        },
+        {
+          "title": "김장 배추 절이기 배추 절이는 방법 배추 절이는 시간",
+          "summary": "드디어 2026년 김장을 끝냈습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_de82e3bd641d337d",
+          "url": "https://twins0807.tistory.com/entry/%EA%B9%80%EC%9E%A5-%EB%B0%B0%EC%B6%94-%EC%A0%88%EC%9D%B4%EA%B8%B0-%EB%B0%B0%EC%B6%94-%EC%A0%88%EC%9D%B4%EB%8A%94-%EB%B0%A9%EB%B2%95-%EB%B0%B0%EC%B6%94-%EC%A0%88%EC%9D%B4%EB%8A%94-%EC%8B%9C%EA%B0%84",
+          "medium": "blog",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-11-30T20:52:42+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "웰니스와 건강 간편식 트렌드를 일상식으로…CJ푸드빌, 강남에 ‘커먼이츠’ 첫 매장 오픈",
+          "summary": "CJ푸드빌은 오는 3일 서울 강남역 인근에 라이트밀 패스트 캐주얼(Light-Meal Fast Casual) 브랜드 ‘COMMON EATS(커먼이츠)’ 1호점을 연다.‘평범한 날에도 더 나은 식사를(Common…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_0c16b11fdcf008a2",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121245",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T19:40:33+09:00",
+          "image": "https://cdn.foodnews.co.kr/news/thumbnail/202612/121245_87894_409_v150.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "“대변 잘 나오게 하는데, 포만감도 준다” 변비 때 먹으면 좋은 ‘푸룬’",
+          "summary": "푸룬은 서양 자두를 말린 과일로, 식이섬유가 풍부해 장 건강 관리에 도움이 되는 식품으로 알려져 있다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_8aba42b7854a4d5c",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/01/2026120102844.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T08:30:00+09:00"
+        },
+        {
+          "title": "치즈 대신 우유 한 잔이 좋은 이유…잠을 방해하는 의외의 음식",
+          "summary": "햄버거에는 포화 지방이 많아 소화에 오랜 시간이 걸리기 때문에 저녁에 먹으면 잠을 방해할 수 있는 식품으로 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1f3dcc761b0ebad0",
+          "url": "https://kormedi.com/2916859/",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T10:05:00+09:00"
+        },
+        {
+          "title": "“라면 끓일 때 ‘이 음식’ 넣었더니?”…혈당 부담 덜고 단백질 함량은 ‘쑥’, 뭐길래?",
+          "summary": "라면은 한국인에게 빼놓을 수 없는 음식이다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d4b2907c735cb021",
+          "url": "https://kormedi.com/2916242/",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-12-01T13:51:43+09:00"
+        },
+        {
+          "title": "임신부만 먹는 영양소 아냐… 세포 재생 위해 필요한 엽산, 시금치·콩 먹어라",
+          "summary": "우리 몸에서는 매일 새로운 세포가 만들어진다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_2f07de7bf9304f50",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/11/25/2026112501099.html",
+          "medium": "news",
+          "discoveredAt": "2026-11-25T18:43:36+09:00",
+          "publishedAt": "2026-11-25T10:29:18+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "비만 남성 연구해보니… 살 빨리 빼려고 적게 먹으면, 체내 단백질 손실",
+          "summary": "살을 빨리 빼기 위해 열량 섭취를 극단적으로 줄이면 체중 감량 과정에서 단백질 손실 비중이 두 배가량 높아진다는 연구 결과가 나왔다.호주 커틴대와 영국 애버딘대 공동 연구팀은 열량 섭취를 제한하는 정도에 따라 체내…",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_7966c11462a3c4ac",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/02/2026120201562.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T12:00:00+09:00"
+        },
+        {
+          "title": "□ 2025년 해외 한식 소비자 조사 주요 결과",
+          "summary": "",
+          "source": "mafra.go.kr",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_c86a8f1dd34861ef",
+          "url": "https://www.mafra.go.kr/bbs/home/792/592108/download.do",
+          "medium": "research",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2025-11-23T12:00:00+09:00"
+        }
+      ]
+    }
+  }
+}
