@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T10:44:42+09:00",
+  "generatedAt": "2026-12-02T14:10:21+09:00",
   "timezone": "Asia/Seoul",
-  "count": 11,
+  "count": 13,
   "events": [
     {
       "id": "2d76847c-fb27-42ef-847a-3268671c5896",
@@ -427,6 +427,44 @@
       }
     },
     {
+      "id": "07de0b37-bc10-4846-b273-0ee6d95ff54f",
+      "title": "전자과 기말고사 간식 이벤트",
+      "summary": "전기및전자공학부 학생회가 과비를 납부한 전자과 주·복·부전공 학부생을 대상으로 초밥세트를 선착순 100명에게 무료로 제공하는 행사입니다.",
+      "startAt": "2026-12-08T17:00:00+09:00",
+      "endAt": null,
+      "dateText": "12월 8일(화)",
+      "timeText": "17:00~",
+      "location": {
+        "name": "스포츠 컴플렉스와 북측 운동장 사이의 길",
+        "building": "",
+        "room": ""
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "초밥세트",
+        "source": "text"
+      },
+      "organizer": "전기및전자공학부 학생회",
+      "eligibility": "과비를 납부한 전자과 주/복/부전공 학부생",
+      "registration": {
+        "required": "true",
+        "deadline": null,
+        "url": "https://www.instagram.com/p/DgbedmcD038/"
+      },
+      "confidence": 0.99,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "과비를 납부한 전자과 주/복/부전공 학부생",
+        "basis": "stated"
+      }
+    },
+    {
       "id": "fd0d1220-d711-4281-bce7-ce724b55dea2",
       "title": "2026 가을학기 기말고사 간식이벤트",
       "summary": "전산학부 주전공생과 과비를 납부한 복수·부전공 학생을 대상으로 쉑버거, 감자튀김, 콜라 또는 비건용 퀴즈노스 샐러드를 배부하는 행사이다. 사전 신청자 수령 후 남은 간식은 현장에서 선착순으로 배부한다.",
@@ -461,6 +499,44 @@
       ],
       "audience": {
         "text": "전산학부 주전공생 및 과비를 납부한 복수·부전공생",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "aee4ddd8-9d5e-47da-8fc0-a3dd038bd92a",
+      "title": "2026 가을학기 기말고사 ME PIZZA DAY",
+      "summary": "기계공학과 전체 학부 학생을 위한 기말고사 피자 행사로, 피자와 음료 등이 제공된다. 사전 신청이 필요하다.",
+      "startAt": "2026-12-11T18:00:00+09:00",
+      "endAt": null,
+      "dateText": "2026.12.11.(금)",
+      "timeText": "18:00~",
+      "location": {
+        "name": "해동정보실",
+        "building": "N7",
+        "room": "중앙회의동 2층"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "피자 + 음료 등",
+        "source": "text"
+      },
+      "organizer": "기계공학과행정팀",
+      "eligibility": "기계공학과 전체 학부 학생",
+      "registration": {
+        "required": "true",
+        "deadline": null,
+        "url": "https://forms.gle/1jRxwSBkS1mwahMP6"
+      },
+      "confidence": 0.99,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "기계공학과 전체 학부 학생",
         "basis": "stated"
       }
     }
