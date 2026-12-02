@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T21:03:21+09:00",
+  "generatedAt": "2026-12-02T22:01:30+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 75,
+  "count": 76,
   "events": [
+    {
+      "id": "cd0902c9-e621-48b3-bdf4-8416ef4cdd37",
+      "title": "2026년도 가을학기 생명화학공학과 기말고사 간식이벤트",
+      "summary": "생명화학공학과 주전공 학부생을 대상으로 기말고사 간식으로 상무초밥 진심초밥세트 40개를 선착순 배부한다. 1인 1개이며 소진 시 마감된다.",
+      "startAt": "2026-12-02T18:30:00+09:00",
+      "endAt": "2026-12-02T19:00:00+09:00",
+      "dateText": "12월 2일(수)",
+      "timeText": "18:30~19:00",
+      "location": {
+        "name": "응용공학동 1층 로비",
+        "building": "W1",
+        "room": "1층 로비"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "상무초밥 진심초밥세트 40개, 1인당 1개씩 선착순 배부",
+        "source": "text"
+      },
+      "organizer": "생명화학공학과 학생회",
+      "eligibility": "생명화학공학과 주전공 학부생",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "생명화학공학과 주전공 학부생",
+        "basis": "stated"
+      }
+    },
     {
       "id": "7a79bb5d-45ce-4fe1-a433-da0b403e5365",
       "title": "산시공 기말고사 이벤트",
