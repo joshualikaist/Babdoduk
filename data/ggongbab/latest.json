@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T22:49:53+09:00",
+  "generatedAt": "2026-12-02T10:44:42+09:00",
   "timezone": "Asia/Seoul",
-  "count": 10,
+  "count": 11,
   "events": [
     {
       "id": "2d76847c-fb27-42ef-847a-3268671c5896",
@@ -237,6 +237,65 @@
       ],
       "audience": {
         "text": "생명화학공학과 주전공 학부생",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "ad3c5792-933e-40ac-b3a6-ce6dace67147",
+      "title": "전산학부 오픈랩 - CyPhy Lab",
+      "summary": "전산학부 오픈랩에서 CyPhy Lab의 연구 소개, 연구실 투어와 데모를 진행합니다. 오프라인 방문자에게 피자와 간단한 다과가 제공됩니다.",
+      "startAt": "2026-12-03T16:00:00+09:00",
+      "endAt": "2026-12-03T21:00:00+09:00",
+      "dateText": "12월 3일(이번 주 목요일(바로 내일)!!!)",
+      "timeText": "Session 1 (Zoom, 16:00–16:20) / Session 2 (오프라인, N1-724호): 오후 7시",
+      "location": {
+        "name": "Zoom / N1-724호",
+        "building": "N1",
+        "room": "724"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "피자와 간단한 다과",
+        "source": "text"
+      },
+      "organizer": "전산학부 / CyPhy Lab",
+      "eligibility": "",
+      "registration": {
+        "required": "unknown",
+        "deadline": null,
+        "url": ""
+      },
+      "confidence": 0.97,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "sessions": [
+        {
+          "startAt": "2026-12-03T16:00:00+09:00",
+          "endAt": "2026-12-03T18:30:00+09:00",
+          "location": {
+            "name": "Zoom",
+            "building": "",
+            "room": ""
+          }
+        },
+        {
+          "startAt": "2026-12-03T19:00:00+09:00",
+          "endAt": "2026-12-03T21:00:00+09:00",
+          "location": {
+            "name": "오프라인 각 연구실 방문",
+            "building": "N1",
+            "room": "724"
+          },
+          "foodDescription": "피자와 간단한 다과"
+        }
+      ],
+      "audience": {
+        "text": "KAIST 학부생",
         "basis": "stated"
       }
     },
