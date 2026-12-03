@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T11:43:19+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "만두 그라탕 만들기｜냉동만두로 간단하게 만드는 치즈 듬뿍 만두그라탕 레시피",
+    "summary": "냉동실에 있는 만두로 색다른 요리를 만들고 싶을 때 추천하는 메뉴가 바로 만두 그라탕입니다.",
+    "source": "기록하는 인간 (요리)",
+    "sourceId": "blog-cultureagora",
+    "candidateId": "c_5ff83115fe77998a",
+    "url": "https://cultureagora.tistory.com/510",
+    "medium": "blog",
+    "discoveredAt": "2026-12-03T11:43:19+09:00",
+    "publishedAt": "2026-12-03T06:30:24+09:00",
+    "image": "https://blog.kakaocdn.net/dn/GxElI/dJMcabNymGa/o6MvIgfhFVLKeEXwkxVem0/tfile.png",
+    "imageSource": "feed_html",
+    "category": "tips",
+    "heroKind": "pick"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "“혈당 수치 안 좋았다”…인교진, 도시락 대신 ‘샐러드’ 챙기는 이유는?",
+          "summary": "인교진이 건강검진에서 혈당 지표가 좋지 않아 식단 관리를 시작했다고 밝혔다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_57ab830ea1a6b82d",
+          "url": "https://kormedi.com/2917008/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T11:02:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "하루 콜라 5캔에 햄버거 즐긴 워런 버핏⋯어떻게 96세까지 살았을까? / “요즘 오줌발이 시원찮아”… 밤마다 아내의 숙면 방해하는 남편은 누구? / 방광암 수술 대신 항암제 6차례 주입⋯환자 78%서 암 사라져",
+          "summary": "“노화 늦추려면 아침부터 달라야”…근육·혈관 지키는 ‘이 음식’, 뭐길래?",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1cbfa66ecc59005a",
+          "url": "https://kormedi.com/2917439/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T06:00:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "[식품안전 365] 알레르기 유발물질 미표시 ‘즉석국’ 3종 회수",
+          "summary": "식품의약품안전처(처장 오유경)는 식품제조·가공업체 ‘농업회사법인 주식회사 연꽃마을(경기도 이천시 소재)’이 제조하고 유통전문판매업체 ‘우잇(wooeat)(서울시 강남구 소재)’이 판매한 즉석조리식품 ‘오직자연만담은…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_866839fadaa32c44",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121256",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T19:03:59+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "롯데칠성, 올해 최고 인기 음료 신제품 뽑는다",
+          "summary": "롯데칠성음료는 공식 온라인 직영몰 ‘칠성몰’에서 소비자 투표로 올해의 인기 신제품 음료를 뽑는 ‘연말 결산 어워즈’를 연다.투표는 △탄산음료 △커피·차·주스 △스포츠·건강음료 등 3개 부문으로 나뉘어 오는 6일까지…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_d5cb34310d27d2de",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121240",
+          "medium": "news",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "publishedAt": "2026-12-02T19:03:28+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        },
+        {
+          "title": "냉장고 자리 없어도 한 끼 뚝딱…면·떡볶이로 넓어진 '실온 간편식'",
+          "summary": "즉석밥과 국·탕류가 주를 이루던 실온 간편식이 면류와 떡볶이, 닭가슴살 등으로 영역을 넓히고 있다.상온에서 장기간 보관할 수 있다는 기존 장점에 간편한 조리법과 다양한 메뉴를 더한 제품들이 잇따라 출시되면서 소비자…",
+          "source": "데일리안",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_b68fb959909d93e8",
+          "url": "https://www.dailian.co.kr/news/view/1720562/%EB%83%89%EC%9E%A5%EA%B3%A0-%EC%9E%90%EB%A6%AC-%EC%97%86%EC%96%B4%EB%8F%84-%ED%95%9C-%EB%81%BC-%EB%9A%9D%EB%94%B1%EB%A9%B4%EB%96%A1%EB%B3%B6-2026",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-11-29T08:00:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "냉장고 속 묵은지 활용 요리, 노릇노릇 구운 두부김치",
+          "summary": "냉장고 속 묵은지 활용 요리, 노릇노릇 구운 두부김치 김장철이 다가오면 냉장고에 남아 있는 묵은지부터 챙기게 됩니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_14bc6d71d7e99701",
+          "url": "https://heysukim114.tistory.com/entry/%EB%91%90%EB%B6%80%EA%B9%80%EC%B9%98",
+          "medium": "blog",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T00:00:19+09:00"
+        },
+        {
+          "title": "동치미 담그기 옛날 동치미 담그는 법 겨울 동치미 요리 레시피",
+          "summary": "무청을 먹기 위해 심은 무 무에서 잘라 낸 무청은 말리고 크기가 작은 무를 골라 껍질째 빡빡 문질려 씻고 물기가 있는 무를 천일염에 굴리고 김치통에 차곡차곡 담아 딱 일주일을 절여 주었습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_8f531f9f947bca92",
+          "url": "https://twins0807.tistory.com/entry/%EB%8F%99%EC%B9%98%EB%AF%B8-%EB%8B%B4%EA%B7%B8%EA%B8%B0-%EC%98%9B%EB%82%A0-%EB%8F%99%EC%B9%98%EB%AF%B8-%EB%8B%B4%EA%B7%B8%EB%8A%94-%EB%B2%95-%EA%B2%A8%EC%9A%B8-%EB%8F%99%EC%B9%98%EB%AF%B8-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-02T19:26:54+09:00"
+        },
+        {
+          "title": "우지 짜장라면 삼양식품 짜르르 뒤늦게 먹어본 솔직 후기",
+          "summary": "우지(소기름)로 만든 삼양 1963에 이어 7월에 출시된 짜장라면 우지짜르르를 이제야 먹어봅니다.사실 8월에 구매해 놓은 걸 까먹고 있다가 주방 서랍 정리하다 발견했습니다.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_5cbe9873b4adc1b6",
+          "url": "https://seon1982.tistory.com/4159",
+          "medium": "blog",
+          "discoveredAt": "2026-11-26T18:21:12+09:00",
+          "publishedAt": "2026-11-26T00:00:06+09:00"
+        },
+        {
+          "title": "Honey Garlic Chicken",
+          "summary": "After a busy day, I love being able to whip up a quick dinner like this Honey Garlic Chicken recipe.",
+          "source": "Budget Bytes",
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_4093065628ef8d3e",
+          "url": "https://www.budgetbytes.com/honey-garlic-chicken/",
+          "medium": "blog",
+          "discoveredAt": "2026-12-02T02:22:14+09:00",
+          "publishedAt": "2026-11-30T23:30:00+09:00"
+        },
+        {
+          "title": "Turkey Soup",
+          "summary": "If there’s one rule I live by in the kitchen, it’s this: absolutely nothing goes to waste.",
+          "source": "Budget Bytes",
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_132abce687d2f76b",
+          "url": "https://www.budgetbytes.com/turkey-soup/",
+          "medium": "blog",
+          "discoveredAt": "2026-11-29T17:43:34+09:00",
+          "publishedAt": "2026-11-28T23:30:00+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "비트, 생으로 먹을까, 익혀 먹을까?... “영양 지키는 조리법 따로 있다”",
+          "summary": "선명한 붉은빛이 특징인 비트는 건강 식재료로 꼽힌다.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_a27bb4e88c34205b",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=70843",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T16:00:00+09:00",
+          "image": "https://cdn.news.hidoc.co.kr/news/thumbnail/202612/70843_94382_1345_v150.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "“하루 한 끼라도 제대로 먹자”... 하버드가 제안한 ‘건강 식사 공식’",
+          "summary": "바쁜 일상에서 하루 세 끼를 모두 영양 균형을 고려해 챙겨 먹기는 쉽지 않다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_831bedbb2d934524",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/02/2026120202779.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-02T18:00:00+09:00",
+          "image": "https://health.chosun.com/site/data/img_dir/2026/12/02/2026120202773_0.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "“왜 쉬어도 피곤하지?”…장 건강 안 좋다는 의외의 신호 3가지",
+          "summary": "충분히 잠을 자고 휴식을 취했는데도 피로가 좀처럼 가시지 않는다면 소화기관의 상태도 살펴볼 필요가 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_562d7578d3862da3",
+          "url": "https://kormedi.com/2916562/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-02T22:05:00+09:00"
+        },
+        {
+          "title": "식수예측·식단 작성, AI 활용 본격화",
+          "summary": "인공지능(AI)이 단체급식 운영에 변화를 가져오고 있다.",
+          "source": "대한급식신문",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_59357621268a1679",
+          "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62820",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T04:35:12+09:00"
+        },
+        {
+          "title": "심호흡만 잘해도 건강이 달라져…우리 몸에 나타나는 변화",
+          "summary": "심호흡은 긴장된 신체를 이완해주고 스트레스 반응을 완화하는 데 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_56c05a640ffc9499",
+          "url": "https://kormedi.com/2917602/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-03T10:05:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "청소년 건강행태 개선됐지만 식습관은 악화",
+          "summary": "질병관리청은 ‘2026년 청소년건강행태조사’ 결과를 발표했다.",
+          "source": "시사저널",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_e8c76ccace58b8c7",
+          "url": "https://www.sisajournal.com/news/articleView.html?idxno=395448",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-11-27T08:20:46+09:00",
+          "image": "https://cdn.sisajournal.com/news/thumbnail/202611/395448_404997_1120_v150.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "“건강식인 줄 알고 안심했는데”… 몸속 염증 키우는 반전 음식 4가지",
+          "summary": "사진=클립아트코리아 몸속 만성염증을 줄이기 위해 달고 기름진 음식을 멀리하고 건강식을 챙겨 먹는 사람이 많다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f70996f62b680645",
+          "url": "https://kormedi.com/2917507/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-02T20:03:00+09:00"
+        },
+        {
+          "title": "“무리하게 살 뺐더니 지방만 빠진 게 아니었다”⋯체단백질 손실 비중 2배",
+          "summary": "체중 감량을 위해 식사량을 극단적으로 줄였다가 체지방과 함께 근육과 장기 등 신체 기능을 유지하는데 필수인 체단백질까지 사라질 수 있다는 연구 결과가 국제학술지에 게재됐다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_eb0a62acad62e649",
+          "url": "https://kormedi.com/2916917/",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-12-02T14:25:56+09:00"
+        },
+        {
+          "title": "몸을 돌보는 식사, 매일의 즐거움",
+          "summary": "‘지중해 식단’하면 필자에게 가장 먼저 떠오르는 풍경이 있다.",
+          "source": "조선일보",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_36faa3407c550c8f",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/11/03/2026110302904.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-03T11:43:19+09:00",
+          "publishedAt": "2026-11-04T09:00:00+09:00"
+        },
+        {
+          "title": "“살이 쏙쏙 빠진다”… 약사가 꼽은 의외의 ‘체중 감량 신호’ 5가지",
+          "summary": "다이어트를 시작하면 가장 먼저 확인하는 것이 체중계 숫자다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_cd721908177cac86",
+          "url": "https://kormedi.com/2897106/",
+          "medium": "news",
+          "discoveredAt": "2026-11-03T16:52:44+09:00",
+          "publishedAt": "2026-11-03T00:24:25+09:00"
+        }
+      ]
+    }
+  }
+}
