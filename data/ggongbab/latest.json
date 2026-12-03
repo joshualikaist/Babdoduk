@@ -1,68 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T20:38:45+09:00",
+  "generatedAt": "2026-12-04T00:37:21+09:00",
   "timezone": "Asia/Seoul",
-  "count": 9,
+  "count": 8,
   "events": [
-    {
-      "id": "ad3c5792-933e-40ac-b3a6-ce6dace67147",
-      "title": "전산학부 오픈랩 - CyPhy Lab",
-      "summary": "전산학부 오픈랩에서 CyPhy Lab의 연구 소개, 연구실 투어와 데모를 진행합니다. 오프라인 방문자에게 피자와 간단한 다과가 제공됩니다.",
-      "startAt": "2026-12-03T16:00:00+09:00",
-      "endAt": "2026-12-03T21:00:00+09:00",
-      "dateText": "12월 3일(이번 주 목요일(바로 내일)!!!)",
-      "timeText": "Session 1 (Zoom, 16:00–16:20) / Session 2 (오프라인, N1-724호): 오후 7시",
-      "location": {
-        "name": "Zoom / N1-724호",
-        "building": "N1",
-        "room": "724"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "피자와 간단한 다과",
-        "source": "text"
-      },
-      "organizer": "전산학부 / CyPhy Lab",
-      "eligibility": "",
-      "registration": {
-        "required": "unknown",
-        "deadline": null,
-        "url": ""
-      },
-      "confidence": 0.97,
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "sessions": [
-        {
-          "startAt": "2026-12-03T16:00:00+09:00",
-          "endAt": "2026-12-03T18:30:00+09:00",
-          "location": {
-            "name": "Zoom",
-            "building": "",
-            "room": ""
-          }
-        },
-        {
-          "startAt": "2026-12-03T19:00:00+09:00",
-          "endAt": "2026-12-03T21:00:00+09:00",
-          "location": {
-            "name": "오프라인 각 연구실 방문",
-            "building": "N1",
-            "room": "724"
-          },
-          "foodDescription": "피자와 간단한 다과"
-        }
-      ],
-      "audience": {
-        "text": "KAIST 학부생",
-        "basis": "stated"
-      }
-    },
     {
       "id": "239cb09d-8e8f-476a-97c5-1fade0a8d2e1",
       "title": "ChatGPT x Notion을 활용한 연구논문 생산성 높이기",
