@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T10:55:49+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "“식후에 디저트 먹는 사람들 너무 많아”…혈당, 체중 관리하는 사람의 선택은? / “나 살쪘어?” 김희선, 곧바로 ‘이 운동’⋯중년 몸매 관리에 좋다고? / “보기 싫다고 확 뽑았다간 큰일”…코털 함부로 뽑으면 안 되는 이유",
+    "summary": "“식후에 디저트 먹는 사람들 너무 많아”…혈당, 체중 관리하는 사람의 선택은?",
+    "source": "코메디닷컴",
+    "sourceId": "news-kormedi",
+    "candidateId": "c_b9efc6b703f40b62",
+    "url": "https://kormedi.com/2918195/",
+    "medium": "news",
+    "discoveredAt": "2026-12-04T10:55:49+09:00",
+    "publishedAt": "2026-12-04T06:00:00+09:00",
+    "image": "https://kormedi.com/wp-content/uploads/2024/10/unnamed-file-146.jpg",
+    "imageSource": "feed_media",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "corroborated"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "“식후에 디저트 먹는 사람들 너무 많아”…혈당, 체중 관리하는 사람의 선택은?",
+          "summary": "식후에 흰밀가루에다 설탕이 많은 빵, 과자를 먹으면 혈당이 치솟을 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5a850ebf7ac3e719",
+          "url": "https://kormedi.com/2917674/",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T14:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2024/10/unnamed-file-146.jpg",
+          "imageSource": "feed_media",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "하루 ‘이 음식’ 100g 더 먹을 때마다…8가지 질환 위험 높아진다고?",
+          "summary": "라면, 소시지, 냉동피자, 과자, 탄산음료 등 산업적 가공을 여러 단계 거쳐 제조한 초가공식품을 많이 먹을수록 소화기질환부터 우울증, 심혈관질환, 암에 이르기까지 다양한 질환의 발생 위험이 높아지는 것으로 나타났다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_3a4ffba1079f6796",
+          "url": "https://kormedi.com/2916721/",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T12:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/unnamed-file-20.jpg",
+          "imageSource": "feed_media",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“혈당 오를까봐 안 먹는다” 인교진, 건강검진 후 끊은 ‘의외의 음료’",
+          "summary": "건강을 지키려면 평소 식습관부터 점검해야 한다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_d4c22472fcf0f866",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/03/2026120302918.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T02:30:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "송미령 장관 “‘수라학교’, 한식 인재 양성 핵심 거점으로 육성”",
+          "summary": "농림축산식품부는 내년부터 본격 운영하는 ‘수라학교’를 한식 전문인력 양성의 핵심 거점으로 키울 계획이다.",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_4bdd7e7f83f0dd84",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121278",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T02:30:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "농산물유통 혁신 대상 샤론포도농원, 최우수상 중앙청과",
+          "summary": "농림축산식품부는 3일 서울 양재 aT센터에서 ‘2026 농산물유통 혁신대전’을 열고 온라인 직거래 확대와 도매시장 가격 하락 대응, 유통 공정 개선 등에서 성과를 낸 우수 사례를 시상했다.대상을 받은 인천 강화의…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_c9410406a4d51666",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121270",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T22:19:46+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "신상출시 편스토랑 야노시호 초간단 원팬 K-양념치킨 만드는 법",
+          "summary": "348회 신상출시 편스토랑에서 야노시호는 원팬으로 간편하게 K-양념치킨 만드는 법을 공개했는데요.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_a27e5cc2b3ca4508",
+          "url": "https://seon1982.tistory.com/4177",
+          "medium": "blog",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T00:00:13+09:00",
+          "image": "https://blog.kakaocdn.net/dn/XTOaD/dJMcag8Wr5r/ux3rJLqiNKwVI8lCiCKwp1/img.png",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "토마토 홍합찜 만들기｜화이트와인 마늘로 만드는 이탈리아식 홍합찜 황금레시피",
+          "summary": "토마토 홍합찜은 홍합에 토마토와 마늘, 화이트와인을 넣고 끓이는 이탈리아식 해산물 요리입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_6cb39d65dcf7384d",
+          "url": "https://cultureagora.tistory.com/500",
+          "medium": "blog",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T07:00:50+09:00"
+        },
+        {
+          "title": "너무 맛있어서 지금 당장 팔아도 됩니다.",
+          "summary": "매콤 크림우동을 만들어 보자 [재료] 냉동 우동면, 비엔나소시지, 양파 [만드는 법] 1. 식용유에 소시지 한 줌과 양파 1/4개를 노릇하게 볶는다.",
+          "source": "자취요리신",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_067bc401b13e38d0",
+          "url": "https://www.youtube.com/watch?v=0L25WD8X5Ac",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T20:03:15+09:00"
+        },
+        {
+          "title": "2026년 텃밭채소 수확해 담근 김장, 황금배추 60포기 김장하는 날",
+          "summary": "2026년 텃밭채소 수확해 담근 김장, 황금배추 60포기 김장하는 날 2026년 11월 26일부터 27일까지 이틀 동안 김장을 했습니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_3e39e3c8c5e99ba7",
+          "url": "https://heysukim114.tistory.com/entry/2026%EB%85%84-%ED%85%83%EB%B0%AD%EC%B1%84%EC%86%8C-%EC%88%98%ED%99%95%ED%95%B4-%EB%8B%B4%EA%B7%BC-%EA%B9%80%EC%9E%A5-%ED%99%A9%EA%B8%88%EB%B0%B0%EC%B6%94-60%ED%8F%AC%EA%B8%B0-%EA%B9%80%EC%9E%A5%ED%95%98%EB%8A%94-%EB%82%A0",
+          "medium": "blog",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T00:00:11+09:00"
+        },
+        {
+          "title": "맛없는 삶은 밤으로 초코 밤라떼 만들기 밤 초코 라떼 요리 레시피",
+          "summary": "삶은 밤이 맛이 없어서 껍질은 일단 벗겨 냉동실에 얼려 두었다가 냉장실로 옮겨 해동한 후더 맛나게 먹고 있습니다.마지막 남은 삶은 밤으로 찬바람 불면 생각나는 핫초코 초코라떼를 만들었습니다.판 초콜릿을 우유에 담가…",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_b8305965704807f6",
+          "url": "https://twins0807.tistory.com/entry/%EB%A7%9B%EC%97%86%EB%8A%94-%EC%82%B6%EC%9D%80-%EB%B0%A4%EC%9C%BC%EB%A1%9C-%EC%B4%88%EC%BD%94-%EB%B0%A4%EB%9D%BC%EB%96%BC-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EB%B0%A4-%EC%B4%88%EC%BD%94-%EB%9D%BC%EB%96%BC-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-10-12T15:44:20+09:00",
+          "publishedAt": "2026-10-06T10:36:03+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "트레킹 전후 건강관리 원스톱 지원…매일유업, ‘제주올레-셀렉스 라운지’ 개관",
+          "summary": "매일유업의 단백질 전문 브랜드 ‘셀렉스’가 사단법인 제주올레와 손잡고 제주 도보 여행객의 신체 점검부터 맞춤형 영양 보충, 휴식까지 원스톱으로 지원하는 전용 웰니스 공간을 열었다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_49278970665840ae",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201810",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T09:49:27+09:00",
+          "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201810_202541_4916.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "“3000원으로 단백질·필수아미노산 보충”… 효자 노릇하는 ‘고기 식감’ 버섯",
+          "summary": "새송이버섯은 볶음, 구이, 찌개 등 다양한 요리에 활용된다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_ca9dc38064f158a4",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/03/2026120303091.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T08:00:00+09:00",
+          "image": "https://health.chosun.com/site/data/img_dir/2026/12/03/2026120303086_0.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "“미네랄 풍부” 영양 평가 ‘만점’ 받은 채소, 물냉이",
+          "summary": "물냉이는 브로콜리 같은 십자화과 채소다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_4a1865c1f7966cd0",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/03/2026120303021.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T05:30:00+09:00"
+        },
+        {
+          "title": "파인애플 먹으면 왜 입안이 따가울까?... ‘이렇게’ 먹으면 된다",
+          "summary": "새콤달콤한 파인애플은 비타민 C와 식이섬유를 함유하고 있으며, 단백질 소화를 돕는 것으로도 알려진 과일이다.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_3207045a9bce4968",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=70704",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T06:00:00+09:00"
+        },
+        {
+          "title": "“머리숱 챙기려고 먹었는데”⋯건강검진 때 먹으면 안되는 ‘영양제’는?",
+          "summary": "머리카락이 가늘어지거나 손톱이 약해질 때 찾는 영양제 중 하나가 비오틴이다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b7630e9aae80d184",
+          "url": "https://kormedi.com/2914216/",
+          "medium": "news",
+          "discoveredAt": "2026-11-28T17:56:19+09:00",
+          "publishedAt": "2026-11-28T00:25:08+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "외식업계 ‘아침 전쟁’… 버거부터 샌드위치까지 조식 시장 각축전",
+          "summary": "외식업계가 아침 식사 시장 공략에 속도를 내고 있다.",
+          "source": "식품외식경제",
+          "sourceId": "news-foodbank",
+          "candidateId": "c_7f05abd09dfa7b49",
+          "url": "http://www.foodbank.co.kr/news/articleView.html?idxno=68888",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T02:00:00+09:00",
+          "image": "http://www.foodbank.co.kr/news/thumbnail/202612/68888_30685_569_v150.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "여성암 1위 유방암, 식탁에서 막는다?⋯자주 챙겨 먹어야 할 음식",
+          "summary": "고등어 등 생선에 들어 있는 오메가-3 지방산은 유방암 위험률을 떨어뜨리는 데 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_986ddb1a372769ac",
+          "url": "https://kormedi.com/2918418/",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T10:05:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/tai00410000232-l-edited.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "“아침 식사로 ‘이 음식’ 드세요”…간 지키는 아침 생활 습관 5가지",
+          "summary": "블루베리는 간 염증과 지방 축적, 섬유화 관련 지표에 긍정적인 영향을 미친다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_98a3cd800f9f58f8",
+          "url": "https://kormedi.com/2917429/",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T23:05:00+09:00"
+        },
+        {
+          "title": "\"태교 밥상은 엄마 몫?\"... 아빠 식단도 '아이 비만'과 연관 있어",
+          "summary": "임신을 준비하거나 임신 중일 때 식단 관리는 대개 예비 엄마의 몫으로 여겨진다.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_fffbd8ed16487b55",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=70894",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T05:00:00+09:00"
+        },
+        {
+          "title": "사찰음식에서 찾는 지속가능한 급식",
+          "summary": "국가무형유산인 사찰음식과 치유음식을 접목한 연구·보급 사업이 추진되면서 급식 분야에서도 활용 가능성에 주목할 만하다.",
+          "source": "대한급식신문",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_df15aa882254311d",
+          "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62852",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-03T23:26:00+09:00"
+        }
+      ]
+    }
+  }
+}
