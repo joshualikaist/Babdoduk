@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T21:20:22+09:00",
+  "generatedAt": "2026-12-04T23:34:36+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 75,
+  "count": 76,
   "events": [
+    {
+      "id": "c902ac4f-6a33-48c3-991d-e3b6dbd85a63",
+      "title": "OpenAI Student Collective Campus Showcase (KAIST)",
+      "summary": "KAIST 학생들이 ChatGPT와 Codex로 만든 프로젝트를 소개하는 발표회입니다. 학생·교수·교직원 누구나 참석할 수 있습니다.",
+      "startAt": "2026-12-04T19:00:00+09:00",
+      "endAt": "2026-12-04T20:30:00+09:00",
+      "dateText": "2026년 12월 4일(금)",
+      "timeText": "19:00~20:30",
+      "location": {
+        "name": "터만홀",
+        "building": "E11",
+        "room": ""
+      },
+      "food": {
+        "provided": "true",
+        "type": "refreshment",
+        "description": "다과 선착순 제공",
+        "source": "text"
+      },
+      "organizer": "OpenAI Student Collective KAIST",
+      "eligibility": "",
+      "sources": [
+        {
+          "type": "manual",
+          "name": "Manual"
+        }
+      ],
+      "audience": {
+        "text": "학생·교수·교직원 누구나",
+        "basis": "stated"
+      }
+    },
     {
       "id": "239cb09d-8e8f-476a-97c5-1fade0a8d2e1",
       "title": "ChatGPT x Notion을 활용한 연구논문 생산성 높이기",
