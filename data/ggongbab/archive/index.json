@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T00:37:21+09:00",
+  "generatedAt": "2026-12-04T13:15:01+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 78,
+  "count": 77,
   "events": [
     {
       "id": "ad3c5792-933e-40ac-b3a6-ce6dace67147",
@@ -2713,38 +2713,6 @@
       "giveaway": {
         "provided": "true",
         "description": "lucky draw / 행운의 뽑기(Lucky Draw)"
-      }
-    },
-    {
-      "id": "b8e9d163-c224-4f72-b03a-0a8925048fae",
-      "title": "제2회 교무처 & 학사과정생 간담회",
-      "summary": "교무처가 학사과정생의 수업 및 학사제도에 대한 의견을 듣고 PNR 성적표기 제도와 개편 방향을 논의하는 간담회입니다. 사전 등록 후 참석 확정 안내를 받은 참석자에게 간단한 점심식사가 제공됩니다.",
-      "startAt": "2026-11-04T12:00:00+09:00",
-      "endAt": "2026-11-04T13:00:00+09:00",
-      "dateText": "2026.11.04.(수)",
-      "timeText": "오후 12시~1시",
-      "location": {
-        "name": "창의학습관",
-        "building": "E11",
-        "room": "1층 102호"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "간단한 점심식사",
-        "source": "text"
-      },
-      "organizer": "교무처",
-      "eligibility": "KAIST에 재학중인 학사과정생",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "audience": {
-        "text": "KAIST 학사과정생",
-        "basis": "stated"
       }
     }
   ]
