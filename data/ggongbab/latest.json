@@ -1,51 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T13:15:01+09:00",
+  "generatedAt": "2026-12-04T19:19:00+09:00",
   "timezone": "Asia/Seoul",
-  "count": 8,
+  "count": 7,
   "events": [
-    {
-      "id": "239cb09d-8e8f-476a-97c5-1fade0a8d2e1",
-      "title": "ChatGPT x Notion을 활용한 연구논문 생산성 높이기",
-      "summary": "ChatGPT와 Notion을 활용해 연구논문 생산성을 높이는 실습식 특강이다. 프롬프트 작성, 긴 문서 작성, 자료 시각화 및 AI 에이전트 활용을 다룬다.",
-      "startAt": "2026-12-04T13:00:00+09:00",
-      "endAt": "2026-12-04T16:00:00+09:00",
-      "dateText": "12/4(금)",
-      "timeText": "13:00~16:00",
-      "location": {
-        "name": "본원",
-        "building": "N1",
-        "room": "117호"
-      },
-      "food": {
-        "provided": "true",
-        "type": "refreshment",
-        "description": "맛있는 다과",
-        "source": "text"
-      },
-      "organizer": "KAIST 교수학습혁신센터",
-      "eligibility": "선착순 100명",
-      "registration": {
-        "required": "true",
-        "deadline": null,
-        "url": "https://forms.gle/oxTFvizimb4212c7A"
-      },
-      "confidence": 0.99,
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "CELT 자체 제작 기념품 전원 증정; 전시진 강사님의 저서 《업무와 일상을 혁신하는 새로운 방법 Notion AI》 10권 추첨 후 증정"
-      },
-      "audience": {
-        "text": "KAIST 전 구성원",
-        "basis": "stated"
-      }
-    },
     {
       "id": "c902ac4f-6a33-48c3-991d-e3b6dbd85a63",
       "title": "OpenAI Student Collective Campus Showcase (KAIST)",
