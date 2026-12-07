@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-13",
   "dateLabel": "12월 13일",
-  "fetchedAt": "2026-12-07T11:19:30+09:00",
+  "fetchedAt": "2026-12-07T19:10:35+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -83,7 +83,7 @@
         "hours": "",
         "items": [
           "쌀밥",
-          "홍합미역국18,5,6",
+          "미역국18,5,6",
           "제육두부조림5,10,6,2,16,15,12,18",
           "떡갈비*머스타드2,5,6,10,16,1",
           "오복지무침",

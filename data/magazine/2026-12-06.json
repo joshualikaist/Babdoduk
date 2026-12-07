@@ -5,17 +5,17 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "“‘세 가지’ 끊었더니, 얼굴 20년 회춘”… 조혜련이 공개한 비결은?",
-    "summary": "조혜련이 전보다 젊어졌다며 실천하고 있는 건강 식습관을 소개했다.",
     "source": "코메디닷컴",
-    "sourceId": "news-kormedi",
-    "candidateId": "c_d15927763aa0a7b5",
     "url": "https://kormedi.com/2917695/",
     "medium": "news",
-    "discoveredAt": "2026-12-06T17:51:32+09:00",
-    "publishedAt": "2026-12-06T17:01:00+09:00",
     "image": "https://kormedi.com/wp-content/uploads/2026/12/2026-12-03-100627.png",
-    "imageSource": "feed_media",
     "category": "habit",
+    "publishedAt": "2026-12-06T17:01:00+09:00",
+    "discoveredAt": "2026-12-06T17:51:32+09:00",
+    "sourceId": "news-kormedi",
+    "candidateId": "c_d15927763aa0a7b5",
+    "imageSource": "feed_media",
+    "summary": "조혜련이 전보다 젊어졌다며 실천하고 있는 건강 식습관을 소개했다.",
     "heroKind": "pick"
   },
   "lanes": {
@@ -24,28 +24,28 @@
       "items": [
         {
           "title": "`런치플레이션`에 도시락부터 키웠다…세븐일레븐, 대용량 간편식 승부",
-          "summary": "[디지털데일리 장주영 기자] 세븐일레븐이 고물가 시대 점심값이 부담스러운 직장인과 학생을 겨냥해 반찬만 14가지인 도시락을 내놨다.",
           "source": "디지털데일리",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_e1027e9aabfefdf7",
           "url": "https://www.ddaily.co.kr/page/view/2026120209333692068",
           "medium": "news",
-          "discoveredAt": "2026-12-06T17:51:32+09:00",
           "publishedAt": "2026-12-02T09:00:00+09:00",
+          "discoveredAt": "2026-12-06T17:51:32+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_e1027e9aabfefdf7",
+          "summary": "[디지털데일리 장주영 기자] 세븐일레븐이 고물가 시대 점심값이 부담스러운 직장인과 학생을 겨냥해 반찬만 14가지인 도시락을 내놨다.",
           "trendEvidence": [
             "sales_data"
           ]
         },
         {
           "title": "높아지는 FDAㆍ글로벌 바이어 문턱…메틀러 토레도 코리아, 고사양 X-ray 검사기로 K-푸드 품질 리스크 잡는다",
-          "summary": "K-푸드의 글로벌 영토 확장이 가속화되면서 국내 식품기업들의 해외 시장 공략이 본격화되고 있다.",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_24bbef027e89ba62",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121192",
           "medium": "news",
-          "discoveredAt": "2026-11-30T18:43:30+09:00",
           "publishedAt": "2026-11-30T23:53:57+09:00",
+          "discoveredAt": "2026-11-30T18:43:30+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_24bbef027e89ba62",
+          "summary": "K-푸드의 글로벌 영토 확장이 가속화되면서 국내 식품기업들의 해외 시장 공략이 본격화되고 있다.",
           "trendEvidence": [
             "explicit_source_claim",
             "corroborated"
@@ -53,42 +53,42 @@
         },
         {
           "title": "“4천원 미만으로 한 끼 해결”…치솟는 밥값에 ‘3천원대 델리’ 뜬다",
-          "summary": "고물가 장기화로 외식비·식료품비 부담이 커진 상황에서 유통·외식업계가 가성비 먹거리로 소비자 공략을 강화하고 있다.",
           "source": "에너지경제",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_8e58f706836294e5",
           "url": "https://m.ekn.kr/view.php?key=20261122028511967",
           "medium": "news",
-          "discoveredAt": "2026-12-06T17:51:32+09:00",
           "publishedAt": "2026-11-22T12:33:49+09:00",
+          "discoveredAt": "2026-12-06T17:51:32+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_8e58f706836294e5",
+          "summary": "고물가 장기화로 외식비·식료품비 부담이 커진 상황에서 유통·외식업계가 가성비 먹거리로 소비자 공략을 강화하고 있다.",
           "trendEvidence": [
             "explicit_source_claim"
           ]
         },
         {
           "title": "“건강에 좋다고 ‘이 과일’ 씨앗 먹었는데”…26세男, 청산가리 계열 중독으로 사망",
-          "summary": "건강에 도움이 된다고 믿고 살구씨를 챙겨 먹던 20대 남성이 시안화물 중독으로 사망했다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_faa532738c5d9841",
           "url": "https://kormedi.com/2916754/",
           "medium": "news",
-          "discoveredAt": "2026-12-02T13:34:24+09:00",
           "publishedAt": "2026-12-02T11:17:21+09:00",
+          "discoveredAt": "2026-12-02T13:34:24+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_faa532738c5d9841",
+          "summary": "건강에 도움이 된다고 믿고 살구씨를 챙겨 먹던 20대 남성이 시안화물 중독으로 사망했다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "학교급식의 교육적 가치 높인다",
-          "summary": "학교급식을 단순한 식사 제공을 넘어 교육활동으로 정착시키기 위해 학교 관리자들이 머리를 맞댔다.",
           "source": "대한급식신문",
-          "sourceId": "news-fsnews",
-          "candidateId": "c_37df73ffdc30befa",
           "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62864",
           "medium": "news",
-          "discoveredAt": "2026-12-05T18:03:53+09:00",
           "publishedAt": "2026-12-05T03:29:09+09:00",
+          "discoveredAt": "2026-12-05T18:03:53+09:00",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_37df73ffdc30befa",
+          "summary": "학교급식을 단순한 식사 제공을 넘어 교육활동으로 정착시키기 위해 학교 관리자들이 머리를 맞댔다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -100,58 +100,58 @@
       "items": [
         {
           "title": "토마토 바질 치아바타 샌드위치 만들기｜바질페스토와 모짜렐라 치즈로 만드는 브런치 레시피",
-          "summary": "SNS에서 꾸준히 인기 있는 샌드위치 중 하나가 토마토 바질 치아바타 샌드위치입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_60d61ea9af3c884c",
           "url": "https://cultureagora.tistory.com/511",
           "medium": "blog",
+          "publishedAt": "2026-12-06T16:00:11+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T16:00:11+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_60d61ea9af3c884c",
+          "summary": "SNS에서 꾸준히 인기 있는 샌드위치 중 하나가 토마토 바질 치아바타 샌드위치입니다."
         },
         {
           "title": "두부조림 황금레시피｜들기름에 노릇하게 구워 고소하고 촉촉하게",
-          "summary": "두부조림은 평범한 반찬이지만 어떻게 굽고 조리느냐에 따라 맛이 달라집니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_83a1639b8a1bfb65",
           "url": "https://cultureagora.tistory.com/448",
           "medium": "blog",
+          "publishedAt": "2026-12-06T07:00:08+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T07:00:08+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_83a1639b8a1bfb65",
+          "summary": "두부조림은 평범한 반찬이지만 어떻게 굽고 조리느냐에 따라 맛이 달라집니다."
         },
         {
           "title": "5분만에 가능",
-          "summary": "5분 참치순두부찌개를 만들어 보자 [재료] 순두부, 참치캔, 양파, 대파, 청양고추 [만드는 법] 1. 뚝배기에 양파 1/2개와 대파 한 대를 깔고 순두부 1봉을 올린다.",
           "source": "자취요리신",
-          "sourceId": "yt-jachwiyorisin",
-          "candidateId": "c_2ad4b0f0ee6aa121",
           "url": "https://www.youtube.com/watch?v=p-aeaZ8wfTA",
           "medium": "youtube",
+          "publishedAt": "2026-12-05T19:34:15+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-05T19:34:15+09:00"
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_2ad4b0f0ee6aa121",
+          "summary": "5분 참치순두부찌개를 만들어 보자 [재료] 순두부, 참치캔, 양파, 대파, 청양고추 [만드는 법] 1. 뚝배기에 양파 1/2개와 대파 한 대를 깔고 순두부 1봉을 올린다."
         },
         {
           "title": "늙어서 여자가 가장 의지하게 되는 사람 유형 4가지",
-          "summary": "늙어서 여자가 가장 의지하게 되는 사람 유형 4가지 젊었을 때는 나이가 들어도 남편과 자식이 가장 든든한 울타리가 되어줄 거라 생각했습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_c6752082b67bbf78",
           "url": "https://heysukim114.tistory.com/entry/%EB%8A%99%EC%96%B4%EC%84%9C-%EC%97%AC%EC%9E%90%EA%B0%80-%EA%B0%80%EC%9E%A5-%EC%9D%98%EC%A7%80%ED%95%98%EA%B2%8C-%EB%90%98%EB%8A%94-%EC%82%AC%EB%9E%8C-%EC%9C%A0%ED%98%95-4%EA%B0%80%EC%A7%80",
           "medium": "blog",
+          "publishedAt": "2026-12-06T00:00:29+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T00:00:29+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_c6752082b67bbf78",
+          "summary": "늙어서 여자가 가장 의지하게 되는 사람 유형 4가지 젊었을 때는 나이가 들어도 남편과 자식이 가장 든든한 울타리가 되어줄 거라 생각했습니다."
         },
         {
           "title": "32 Brunch Recipes Worth Staying Home For",
-          "summary": "As much as I love going out for brunch, I have just as much fun putting together a big spread at home where I can mix…",
           "source": "Budget Bytes",
-          "sourceId": "blog-budgetbytes",
-          "candidateId": "c_e4d902b4c8bfc35b",
           "url": "https://www.budgetbytes.com/brunch-recipes/",
           "medium": "blog",
+          "publishedAt": "2026-12-05T23:30:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-05T23:30:00+09:00"
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_e4d902b4c8bfc35b",
+          "summary": "As much as I love going out for brunch, I have just as much fun putting together a big spread at home where I can mix…"
         }
       ]
     },
@@ -160,60 +160,60 @@
       "items": [
         {
           "title": "“겨울철 ‘이 음식’ 자주 먹었더니?”…혈당, 혈관 건강에 변화가?",
-          "summary": "겨울 제철 수산물은 혈당과 혈관 건강을 관리하는 식단에 활용하기 좋다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b60d8198f1d4e6a2",
           "url": "https://kormedi.com/2917970/",
           "medium": "news",
-          "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-05T22:02:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/cm260026257-edited.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-05T22:02:00+09:00",
+          "discoveredAt": "2026-12-06T17:51:32+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b60d8198f1d4e6a2",
+          "imageSource": "feed_media",
+          "summary": "겨울 제철 수산물은 혈당과 혈관 건강을 관리하는 식단에 활용하기 좋다."
         },
         {
           "title": "“잘 챙겨 먹고 13kg 뺐다”… 50대 여성이 꼭 챙긴 ‘다섯 가지 음식’",
-          "summary": "갱년기에는 호르몬 변화와 신진대사 저하로 체중이 쉽게 불어난다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_21de1fdabde50614",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/04/2026120401976.html",
           "medium": "news",
+          "publishedAt": "2026-12-06T00:01:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T00:01:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_21de1fdabde50614",
+          "summary": "갱년기에는 호르몬 변화와 신진대사 저하로 체중이 쉽게 불어난다."
         },
         {
           "title": "“남편보다 오래 살지만”… 중년 여성의 혈압-혈당 관리, 너무 중요한 이유?",
-          "summary": "중년 여성은 식단 조절을 통해 혈압, 혈당을 관리해야 한다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_4f829e8d5db85e83",
           "url": "https://kormedi.com/2919382/",
           "medium": "news",
+          "publishedAt": "2026-12-06T14:01:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T14:01:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_4f829e8d5db85e83",
+          "summary": "중년 여성은 식단 조절을 통해 혈압, 혈당을 관리해야 한다."
         },
         {
           "title": "“혈당·열량 걱정 싹 사라진다” 김밥에 밥 대신 넣을 재료 3가지",
-          "summary": "김밥에는 생각보다 많은 양의 밥이 들어간다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_12e6f904a92bbbb1",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/04/2026120402179.html",
           "medium": "news",
+          "publishedAt": "2026-12-06T07:00:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T07:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_12e6f904a92bbbb1",
+          "summary": "김밥에는 생각보다 많은 양의 밥이 들어간다."
         },
         {
           "title": "\"먹었더니 혈당이 오히려 떨어졌다\"…의사가 추천한 혈당 관리 식품 6가지",
-          "summary": "김드보라 인턴 기자 = 혈당 관리를 위해서는 혈당을 급격히 올리지 않는 식품을 섭취하고, 가공식품의 탄수화물 함량까지 확인해야 한다는 전문가의 조언이 나왔다.지난 3일 유튜브 채널 '지식의 맛'에서 가정의학과…",
           "source": "뉴시스",
-          "sourceId": "news-newsis-health",
-          "candidateId": "c_641f2ee48c6c8565",
           "url": "https://www.newsis.com/view/NISX20261106_0003857902",
           "medium": "news",
+          "publishedAt": "2026-11-06T17:00:00+09:00",
           "discoveredAt": "2026-11-07T15:59:56+09:00",
-          "publishedAt": "2026-11-06T17:00:00+09:00"
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_641f2ee48c6c8565",
+          "summary": "김드보라 인턴 기자 = 혈당 관리를 위해서는 혈당을 급격히 올리지 않는 식품을 섭취하고, 가공식품의 탄수화물 함량까지 확인해야 한다는 전문가의 조언이 나왔다.지난 3일 유튜브 채널 '지식의 맛'에서 가정의학과…"
         }
       ]
     },
@@ -222,58 +222,58 @@
       "items": [
         {
           "title": "살찌는 체질로 바뀌는 이유…신진대사 망치는 나쁜 식습관 3가지",
-          "summary": "신진대사를 망치는 식습관을 유지하면 살이 찌기 쉬운 체질로 변할 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_298a809b3d25a09a",
           "url": "https://kormedi.com/2919359/",
           "medium": "news",
+          "publishedAt": "2026-12-06T11:05:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T11:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_298a809b3d25a09a",
+          "summary": "신진대사를 망치는 식습관을 유지하면 살이 찌기 쉬운 체질로 변할 수 있다."
         },
         {
           "title": "“술만 안 마시면 괜찮은 줄”⋯췌장 건강 위협하는 음식 4가지",
-          "summary": "건강식으로 알려진 그래놀라도 당류 함량이 높은 제품을 과도하게 섭취하면 췌장 건강에 부담을 줄 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_a7b7501fe1f00cc0",
           "url": "https://kormedi.com/2916954/",
           "medium": "news",
+          "publishedAt": "2026-12-04T17:05:00+09:00",
           "discoveredAt": "2026-12-05T18:03:53+09:00",
-          "publishedAt": "2026-12-04T17:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a7b7501fe1f00cc0",
+          "summary": "건강식으로 알려진 그래놀라도 당류 함량이 높은 제품을 과도하게 섭취하면 췌장 건강에 부담을 줄 수 있다."
         },
         {
           "title": "2024 서울시민 먹거리조사",
-          "summary": "",
           "source": "fsi.seoul.go.kr",
-          "sourceId": "web-exa-habit",
-          "candidateId": "c_5876204bd14af2b3",
           "url": "https://fsi.seoul.go.kr/upload/download/2024_deppen_Report.pdf",
           "medium": "research",
+          "publishedAt": "2025-01-20T12:00:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2025-01-20T12:00:00+09:00"
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_5876204bd14af2b3",
+          "summary": ""
         },
         {
           "title": "Understanding the charactersitics and types of single-person households based on food purchase frequencies in Korea: a cross-sectional study using the 2023 Consumer Behavior Survey for Foods",
-          "summary": "This study investigated the differences in food purchase frequency among single-person households by gender and age…",
           "source": "pmc.ncbi.nlm.nih.gov",
-          "sourceId": "web-exa-habit",
-          "candidateId": "c_bd6a002952249cbe",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12269034/",
           "medium": "research",
+          "publishedAt": "2025-02-28T09:00:00+09:00",
           "discoveredAt": "2026-12-05T18:03:53+09:00",
-          "publishedAt": "2025-02-28T09:00:00+09:00"
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_bd6a002952249cbe",
+          "summary": "This study investigated the differences in food purchase frequency among single-person households by gender and age…"
         },
         {
           "title": "“콩팥 건강, 단백질 종류가 관건?”…24만 명 분석서 주목받은 ‘식물성 단백질’",
-          "summary": "콩·두부 등에 들어 있는 식물성 단백질을 많이 먹는 사람에게서 만성콩팥병 발생 가능성이 낮게 나타났다는 연구가 나왔다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b89a370504769ba8",
           "url": "https://kormedi.com/2917080/",
           "medium": "news",
+          "publishedAt": "2026-12-03T12:03:00+09:00",
           "discoveredAt": "2026-12-04T10:55:49+09:00",
-          "publishedAt": "2026-12-03T12:03:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b89a370504769ba8",
+          "summary": "콩·두부 등에 들어 있는 식물성 단백질을 많이 먹는 사람에게서 만성콩팥병 발생 가능성이 낮게 나타났다는 연구가 나왔다."
         }
       ]
     }
