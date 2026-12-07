@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T15:23:24+09:00",
+  "generatedAt": "2026-12-08T08:52:27+09:00",
   "timezone": "Asia/Seoul",
-  "count": 7,
+  "count": 8,
   "events": [
     {
       "id": "9bb7faea-cfdb-43ca-b6b3-04f406e3d467",
@@ -162,6 +162,43 @@
       ],
       "audience": {
         "text": "녹색성장지속가능대학원 재학생 및 진학에 관심 있는 학부생",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "46214b3c-e1e6-419e-9490-fa1be8538b53",
+      "title": "수리과학과 간식이벤트",
+      "summary": "수리과학과 집행위원회가 가을학기 기말고사 간식이벤트를 진행합니다. 학생회비를 납부한 사람만 간식을 받을 수 있습니다.",
+      "startAt": "2026-12-10T17:30:00+09:00",
+      "endAt": null,
+      "dateText": "2026년 12월 10일 목요일",
+      "timeText": "17:30~소진 시 종료(선착순 제공)",
+      "location": {
+        "name": "자연과학동 팀워크룸",
+        "building": "E6",
+        "room": "팀워크룸"
+      },
+      "food": {
+        "provided": "true",
+        "type": "unknown",
+        "description": "상무초밥"
+      },
+      "organizer": "수리과학과 집행위원회",
+      "eligibility": "2026학년도 가을학기 과비를 납부하신 분",
+      "registration": {
+        "required": "unknown",
+        "deadline": null,
+        "url": ""
+      },
+      "confidence": 0.9,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "수리과학과 학생",
         "basis": "stated"
       }
     },
