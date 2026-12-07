@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T19:52:24+09:00",
+  "generatedAt": "2026-12-07T15:23:24+09:00",
   "timezone": "Asia/Seoul",
-  "count": 6,
+  "count": 7,
   "events": [
     {
       "id": "9bb7faea-cfdb-43ca-b6b3-04f406e3d467",
@@ -162,6 +162,48 @@
       ],
       "audience": {
         "text": "녹색성장지속가능대학원 재학생 및 진학에 관심 있는 학부생",
+        "basis": "stated"
+      }
+    },
+    {
+      "id": "21338bd9-c361-4b48-8ff3-92bb58eb50b7",
+      "title": "2027 HD현대 Future Builders 런치설명회 & 채용상담",
+      "summary": "HD현대 채용설명회와 채용상담회가 진행됩니다. 설명회 사전신청자에게 햄버거 SET을, 상담회 참석자 전원에게 기념품 2종을 증정합니다.",
+      "startAt": "2026-12-11T10:00:00+09:00",
+      "endAt": "2026-12-11T17:00:00+09:00",
+      "dateText": "12월 11일(금)",
+      "timeText": "런치설명회 12:00~13:00; 채용상담회 10:00~17:00",
+      "location": {
+        "name": "창의학습관 터만홀; 기계공학동 1층 로비",
+        "building": "",
+        "room": "터만홀; 1층 로비"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "설명회 사전신청자 대상 햄버거 SET 증정",
+        "source": "text"
+      },
+      "organizer": "HD현대",
+      "eligibility": "잔여 학기 4학기 이내 석/박사 과정 재학생",
+      "registration": {
+        "required": "true",
+        "deadline": null,
+        "url": "https://m.site.naver.com/2mcK5"
+      },
+      "confidence": 0.9,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "giveaway": {
+        "provided": "true",
+        "description": "상담회 참석자 전원 기념품 2종 증정"
+      },
+      "audience": {
+        "text": "잔여 학기 4학기 이내 석/박사 과정 재학생",
         "basis": "stated"
       }
     },
