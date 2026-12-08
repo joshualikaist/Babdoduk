@@ -276,7 +276,7 @@ def inspect_page(page, name, size, screenshot_dir=None):
 
 
 def magazine_tools(page):
-    """The magazine's cafeteria summary (synthetic data, phone width) and its card to 오늘 뭐 먹지, the one
+    """The magazine carries no cafeteria summary (removed 2026-12-09) and its card to 오늘 뭐 먹지, the one
     picker since 2026-11-04 (choose.html, pick_tools); an old mukbang.html#what link lands there.
     Magazine provenance: only source-backed stories render, never desk filler."""
     count = 0
@@ -286,35 +286,10 @@ def magazine_tools(page):
         assert ok, f"mukbang.html / magazine: {detail}"
         count += 1
 
-    yesterday = (datetime.now(timezone(timedelta(hours=9))) - timedelta(days=1)).strftime("%Y-%m-%d")
-    today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
-    menu = {"date": yesterday, "restaurants": [{"id": "r1", "name": "<b>식당</b>",
-            "breakfast": {"items": []}, "lunch": {"items": ["<img src=x onerror=alert(1)>"], "price": "5,000원"},
-            "dinner": {"items": ["저녁"]}}]}
-    page.route("**/data/kaist-menu/latest.json", lambda route: route.fulfill(json=menu))
-    page.route("**/data/kaist-menu/week.json", lambda route: route.fulfill(json={
-        "days": [{"date": today, "available": False, "status": "NOT_PUBLISHED_YET"}]}))
-    page.route(f"**/data/kaist-menu/{today}.json", lambda route: route.fulfill(status=404, body=""))
+    # The cafeteria summary left the magazine (owner 2026-12-09); menus live in the hub (ggongbab.html#menu).
     page.set_viewport_size({"width": 390, "height": 844})
     page.goto("https://site-ui.invalid/mukbang.html", wait_until="networkidle")
-    tools = page.locator("#kaistToday")
-    title = page.locator("#kaistTitle").inner_text()
-    check("오늘" not in title and tools.locator(".kaist-date.is-stale").count() == 1,
-          ("stale cafeteria data is labelled, not titled today", title))
-    check(tools.locator("img").count() == 0 and tools.locator("b").count() == 0, "generated menu text is escaped")
-    check(tools.locator("[role=tablist]").count() == 0 and tools.locator(".kaist-meal[aria-pressed]").count() == 3,
-          "meal and restaurant controls are pressed toggles, not partial tabs")
-    check(tools.locator(".kaist-to-hub").get_attribute("href") == "ggongbab.html#menu"
-          and not tools.locator(".kaist-to-slot").count(), "summary links to the hub, not to a picker")
-    tools.locator('.kaist-meal[data-kaist-meal="dinner"]').focus()
-    page.keyboard.press("Enter")
-    check(page.evaluate("document.activeElement.dataset.kaistMeal") == "dinner", "focus survives re-render")
-
-    page.unroute("**/data/kaist-menu/latest.json")
-    page.unroute("**/data/kaist-menu/week.json")
-    page.unroute(f"**/data/kaist-menu/{today}.json")
-
-    page.goto("https://site-ui.invalid/mukbang.html", wait_until="networkidle")
+    check(page.locator("#kaistToday, .kaist-today").count() == 0, "no cafeteria summary in the magazine")
     check(page.locator("#eatApp, #pickApp").count() == 0 and page.locator('#what a[href="choose.html"]').count() == 1,
           "no picker in the magazine, a card pointing to 오늘 뭐 먹지")
     page.goto("https://site-ui.invalid/mukbang.html#what", wait_until="domcontentloaded")

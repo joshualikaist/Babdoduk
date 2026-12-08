@@ -216,7 +216,7 @@ def test_past_events_are_not_reported_as_held_and_there_is_one_picker():
     assert choose.count('<button type="button" class="pick-go" id="pickGo">') == 1 and 'class="pk-gacha"' in choose
     assert "data-mode=" not in choose and 'id="pickTiles"' not in choose
     magazine = (ROOT / "mukbang.html").read_text(encoding="utf-8")
-    assert 'id="eatApp"' not in magazine and magazine.count('id="kaistToday"') == 1 and 'id="what"' in magazine
+    assert 'id="eatApp"' not in magazine and 'id="kaistToday"' not in magazine and 'kaist-menu.js' not in magazine and 'id="what"' in magazine
     assert '<a class="mg-pick-link" href="choose.html">' in magazine
     assert "if (location.hash === '#what') location.replace('choose.html');" in magazine
     index = (ROOT / "index.html").read_text(encoding="utf-8")

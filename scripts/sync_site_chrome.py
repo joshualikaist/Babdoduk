@@ -63,7 +63,7 @@ LAB_RIBBON = [
 PAGES = {
     "index.html": {"current": None, "home": "#", "strings": ("home", "dish", "starcal", "push")},
     "ggongbab.html": {"current": "ggongbab.html", "strings": ("gg", "ggongbab", "km", "dish", "starcal", "push")},
-    "mukbang.html": {"current": "mukbang.html", "strings": ("kaist", "km", "mg")},
+    "mukbang.html": {"current": "mukbang.html", "strings": ("mg",)},
     "choose.html": {"current": "choose.html", "strings": ("pick",)},
     "event.html": {"current": "event.html", "strings": ("event",)},
     "food.html": {"current": None, "lab": True, "strings": ("cal", "food")},
