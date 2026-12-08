@@ -11,9 +11,10 @@ One surface (`section#homeCal`), right below the hero copy:
 * **Answer line** (today's status only):
   `오늘 2개 · 12:00부터` · `오늘은 없어요 · 다음 10월 7일 (수)` ·
   `오늘 일정은 끝났어요 · 다음 …` · `오늘 일정은 끝났어요` · `예정된 꽁밥이 없어요`.
-* **One-line row under the answer (phones only)**: time, dish and title of today's first free food, or the next
-  day's when today has none (panel reviews 2026-11-28 and 2026-11-30: on phones today's list began at the bottom
-  edge of the first screen). Tapping it opens that event. It steps aside (`fitSoon`) on a screen too short to
+* **One-line row under the answer (phones only)**: when today has no free food, time, dish and title of the next
+  day's first one (panel review 2026-11-28). Tapping it opens that event. It is not shown for today's own events:
+  the 2026-11-30 version did, and the 2026-12-09 review found it repeated the list under the month (the owner:
+  students check the 오늘의 꽁밥 page, not the home). It steps aside (`fitSoon`) on a screen too short to
   keep the month grid inside the first screen, which stays the checked rule.
 * **Month grid**: seven columns, Sunday first (일 월 화 수 목 금 토; EN Sun … Sat), as on a
   wall calendar (owner decision, 2026-10-01). The cafeteria week and the hub's "이번 주" keep their

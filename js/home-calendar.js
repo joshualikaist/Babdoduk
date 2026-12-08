@@ -568,7 +568,8 @@
     var found = null;
     // Today's first free food when there is one (2026-11-30: the panel found today's list pushed below the month
     // on phones), otherwise the next day's.
-    var day = a && (a.kind === 'today' ? state.todayIso : (a.kind === 'next' || a.kind === 'endedNext') ? a.date : null);
+    // Only when today has no food: today's own events are already listed under the month (panel 2026-12-09: a repeat).
+    var day = a && (a.kind === 'next' || a.kind === 'endedNext') ? a.date : null;
     if (day) {
       (state.days[day] || []).some(function (item) {
         if (item.active && item.food) { found = item; return true; }

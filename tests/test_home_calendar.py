@@ -245,17 +245,12 @@ def test_next_food_row_steps_aside_when_it_would_push_the_calendar_off_the_first
     context.close()
 
 
-def test_todays_first_free_food_is_the_row_when_today_has_food_and_nothing_shows_without_events(browser):
-    # Panel review 2026-11-30: on phones today's list began at the bottom edge of the first screen, below the month.
+def test_the_row_is_not_shown_for_todays_own_food_and_nothing_shows_without_events(browser):
+    # Panel review 2026-12-09: a row for today's own event repeated the list under the month.
     today = ev("lunch", "2026-10-01T12:00:00+09:00", "2026-10-01T13:00:00+09:00", title="오늘 점심 행사")
     context, page, errors = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": [today, FORUM]})
-    soon = page.locator("#homeCalSoon")
-    assert soon.is_visible() and "12:00" in soon.inner_text() and "오늘 점심 행사" in soon.inner_text()
-    assert soon.bounding_box()["y"] < page.locator("#homeCalGrid").bounding_box()["y"]
-    grid = page.locator("#homeCalGrid .hc-grid").bounding_box()
-    assert grid["y"] + grid["height"] <= 844
-    soon.locator("button").click()
-    assert page.locator(".hc-ev.is-open .hc-ev-title").inner_text() == "오늘 점심 행사" and not errors
+    assert page.locator("#homeCalSoon").is_hidden() and "오늘 점심 행사" not in page.locator("#homeCalSoon").inner_text()
+    assert page.locator(".hc-ev-title", has_text="오늘 점심 행사").count() == 1 and not errors
     context.close()
     context, page, _ = open_home(browser, live={"generatedAt": LIVE["generatedAt"], "events": []},
                                  archive={"windowDays": 30, "events": []})
