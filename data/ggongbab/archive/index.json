@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T16:32:54+09:00",
+  "generatedAt": "2026-12-08T20:05:04+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 69,
+  "count": 70,
   "events": [
+    {
+      "id": "07de0b37-bc10-4846-b273-0ee6d95ff54f",
+      "title": "전자과 기말고사 간식 이벤트",
+      "summary": "전기및전자공학부 학생회가 과비를 납부한 전자과 주·복·부전공 학부생을 대상으로 초밥세트를 선착순 100명에게 무료로 제공하는 행사입니다.",
+      "startAt": "2026-12-08T17:00:00+09:00",
+      "endAt": null,
+      "dateText": "12월 8일(화)",
+      "timeText": "17:00~",
+      "location": {
+        "name": "스포츠 컴플렉스와 북측 운동장 사이의 길",
+        "building": "",
+        "room": ""
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "초밥세트",
+        "source": "text"
+      },
+      "organizer": "전기및전자공학부 학생회",
+      "eligibility": "과비를 납부한 전자과 주/복/부전공 학부생",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "과비를 납부한 전자과 주/복/부전공 학부생",
+        "basis": "stated"
+      }
+    },
     {
       "id": "9bb7faea-cfdb-43ca-b6b3-04f406e3d467",
       "title": "2026 Final Snack Event (기말고사 간식 이벤트)",
