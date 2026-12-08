@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "한국암웨이 뉴트리라이트, AI로 맞춤 영양 관리 웰니스 솔루션 제안",
-    "summary": "건강하고 균형 잡힌 삶을 추구하는 웰니스 트렌드가 일상 속에 자리 잡으면서 개인의 건강 특성에 따른 맞춤형 영양 관리에 관심이 커지고 있다.",
     "source": "뉴시스",
-    "sourceId": "news-newsis-health",
-    "candidateId": "c_361aa64128967069",
     "url": "https://www.newsis.com/view/NISX20261203_0003894852",
     "medium": "news",
-    "discoveredAt": "2026-12-04T10:55:49+09:00",
-    "publishedAt": "2026-12-04T05:55:00+09:00",
     "image": "https://image.newsis.com/2026/12/03/NISI20261203_0002310070_web.jpg?rnd=20261203162751",
+    "category": "trend",
+    "publishedAt": "2026-12-04T05:55:00+09:00",
+    "discoveredAt": "2026-12-04T10:55:49+09:00",
+    "sourceId": "news-newsis-health",
+    "candidateId": "c_361aa64128967069",
     "imageSource": "feed_html",
+    "summary": "건강하고 균형 잡힌 삶을 추구하는 웰니스 트렌드가 일상 속에 자리 잡으면서 개인의 건강 특성에 따른 맞춤형 영양 관리에 관심이 커지고 있다.",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "corroborated"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,14 +28,14 @@
       "items": [
         {
           "title": "세븐일레븐, 소용량 간편식 확대… “한 손으로 가볍게 한 끼”",
-          "summary": "세븐일레븐, 소용량 간편식 확대 한 손으로 가볍게 한 끼",
           "source": "조선일보",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_d3ec3799d1568993",
           "url": "https://biz.chosun.com/distribution/channel/2026/11/08/B7PSUNQFAVG4TO6EWIN2TFC6CM/",
           "medium": "news",
-          "discoveredAt": "2026-12-06T17:51:32+09:00",
           "publishedAt": "2026-11-08T10:26:18+09:00",
+          "discoveredAt": "2026-12-06T17:51:32+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_d3ec3799d1568993",
+          "summary": "세븐일레븐, 소용량 간편식 확대 한 손으로 가볍게 한 끼",
           "trendEvidence": [
             "sales_data",
             "corroborated"
@@ -43,56 +43,56 @@
         },
         {
           "title": "내년 식품 시장 ‘보완·효능·세대 맞춤’이 뜬다",
-          "summary": "내년도 국내 식품 시장은 ‘덜 먹는 시대’ 속에서 전통적인 한 상 차림의 역할을 세분화해 파고드는 제품이 주도할 전망이다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_89608f0e5c068fa5",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201790",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
           "publishedAt": "2026-12-07T07:57:00+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_89608f0e5c068fa5",
+          "summary": "내년도 국내 식품 시장은 ‘덜 먹는 시대’ 속에서 전통적인 한 상 차림의 역할을 세분화해 파고드는 제품이 주도할 전망이다.",
           "trendEvidence": [
             "explicit_source_claim"
           ]
         },
         {
           "title": "런치플레이션에 편의점 한끼 진화...대용량·IP로 승부",
-          "summary": "고물가에 점심값 부담이 커지면서 편의점 간편식 시장의 경쟁이 치열해지고 있다.",
           "source": "오피니언뉴스",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_c325d807aa0366f2",
           "url": "http://www.opinionnews.co.kr/news/articleView.html?idxno=148022",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
           "publishedAt": "2026-12-07T15:13:31+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_c325d807aa0366f2",
+          "summary": "고물가에 점심값 부담이 커지면서 편의점 간편식 시장의 경쟁이 치열해지고 있다.",
           "trendEvidence": [
             "sales_data"
           ]
         },
         {
           "title": "기차역·백화점·유명 식당까지…농식품부, 전통주 오프라인 접점 넓힌다",
-          "summary": "농림축산식품부는 우수 전통주의 판로를 넓히고 소비를 활성화하기 위해 철도역 상설 판매장 운영부터 백화점 특별전, 유명 음식점과의 페어링 행사까지 오프라인 유통·외식업계와 협업을 강화한다.그동안 온라인 플랫폼이나…",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_0cba84f8e2c28c81",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121306",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
           "publishedAt": "2026-12-07T23:23:57+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_0cba84f8e2c28c81",
+          "summary": "농림축산식품부는 우수 전통주의 판로를 넓히고 소비를 활성화하기 위해 철도역 상설 판매장 운영부터 백화점 특별전, 유명 음식점과의 페어링 행사까지 오프라인 유통·외식업계와 협업을 강화한다.그동안 온라인 플랫폼이나…",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "제주, 식육가공품 위생·원산지 집중 점검",
-          "summary": "제주지역 식육가공품의 안전성을 확보하기 위해 연말까지 식육가공업체에 대한 집중 점검이 실시된다.",
           "source": "대한급식신문",
-          "sourceId": "news-fsnews",
-          "candidateId": "c_5cc9af3c1248b98c",
           "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62871",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
           "publishedAt": "2026-12-07T07:42:14+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_5cc9af3c1248b98c",
+          "summary": "제주지역 식육가공품의 안전성을 확보하기 위해 연말까지 식육가공업체에 대한 집중 점검이 실시된다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -104,58 +104,58 @@
       "items": [
         {
           "title": "이거 너무 맛있어서 요즘 매일 먹습니다.",
-          "summary": "명란김 파스타를 만들어 보자 [재료] 냉동 스파게티면, 명란김, 계란 노른자 [만드는 법] 1. 냉동 스파게티면을 끓는 물에 약 1분간 삶아 준비한다.",
           "source": "자취요리신",
-          "sourceId": "yt-jachwiyorisin",
-          "candidateId": "c_b8b45f03bba3712e",
           "url": "https://www.youtube.com/watch?v=LtdzIx04ud8",
           "medium": "youtube",
+          "publishedAt": "2026-12-06T19:34:41+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-06T19:34:41+09:00"
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_b8b45f03bba3712e",
+          "summary": "명란김 파스타를 만들어 보자 [재료] 냉동 스파게티면, 명란김, 계란 노른자 [만드는 법] 1. 냉동 스파게티면을 끓는 물에 약 1분간 삶아 준비한다."
         },
         {
           "title": "야노시호 시오콘부 계란 만들기｜편스토랑 반숙 계란 다이어트 아침 식단 레시피",
-          "summary": "편스토랑에서 야노시호가 소개한 시오콘부 계란은 간단하면서도 맛있게 즐길 수 있는 아침 식단입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_d0b533e2d0be748c",
           "url": "https://cultureagora.tistory.com/516",
           "medium": "blog",
+          "publishedAt": "2026-12-07T07:00:11+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T07:00:11+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_d0b533e2d0be748c",
+          "summary": "편스토랑에서 야노시호가 소개한 시오콘부 계란은 간단하면서도 맛있게 즐길 수 있는 아침 식단입니다."
         },
         {
           "title": "브리치즈 구이 만들기｜메이플 시럽과 견과류로 만드는 간단한 홈파티 요리",
-          "summary": "브리치즈 구이는 부드럽고 고소한 브리치즈를 따뜻하게 구워 먹는 간단한 요리입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_ed54c4c98c814b15",
           "url": "https://cultureagora.tistory.com/479",
           "medium": "blog",
+          "publishedAt": "2026-12-05T08:00:04+09:00",
           "discoveredAt": "2026-12-05T18:03:53+09:00",
-          "publishedAt": "2026-12-05T08:00:04+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_ed54c4c98c814b15",
+          "summary": "브리치즈 구이는 부드럽고 고소한 브리치즈를 따뜻하게 구워 먹는 간단한 요리입니다."
         },
         {
           "title": "냉동실에 넣어둔 떡, 갓 쪄낸 것처럼 말랑하게 되살리는 방법 4가지",
-          "summary": "냉동실에 넣어둔 떡, 갓 쪄낸 것처럼 말랑하게 되살리는 방법 4가지 떡을 한 번에 다 먹지 못하면 냉동실에 보관하게 됩니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_bd118fa997df5e56",
           "url": "https://heysukim114.tistory.com/entry/%EB%83%89%EB%8F%99%EC%8B%A4%EC%97%90-%EB%84%A3%EC%96%B4%EB%91%94-%EB%96%A1-%EA%B0%93-%EC%AA%84%EB%82%B8-%EA%B2%83%EC%B2%98%EB%9F%BC-%EB%A7%90%EB%9E%91%ED%95%98%EA%B2%8C-%EB%90%98%EC%82%B4%EB%A6%AC%EB%8A%94-%EB%B0%A9%EB%B2%95-4%EA%B0%80%EC%A7%80",
           "medium": "blog",
+          "publishedAt": "2026-12-07T11:59:18+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T11:59:18+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_bd118fa997df5e56",
+          "summary": "냉동실에 넣어둔 떡, 갓 쪄낸 것처럼 말랑하게 되살리는 방법 4가지 떡을 한 번에 다 먹지 못하면 냉동실에 보관하게 됩니다."
         },
         {
           "title": "아들을 위한 저녁 밥상, 수삼 순두부찌개와 한 판 굴전",
-          "summary": "아들을 위한 저녁 밥상, 수삼 순두부찌개와 한 판 굴전 요즘 아들 집에서 6개월 된 손녀를 돌보고 있습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_59887052fff1263d",
           "url": "https://heysukim114.tistory.com/entry/%EC%95%84%EB%93%A4%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%B0%A5%EC%83%81-%EC%88%98%EC%82%BC-%EC%88%9C%EB%91%90%EB%B6%80%EC%B0%8C%EA%B0%9C%EC%99%80-%ED%95%9C-%ED%8C%90-%EA%B5%B4%EC%A0%84",
           "medium": "blog",
+          "publishedAt": "2026-12-05T00:00:13+09:00",
           "discoveredAt": "2026-12-05T18:03:53+09:00",
-          "publishedAt": "2026-12-05T00:00:13+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_59887052fff1263d",
+          "summary": "아들을 위한 저녁 밥상, 수삼 순두부찌개와 한 판 굴전 요즘 아들 집에서 6개월 된 손녀를 돌보고 있습니다."
         }
       ]
     },
@@ -164,60 +164,60 @@
       "items": [
         {
           "title": "[제444호 레시피] 브로콜리구운닭토핑볶음밥",
-          "summary": "작은 꽃송이에 영양을 담은 ‘브로콜리’브로콜리는 짙은 녹색의 꽃봉오리와 줄기를 먹는 채소로, 샐러드, 볶음, 수프 등 다양한 요리에 활용할 수 있다.",
           "source": "대한급식신문",
-          "sourceId": "news-fsnews",
-          "candidateId": "c_a901ace3360532d1",
           "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62876",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T06:46:00+09:00",
           "image": "http://www.fsnews.co.kr/news/thumbnail/202612/62876_53787_3056_v150.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-07T06:46:00+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_a901ace3360532d1",
+          "imageSource": "source_page_og",
+          "summary": "작은 꽃송이에 영양을 담은 ‘브로콜리’브로콜리는 짙은 녹색의 꽃봉오리와 줄기를 먹는 채소로, 샐러드, 볶음, 수프 등 다양한 요리에 활용할 수 있다."
         },
         {
           "title": "美, 초가공식품 ‘성분 중심’ 정의 추진…학교급식도 대대적 개혁",
-          "summary": "미국 정부가 초가공식품(UPF·Ultra-Processed Foods)의 분류 기준을 가공 정도가 아닌 식품에 사용된 원료와 첨가 성분을 중심으로 마련하는 작업에 착수했다.특히 초가공식품으로 분류된다고 해서 인체…",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_5b02e350629812b9",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36622",
           "medium": "news",
+          "publishedAt": "2026-12-07T22:53:58+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T22:53:58+09:00"
+          "sourceId": "news-foodicon",
+          "candidateId": "c_5b02e350629812b9",
+          "summary": "미국 정부가 초가공식품(UPF·Ultra-Processed Foods)의 분류 기준을 가공 정도가 아닌 식품에 사용된 원료와 첨가 성분을 중심으로 마련하는 작업에 착수했다.특히 초가공식품으로 분류된다고 해서 인체…"
         },
         {
           "title": "달걀찜에 물·우유 말고 ‘이 음료’ 넣으니… “고소하고 부드러운 영양 한 끼”",
-          "summary": "달걀찜을 만들 때 물 대신 두유를 넣으면 맛과 영양을 개선할 수 있다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_1ece46805f51dfe5",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/07/2026120701358.html",
           "medium": "news",
+          "publishedAt": "2026-12-07T13:00:00+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T13:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_1ece46805f51dfe5",
+          "summary": "달걀찜을 만들 때 물 대신 두유를 넣으면 맛과 영양을 개선할 수 있다."
         },
         {
           "title": "나이 들수록 부족해지는 비타민D…내 몸에 꼭 필요한 이유",
-          "summary": "비타민D가 부족하면 골연화증이나 골밀도 저하 위험이 커질 수 있으며 근육 약화와 뼈 통증이 나타나기도 한다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b514699eb3d08186",
           "url": "https://kormedi.com/2919772/",
           "medium": "news",
+          "publishedAt": "2026-12-07T10:05:00+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T10:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b514699eb3d08186",
+          "summary": "비타민D가 부족하면 골연화증이나 골밀도 저하 위험이 커질 수 있으며 근육 약화와 뼈 통증이 나타나기도 한다."
         },
         {
           "title": "“항산화 반찬”… 미역줄기 ‘이렇게’ 볶았더니 영양·맛 살아나네요",
-          "summary": "물에 담근 미역, 나트륨·요오드 빠져나가.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_ceabe7849c4802fc",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/04/2026120402656.html",
           "medium": "news",
+          "publishedAt": "2026-12-05T09:00:00+09:00",
           "discoveredAt": "2026-12-05T18:03:53+09:00",
-          "publishedAt": "2026-12-05T09:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_ceabe7849c4802fc",
+          "summary": "물에 담근 미역, 나트륨·요오드 빠져나가."
         }
       ]
     },
@@ -226,64 +226,64 @@
       "items": [
         {
           "title": "전문가가 앞장선 저염·저당 실천",
-          "summary": "식생활안전관리원(원장 권우미, 이하 식생활안전원)이 올해 국민의 나트륨·당류 섭취를 줄이기 위해 전문가 주도의 8개 프로젝트를 추진했다.",
           "source": "대한급식신문",
-          "sourceId": "news-fsnews",
-          "candidateId": "c_db44707482ed14c5",
           "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62865",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T07:07:02+09:00",
           "image": "http://www.fsnews.co.kr/news/thumbnail/202612/62865_53775_4826_v150.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-07T07:07:02+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_db44707482ed14c5",
+          "imageSource": "source_page_og",
+          "summary": "식생활안전관리원(원장 권우미, 이하 식생활안전원)이 올해 국민의 나트륨·당류 섭취를 줄이기 위해 전문가 주도의 8개 프로젝트를 추진했다."
         },
         {
           "title": "“덜 먹되 제대로 고른다”…GLP-1 확산에 재편되는 식탁 지형",
-          "summary": "비만 치료제로 주목받는 GLP-1 계열 약물 이용자가 빠르게 늘면서 국내 식품·외식 산업의 소비 공식이 바뀌고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_e71cf1b5275411a3",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201829",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T15:08:12+09:00",
           "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201829_202578_715.jpg",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-07T15:08:12+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_e71cf1b5275411a3",
+          "imageSource": "feed_html",
+          "summary": "비만 치료제로 주목받는 GLP-1 계열 약물 이용자가 빠르게 늘면서 국내 식품·외식 산업의 소비 공식이 바뀌고 있다."
         },
         {
           "title": "“맵지만 않으면 괜찮다?”…위 건강 위해 줄일 음식 3가지",
-          "summary": "짠 음식을 자주 많이 먹는 습관은 위 점막을 손상시키고 위암 위험을 높일 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b77c07b8df06b88c",
           "url": "https://kormedi.com/2918559/",
           "medium": "news",
-          "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T12:06:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/49203948204.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-07T12:06:00+09:00",
+          "discoveredAt": "2026-12-07T18:50:18+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b77c07b8df06b88c",
+          "imageSource": "feed_media",
+          "summary": "짠 음식을 자주 많이 먹는 습관은 위 점막을 손상시키고 위암 위험을 높일 수 있다."
         },
         {
           "title": "혼밥하며 영상 보는 습관… 몇 시간 뒤 더 먹게 된다?",
-          "summary": "휴대전화를 세워 놓고 영상을 보며 혼자 밥을 먹는 모습은 이제 낯설지 않다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_d50b89f108f43412",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=70966",
           "medium": "news",
+          "publishedAt": "2026-12-07T18:00:00+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T18:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_d50b89f108f43412",
+          "summary": "휴대전화를 세워 놓고 영상을 보며 혼자 밥을 먹는 모습은 이제 낯설지 않다."
         },
         {
           "title": "살찔까, 혈당 오를까 걱정된다면…마음 편히 먹기 좋은 과일은?",
-          "summary": "딸기는 당분은 적고 폴리페놀 성분과 섬유질, 각종 비타민 등이 풍부해 체중 감량과 혈당 관리를 할 때 먹으면 좋은 과일 중 하나로 꼽힌다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_1f1f2f810c5c3337",
           "url": "https://kormedi.com/2919763/",
           "medium": "news",
+          "publishedAt": "2026-12-07T09:11:00+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T09:11:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1f1f2f810c5c3337",
+          "summary": "딸기는 당분은 적고 폴리페놀 성분과 섬유질, 각종 비타민 등이 풍부해 체중 감량과 혈당 관리를 할 때 먹으면 좋은 과일 중 하나로 꼽힌다."
         }
       ]
     }
