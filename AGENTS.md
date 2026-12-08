@@ -11,7 +11,7 @@ The rules here are authoritative. The step-by-step procedures that carry them ou
 Product, UI, frontend, copy, navigation, page-design and responsive changes, and documentation tied to product behavior, always reach production through `lab`:
 
 1. **Task:** start a task branch from the latest `origin/lab`, in your own worktree.
-2. **Lab integration:** integrate the task branch into `lab` (an authorized step of its own).
+2. **Lab integration:** integrate the task branch into `lab` (an authorized step of its own). Standing owner authorization (2026-12-09, "너가 올려"): Claude integrates its own finished task branches into `lab` itself, with the owner's `lab-push <task>` script, once the quick gate passes, and reports the deployed result. This covers `lab` only; `main` and production still need the owner.
 3. **Lab deployment:** wait for the `Vercel – babdoduk-lab` deployment of that exact `lab` commit to succeed.
 4. **Lab verification:** check the change visually and functionally on https://babdoduk-lab.vercel.app, in Korean and English.
 5. **Owner approval** of what is deployed on lab.
@@ -64,7 +64,7 @@ Every message to the owner is in plain, short Korean: final reports, questions, 
 - Record the starting state before editing (`session-start`), and report the ending state, remote movement and exact test results when you finish (`handoff`).
 - Stage explicit session-owned paths only (`git add -- <path...>`). Never use `git add -A`, `git add .` or `git commit -a` when unrelated changes exist.
 - Commit coherent, completed work with an `Agent: <tool>` trailer (`Agent: Claude`, `Agent: Codex`, `Agent: Cursor`). All tools share the `joshualikaist` Git identity, so the trailer is the only attribution; do not infer authorship of historical commits from style. Do not present incomplete work as finished; a WIP commit needs owner permission and a `WIP:` subject.
-- Push only your own task branch, only when the task authorizes it, and never with force. A task branch is not permission to push to `lab` or `main`.
+- Push only your own task branch, only when the task authorizes it, and never with force. A task branch is not permission to push to `lab` or `main` (the standing exception is Claude's `lab` integration under Lab-first lifecycle step 2).
 
 ### Forbidden without the owner authorizing the exact operation
 
