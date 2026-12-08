@@ -212,3 +212,17 @@ Korean; the page around it follows the language switch. Tests: `tests/test_panel
 
 Since 2026-12-09 `capture.py` also keeps, for each page and device, up to eight layout shifts of at least 0.005
 (`timing.shifts`: when, how much, and which elements moved), so a shift score in a review can be traced to its cause.
+
+## Automatic fixes after a review (owner 2026-12-09)
+
+After a complete review is published, `auto.sh` runs `scripts/panel/autofix.sh` (set `PANEL_AUTOFIX=0` to skip it).
+Sonnet at medium effort gets only the accepted findings (at most four: title, page, suggested fix, the critic's
+decision), edits a new task branch `agent/claude/panel-fix-<time>` from `origin/lab`, and does not commit or push.
+It skips anything that needs the owner (layout order, new features, removals, wording the owner set, unverified
+claims) and reports fixed and skipped items as JSON. The script then refuses protected or generated paths
+(`supabase/`, `scripts/ggongbab/`, `scripts/panel/`, `.github/`, `schemas/`, `data/`, `inputs/`, `vercel.json`,
+`.claude/`, `AGENTS.md`, `CLAUDE.md`, baselines) and more than 400 changed lines, syncs the shared chrome, runs the
+quick gate and the site UI check, commits (`Agent: Claude`), merges only generated-data and panel-result commits
+from lab, pushes to `lab` with the runner's key and sends the owner the fixed/skipped list on Telegram. Any failure
+leaves the branch and worktree for Claude and says so. The run lock stays held until it ends, so a new review waits.
+`PANEL_AUTOFIX_DRY=1` (with `PANEL_AUTOFIX_CLAUDE=<fake>`) commits without pushing or messaging, for tests.

@@ -153,6 +153,8 @@ check="빠른 검사 통과 · 실험 사이트에 결과를 올렸어요"
 [ "$partial" = 1 ] && check="$check"$'\n'"⚠️ 평가가 중간에 멈춰서 일부만 올렸어요(평가자 지적과 비판자 1차 판정까지). 서로 의견·최종 판정은 없어요."
 [ -n "$moved" ] && check="$check"$'\n'"⚠️ 평가하는 동안 실험 사이트 코드가 바뀌었어요(${lab:0:7} → $moved). 이 평가는 바뀌기 전 화면을 본 거예요."
 case "$deploy" in timeout*|failed*) check="$check"$'\n'"⚠️ 화면을 찍을 때 실험 사이트 배포(${lab:0:7})가 아직 끝나지 않았어요. 이전 배포를 본 평가일 수 있어요." ;; esac
+fixnote=""
+[ "$partial" = 0 ] && [ "$limited" = 0 ] && [ "${PANEL_AUTOFIX:-1}" = 1 ] && fixnote=$'\n'"작은 지적은 이어서 자동으로 고쳐 볼게요(10~25분)."
 msg=$("$PY" - "$dir/data/panel/latest.json" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -167,6 +169,11 @@ tg "🧐 가상 평가단이 실험 사이트(${lab:0:7})를 봤어요.
 
 $msg
 
-$check
+$check$fixnote
 https://babdoduk-lab.vercel.app/panel.html"
 echo "done: $name"
+# Then fix the small accepted findings on a task branch and put them on lab (scripts/panel/autofix.sh, Sonnet).
+# Only after a complete review: a partial one has no final verdicts. The run lock stays held meanwhile.
+if [ "$partial" = 0 ] && [ "$limited" = 0 ] && [ "${PANEL_AUTOFIX:-1}" = 1 ]; then
+  "$CODE/scripts/panel/autofix.sh" "$dir/data/panel/latest.json" || true
+fi
