@@ -1,56 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T13:11:54+09:00",
+  "generatedAt": "2026-12-08T16:32:54+09:00",
   "timezone": "Asia/Seoul",
-  "count": 9,
+  "count": 8,
   "events": [
-    {
-      "id": "9bb7faea-cfdb-43ca-b6b3-04f406e3d467",
-      "title": "2026 Final Snack Event (기말고사 간식 이벤트)",
-      "summary": "기말고사를 맞아 바뇌과 과방에서 맘스터치 싸이버거와 음료를 수령하는 간식 이벤트입니다. 과비 납부자 대상이며 사전 신청이 필요합니다.",
-      "startAt": "2026-12-07T12:00:00+09:00",
-      "endAt": "2026-12-08T13:00:00+09:00",
-      "dateText": "12월 7일(월), 12월 8일(화)",
-      "timeText": "12:00 ~ 13:00",
-      "location": {
-        "name": "바뇌과 과방",
-        "building": "",
-        "room": ""
-      },
-      "food": {
-        "provided": "true",
-        "type": "unknown",
-        "description": "맘스터치 싸이버거 (버거 + 음료)"
-      },
-      "organizer": "KAIST 바이오및뇌공학과",
-      "eligibility": "",
-      "registration": {
-        "required": "true",
-        "deadline": "2026-12-04T00:00:00+09:00",
-        "url": "https://forms.gle/tgWomeH42gU6ACa48"
-      },
-      "confidence": 0.9,
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "sessions": [
-        {
-          "startAt": "2026-12-07T12:00:00+09:00",
-          "endAt": "2026-12-07T13:00:00+09:00"
-        },
-        {
-          "startAt": "2026-12-08T12:00:00+09:00",
-          "endAt": "2026-12-08T13:00:00+09:00"
-        }
-      ],
-      "audience": {
-        "text": "과비 납부자",
-        "basis": "stated"
-      }
-    },
     {
       "id": "07de0b37-bc10-4846-b273-0ee6d95ff54f",
       "title": "전자과 기말고사 간식 이벤트",
