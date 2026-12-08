@@ -35,11 +35,19 @@ DEVICES = {
 MAX_SHOT_HEIGHT = 6000
 
 OBSERVE = """
-window.__panel = { lcp: 0, cls: 0 };
+window.__panel = { lcp: 0, cls: 0, shifts: [] };
 try {
   new PerformanceObserver(l => { for (const e of l.getEntries()) window.__panel.lcp = e.startTime; })
     .observe({ type: 'largest-contentful-paint', buffered: true });
-  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__panel.cls += e.value; })
+  // Every shift also keeps what moved (2026-12-09: a 0.197 could not be reproduced afterwards, so record its cause).
+  const label = n => !n || n.nodeType !== 1 ? String(n && n.nodeName) :
+    n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.className ? '.' + String(n.className).trim().split(' ').slice(0, 2).join('.') : '');
+  new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) {
+    window.__panel.cls += e.value;
+    if (e.value >= 0.005 && window.__panel.shifts.length < 8) window.__panel.shifts.push({ at: Math.round(e.startTime),
+      value: Math.round(e.value * 1000) / 1000, moved: (e.sources || []).slice(0, 3).map(s => ({ node: label(s.node),
+      from: Math.round(s.previousRect.y), to: Math.round(s.currentRect.y) })) });
+  } })
     .observe({ type: 'layout-shift', buffered: true });
 } catch (e) {}
 """
@@ -67,7 +75,7 @@ FACTS = """(mobile) => {
     overflow: { page: document.documentElement.scrollWidth > innerWidth, elements: wide },
     height: document.documentElement.scrollHeight,
     timing: { domContentLoaded: Math.round(nav.domContentLoadedEventEnd || 0), load: Math.round(nav.loadEventEnd || 0),
-              lcp: Math.round(window.__panel.lcp), cls: Math.round(window.__panel.cls * 1000) / 1000,
+              lcp: Math.round(window.__panel.lcp), cls: Math.round(window.__panel.cls * 1000) / 1000, shifts: window.__panel.shifts,
               requests: res.length, kilobytes: Math.round(res.reduce((s, r) => s + (r.transferSize || 0), 0) / 1024) },
   };
 }"""

@@ -197,7 +197,7 @@ def test_today_with_events_is_selected_and_counted(browser):
     assert style[0] == ACCENT
     assert day_title(page) == "10월 1일 (목) 오늘"
     assert page.locator(".hc-ev-title").all_inner_texts() == ["점심 간담회", "티타임"]
-    assert page.locator(".hc-next-row .hc-next-title").all_inner_texts() == ["첫수융합포럼"]
+    assert page.locator(".hc-next-row .hc-next-ev").all_inner_texts() == ["첫수융합포럼"]
     assert page.locator(".hc-next-row .hc-next-dish").all_inner_texts() == ["다과"]
     cell(page, "2026-10-07").click()
     selected = cell(page, "2026-10-07").locator(".hc-num").evaluate("el => getComputedStyle(el).backgroundColor")

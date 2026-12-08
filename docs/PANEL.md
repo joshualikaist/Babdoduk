@@ -209,3 +209,6 @@ by member and verdict (accepted by default). All text is inserted as text; a scr
 `data/panel/shots/`. The page is left out of the visit counter (`js/site.js`). The conversation itself is
 Korean; the page around it follows the language switch. Tests: `tests/test_panel.py`, `tests/test_panel_relay.py`,
 `tests/test_panel_control.py`. Synthetic tests never invoke the live runner or provider.
+
+Since 2026-12-09 `capture.py` also keeps, for each page and device, up to eight layout shifts of at least 0.005
+(`timing.shifts`: when, how much, and which elements moved), so a shift score in a review can be traced to its cause.

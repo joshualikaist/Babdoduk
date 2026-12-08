@@ -31,6 +31,8 @@ One surface (`section#homeCal`), right below the hero copy:
 * **다가오는 꽁밥**: up to four upcoming free-food events (time, dish, title) on dates after the selected day (or after today
   when a past day is selected). Hidden when there are none, never an empty heading. A giveaway-only
   listing is not one of them; its date carries the 🎁 marker instead.
+  The dish and the title are separated by a dot, and the name may take two lines before it is cut
+  (panel 2026-12-09: one line cut long event names).
 * **Footer**: `전체 일정 →` (the hub, `ggongbab.html#free`) and `마지막 변경 {time}` (the feed's
   `generatedAt`: an export that changes nothing is not committed, so it is the last change).
 

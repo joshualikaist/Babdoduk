@@ -554,7 +554,7 @@
         '<span class="hc-next-date"' + (first ? '' : ' aria-hidden="true"') + '>' + (first ? esc(dateLabel(row.day)) : '') + '</span>' +
         (first ? '' : '<span class="home-sr-only">' + esc(dateLabel(row.day)) + '</span>') +
         '<span class="hc-next-time">' + esc(start ? hm(start) : t('home.cal.ev.timeTbd', '시간 미정')) + '</span>' +
-        '<span class="hc-next-name">' + dishHtml(row.item.ev, 'hc-next-dish') + ' <span class="hc-next-title">' + esc(row.item.ev.title) + '</span></span></button></li>';
+        '<span class="hc-next-name">' + dishHtml(row.item.ev, 'hc-next-dish') + ' <span class="hc-next-ev">' + esc(row.item.ev.title) + '</span></span></button></li>';
     });
     els.next.innerHTML = html + '</ul>';
     els.next.hidden = false;
