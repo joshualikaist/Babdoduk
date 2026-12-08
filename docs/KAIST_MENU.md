@@ -1,7 +1,7 @@
 # KAIST cafeteria: this week's menus
 
 The 학식 tab of `ggongbab.html` shows the official KAIST cafeteria menus for the whole current
-week, one date at a time. Home (`index.html`) and the magazine's cafeteria summary (`#kaistToday` in `mukbang.html`) show only today's summary.
+week, one date at a time. Home (`index.html`) shows only today's summary. The magazine's summary (`#kaistToday` in `mukbang.html`) was removed on 2026-12-09 (owner: nobody checks menus there).
 
 ## Week
 
