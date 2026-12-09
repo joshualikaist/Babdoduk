@@ -1,9 +1,14 @@
 # Photo posts from Telegram
 
 Owner request 2026-12-09. The owner sends photos on Telegram and gets an Instagram post back: each photo
-with short lines in plain white (or black) boxes, like the text tool of the Instagram app. The photo is
-only cropped to 4:5 (1080x1350) and lightly levelled. It is never redrawn, and no background or effect
-is added, so the post looks made by hand. The post is not uploaded anywhere: the owner posts it.
+with short lines in boxes, like the text tool of the Instagram app. The photo is only cropped (4:5
+1080x1350 by default) and touched the way a person touches a photo on the phone: levels, and on request a
+filter, film grain or darker corners. It is never redrawn and never gets a generated background, so the
+post looks made by hand. The post is not uploaded anywhere: the owner posts it ("올리는건 내가 직접").
+
+Later the same day the owner asked for prettier fonts that can be chosen, bigger text, effects at will,
+captions that follow what is in fashion, and "기능 막 막 추가해줘". So the look is a style (fonts, boxes,
+filters, effects, tone) with saved defaults, orders per post and buttons under every result.
 
 ## Use
 
@@ -20,6 +25,9 @@ The owner's rules (owner 2026-12-09, "사진 1개에도 멘트 여러개", "이�
 | photos, then words without `편집` | a question with two buttons: ✂️ post, or 💬 just a message |
 | photos and nothing else for 90 seconds | the same question, once |
 | a reply to a result, or `수정 <what>` | the newest post changed |
+| `편집 라멘 맛집 [노랑 상자, 손글씨, 네온]` | the words in brackets are orders for the look, never box text |
+| `*고트*` inside the words | that word in the box's accent colour |
+| photos sent as files (jpeg, png, webp) | the same as photos, at full quality |
 
 - Photos are sent without words and wait quietly, with no answer. Photos sent alone stay usable for 60
   minutes. A later post, or a 💬 answer, ends that.
@@ -36,7 +44,44 @@ The owner's rules (owner 2026-12-09, "사진 1개에도 멘트 여러개", "이�
 The bot sends back:
 - the album (more than 10 pages come as two albums);
 - the suggested post text as a message of its own, so one tap copies it;
-- a note to reply to.
+- a note to reply to, with buttons:
+  - 🎨 the first page in six ready-made looks (`style.PRESETS`) side by side, a button each;
+  - 🔤 a sheet of every font writing the post's first line, a numbered button each;
+  - 📱 the post again at 9:16 for a story; 📁 the pages as files (no Telegram compression);
+  - 📰 a cover page (up to four photos and a big title) added or taken away;
+  - 💬 three more post texts; ↩️ back to the version before (the last 10 are kept).
+
+### The look
+
+| Choice | Values |
+| --- | --- |
+| font | 28 free Korean fonts in five groups (clean, impact, cute, handwriting, mood), `scripts/postedit/fonts.py` |
+| size | small, normal, big, very big (normal is about a third bigger than the first version) |
+| box | white, black, yellow, pink, mint, sky, red, see-through white, see-through black, none (outlined text) |
+| shape, boxes | square or round; one box per paragraph or one per line (the Instagram text tool) |
+| align | centre, left, right |
+| filter | none, warm, cool, black and white, film, vivid, bright, faded, vintage |
+| effects | shadow, text outline, neon, slight tilt, film grain, darker corners |
+| extras | text colour, a film camera's date stamp (the photo's own date when its EXIF has it), a signature, 4:5, 1:1 or 9:16 |
+| tone | 킹받는 (default), 밈, 감성, 담백, 귀여운, 시크, 그대로 (the owner's words letter for letter) |
+
+The owner's defaults are set on the bot: `/font` (the font sheet and numbered buttons, or `/font 잘난체`),
+`/style` (every other choice as buttons, ticked when on), `/tone`, `/sign @name` (`/sign 끄기` takes it
+away). They are kept in `.local/post-edit/settings.json` and apply to the next post; when a post was made
+in the last three hours, a 🔁 button redraws it with them.
+
+A page's look is, from weakest to strongest: the saved settings when the post was made, the bracketed
+orders (read by `style.parse_order`, so they work even without the model), the model's style for the
+post, the model's style for that page. The model changes the look only when asked, or for one page whose
+photo would make the box unreadable.
+
+### What is in fashion
+
+`inputs/postedit/trends.md` is the studied guide (2026-12-09: expressions to use, sentence patterns,
+what to avoid, caption structure, an example per tone). Once a week the radar starts a fresh study
+(`scripts/postedit/trends.py`: Sonnet with web search and fetch only) that writes
+`.local/post-edit/trends.md` when the result has the expected sections. The newest guide goes into every
+prompt except for the tone 그대로. `/trend` shows it, with a button to study again at once.
 
 The note says so when the words went on unchanged, because the model failed, or when a photo could not
 be opened and was left out.
@@ -65,17 +110,26 @@ be opened and was left out.
      Otherwise the model spreads the words.
   3. It asks Sonnet at low effort, through the Claude Code CLI with the saved token
      `~/.config/babdoduk/credentials/claude-oauth-token`, and only the Read tool.
-     - The model rewords each box in the owner's tone: playful, "킹받는 느낌", with plenty of `!!` and `?!`.
-     - It keeps to the owner's facts: no new times, places, numbers or names. No emoji, because the font has none.
-     - It picks the box colour and height, the crop centre (`fx`, `fy`) and a post text.
-  4. `checked` keeps the owner's shape whatever the model returns. The page is drawn by `postedit/render.py`
-     (Noto Sans CJK KR, 4:5, the crop centred on `fx`/`fy`) and sent back. Telegram calls are retried once.
-  5. Without the model, the owner's words go on as written. A failed change keeps the last post.
+     - The model rewords each box in the saved tone (`style.TONE_RULES`) with the trend guide.
+     - It keeps to the owner's facts: no new times, places, numbers or names. At most one emoji and one
+       `*emphasis*` per box.
+     - It picks the height, the crop centre (`fx`, `fy`), a post text, a cover title, and a look only when asked.
+  4. `checked` keeps the owner's shape and only known style values whatever the model returns. The page
+     is drawn by `postedit/render.py` (the chosen font, the crop centred on `fx`/`fy`; colour emoji from
+     Noto Color Emoji) and sent back. Telegram calls are retried once.
+  5. The buttons run the runner again with `--action` (`pv:<action>:<job>`); the settings buttons are
+     `ps:<key>:<value>` and the study button `pt:study`, all handled in the radar.
+  6. Without the model, the owner's words go on as written. A failed change keeps the last post.
      Anything else that breaks is told to the owner, and the cause stays in the post's `run.log`.
 - The ops agent (`ggongbab/ops_agent.py`) waits while only photos have come. It takes photos from the
   last hour that are newer than the last post together with the words that follow them.
+- Fonts: `python scripts/postedit/fonts.py install` fetches each font from its pinned jsDelivr address
+  into `~/.local/share/babdoduk/fonts/` (outside the repository) and refuses a file whose SHA-256 differs.
+  The licences are OFL or the makers' free licences that allow commercial use. A missing font falls back
+  to the system Noto Sans CJK, and a machine without that (the CI runner) to Pillow's own font, so
+  drawing never fails for want of a font.
 - `python scripts/postedit/run.py <job> --dry` draws without sending. Tests:
   `tests/ggongbab/test_post_edit.py`, the post tests in `tests/ggongbab/test_instagram_radar.py` and
   `tests/ggongbab/test_ops_agent.py`.
-- Not yet: video, and uploading to Instagram. The latter needs `instagram_content_publish`, a new token
+- Not yet: video, and uploading to Instagram (the owner posts by hand, 2026-12-09). The latter needs `instagram_content_publish`, a new token
   and public image addresses; see `docs/CARDNEWS.md`, plan B, and it is the owner's decision.

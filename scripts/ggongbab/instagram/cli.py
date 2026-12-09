@@ -84,6 +84,9 @@ def build(root: Path, *, dry_run: bool) -> Radar:
         radar.log("IG_DOORAY_UNVERIFIED")
         radar.alert("dooray:unverified", "두레이에 연결되지 않습니다. 인스타그램·제보 행사는 모아 두었다가 "
                     "연결되면 넘깁니다. 두레이 열쇠를 확인해 주세요.", every=12 * 3600)
+    if not dry_run:
+        from postedit.trends import launch as study
+        radar.study = study         # the post editor's weekly study of what is in fashion (postedit/trends.py)
     radar.store.sync_accounts(load_accounts(root))
     if not dry_run:
         from ..config import load_settings

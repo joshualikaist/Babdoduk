@@ -116,7 +116,7 @@ class Bot:
     def answer(self, callback, text):
         self.answered.append(text)
 
-    def _call(self, method, payload):
+    def _call(self, method, payload, files=None):
         self.sent.append((method, payload))
         return {"message_id": 900}
 
@@ -963,7 +963,8 @@ def test_an_album_captioned_edit_becomes_a_photo_post_job_not_notes(root):
     r, bot, _, _ = unsure(root)
     r.review()
     started = []
-    r.post_jobs = Jobs(root / ".local", now=r.now, start=lambda job, revise="": started.append((job, revise)))
+    r.post_jobs = Jobs(root / ".local", now=r.now,
+                       start=lambda job, revise="", action="": started.append((job, revise) if not action else (job, revise, action)))
     me = {"chat": {"id": 42}, "from": {"id": 42}}
     bot.pending = [   # the caption is on the album's second message here, which still opens the job first
         {"update_id": 20, "message": {**me, "message_id": 71, "media_group_id": "A", "photo": [{"file_id": "p1"}]}},
@@ -993,7 +994,8 @@ def post_radar(root):
     r, bot, _, clock = unsure(root)
     r.review()
     started = []
-    r.post_jobs = Jobs(root / ".local", now=r.now, start=lambda job, revise="": started.append((job, revise)))
+    r.post_jobs = Jobs(root / ".local", now=r.now,
+                       start=lambda job, revise="", action="": started.append((job, revise) if not action else (job, revise, action)))
     return r, bot, clock, started
 
 
@@ -1119,5 +1121,63 @@ def test_command_parsing_and_the_menu_payload():
     from ggongbab.instagram.commands import command, listing, menu
     assert command("/today") == "today" and command(" /WEEK@bot 아무거나") == "week"
     assert command("/start") == "help" and command("/xyz") == "help" and command("today") == "" and command("편집") == ""
-    assert menu("42")["scope"] == {"type": "chat", "chat_id": 42} and len(menu("42")["commands"]) == 7
+    assert menu("42")["scope"] == {"type": "chat", "chat_id": 42} and len(menu("42")["commands"]) == 12
     assert "읽지 못했어요" in listing(None, 0, 1) and "아직 없어요" in listing({"events": []}, 0, 1)
+
+
+def test_post_buttons_and_photo_files_are_read_from_the_owner_only():
+    from ggongbab.instagram.telegram_review import Bot as Real
+    bot = Real("t", "42")
+    name = "20261209-173612-a1b2c3"
+    got = bot.events([tap(1, f"pv:looks:{name}"), tap(2, f"pv:pick:3:{name}"), tap(3, "ps:box:yellow"),
+                      tap(4, "ps:tone:킹받는"), tap(5, "pt:study"), tap(6, "pv:looks:../../etc"), tap(7, "ps:box:a:b"),
+                      {"update_id": 8, "message": {**ME, "message_id": 77, "caption": "편집 라멘",
+                                                   "document": {"file_id": "f1", "mime_type": "image/jpeg"}}},
+                      {"update_id": 9, "message": {**ME, "message_id": 78, "document": {"file_id": "f2", "mime_type": "application/pdf"}}}])
+    assert got == [("view", "looks", name, "cb1"), ("view", "pick:3", name, "cb2"), ("style", "box", "yellow", "cb3", 0),
+                   ("style", "tone", "킹받는", "cb4", 0), ("study", "cb5"), ("photo", "f1", "편집 라멘", "", 77)]
+
+
+def test_the_post_settings_commands_and_buttons(root):
+    from postedit import style as S
+    from postedit.jobs import read_job
+    r, bot, clock, started = post_radar(root)
+    settings = lambda: S.load_settings(root / ".local" / "post-edit")  # noqa: E731
+    bot.pending = [msg(70, "/font 잘난체"), msg(71, "/sign @babdoduk"), msg(72, "/style"), msg(73, "/tone"), msg(74, "/font"),
+                   msg(75, "/trend")]
+    r.review()
+    assert settings() == {"font": "jalnan", "watermark": "@babdoduk"}
+    methods = [m for m, _ in bot.sent]
+    assert methods.count("sendPhoto") == 1 and (root / ".local" / "post-edit" / "font-sheet.jpg").is_file()
+    style_msg = [p for m, p in bot.sent if m == "sendMessage" and "편집 기본 모양" in p.get("text", "")][0]
+    assert "잘난체" in style_msg["text"] and "서명: @babdoduk" in style_msg["text"]
+    assert any("요즘 유행 말" in p.get("text", "") and "pt:study" in json.dumps(p) for m, p in bot.sent)
+    bot.pending = [tap(76, "ps:box:yellow"), tap(77, "ps:effects:neon"), tap(78, "ps:ratio:916"), tap(79, "ps:box:plaid"),
+                   tap(80, "ps:tone:감성")]
+    r.review()
+    assert settings()["box"] == "yellow" and settings()["effects"] == ["neon"] and settings()["ratio"] == "9:16"
+    assert settings()["tone"] == "감성" and "모르는 설정" in bot.answered[-2]
+    bot.pending = [tap(81, "pt:study")]
+    r.review()
+    assert "꺼져 있어요" in bot.answered[-1]                # no study outside the real radar
+    studies = []
+    r.study = lambda root_, now, notify=False: studies.append(notify)
+    bot.pending = [tap(82, "pt:study")]
+    r.review()
+    assert True in studies and "공부 시작" in bot.answered[-1]
+    # a post made: the buttons under it start the runner with the action; a gone post says so
+    bot.pending = [msg(83, photo="a"), msg(84, "편집 라멘")]
+    r.review()
+    job = started[-1][0]
+    data = read_job(job)
+    data["state"] = "done"
+    (job / "job.json").write_text(json.dumps(data, ensure_ascii=False))
+    panel = tap(87, "ps:filter:bw")
+    panel["callback_query"]["message"]["message_id"] = 555        # the /style message, edited in place
+    bot.pending = [tap(85, f"pv:pick:2:{job.name}"), tap(86, "pv:undo:20000101-000000-abcdef"), panel]
+    r.review()
+    assert started[-1] == (job, "", "pick:2") and "이제 없어요" in bot.answered[-2]
+    assert f"pv:restyle:{job.name}" in json.dumps([p for m, p in bot.sent if m == "editMessageText"][-1])
+    bot.pending = [tap(88, "ps:reset:all")]
+    r.review()
+    assert settings() == {"watermark": "@babdoduk"}

@@ -199,6 +199,8 @@ Typing `/` in the owner's chat shows a menu (`scripts/ggongbab/instagram/command
 
 - `/today` and `/week` list today's events, or the next 7 days. They read the published list: the live `latest.json`, or this checkout's copy when the site is down.
 - `/edit` explains the photo posts ([POST_EDIT.md](POST_EDIT.md)).
+- `/font`, `/style`, `/tone` and `/sign` set the look of the photo posts; `/trend` shows what is in
+  fashion and can start a new study ([POST_EDIT.md](POST_EDIT.md), "The look").
 - `/status` asks the ops agent for a check, when the agent is on.
 - `/refresh` and `/login` do what `갱신` and `로그인` already do.
 - `/help`, `/start` or an unknown command shows the list.

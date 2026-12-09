@@ -89,10 +89,11 @@ def write_job(job: Path, data: dict) -> None:
     write_private(job / "job.json", json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8"))
 
 
-def launch(job: Path, revise: str = "") -> None:
+def launch(job: Path, revise: str = "", action: str = "") -> None:
     """The runner in its own session, so a radar restart does not stop an edit half way."""
     log = open(job / "run.log", "ab")
-    subprocess.Popen([sys.executable, str(RUNNER), str(job), *(["--revise", revise] if revise else [])],
+    subprocess.Popen([sys.executable, str(RUNNER), str(job), *(["--revise", revise] if revise else []),
+                      *(["--action", action] if action else [])],
                      stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True,
                      cwd=str(RUNNER.parents[2]))
     log.close()
@@ -204,6 +205,22 @@ class Jobs:
             self.start(self.newest(), CHANGE.sub("", text, count=1).strip())
             return "changed"
         return ""
+
+    def act(self, name: str, action: str) -> Optional[Path]:
+        """A button under a result (postedit/run.py ACTION) for the job `name`; None when it is gone."""
+        job = self.root / name
+        if not re.fullmatch(r"\d{8}-\d{6}-[0-9a-f]{6}", name) or not (job / "job.json").is_file():
+            return None
+        self.start(job, "", action)
+        return job
+
+    def recent_done(self, hours: float = 3) -> Optional[Path]:
+        """The newest post if it was finished in the last `hours` (the settings offer to redraw it)."""
+        job = self.newest()
+        data = read_job(job) if job else {}
+        if job and data.get("state") == "done" and self.now() - float(data.get("created") or 0) <= hours * 3600:
+            return job
+        return None
 
     def since_last_job(self) -> float:
         job = self.newest()

@@ -42,7 +42,8 @@ LOGIN_CALLBACK = "login:go"             # easy_login.REQUEST_CALLBACK: the owner
 INBOX = "telegram-inbox.jsonl"          # .local/: the owner's notes, newest last
 INBOX_PHOTOS = "telegram-inbox"         # .local/telegram-inbox/<time>.<ext>
 INBOX_KEEP, PHOTO_KEEP = 300, 50
-PHOTO_MAX_BYTES = 10_000_000
+PHOTO_MAX_BYTES = 20_000_000          # the most a bot may download
+IMAGE_FILES = ("image/jpeg", "image/png", "image/webp")     # photos sent as files
 # Masked before a note is kept: API keys, bot tokens, Meta tokens and any other long opaque string.
 SECRETISH = re.compile(r"sk-[A-Za-z0-9_-]{16,}|sb_(?:secret|publishable)_[A-Za-z0-9_-]{8,}|EAA[A-Za-z0-9]{20,}"
                        r"|\d{8,10}:[A-Za-z0-9_-]{30,}|[A-Za-z0-9_\-]{40,}")
@@ -249,7 +250,9 @@ class Bot:
     def events(self, updates: list[dict]) -> list[tuple]:
         """("button", action, media_id, callback_id), ("tip", action, tip_id, callback_id),
         ("agent", action, ask_id, callback_id), ("held", action, event_id, callback_id), ("post", go|no,
-        question_id, callback_id), ("login", callback_id), ("text", text,
+        question_id, callback_id), ("view", action, job_name, callback_id) for the buttons under a photo post,
+        ("style", key, value, callback_id, message_id) for the post settings, ("study", callback_id),
+        ("login", callback_id), ("text", text,
         reply_to_message_id) and ("photo", file_id, caption, media_group_id, message_id), from the allowed chat only."""
         out = []
         for update in updates:
@@ -263,6 +266,8 @@ class Bot:
                 agent = re.fullmatch(rf"agent:(ok|no):({ASK_ID})", data)
                 held = re.fullmatch(rf"held:(ok|no):({TIP_ID})", data)
                 post = re.fullmatch(r"pe:(go|no):([0-9a-f]{12})", data)
+                view = re.fullmatch(r"pv:([a-z]{2,10})(?::(\d{1,2}))?:(\d{8}-\d{6}-[0-9a-f]{6})", data)
+                setting = re.fullmatch(r"ps:([a-z]{2,10}):([^:\s]{1,20})", data)
                 if match:
                     out.append(("button", match.group(1), match.group(2), callback.get("id")))
                 elif tip:
@@ -273,6 +278,14 @@ class Bot:
                     out.append(("held", held.group(1), held.group(2), callback.get("id")))
                 elif post:
                     out.append(("post", post.group(1), post.group(2), callback.get("id")))
+                elif view:
+                    action = view.group(1) + (f":{view.group(2)}" if view.group(2) else "")
+                    out.append(("view", action, view.group(3), callback.get("id")))
+                elif setting:
+                    out.append(("style", setting.group(1), setting.group(2), callback.get("id"),
+                                int((callback.get("message") or {}).get("message_id") or 0)))
+                elif data == "pt:study":
+                    out.append(("study", callback.get("id")))
                 elif data == LOGIN_CALLBACK:
                     out.append(("login", callback.get("id")))
                 continue
@@ -284,5 +297,9 @@ class Bot:
                 out.append(("text", message["text"], reply))
             elif message.get("photo"):
                 out.append(("photo", str(message["photo"][-1].get("file_id") or ""), message.get("caption") or "",
+                            str(message.get("media_group_id") or ""), int(message.get("message_id") or 0)))
+            elif (message.get("document") or {}).get("mime_type") in IMAGE_FILES:
+                # A photo sent as a file (full quality, owner 2026-12-09): the same as a photo.
+                out.append(("photo", str(message["document"].get("file_id") or ""), message.get("caption") or "",
                             str(message.get("media_group_id") or ""), int(message.get("message_id") or 0)))
         return out

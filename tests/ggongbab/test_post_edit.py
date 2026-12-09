@@ -95,9 +95,11 @@ def test_the_crop_keeps_the_subject_the_model_points_at(tmp_path):
 def test_emoji_and_a_long_word_do_not_break_the_drawing(tmp_path):
     photo = tmp_path / "p.jpg"
     photo.write_bytes(jpeg())
-    render(photo, ["🔥🔥 대박 ❤️", "가" * 60], "black", 0.62, tmp_path / "o.jpg")
-    from postedit.render import clean
-    assert clean("🔥 대박 ❤️!") == "대박 !"
+    render(photo, ["🔥🔥 대박 ❤️", "가" * 60, "*강조* 반쯤*"], "black", 0.62, tmp_path / "o.jpg")
+    from postedit.render import clean, pieces, runs
+    assert clean("🔥 대박\ufe0e ❤️!") == "🔥 대박 ❤️!"                     # emoji are drawn now, in colour
+    assert pieces("라멘 🔥 *고트*") == [("라멘 ", False, False), ("🔥", False, True), (" ", False, False), ("고트", True, False)]
+    assert runs("별 하나* 뿐") == [("별 하나* 뿐", False)]
 
 
 # --- which messages make which post -----------------------------------------------------------------------
@@ -243,9 +245,13 @@ def test_the_shape_is_the_owners_and_the_model_only_rewords_it():
 
 
 def test_a_free_plan_is_checked_before_drawing():
-    plan = R.checked({"pages": [{"photo": 2, "blocks": ["a", "", "b", "c", "d", "e"], "style": "pink", "at": 3},
-                                {"photo": 9, "blocks": ["x"]}, "junk"], "caption": "c"}, 3)
-    assert plan["pages"] == [R.page(2, ["a", "b", "c", "d"], "white", 0.85)] and plan["verbatim"] == []
+    plan = R.checked({"pages": [{"photo": 2, "blocks": ["a", "", "b", "c", "d", "e"], "style": "purple", "at": 3},
+                                {"photo": 3, "blocks": ["x"], "style": {"box": "pink", "font": "잘난체", "size": "huge"}},
+                                {"photo": 9, "blocks": ["x"]}, "junk"], "caption": "c",
+                      "style": {"filter": "film", "effects": ["neon", "sparkle"]}, "cover": "표지"}, 3)
+    assert plan["pages"][0] == R.page(2, ["a", "b", "c", "d"], None, 0.85) and plan["verbatim"] == []
+    assert plan["pages"][1]["style"] == {"box": "pink", "font": "jalnan"}
+    assert plan["style"] == {"filter": "film", "effects": ["neon"]} and plan["cover"] == "표지"
     assert R.checked({"pages": []}, 3) is None
     assert R.first_json('생각 중... {"pages": [{"photo": 1}]} 끝') == {"pages": [{"photo": 1}]}
 
@@ -274,12 +280,15 @@ def test_the_model_is_called_with_read_only_tools_the_saved_token_and_the_fixed_
     token.write_text("tok\n")
     monkeypatch.setattr(R, "TOKEN_FILE", token)
     skel = R.skeleton(J.read_job(job), 1)
-    plan = R.ask_model(job, J.Jobs.photos(job), "하나\n둘", None, "", skel, run=fake_run)
+    plan = R.ask_model(job, J.Jobs.photos(job), "하나\n둘", None, "", skel,
+                       {"base": {"tone": "감성"}, "orders": {"box": "yellow"}, "order_text": ["노랑 상자"]}, run=fake_run)
     assert plan["pages"][0]["blocks"] == ["하나!!", "둘?!"] and (plan["pages"][0]["fx"], plan["pages"][0]["fy"]) == (0.3, 0.7)
     cmd, kw = calls[0]
     assert cmd[cmd.index("--model") + 1] == "sonnet" and cmd[cmd.index("--allowedTools") + 1] == "Read"
     assert kw["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "tok" and kw["cwd"] == str(job)
-    assert "킹받는" in cmd[2] and "지어내지 마라" in cmd[2] and '1번 사진: ["하나", "둘"]' in cmd[2]
+    assert "차분한 감성" in cmd[2] and "지어내지 마라" in cmd[2] and '1번 사진: ["하나", "둘"]' in cmd[2]
+    assert "꾸미기 주문 (상자에 넣지 마라): 노랑 상자" in cmd[2] and "box=yellow" in cmd[2]
+    assert "요즘 유행 정리" in cmd[2] and "쓰지 말 것" in cmd[2] and "jalnan" in cmd[2]
 
 
 # --- the run ------------------------------------------------------------------------------------------------
@@ -296,7 +305,7 @@ def test_a_post_is_drawn_and_sent_with_its_text_apart_and_its_messages_remembere
     bot = FakeBot()
     seen = []
 
-    def model(job, photos, text, previous, ask, skel):
+    def model(job, photos, text, previous, ask, skel, look):
         seen.append((previous, ask, skel))
         return {"pages": [R.page(s["photo"], [b + "!!" for b in s["boxes"]], at=0.4) for s in skel],
                 "caption": "오늘의 일기 #카이스트", "verbatim": []}
@@ -308,6 +317,8 @@ def test_a_post_is_drawn_and_sent_with_its_text_apart_and_its_messages_remembere
     data = J.read_job(job)
     assert data["state"] == "done" and data["plan"]["pages"][0]["blocks"] == ["버스 잘못탐!!"]
     assert data["replies"] == [500, 501, 502, 503, 504]
+    keys = [b["callback_data"] for row in bot.calls[2][1]["reply_markup"]["inline_keyboard"] for b in row]
+    assert f"pv:looks:{job.name}" in keys and f"pv:undo:{job.name}" in keys
 
 
 def test_without_the_model_the_post_still_comes_and_says_so(world):
@@ -330,7 +341,9 @@ def test_a_change_starts_from_the_last_plan_and_a_failed_change_keeps_it(world):
     assert R.main([str(job), "--revise", "글씨 위로"], bot=bot, model=lambda *a: seen.append(a) or second) == 0
     assert seen[0][3] == first and seen[0][4] == "글씨 위로" and seen[0][5] is None
     assert R.main([str(job), "--revise", "아무거나"], bot=bot, model=lambda *a: None) == 1
-    assert J.read_job(job)["plan"] == second and "못 했어요" in bot.said[-1]
+    data = J.read_job(job)
+    assert data["plan"]["pages"] == second["pages"] and "못 했어요" in bot.said[-1]
+    assert [h["pages"] for h in data["history"]] == [first["pages"]]          # ↩️ goes back to the first
 
 
 def test_a_broken_photo_is_left_out_and_a_telegram_hiccup_is_retried(world):
@@ -360,3 +373,196 @@ def test_the_wait_ends_early_once_every_photo_has_its_words(world):
     tick["t"] = 0.0
     R.wait_quiet(new_post(world, n=1, texts=("하나",)), sleep=sleep, now=now)
     assert tick["t"] >= R.TEXT_QUIET_SECONDS                          # one photo: time for more boxes
+
+
+# --- looks: fonts, styles, orders, buttons (owner 2026-12-09: "글씨체 설정", "효과 맘대로", "기능 막 추가") ----------
+from postedit import fonts as F  # noqa: E402
+from postedit import style as S  # noqa: E402
+from postedit import trends as TR  # noqa: E402
+
+
+def test_a_machine_without_korean_fonts_still_draws(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "FONT_DIR", tmp_path / "none")
+    monkeypatch.setattr(F, "SYSTEM", str(tmp_path / "missing.ttc"))
+    F.load.cache_clear()
+    F.scale.cache_clear()
+    try:
+        photo = tmp_path / "p.jpg"
+        photo.write_bytes(jpeg((30, 30, 30)))
+        img = Image.open(render(photo, ["라멘 맛집!!"], {"font": "jalnan", "box": "yellow"}, 0.5, tmp_path / "o.jpg"))
+        assert img.getpixel((W // 2, H // 2))[2] < 120 and min(img.getpixel((W // 2, H // 2))[:2]) > 200   # the yellow box
+    finally:
+        F.load.cache_clear()
+        F.scale.cache_clear()
+
+
+def test_fonts_are_found_by_number_key_or_korean_name():
+    assert F.resolve("3") == F.ALL[2].key and F.resolve("jalnan") == "jalnan" and F.resolve("잘난체") == "jalnan"
+    assert F.resolve("여기어때 잘난체") == "jalnan" and F.resolve("99") is None and F.resolve("") is None
+    assert F.number("noto") == len(F.ALL) and len({f.key for f in F.ALL}) == len(F.ALL)
+    assert all(len(f.sha256) == 64 and f.url.startswith("https://cdn.jsdelivr.net/") for f in F.FONTS)
+
+
+def test_bracketed_orders_are_looks_not_words():
+    assert S.orders("라멘 맛집 [노랑 상자, 손글씨]\n줄 김 [네온]") == ("라멘 맛집\n줄 김", ["노랑 상자, 손글씨", "네온"])
+    assert S.parse_order("노랑 상자, 손글씨, 네온") == {"font": "kyobo", "box": "yellow", "effects": ["neon"]}
+    assert S.parse_order("검은 상자 노란 글씨 그림자") == {"box": "black", "text": "yellow", "effects": ["shadow"]}
+    assert S.parse_order("3번 글씨체 아주 크게 흑백 스토리") == {"font": F.ALL[2].key, "size": "xl", "filter": "bw", "ratio": "9:16"}
+    assert S.parse_order("네온 빼", {"effects": ["neon", "grain"]}) == {"effects": ["grain"]}
+    assert S.parse_order("반투명 흰 상자 날짜 감성") == {"box": "glass", "datestamp": True, "tone": "감성"}
+    data = {"texts": ["라멘 [노랑 상자]", "버거"]}
+    assert R.units(data) == ["라멘", "버거"] and R.order_list(data) == ["노랑 상자"]
+
+
+def test_settings_are_saved_privately_toggled_and_reset(tmp_path):
+    root = tmp_path / "post-edit"
+    assert S.load_settings(root) == {}
+    S.save_setting(root, "font", "jalnan")
+    S.save_setting(root, "effects", "neon")
+    S.save_setting(root, "watermark", "@babdoduk")
+    assert S.save_setting(root, "effects", "grain")["effects"] == ["neon", "grain"]
+    assert S.save_setting(root, "effects", "neon")["effects"] == ["grain"]
+    assert oct(S.settings_path(root).stat().st_mode)[-3:] == "600"
+    assert S.merge(S.load_settings(root))["font"] == "jalnan" and "잘난체" in S.describe(S.load_settings(root))
+    assert S.reset_settings(root) == {"watermark": "@babdoduk"}
+    assert S.setting_value("ratio", "916") == "9:16" and S.setting_value("box", "plaid") is None
+    assert S.setting_value("text", "auto") == "" and S.setting_value("datestamp", "on") is True
+
+
+def test_every_button_fits_telegram():
+    name = "20261209-173612-a1b2c3"
+    boards = [S.style_keyboard({}, name), S.text_keyboard({}), S.tone_keyboard({}, name),
+              S.font_keyboard("pretendard"), S.font_keyboard("pretendard", "pv:font:", name), R.buttons(name, {})]
+    for board in boards:
+        datas = [b["callback_data"] for row in board["inline_keyboard"] for b in row]
+        assert datas and all(len(d.encode()) <= 64 for d in datas) and all(len(row) <= 8 for row in board["inline_keyboard"])
+    assert sum(len(r) for r in S.font_keyboard("x")["inline_keyboard"]) == len(F.ALL)
+
+
+def test_every_look_draws(tmp_path):
+    photo = tmp_path / "p.jpg"
+    photo.write_bytes(jpeg((120, 160, 90), (1200, 1200)))
+    for i, preset in enumerate(S.PRESETS):
+        look = {k: v for k, v in preset.items() if k != "name"} | {"watermark": "@bab", "align": S.ALIGNS[i % 3]}
+        out = render(photo, ["*킹받네* 진짜 🔥", "둘째 상자\n둘째 줄"], look, 0.6, tmp_path / f"{i}.jpg")
+        assert Image.open(out).size == (W, H)
+    for f in S.FILTERS:
+        render(photo, ["필터"], {"filter": f, "size": "s"}, 0.5, tmp_path / f"f-{f}.jpg")
+    story = Image.open(render(photo, ["스토리"], {"ratio": "9:16", "size": "xl"}, 0.5, tmp_path / "s.jpg"))
+    assert story.size == S.RATIOS["9:16"]
+
+
+def test_the_look_is_saved_then_orders_then_the_model():
+    plan = {"base": {"font": "jalnan", "box": "black"}, "orders": {"box": "yellow"}, "style": {"filter": "bw"},
+            "pages": [R.page(1, ["a"], {"box": "pink"}), R.page(2, ["b"], "white")]}
+    assert R.styled(plan, plan["pages"][0])["box"] == "pink" and R.styled(plan, plan["pages"][1])["box"] == "white"
+    assert R.styled(plan, R.page(3, []))["box"] == "yellow" and R.styled(plan, R.page(3, []))["font"] == "jalnan"
+    assert R.styled({}, {"style": "black"})["box"] == "black"                      # a plan from before
+
+
+def made_post(world, n=2):
+    job = new_post(world, n=n, texts=("라멘 [노랑 상자]", "버거")[:n])
+    bot = FakeBot()
+
+    def model(job, photos, text, previous, ask, skel, look):
+        return {"pages": [R.page(s["photo"], [b + "!!" for b in s["boxes"]]) for s in skel], "caption": "캡션",
+                "cover": "오늘의 꽁밥", "style": {}, "verbatim": []}
+    assert R.main([str(job)], bot=bot, model=model, wait=lambda job: None) == 0
+    return job, bot, model
+
+
+def test_orders_and_saved_settings_reach_the_drawing(world):
+    jobs, clock, started, photos = world
+    S.save_setting(jobs.root, "font", "kyobo")
+    job, bot, _ = made_post(world)
+    plan = J.read_job(job)["plan"]
+    assert plan["base"]["font"] == "kyobo" and plan["orders"] == {"box": "yellow"}
+    assert [p["blocks"] for p in plan["pages"]] == [["라멘!!"], ["버거!!"]]          # the order is not a word
+    img = Image.open(job / "out" / "01.jpg")
+    assert any(px[0] > 230 and px[1] > 200 and px[2] < 120 for px in (img.getpixel((x, round(H * 0.62))) for x in range(0, W, 8)))
+
+
+def test_the_buttons_redraw_and_undo(world):
+    job, bot, model = made_post(world)
+    run = lambda action: R.main([str(job), "--action", action], bot=bot, model=model, sleep=lambda s: None)  # noqa: E731
+    assert run("pick:2") == 0
+    plan = J.read_job(job)["plan"]
+    assert plan["style"]["font"] == S.PRESETS[1]["font"] and "노랑 줄마다" in bot.calls[-1][1]["text"]
+    assert run("font:1") == 0 and J.read_job(job)["plan"]["style"]["font"] == F.ALL[0].key
+    assert run("cover") == 0 and len(list((job / "out").glob("*.jpg"))) == 3 and J.read_job(job)["plan"]["cover_on"]
+    assert len(J.read_job(job)["history"]) == 3
+    assert run("undo") == 0 and not J.read_job(job)["plan"].get("cover_on")
+    assert J.read_job(job)["plan"]["style"]["font"] == F.ALL[0].key and len(J.read_job(job)["history"]) == 2
+    S.save_setting(job.parent, "box", "mint")
+    assert run("restyle") == 0
+    plan = J.read_job(job)["plan"]
+    assert plan["base"]["box"] == "mint" and plan["orders"] == {} and plan["style"] == {}
+    assert run("nonsense") == 1 and run("pick:9") == 1
+
+
+def test_the_side_buttons_send_without_changing_the_post(world):
+    job, bot, model = made_post(world)
+    before = J.read_job(job)["plan"]
+    sent = len(bot.calls)
+    assert R.main([str(job), "--action", "looks"], bot=bot, model=model) == 0
+    method, payload, files = bot.calls[-1]
+    assert method == "sendPhoto" and len([b for row in payload["reply_markup"]["inline_keyboard"] for b in row]) == len(S.PRESETS)
+    assert len(list((job / "looks").glob("0*.jpg"))) == len(S.PRESETS)
+    assert R.main([str(job), "--action", "fonts"], bot=bot, model=model) == 0
+    assert bot.calls[-1][0] == "sendPhoto" and (job / "fonts.jpg").is_file()
+    assert R.main([str(job), "--action", "story"], bot=bot, model=model) == 0
+    assert Image.open(sorted((job / "story").glob("*.jpg"))[0]).size == S.RATIOS["9:16"]
+    assert R.main([str(job), "--action", "file"], bot=bot, model=model) == 0
+    group = [c for c in bot.calls if c[0] == "sendMediaGroup"][-1]
+    assert {m["type"] for m in group[1]["media"]} == {"document"}
+    assert R.main([str(job), "--action", "captions"], bot=bot, model=model, captions=lambda *a: ["하나 #a", "둘 #b"]) == 0
+    assert [c[1]["text"] for c in bot.calls[-3:-1]] == ["하나 #a", "둘 #b"]
+    assert J.read_job(job)["plan"] == before and len(bot.calls) > sent
+    assert R.main([str(job), "--action", "captions"], bot=bot, model=model, captions=lambda *a: []) == 1
+
+
+def test_a_new_tone_rewrites_the_words_of_the_last_post(world):
+    job, bot, _ = made_post(world)
+    S.save_setting(job.parent, "tone", "시크")
+    asked = []
+
+    def model(job, photos, text, previous, ask, skel, look):
+        asked.append((ask, look["base"]["tone"]))
+        return {"pages": [R.page(p["photo"], ["라멘."]) for p in previous["pages"]], "caption": "끝.", "cover": "",
+                "style": {}, "verbatim": []}
+    assert R.main([str(job), "--action", "retone"], bot=bot, model=model) == 0
+    assert "시크" in asked[0][0] and asked[0][1] == "시크"
+    plan = J.read_job(job)["plan"]
+    assert plan["base"]["tone"] == "시크" and plan["orders"] == {"box": "yellow"} and plan["caption"] == "끝."
+
+
+def test_a_change_keeps_the_look_the_model_did_not_restate(world):
+    job, bot, model = made_post(world)
+    R.main([str(job), "--action", "pick:4"], bot=bot, model=model)
+    look = J.read_job(job)["plan"]["style"]
+
+    def reword(job, photos, text, previous, ask, skel, look_):
+        return R.checked({"pages": [{"photo": 1, "blocks": ["새 말"]}, {"photo": 2, "blocks": ["버거"]}]}, 2)
+    assert R.main([str(job), "--revise", "1번 멘트 바꿔"], bot=bot, model=reword) == 0
+    plan = J.read_job(job)["plan"]
+    assert plan["style"] == look and plan["caption"] == "캡션" and plan["orders"] == {"box": "yellow"}
+
+
+def test_the_trend_guide_and_its_weekly_study(tmp_path):
+    root = tmp_path / "post-edit"
+    assert "## 지금 쓰기 좋은 말" in TR.guide(root) and TR.valid(TR.BASELINE.read_text(encoding="utf-8"))
+    assert TR.due(root, T0)
+    good = TR.BASELINE.read_text(encoding="utf-8").replace("기본판", "새판")
+
+    class Done:
+        stdout = json.dumps({"result": "조사했어요!\n" + good})
+    calls = []
+    root.mkdir()
+    assert TR.study(root, run=lambda cmd, **kw: calls.append(cmd) or Done()) and "새판" in TR.guide(root)
+    assert calls[0][calls[0].index("--allowedTools") + 1] == "WebSearch,WebFetch"
+    assert not TR.due(root, (root / TR.FRESH).stat().st_mtime + 3600)
+
+    class Bad:
+        stdout = json.dumps({"result": "몰라요"})
+    assert TR.study(root, run=lambda cmd, **kw: Bad()) is None and "새판" in TR.guide(root)
+    assert TR.summary(good, 3).count("\n") == 2

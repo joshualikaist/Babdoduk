@@ -91,6 +91,7 @@ class Radar:
         self.launch_login = launch_login
         self.post_jobs = None       # postedit.jobs.Jobs, made on first use (post_edit)
         self.menu_set = False       # the "/" command menu was sent this run (set_menu)
+        self.study: Optional[Callable] = None   # postedit.trends.launch where the radar really runs (cli.build)
         from .commands import feed
         self.feed = feed            # the published list, for /today and /week
 
@@ -432,6 +433,13 @@ class Radar:
                     raise
                 except Exception:  # noqa: BLE001 - never stops the radar
                     self.log("POST_EDIT_FAILED")
+            elif event[0] in ("view", "style", "study"):
+                try:
+                    self.post_control(event)
+                except RuntimeError:
+                    raise
+                except Exception:  # noqa: BLE001 - never stops the radar
+                    self.log("POST_EDIT_FAILED")
             elif event[0] == "photo":
                 _, file_id, caption, group, message_id = event
                 if not self.edit_photo(file_id, caption, group, message_id):
@@ -466,10 +474,15 @@ class Radar:
                     continue
                 media_id = self.store.get(f"edit:{reply_to}") if reply_to else None
                 if not media_id or self.store.candidate(media_id) is None:
-                    from .commands import command
+                    from .commands import argument, command
                     name = command(text)
                     if name:
-                        self.run_command(name)
+                        try:
+                            self.run_command(name, argument(text))
+                        except RuntimeError:
+                            raise
+                        except Exception:  # noqa: BLE001 - a command never stops the radar
+                            self.log("IG_COMMAND_FAILED")
                         continue
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
@@ -520,10 +533,12 @@ class Radar:
             self.post_jobs = Jobs(self.local, now=self.now)
         return self.post_jobs
 
-    def run_command(self, name: str) -> None:
+    def run_command(self, name: str, arg: str = "") -> None:
         """A slash command of the menu (commands.py, owner 2026-12-09)."""
         from . import commands as c
-        if name in ("today", "week"):
+        if name in ("font", "style", "tone", "trend", "sign"):
+            self.post_setting_command(name, arg)
+        elif name in ("today", "week"):
             self.bot.say(c.listing(self.feed(), self.now(), 1 if name == "today" else 7))
         elif name == "edit":
             self.bot.say(c.EDIT_HELP)
@@ -539,6 +554,151 @@ class Radar:
                 self.bot.say("운영 도우미가 꺼져 있어서 상태 점검을 못 해요.")
         else:
             self.bot.say(c.HELP)
+
+    # --- the post editor's looks (postedit/style.py, owner 2026-12-09: "글씨체 설정", "효과 맘대로") ----
+    def post_root(self) -> Path:
+        return self.post_edit().root
+
+    def recent_post(self) -> str:
+        job = self.post_edit().recent_done()
+        return job.name if job else ""
+
+    def post_setting_command(self, name: str, arg: str) -> None:
+        from postedit import fonts
+        from postedit import style as S
+        from postedit import trends as T
+        root = self.post_root()
+        settings = S.load_settings(root)
+        if name == "font":
+            key = fonts.resolve(arg) if arg else None
+            if key:
+                S.save_setting(root, "font", key)
+                self.post_saved(f"✅ 기본 글씨체: {fonts.number(key)}. {fonts.BY_KEY[key].name}")
+                return
+            from postedit.render import font_sheet
+            out = font_sheet("", root / "font-sheet.jpg", S.merge(settings)["font"])
+            self.bot._call("sendPhoto", {"chat_id": self.bot.chat_id, "reply_markup": S.font_keyboard(S.merge(settings)["font"]),
+                                         "caption": "🔤 기본 글씨체를 골라 주세요 (다음 게시물부터).\n"
+                                                    "한 게시물만 바꾸려면 완성본 아래 '글씨체 바꾸기'를 누르세요."},
+                           files={"photo": ("fonts.jpg", "image/jpeg", out.read_bytes())})
+        elif name == "style":
+            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": S.style_keyboard(settings, self.recent_post()),
+                                           "text": self.style_text(settings)})
+        elif name == "tone":
+            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": S.tone_keyboard(settings, self.recent_post()),
+                                           "text": S.tone_text(settings)})
+        elif name == "sign":
+            if not arg:
+                now = settings.get("watermark") or "없음"
+                self.bot.say(f"✍️ 지금 서명: {now}\n사진 왼쪽 아래에 작게 들어가요.\n바꾸기: /sign @babdoduk   끄기: /sign 끄기")
+                return
+            value = "" if arg in ("끄기", "없음", "빼기", "off") else arg[:30]
+            S.save_setting(root, "watermark", value)
+            self.post_saved(f"✍️ 서명을 {'뺐어요' if not value else repr(value) + '(으)로 정했어요'}.")
+        else:   # trend
+            text = T.guide(root)
+            when = T.studied_at(root)
+            made = time.strftime("%m월 %d일", time.localtime(when)) + " 공부본" if when else "처음 조사본 (12월 9일)"
+            body = T.summary(text, 15) or "(정리본이 없어요)"
+            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "text": (
+                f"📚 요즘 유행 말 ({made})\n\n{body}\n\n게시물 멘트를 쓸 때 이걸 참고해요. 일주일마다 저절로 다시 공부해요.")[:4000],
+                "reply_markup": {"inline_keyboard": [[{"text": "🔄 지금 다시 공부하기", "callback_data": "pt:study"}]]}})
+
+    @staticmethod
+    def style_text(settings: dict) -> str:
+        from postedit import style as S
+        return ("🎨 편집 기본 모양\n\n" + S.describe(settings) +
+                "\n\n버튼을 누르면 바로 바뀌어요 (✅ = 지금 설정). 다음 게시물부터 적용돼요.\n"
+                "한 게시물만 다르게 하려면 편집 멘트 끝에 [노랑 상자, 네온]처럼 써 주세요.")
+
+    def post_saved(self, text: str) -> None:
+        """A saved setting, with the offer to redraw the post just made."""
+        job = self.recent_post()
+        markup = {"inline_keyboard": [[{"text": "🔁 방금 게시물에도 적용", "callback_data": f"pv:restyle:{job}"}]]} if job else None
+        payload = {"chat_id": self.bot.chat_id, "text": text + ("" if job else "\n다음 게시물부터 적용돼요.")}
+        if markup:
+            payload["reply_markup"] = markup
+        self.bot._call("sendMessage", payload)
+
+    def post_control(self, event: tuple) -> None:
+        """The buttons of the post editor: under a result ("view"), in /font /style /tone ("style"), /trend ("study")."""
+        from postedit import fonts
+        from postedit import style as S
+        if event[0] == "view":
+            _, action, name, callback = event
+            if self.post_edit().act(name, action) is None:
+                self.bot.answer(callback, "그 게시물은 이제 없어요 (최근 20개만 보관)")
+                return
+            labels = {"looks": "🎨 여섯 가지로 꾸며 볼게요", "fonts": "🔤 글씨체 견본 보낼게요", "story": "📱 스토리용 만들게요",
+                      "file": "📁 원본 파일 보낼게요", "captions": "💬 문구 더 써 볼게요", "undo": "↩️ 되돌릴게요",
+                      "cover": "📰 표지 바꿀게요", "restyle": "🔁 다시 만들게요", "retone": "🗣 말투 바꿔 다시 쓸게요"}
+            self.bot.answer(callback, labels.get(action.split(":")[0], "✂️ 다시 만들게요") + " (잠시만요)")
+            return
+        if event[0] == "study":
+            if self.study is None:
+                self.bot.answer(event[1], "이 PC에서는 유행 공부가 꺼져 있어요")
+                return
+            self.study(self.post_root(), self.now(), notify=True)
+            self.bot.answer(event[1], "📚 공부 시작! 5~10분 걸려요")
+            return
+        _, key, value, callback, message_id = event
+        root = self.post_root()
+        if key in ("textmenu", "back"):
+            settings = S.load_settings(root)
+            markup = S.text_keyboard(settings) if key == "textmenu" else S.style_keyboard(settings, self.recent_post())
+            self.edit_markup(message_id, markup)
+            self.bot.answer(callback, "글씨 색을 골라 주세요" if key == "textmenu" else "꾸미기로 돌아왔어요")
+            return
+        if key == "reset":
+            settings = S.reset_settings(root)
+            toast = "↺ 처음 모양으로 돌렸어요"
+        else:
+            got = S.setting_value(key, value)
+            if got is None:
+                self.bot.answer(callback, "모르는 설정이에요")
+                return
+            settings = S.save_setting(root, key, got)
+            if key == "font":
+                toast = f"✅ 기본 글씨체: {fonts.number(got)}. {fonts.BY_KEY[got].name}"
+            elif key == "tone":
+                toast = f"✅ 말투: {got}"
+            elif key == "effects":
+                toast = f"{'✅ 켬' if got in settings.get('effects', []) else '끔'}: {S.LABELS['effects'][got]}"
+            elif key == "datestamp":
+                toast = f"날짜 도장 {'켬' if got else '끔'}"
+            elif key == "text":
+                toast = f"✅ 글씨 색: {S.LABELS['text'].get(got, '상자에 맞게')}"
+            else:
+                toast = f"✅ {S.LABELS[key].get(got, got)}"
+        self.bot.answer(callback, toast)
+        job = self.recent_post()
+        if key == "font":
+            self.edit_markup(message_id, S.font_keyboard(settings.get("font", fonts.DEFAULT)))
+            if job:
+                self.post_saved(toast)
+        elif key == "tone":
+            self.edit_text(message_id, S.tone_text(settings), S.tone_keyboard(settings, job))
+        else:
+            markup = S.text_keyboard(settings) if key == "text" else S.style_keyboard(settings, job)
+            self.edit_text(message_id, self.style_text(settings), markup)
+
+    def edit_text(self, message_id: int, text: str, markup: dict) -> None:
+        if not message_id:
+            return
+        try:
+            self.bot._call("editMessageText", {"chat_id": self.bot.chat_id, "message_id": message_id,
+                                               "text": text[:4000], "reply_markup": markup})
+        except RuntimeError:
+            pass        # "message is not modified" and the like: the toast already said it
+
+    def edit_markup(self, message_id: int, markup: dict) -> None:
+        if not message_id:
+            return
+        try:
+            self.bot._call("editMessageReplyMarkup", {"chat_id": self.bot.chat_id, "message_id": message_id,
+                                                      "reply_markup": markup})
+        except RuntimeError:
+            pass
 
     def set_menu(self) -> None:
         """The "/" menu of the owner's chat, once per start of the radar (a failure only logs)."""
@@ -659,6 +819,9 @@ class Radar:
 
     def _post_tick(self) -> None:
         jobs = self.post_edit()
+        from postedit import trends
+        if self.study is not None and trends.due(jobs.root, self.now()):
+            self.study(jobs.root, self.now())           # the weekly study of what is in fashion
         expired = jobs.expire()
         if expired:
             self.note_texts(expired)
