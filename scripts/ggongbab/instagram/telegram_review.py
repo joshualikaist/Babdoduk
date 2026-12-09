@@ -248,7 +248,8 @@ class Bot:
 
     def events(self, updates: list[dict]) -> list[tuple]:
         """("button", action, media_id, callback_id), ("tip", action, tip_id, callback_id),
-        ("agent", action, ask_id, callback_id), ("held", action, event_id, callback_id), ("login", callback_id), ("text", text,
+        ("agent", action, ask_id, callback_id), ("held", action, event_id, callback_id), ("post", go|no,
+        question_id, callback_id), ("login", callback_id), ("text", text,
         reply_to_message_id) and ("photo", file_id, caption, media_group_id, message_id), from the allowed chat only."""
         out = []
         for update in updates:
@@ -261,6 +262,7 @@ class Bot:
                 tip = re.fullmatch(rf"tip:(ok|no|edit):({TIP_ID})", data)
                 agent = re.fullmatch(rf"agent:(ok|no):({ASK_ID})", data)
                 held = re.fullmatch(rf"held:(ok|no):({TIP_ID})", data)
+                post = re.fullmatch(r"pe:(go|no):([0-9a-f]{12})", data)
                 if match:
                     out.append(("button", match.group(1), match.group(2), callback.get("id")))
                 elif tip:
@@ -269,6 +271,8 @@ class Bot:
                     out.append(("agent", agent.group(1), agent.group(2), callback.get("id")))
                 elif held:
                     out.append(("held", held.group(1), held.group(2), callback.get("id")))
+                elif post:
+                    out.append(("post", post.group(1), post.group(2), callback.get("id")))
                 elif data == LOGIN_CALLBACK:
                     out.append(("login", callback.get("id")))
                 continue

@@ -7,42 +7,75 @@ is added, so the post looks made by hand. The post is not uploaded anywhere: the
 
 ## Use
 
-1. Send the photos (up to 10) without words, then a text that starts with `편집` followed by the
-   owner's words, within 60 minutes. That is the usual way (owner 2026-12-09). Each `편집` text closes one
-   post with the photos sent before it, so photos, `편집`, photos, `편집` make two posts.
-   - A blank line between paragraphs gives one paragraph per photo.
-   - Several `편집` texts sent one after another (each within 2 minutes of the first) are one paragraph per
-     photo, in order: photos 1-3, then `편집 A`, `편집 B`, `편집 C`. The runner waits 25 seconds after the last
-     one before drawing.
-   - A photo or album whose own caption starts with `편집` works too.
-   - Photos alone get no answer. The ops agent waits for the words that follow them and takes only photos
-     of the last hour with those words (`ops_agent.photo_only`, `fresh`).
-2. The bot answers `✂️ 편집 시작!`. One to two minutes later the album comes back, followed by a note
-   with a suggested post text.
-3. To change something, reply to the result, for example `2번 글씨 위로`, `3번 빼 줘` or
-   `전부 검은 상자로`. A message that starts with `편집`, with no new captionless photos before it,
-   changes the newest post.
+The owner's rules (owner 2026-12-09, "사진 1개에도 멘트 여러개", "이거 다 자동화 시킬거니까"):
+
+| The owner sends | The result |
+| --- | --- |
+| photos, then `편집 <words>` | one post from those photos |
+| 3 photos, then `편집 A`, `편집 B`, `편집 C` | one post, A on photo 1, B on photo 2, C on photo 3 |
+| one text with line breaks | one box per line on that photo |
+| 1 photo, then several `편집` texts | every line of every text is a box on that photo |
+| photos, `편집`, photos, `편집` | two posts |
+| photos, then only `편집` | the model writes short exclamations, without facts |
+| photos, then words without `편집` | a question with two buttons: ✂️ post, or 💬 just a message |
+| photos and nothing else for 90 seconds | the same question, once |
+| a reply to a result, or `수정 <what>` | the newest post changed |
+
+- Photos are sent without words and wait quietly, with no answer. Photos sent alone stay usable for 60
+  minutes. A later post, or a 💬 answer, ends that.
+- The post gathers its `편집` texts until 30 seconds pass without a new one. It goes sooner, after 8
+  seconds, once every photo of several has its text. The bot confirms each text (`✂️ 2번째 멘트 받았어요.`).
+- What happens to a `편집` text that comes later:
+  - While the post is being drawn, the text is added as a change, and a second version follows.
+  - After the post was sent, a `편집` text without new photos only explains what to do.
+- A question nobody answers is a message after 10 minutes, and the ops agent gets its words. Its photos
+  raise no further question, but a later `편집` still uses them.
+- A photo or album whose own caption starts with `편집` is a post at once, and the rest of its album joins it.
+- The slash command `/edit` shows these rules on the bot.
+
+The bot sends back:
+- the album (more than 10 pages come as two albums);
+- the suggested post text as a message of its own, so one tap copies it;
+- a note to reply to.
+
+The note says so when the words went on unchanged, because the model failed, or when a photo could not
+be opened and was left out.
 
 ## How
 
-- `scripts/ggongbab/instagram/radar.py` reads the bot (the only reader of the bot's updates).
-  - A photo whose caption starts with `편집`, or another photo of the same album, goes to
-    `postedit/jobs.py`, not to the notes inbox.
-  - A reply to a result message goes to `postedit/jobs.py` as well.
-- `scripts/postedit/jobs.py` keeps each job in `.local/post-edit/<time>-<id>/`.
-  - The folder holds `job.json` and the photos, readable by this user only. The newest 20 jobs are kept.
-  - It starts the runner in its own session.
-- `scripts/postedit/run.py` (the runner) makes and sends the post.
-  1. It waits until no photo has arrived for 6 seconds.
-  2. It asks Sonnet at low effort, through the Claude Code CLI with the saved token
+- `scripts/ggongbab/instagram/radar.py` reads the bot. It is the only reader of the bot's updates.
+  - A photo without words is kept quietly in the notes inbox. A photo whose caption starts with `편집`, or
+    another photo of its album, goes to `postedit/jobs.py`.
+  - Texts are checked in this order:
+    1. slash commands;
+    2. the exact words `갱신` and `로그인`;
+    3. `post_text`, which covers posts, replies to a result and `수정`;
+    4. otherwise an ordinary message for the ops agent.
+  - The question buttons are `pe:go:<id>` and `pe:no:<id>`.
+  - Every cycle, `post_tick` expires an unanswered question and asks once about photos left without words.
+  - A failure in any of this is logged as `POST_EDIT_FAILED` and never stops the radar.
+- `scripts/postedit/jobs.py` holds the rules above.
+  - Posts are kept in `.local/post-edit/<time>-<id>/`: `job.json` and the photos, readable by this user
+    only. The newest 20 are kept.
+  - The open question is in `.local/post-edit/state.json`.
+  - The runner runs in its own session, so restarting the radar does not stop a post.
+- `scripts/postedit/run.py` (the runner) makes and sends a post.
+  1. It waits until the post stops gathering (`wait_quiet`).
+  2. The owner's messages fix the shape when they can (`skeleton`): which photo gets which boxes.
+     Otherwise the model spreads the words.
+  3. It asks Sonnet at low effort, through the Claude Code CLI with the saved token
      `~/.config/babdoduk/credentials/claude-oauth-token`, and only the Read tool.
-     - The plan says the order of the photos, the words of each box and the box colour and height.
-       It also gives a post text.
-     - The tone is the owner's: playful, "킹받는 느낌", with plenty of `!!` and `?!`.
-     - The plan keeps to the owner's facts: no new times, places, numbers or names.
-     - No emoji, because the font has none.
-  3. The plan is checked (`checked`), drawn (`postedit/render.py`, Noto Sans CJK KR) and sent back as
-     an album.
-  4. Without the model, the owner's paragraphs are used as written. A failed change keeps the last post.
+     - The model rewords each box in the owner's tone: playful, "킹받는 느낌", with plenty of `!!` and `?!`.
+     - It keeps to the owner's facts: no new times, places, numbers or names. No emoji, because the font has none.
+     - It picks the box colour and height, the crop centre (`fx`, `fy`) and a post text.
+  4. `checked` keeps the owner's shape whatever the model returns. The page is drawn by `postedit/render.py`
+     (Noto Sans CJK KR, 4:5, the crop centred on `fx`/`fy`) and sent back. Telegram calls are retried once.
+  5. Without the model, the owner's words go on as written. A failed change keeps the last post.
+     Anything else that breaks is told to the owner, and the cause stays in the post's `run.log`.
+- The ops agent (`ggongbab/ops_agent.py`) waits while only photos have come. It takes photos from the
+  last hour that are newer than the last post together with the words that follow them.
 - `python scripts/postedit/run.py <job> --dry` draws without sending. Tests:
-  `tests/ggongbab/test_post_edit.py` and the album test in `tests/ggongbab/test_instagram_radar.py`.
+  `tests/ggongbab/test_post_edit.py`, the post tests in `tests/ggongbab/test_instagram_radar.py` and
+  `tests/ggongbab/test_ops_agent.py`.
+- Not yet: video, and uploading to Instagram. The latter needs `instagram_content_publish`, a new token
+  and public image addresses; see `docs/CARDNEWS.md`, plan B, and it is the owner's decision.

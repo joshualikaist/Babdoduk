@@ -511,3 +511,17 @@ def test_photos_alone_wait_for_the_words_that_follow_them(ops):
     note(root, "또 질문", NOW + 120)
     agent.cycle()
     assert "[사진 첨부]" not in seen[-1][0]["text"].split("## 지난")[0]
+
+
+def test_photos_that_became_a_post_are_not_shown_with_a_later_question(ops):
+    from postedit.jobs import Jobs
+    root, build = ops
+    oa.set_enabled(root, True, NOW)
+    agent, bot, seen, _, clock = build()
+    note(root, "", NOW + 10, photo=jpeg())
+    Jobs(root / ".local", now=lambda: NOW + 30, start=lambda job, revise="": None).new_job(["오므라이스"], from_text=True)
+    note(root, "", NOW + 40, photo=jpeg())
+    clock["t"] = NOW + 60
+    note(root, "이 화면 뭐야?", NOW + 60)
+    agent.cycle()
+    assert seen[-1][0]["text"].split("## 지난")[0].count("[사진 첨부]") == 1

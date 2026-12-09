@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from typing import Optional
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
 
@@ -22,12 +23,17 @@ STYLES = {"white": ("white", "black"), "black": ("black", "white")}
 NO_GLYPH = re.compile("[\U0001F000-\U0001FFFF☀-➿️‍⃣]")
 
 
-def cover(img: Image.Image) -> Image.Image:
+def cover(img: Image.Image, focus: Optional[tuple] = None) -> Image.Image:
+    """Fill 4:5. `focus` is the subject's centre (0..1 of the photo, from the model): it stays in the frame;
+    without it the crop is centred, a little above the middle (faces and food usually sit there)."""
     img = ImageOps.exif_transpose(img).convert("RGB")
     scale = max(W / img.width, H / img.height)
     img = img.resize((max(W, round(img.width * scale)), max(H, round(img.height * scale))), Image.LANCZOS)
-    x = (img.width - W) // 2
-    y = int((img.height - H) * 0.4)     # faces and food usually sit a little above the centre
+    if focus:
+        x = min(max(0, round(focus[0] * img.width - W / 2)), img.width - W)
+        y = min(max(0, round(focus[1] * img.height - H / 2)), img.height - H)
+    else:
+        x, y = (img.width - W) // 2, int((img.height - H) * 0.4)
     return img.crop((x, y, x + W, y + H))
 
 
@@ -64,9 +70,9 @@ def wrap(text: str, font, draw) -> list[str]:
     return out
 
 
-def render(photo: Path, blocks: list[str], style: str, at: float, out: Path) -> Path:
+def render(photo: Path, blocks: list[str], style: str, at: float, out: Path, focus: Optional[tuple] = None) -> Path:
     with Image.open(photo) as source:
-        img = touch(cover(source))
+        img = touch(cover(source, focus))
     draw = ImageDraw.Draw(img)
     font = ImageFont.truetype(FONT, SIZE, index=FONT_INDEX)
     ascent, descent = font.getmetrics()

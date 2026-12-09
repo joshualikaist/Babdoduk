@@ -337,6 +337,7 @@ class Radar:
             if self.tips is not None:
                 self.tips.poll()
             self.handle_updates(wait)
+            self.post_tick()
         except RuntimeError:
             self.log("IG_TELEGRAM_FAILED")
         finally:
@@ -423,6 +424,14 @@ class Radar:
                 _, action, ask_id, callback = event
                 record_answer(self.local, action, ask_id, self.now())
                 self.bot.answer(callback, "확인했습니다. 곧 처리합니다")
+            elif event[0] == "post":
+                _, action, pid, callback = event
+                try:
+                    self.post_button(action, pid, callback)
+                except RuntimeError:
+                    raise
+                except Exception:  # noqa: BLE001 - never stops the radar
+                    self.log("POST_EDIT_FAILED")
             elif event[0] == "photo":
                 _, file_id, caption, group, message_id = event
                 if not self.edit_photo(file_id, caption, group, message_id):
@@ -464,19 +473,11 @@ class Radar:
                         continue
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
-                    loose = self.loose_photos()
-                    edit = self.post_edit().take_text(text, reply_to, loose)
-                    if edit == "started":
-                        self.bot.say(f"✂️ 방금 보낸 사진 {min(len(loose), 10)}장으로 편집 시작! 1~2분 안에 보내 드릴게요.")
-                    elif edit == "added":
-                        pass        # the next paragraph of the post just started: one answer is enough
-                    elif edit == "changed":
-                        self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
-                    elif is_refresh_request(text):
+                    if is_refresh_request(text):
                         self.refresh_now()
                     elif is_request(text):
                         self.request_login()
-                    else:
+                    elif not self.post_text(text, reply_to):
                         self.note(text)
                     continue
                 changes = {k: v for k, v in parse_edit(text).items() if k in EDITABLE}
@@ -551,26 +552,132 @@ class Radar:
             self.log("IG_TELEGRAM_FAILED")
 
     def loose_photos(self) -> list:
-        """Photos the owner sent without a caption in the last LOOSE_MINUTES, after the last post job (their
-        copies in the notes inbox), oldest first: a "편집" text that follows them makes them a post."""
+        """(path, time) of the photos the owner sent without words in the last LOOSE_MINUTES, newer than the
+        last post and the last "그냥 메시지예요" (their copies in the notes inbox), oldest first: the photos
+        of the next post (postedit/jobs.py)."""
         from postedit.jobs import LOOSE_MINUTES
         from .telegram_review import INBOX_PHOTOS, read_notes
-        since, last_job = self.now() - LOOSE_MINUTES * 60, int(self.post_edit().since_last_job())
+        since, cutoff = self.now() - LOOSE_MINUTES * 60, int(self.post_edit().cutoff())
         folder = (self.local / INBOX_PHOTOS).resolve()
         out = []
-        for note in read_notes(self.local, 30):
+        for note in read_notes(self.local, 80):
             path = Path(str(note.get("photo") or ""))
             try:
                 at = time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S"))
             except ValueError:
                 continue
-            if note.get("photo") and not (note.get("text") or "").strip() and at >= since and at > last_job \
+            if note.get("photo") and not (note.get("text") or "").strip() and at >= since and at > cutoff \
                     and path.resolve().parent == folder and path.is_file():
-                out.append(path)
+                out.append((path, at))
         return out
+
+    def post_text(self, text: str, reply_to: Optional[int]) -> bool:
+        """A text about a post (postedit/jobs.py): True when it was taken, with the owner told what happens.
+        A failure here never stops the radar: the text is then an ordinary message."""
+        try:
+            return self._post_text(text, reply_to)
+        except RuntimeError:
+            raise
+        except Exception:  # noqa: BLE001
+            self.log("POST_EDIT_FAILED")
+            return False
+
+    def _post_text(self, text: str, reply_to: Optional[int]) -> bool:
+        jobs = self.post_edit()
+        loose = self.loose_photos()
+        paths = [p for p, _ in loose]
+        edit = jobs.take_text(text, reply_to, paths)
+        if edit == "started":
+            self.bot.say(f"✂️ 사진 {min(len(paths), 20)}장으로 편집 시작!\n"
+                         "사진마다 멘트를 따로 쓰려면 30초 안에 \"편집 …\"을 이어서 보내 주세요. 1~2분 뒤 보내 드릴게요.")
+        elif edit == "added":
+            from postedit.jobs import read_job
+            newest = jobs.newest()
+            data = read_job(newest) if newest else {}
+            self.bot.say(f"✂️ {len([t for t in data.get('texts') or [] if t])}번째 멘트 받았어요.")
+        elif edit == "late":
+            self.bot.say("✂️ 앞 게시물은 이미 만들고 있어요. 이 멘트를 넣은 버전을 이어서 한 번 더 보내 드릴게요.")
+        elif edit == "changed":
+            self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
+        elif edit == "nophotos":
+            self.bot.say("✂️ 편집할 새 사진이 없어요. 사진을 먼저 보내고 1시간 안에 \"편집 멘트\"를 보내 주세요.\n"
+                         "방금 만든 게시물을 고치려면 완성본에 답장하거나 \"수정 …\"으로 보내 주세요.")
+        if edit:
+            return True
+        askable = [p for p, at in loose if at > jobs.quiet_before()]
+        held = jobs.hold(text, askable)
+        if held == "ask":
+            preview = text.strip().replace("\n", " ")
+            self.ask_post(f"📸 방금 사진 {len(askable)}장 + 멘트 \"{preview[:40]}{'…' if len(preview) > 40 else ''}\"\n"
+                          "이걸로 게시물 만들까요?")
+        elif held == "held":
+            self.bot.say("☝️ 위 질문의 버튼을 눌러 주세요. (✂️ 게시물 / 💬 그냥 메시지)")
+        return bool(held)
+
+    def ask_post(self, text: str) -> None:
+        from postedit.jobs import PENDING_MINUTES
+        pending = self.post_edit().pending() or {}
+        markup = {"inline_keyboard": [[{"text": "✂️ 게시물로 만들기", "callback_data": f"pe:go:{pending.get('id')}"},
+                                       {"text": "💬 그냥 메시지예요", "callback_data": f"pe:no:{pending.get('id')}"}]]}
+        result = self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": markup,
+                                                "text": text + f"\n({PENDING_MINUTES}분 안에 안 누르면 그냥 메시지로 처리해요)"})
+        self.post_edit().set_question(int((result or {}).get("message_id") or 0))
+
+    def post_button(self, action: str, pid: str, callback: str) -> None:
+        jobs = self.post_edit()
+        loose = [p for p, _ in self.loose_photos()]
+        outcome, texts = jobs.decide(action, pid, loose)
+        if outcome == "started":
+            self.bot.answer(callback, "✂️ 만들게요!")
+            self.bot.say(f"✂️ 사진 {min(len(loose), 20)}장으로 편집 시작! 1~2분 뒤 보내 드릴게요.")
+        elif outcome == "gone":
+            self.bot.answer(callback, "이미 처리한 질문이에요")
+        else:
+            self.bot.answer(callback, "💬 메시지로 받을게요" if outcome == "message" else "사진이 더는 없어요")
+            if outcome == "nophotos":
+                self.bot.say("✂️ 사진이 1시간이 지나 사라졌어요. 사진을 다시 보내고 \"편집 멘트\"를 보내 주세요.")
+            self.note_texts(texts)
+
+    def note_texts(self, texts: list) -> None:
+        """Held words that turned out to be messages: kept for the ops agent, with one answer."""
+        texts = [t for t in texts if (t or "").strip()]
+        if not texts:
+            return
+        from .telegram_review import keep_note
+        for text in texts[:-1]:
+            keep_note(self.local, text, self.now())
+        self.note(texts[-1])
+
+    def post_tick(self) -> None:
+        """Every cycle: an unanswered question becomes a message; photos left without words get one."""
+        try:
+            self._post_tick()
+        except RuntimeError:
+            raise
+        except Exception:  # noqa: BLE001 - never stops the radar
+            self.log("POST_EDIT_FAILED")
+
+    def _post_tick(self) -> None:
+        jobs = self.post_edit()
+        expired = jobs.expire()
+        if expired:
+            self.note_texts(expired)
+        loose = [(p, at) for p, at in self.loose_photos() if at > jobs.quiet_before()]
+        if jobs.nudge([at for _, at in loose]):
+            self.ask_post(f"📸 사진 {len(loose)}장을 받았어요. 게시물로 만들까요?\n"
+                          "멘트는 \"편집 …\"으로 보내도 되고, 버튼을 누르면 멘트 없이 알아서 만들어요.")
 
     def edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
         """A photo for a post ("편집" caption, or one more photo of that album): kept in its job, not as a note."""
+        try:
+            return self._edit_photo(file_id, caption, group, message_id)
+        except RuntimeError:
+            raise
+        except Exception:  # noqa: BLE001 - never stops the radar: the photo is then a note
+            self.log("POST_EDIT_FAILED")
+            return False
+
+    def _edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
         jobs = self.post_edit()
         if not jobs.wants(caption, group):
             return False

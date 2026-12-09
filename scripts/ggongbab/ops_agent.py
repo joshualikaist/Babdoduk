@@ -168,12 +168,23 @@ def photo_only(note: dict) -> bool:
     return bool(note.get("photo")) and not str(note.get("text") or "").strip()
 
 
-def fresh(note: dict, now: float, minutes: int = 60) -> bool:
-    """A waiting photo goes with the next words only if it is this recent (else it was a post's photo or old)."""
+def fresh(note: dict, now: float, after: float = 0.0, minutes: int = 60) -> bool:
+    """A waiting photo goes with the next words only if it is this recent and newer than the last photo post
+    (`after`: postedit took the photos before it, docs/POST_EDIT.md)."""
     try:
-        return time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S")) >= now - minutes * 60
+        at = time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S"))
     except ValueError:
         return False
+    return at >= now - minutes * 60 and at > after
+
+
+def last_post(local: Path) -> float:
+    """When the newest photo post was started (0 without one); its photos are not questions."""
+    try:
+        from postedit.jobs import Jobs
+        return Jobs(local).since_last_job()
+    except Exception:  # noqa: BLE001 - an unreadable post folder never stops an answer
+        return 0.0
 
 
 def record_answer(local: Path, action: str, ask_id: str, now: float) -> None:
@@ -289,7 +300,8 @@ class Agent:
                     break
             if notes:
                 self.seen(state, "notes", [d for d, _ in notes])
-                notes = [(d, e) for d, e in notes if not photo_only(e) or fresh(e, self.now())]
+                after = last_post(self.local)
+                notes = [(d, e) for d, e in notes if not photo_only(e) or fresh(e, self.now(), after)]
                 self.save(state)
                 self.handle(state, [e for _, e in notes])
             self.save(state)
