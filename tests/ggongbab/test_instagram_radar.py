@@ -116,7 +116,7 @@ class Bot:
     def answer(self, callback, text):
         self.answered.append(text)
 
-    def _call(self, method, payload, files=None):
+    def _call(self, method, payload):
         self.sent.append((method, payload))
         return {"message_id": 900}
 
@@ -459,7 +459,7 @@ def test_the_owners_own_messages_and_photos_are_kept_for_claude_with_secrets_mas
     assert photo.read_bytes()[:2] == b"\xff\xd8" and oct(photo.stat().st_mode)[-3:] == "600"
     assert "photo" not in notes[2]
     assert oct((root / ".local/telegram-inbox.jsonl").stat().st_mode)[-3:] == "600"
-    assert sum("메모로 저장했습니다" in t for t in bot.said) == 2     # a photo alone waits quietly
+    assert sum("메모로 저장했습니다" in t for t in bot.said) == 3
     assert r.store.candidate("Q0")["status"] == "pending_human"
 
 
@@ -957,140 +957,6 @@ def test_the_owner_hears_of_a_cloud_dooray_outage_once_without_the_project_id(ro
     assert codes == ["IG_INGEST_CHECK_FAILED"]
 
 
-def test_an_album_captioned_edit_becomes_a_photo_post_job_not_notes(root):
-    from ggongbab.instagram.telegram_review import read_notes
-    from postedit.jobs import Jobs, read_job
-    r, bot, _, _ = unsure(root)
-    r.review()
-    started = []
-    r.post_jobs = Jobs(root / ".local", now=r.now,
-                       start=lambda job, revise="", action="": started.append((job, revise) if not action else (job, revise, action)))
-    me = {"chat": {"id": 42}, "from": {"id": 42}}
-    bot.pending = [   # the caption is on the album's second message here, which still opens the job first
-        {"update_id": 20, "message": {**me, "message_id": 71, "media_group_id": "A", "photo": [{"file_id": "p1"}]}},
-        {"update_id": 21, "message": {**me, "message_id": 72, "media_group_id": "A", "photo": [{"file_id": "p2"}],
-                                      "caption": "편집 오늘 버스 또 잘못 탐"}},
-        {"update_id": 22, "message": {**me, "message_id": 73, "media_group_id": "A", "photo": [{"file_id": "p3"}]}},
-        {"update_id": 23, "message": {**me, "message_id": 74, "photo": [{"file_id": "p4"}], "caption": "이건 메모"}},
-    ]
-    r.review()
-    assert len(started) == 1
-    job = started[0][0]
-    assert len(Jobs.photos(job)) == 3 and read_job(job)["text"] == "오늘 버스 또 잘못 탐"
-    assert [n["text"] for n in read_notes(root / ".local")] == ["이건 메모"]
-    assert sum("편집 시작" in t for t in bot.said) == 1
-    data = read_job(job)
-    data.update(state="done", replies=[900])
-    (job / "job.json").write_text(json.dumps(data, ensure_ascii=False))
-    bot.pending = [{"update_id": 24, "message": {**me, "message_id": 75, "text": "2번 글씨 위로",
-                                                 "reply_to_message": {"message_id": 900}}}]
-    r.review()
-    assert started[1] == (job, "2번 글씨 위로") and "고쳐 볼게요" in bot.said[-1]
-    assert [n["text"] for n in read_notes(root / ".local")] == ["이건 메모"]
-
-
-def post_radar(root):
-    from postedit.jobs import Jobs
-    r, bot, _, clock = unsure(root)
-    r.review()
-    started = []
-    r.post_jobs = Jobs(root / ".local", now=r.now,
-                       start=lambda job, revise="", action="": started.append((job, revise) if not action else (job, revise, action)))
-    return r, bot, clock, started
-
-
-ME = {"chat": {"id": 42}, "from": {"id": 42}}
-
-
-def msg(update_id, text=None, photo=None, reply=None):
-    message = {**ME, "message_id": 1000 + update_id}
-    if text is not None:
-        message["text"] = text
-    if photo:
-        message["photo"] = [{"file_id": photo}]
-    if reply:
-        message["reply_to_message"] = {"message_id": reply}
-    return {"update_id": update_id, "message": message}
-
-
-def tap(update_id, data):
-    return {"update_id": update_id, "callback_query": {"id": f"cb{update_id}", "data": data, "from": {"id": 42},
-                                                       "message": {"chat": {"id": 42}}}}
-
-
-def test_photos_sent_first_and_then_edit_texts_become_one_post(root):
-    from postedit.jobs import Jobs, read_job
-    r, bot, clock, started = post_radar(root)
-    bot.pending = [msg(30, photo="a"), msg(31, photo="b"), msg(32, photo="c")]
-    r.review()
-    assert started == [] and not any("받았습니다" in t for t in bot.said)       # photos alone wait quietly
-    bot.pending = [msg(33, "편집 오늘 학식 오므라이스!!"), msg(34, "편집 라멘"), msg(35, "편집 버거")]
-    r.review()
-    (job, _), = started
-    assert len(Jobs.photos(job)) == 3 and read_job(job)["texts"] == ["오늘 학식 오므라이스!!", "라멘", "버거"]
-    assert "사진 3장으로 편집 시작" in bot.said[-3] and bot.said[-1] == "✂️ 3번째 멘트 받았어요."
-    from ggongbab.instagram.telegram_review import read_notes
-    assert [n["text"] for n in read_notes(root / ".local")] == ["", "", ""]   # the photos only, no words
-
-
-def test_words_without_edit_after_photos_ask_with_buttons(root):
-    from postedit.jobs import read_job
-    from ggongbab.instagram.telegram_review import read_notes
-    r, bot, clock, started = post_radar(root)
-    bot.pending = [msg(40, photo="a"), msg(41, "오므라이스 겁나 야르")]
-    r.review()
-    question = [p for m, p in bot.sent if m == "sendMessage" and "reply_markup" in p][-1]
-    assert "사진 1장 + 멘트 \"오므라이스 겁나 야르\"" in question["text"]
-    go = question["reply_markup"]["inline_keyboard"][0][0]["callback_data"]
-    assert go.startswith("pe:go:") and [n["text"] for n in read_notes(root / ".local")] == [""]
-    bot.pending = [tap(42, go)]
-    r.review()
-    assert read_job(started[0][0])["texts"] == ["오므라이스 겁나 야르"] and "만들게요" in bot.answered[-1]
-    data = read_job(started[0][0])
-    data["state"] = "done"                                   # the runner (not run here) has sent it
-    (started[0][0] / "job.json").write_text(json.dumps(data, ensure_ascii=False))
-    # a second photo and a question: "그냥 메시지예요" hands it to the ops agent, and the photo is no post
-    clock["t"] += 5
-    bot.pending = [msg(43, photo="z"), msg(44, "이 화면 뭐야?")]
-    r.review()
-    no = [p for m, p in bot.sent if m == "sendMessage" and "reply_markup" in p][-1]["reply_markup"]["inline_keyboard"][0][1]
-    bot.pending = [tap(45, no["callback_data"])]
-    r.review()
-    assert read_notes(root / ".local")[-1]["text"] == "이 화면 뭐야?" and "메모로 저장했습니다" in bot.said[-1]
-    bot.pending = [msg(46, "편집 이것도")]
-    r.review()
-    assert len(started) == 1 and "편집할 새 사진이 없어요" in bot.said[-1]
-
-
-def test_photos_left_alone_are_asked_about_once_and_an_unanswered_question_passes(root):
-    from ggongbab.instagram.telegram_review import read_notes
-    r, bot, clock, started = post_radar(root)
-    bot.pending = [msg(50, photo="a")]
-    r.review()
-    asked = lambda: [p for m, p in bot.sent if m == "sendMessage" and "reply_markup" in p and "pe:go" in json.dumps(p)]  # noqa: E731
-    assert asked() == []
-    clock["t"] += 100
-    r.review()
-    r.review()
-    assert len(asked()) == 1 and "멘트 없이 알아서" in asked()[0]["text"]
-    bot.pending = [msg(51, "근데 포털 멈춤?")]
-    r.review()
-    assert "위 질문의 버튼" in bot.said[-1]
-    clock["t"] += 11 * 60
-    r.review()
-    assert read_notes(root / ".local")[-1]["text"] == "근데 포털 멈춤?" and len(asked()) == 1
-
-
-def test_login_and_refresh_words_are_never_taken_for_a_post(root):
-    r, bot, clock, started = post_radar(root)
-    logins = []
-    r.request_login = lambda callback=None: logins.append(1)
-    bot.pending = [msg(60, photo="a"), msg(61, "로그인")]
-    r.review()
-    assert logins == [1] and started == []
-    assert not [p for m, p in bot.sent if m == "sendMessage" and "pe:go" in json.dumps(p)]
-
-
 def test_slash_commands_answer_from_the_menu(root):
     from ggongbab.instagram import commands as c
     r, bot, _, clock = unsure(root)
@@ -1104,13 +970,12 @@ def test_slash_commands_answer_from_the_menu(root):
         {"title": "어제 끝남", "startAt": at(-1, 12), "endAt": at(-1, 13)}]}
     me = {"chat": {"id": 42}, "from": {"id": 42}}
     bot.pending = [{"update_id": 40 + i, "message": {**me, "message_id": 90 + i, "text": t}}
-                   for i, t in enumerate(["/today", "/week@babdoduk_bot", "/edit", "/뭐야", "/nope"])]
+                   for i, t in enumerate(["/today", "/week@babdoduk_bot", "/뭐야", "/nope"])]
     r.review()
-    today_text, week_text, edit_text = bot.said[-5:-2]
+    today_text, week_text = bot.said[-4:-2]
     assert "오늘 꽁밥 1건" in today_text and "오늘 간식" in today_text and "📍 학생회관 · 떡" in today_text
     assert "모레 피자" not in today_text and "어제 끝남" not in today_text
     assert "앞으로 7일 꽁밥 2건" in week_text and "모레 피자" in week_text
-    assert "사진 편집 쓰는 법" in edit_text
     assert "/today" in bot.said[-1]                      # an unknown command shows the menu
     from ggongbab.instagram.telegram_review import read_notes
     assert read_notes(root / ".local") == []
@@ -1121,63 +986,5 @@ def test_command_parsing_and_the_menu_payload():
     from ggongbab.instagram.commands import command, listing, menu
     assert command("/today") == "today" and command(" /WEEK@bot 아무거나") == "week"
     assert command("/start") == "help" and command("/xyz") == "help" and command("today") == "" and command("편집") == ""
-    assert menu("42")["scope"] == {"type": "chat", "chat_id": 42} and len(menu("42")["commands"]) == 12
+    assert menu("42")["scope"] == {"type": "chat", "chat_id": 42} and len(menu("42")["commands"]) == 6
     assert "읽지 못했어요" in listing(None, 0, 1) and "아직 없어요" in listing({"events": []}, 0, 1)
-
-
-def test_post_buttons_and_photo_files_are_read_from_the_owner_only():
-    from ggongbab.instagram.telegram_review import Bot as Real
-    bot = Real("t", "42")
-    name = "20261209-173612-a1b2c3"
-    got = bot.events([tap(1, f"pv:looks:{name}"), tap(2, f"pv:pick:3:{name}"), tap(3, "ps:box:yellow"),
-                      tap(4, "ps:tone:킹받는"), tap(5, "pt:study"), tap(6, "pv:looks:../../etc"), tap(7, "ps:box:a:b"),
-                      {"update_id": 8, "message": {**ME, "message_id": 77, "caption": "편집 라멘",
-                                                   "document": {"file_id": "f1", "mime_type": "image/jpeg"}}},
-                      {"update_id": 9, "message": {**ME, "message_id": 78, "document": {"file_id": "f2", "mime_type": "application/pdf"}}}])
-    assert got == [("view", "looks", name, "cb1"), ("view", "pick:3", name, "cb2"), ("style", "box", "yellow", "cb3", 0),
-                   ("style", "tone", "킹받는", "cb4", 0), ("study", "cb5"), ("photo", "f1", "편집 라멘", "", 77)]
-
-
-def test_the_post_settings_commands_and_buttons(root):
-    from postedit import style as S
-    from postedit.jobs import read_job
-    r, bot, clock, started = post_radar(root)
-    settings = lambda: S.load_settings(root / ".local" / "post-edit")  # noqa: E731
-    bot.pending = [msg(70, "/font 잘난체"), msg(71, "/sign @babdoduk"), msg(72, "/style"), msg(73, "/tone"), msg(74, "/font"),
-                   msg(75, "/trend")]
-    r.review()
-    assert settings() == {"font": "jalnan", "watermark": "@babdoduk"}
-    methods = [m for m, _ in bot.sent]
-    assert methods.count("sendPhoto") == 1 and (root / ".local" / "post-edit" / "font-sheet.jpg").is_file()
-    style_msg = [p for m, p in bot.sent if m == "sendMessage" and "편집 기본 모양" in p.get("text", "")][0]
-    assert "잘난체" in style_msg["text"] and "서명: @babdoduk" in style_msg["text"]
-    assert any("요즘 유행 말" in p.get("text", "") and "pt:study" in json.dumps(p) for m, p in bot.sent)
-    bot.pending = [tap(76, "ps:box:yellow"), tap(77, "ps:effects:neon"), tap(78, "ps:ratio:916"), tap(79, "ps:box:plaid"),
-                   tap(80, "ps:tone:감성")]
-    r.review()
-    assert settings()["box"] == "yellow" and settings()["effects"] == ["neon"] and settings()["ratio"] == "9:16"
-    assert settings()["tone"] == "감성" and "모르는 설정" in bot.answered[-2]
-    bot.pending = [tap(81, "pt:study")]
-    r.review()
-    assert "꺼져 있어요" in bot.answered[-1]                # no study outside the real radar
-    studies = []
-    r.study = lambda root_, now, notify=False: studies.append(notify)
-    bot.pending = [tap(82, "pt:study")]
-    r.review()
-    assert True in studies and "공부 시작" in bot.answered[-1]
-    # a post made: the buttons under it start the runner with the action; a gone post says so
-    bot.pending = [msg(83, photo="a"), msg(84, "편집 라멘")]
-    r.review()
-    job = started[-1][0]
-    data = read_job(job)
-    data["state"] = "done"
-    (job / "job.json").write_text(json.dumps(data, ensure_ascii=False))
-    panel = tap(87, "ps:filter:bw")
-    panel["callback_query"]["message"]["message_id"] = 555        # the /style message, edited in place
-    bot.pending = [tap(85, f"pv:pick:2:{job.name}"), tap(86, "pv:undo:20000101-000000-abcdef"), panel]
-    r.review()
-    assert started[-1] == (job, "", "pick:2") and "이제 없어요" in bot.answered[-2]
-    assert f"pv:restyle:{job.name}" in json.dumps([p for m, p in bot.sent if m == "editMessageText"][-1])
-    bot.pending = [tap(88, "ps:reset:all")]
-    r.review()
-    assert settings() == {"watermark": "@babdoduk"}

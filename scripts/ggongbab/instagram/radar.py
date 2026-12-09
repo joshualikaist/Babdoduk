@@ -89,9 +89,7 @@ class Radar:
         self.dispatch: Optional[Callable[[bool], str]] = None
         self.login_child = None     # the Easy Login attempt the owner asked for (request_login)
         self.launch_login = launch_login
-        self.post_jobs = None       # postedit.jobs.Jobs, made on first use (post_edit)
         self.menu_set = False       # the "/" command menu was sent this run (set_menu)
-        self.study: Optional[Callable] = None   # postedit.trends.launch where the radar really runs (cli.build)
         from .commands import feed
         self.feed = feed            # the published list, for /today and /week
 
@@ -338,7 +336,6 @@ class Radar:
             if self.tips is not None:
                 self.tips.poll()
             self.handle_updates(wait)
-            self.post_tick()
         except RuntimeError:
             self.log("IG_TELEGRAM_FAILED")
         finally:
@@ -401,11 +398,7 @@ class Radar:
         updates = self.bot.updates(offset, wait)
         if updates:
             self.store.put("telegram_offset", max(int(u.get("update_id", 0)) for u in updates) + 1)
-        events = self.bot.events(updates)
-        # The "편집" caption of an album opens its job before the album's other photos are looked at.
-        from postedit.jobs import is_edit
-        events.sort(key=lambda e: 0 if e[0] == "photo" and is_edit(e[2]) else 1)
-        for event in events:
+        for event in self.bot.events(updates):
             if event[0] == "tip":
                 _, action, tip_id, callback = event
                 if self.tips is None:
@@ -425,25 +418,8 @@ class Radar:
                 _, action, ask_id, callback = event
                 record_answer(self.local, action, ask_id, self.now())
                 self.bot.answer(callback, "확인했습니다. 곧 처리합니다")
-            elif event[0] == "post":
-                _, action, pid, callback = event
-                try:
-                    self.post_button(action, pid, callback)
-                except RuntimeError:
-                    raise
-                except Exception:  # noqa: BLE001 - never stops the radar
-                    self.log("POST_EDIT_FAILED")
-            elif event[0] in ("view", "style", "study"):
-                try:
-                    self.post_control(event)
-                except RuntimeError:
-                    raise
-                except Exception:  # noqa: BLE001 - never stops the radar
-                    self.log("POST_EDIT_FAILED")
             elif event[0] == "photo":
-                _, file_id, caption, group, message_id = event
-                if not self.edit_photo(file_id, caption, group, message_id):
-                    self.note(caption, file_id)
+                self.note(event[2], event[1])
             elif event[0] == "button":
                 _, action, media_id, callback = event
                 row = self.store.candidate(media_id)
@@ -474,15 +450,10 @@ class Radar:
                     continue
                 media_id = self.store.get(f"edit:{reply_to}") if reply_to else None
                 if not media_id or self.store.candidate(media_id) is None:
-                    from .commands import argument, command
+                    from .commands import command
                     name = command(text)
                     if name:
-                        try:
-                            self.run_command(name, argument(text))
-                        except RuntimeError:
-                            raise
-                        except Exception:  # noqa: BLE001 - a command never stops the radar
-                            self.log("IG_COMMAND_FAILED")
+                        self.run_command(name)
                         continue
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
@@ -490,7 +461,7 @@ class Radar:
                         self.refresh_now()
                     elif is_request(text):
                         self.request_login()
-                    elif not self.post_text(text, reply_to):
+                    else:
                         self.note(text)
                     continue
                 changes = {k: v for k, v in parse_edit(text).items() if k in EDITABLE}
@@ -526,22 +497,11 @@ class Radar:
         else:
             self.bot.say(text)
 
-    def post_edit(self):
-        """The owner's photo posts (postedit/jobs.py, docs/POST_EDIT.md, owner 2026-12-09)."""
-        if self.post_jobs is None:
-            from postedit.jobs import Jobs
-            self.post_jobs = Jobs(self.local, now=self.now)
-        return self.post_jobs
-
-    def run_command(self, name: str, arg: str = "") -> None:
+    def run_command(self, name: str) -> None:
         """A slash command of the menu (commands.py, owner 2026-12-09)."""
         from . import commands as c
-        if name in ("font", "style", "tone", "trend", "sign"):
-            self.post_setting_command(name, arg)
-        elif name in ("today", "week"):
+        if name in ("today", "week"):
             self.bot.say(c.listing(self.feed(), self.now(), 1 if name == "today" else 7))
-        elif name == "edit":
-            self.bot.say(c.EDIT_HELP)
         elif name == "refresh":
             self.refresh_now()
         elif name == "login":
@@ -555,151 +515,6 @@ class Radar:
         else:
             self.bot.say(c.HELP)
 
-    # --- the post editor's looks (postedit/style.py, owner 2026-12-09: "글씨체 설정", "효과 맘대로") ----
-    def post_root(self) -> Path:
-        return self.post_edit().root
-
-    def recent_post(self) -> str:
-        job = self.post_edit().recent_done()
-        return job.name if job else ""
-
-    def post_setting_command(self, name: str, arg: str) -> None:
-        from postedit import fonts
-        from postedit import style as S
-        from postedit import trends as T
-        root = self.post_root()
-        settings = S.load_settings(root)
-        if name == "font":
-            key = fonts.resolve(arg) if arg else None
-            if key:
-                S.save_setting(root, "font", key)
-                self.post_saved(f"✅ 기본 글씨체: {fonts.number(key)}. {fonts.BY_KEY[key].name}")
-                return
-            from postedit.render import font_sheet
-            out = font_sheet("", root / "font-sheet.jpg", S.merge(settings)["font"])
-            self.bot._call("sendPhoto", {"chat_id": self.bot.chat_id, "reply_markup": S.font_keyboard(S.merge(settings)["font"]),
-                                         "caption": "🔤 기본 글씨체를 골라 주세요 (다음 게시물부터).\n"
-                                                    "한 게시물만 바꾸려면 완성본 아래 '글씨체 바꾸기'를 누르세요."},
-                           files={"photo": ("fonts.jpg", "image/jpeg", out.read_bytes())})
-        elif name == "style":
-            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": S.style_keyboard(settings, self.recent_post()),
-                                           "text": self.style_text(settings)})
-        elif name == "tone":
-            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": S.tone_keyboard(settings, self.recent_post()),
-                                           "text": S.tone_text(settings)})
-        elif name == "sign":
-            if not arg:
-                now = settings.get("watermark") or "없음"
-                self.bot.say(f"✍️ 지금 서명: {now}\n사진 왼쪽 아래에 작게 들어가요.\n바꾸기: /sign @babdoduk   끄기: /sign 끄기")
-                return
-            value = "" if arg in ("끄기", "없음", "빼기", "off") else arg[:30]
-            S.save_setting(root, "watermark", value)
-            self.post_saved(f"✍️ 서명을 {'뺐어요' if not value else repr(value) + '(으)로 정했어요'}.")
-        else:   # trend
-            text = T.guide(root)
-            when = T.studied_at(root)
-            made = time.strftime("%m월 %d일", time.localtime(when)) + " 공부본" if when else "처음 조사본 (12월 9일)"
-            body = T.summary(text, 15) or "(정리본이 없어요)"
-            self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "text": (
-                f"📚 요즘 유행 말 ({made})\n\n{body}\n\n게시물 멘트를 쓸 때 이걸 참고해요. 일주일마다 저절로 다시 공부해요.")[:4000],
-                "reply_markup": {"inline_keyboard": [[{"text": "🔄 지금 다시 공부하기", "callback_data": "pt:study"}]]}})
-
-    @staticmethod
-    def style_text(settings: dict) -> str:
-        from postedit import style as S
-        return ("🎨 편집 기본 모양\n\n" + S.describe(settings) +
-                "\n\n버튼을 누르면 바로 바뀌어요 (✅ = 지금 설정). 다음 게시물부터 적용돼요.\n"
-                "한 게시물만 다르게 하려면 편집 멘트 끝에 [노랑 상자, 네온]처럼 써 주세요.")
-
-    def post_saved(self, text: str) -> None:
-        """A saved setting, with the offer to redraw the post just made."""
-        job = self.recent_post()
-        markup = {"inline_keyboard": [[{"text": "🔁 방금 게시물에도 적용", "callback_data": f"pv:restyle:{job}"}]]} if job else None
-        payload = {"chat_id": self.bot.chat_id, "text": text + ("" if job else "\n다음 게시물부터 적용돼요.")}
-        if markup:
-            payload["reply_markup"] = markup
-        self.bot._call("sendMessage", payload)
-
-    def post_control(self, event: tuple) -> None:
-        """The buttons of the post editor: under a result ("view"), in /font /style /tone ("style"), /trend ("study")."""
-        from postedit import fonts
-        from postedit import style as S
-        if event[0] == "view":
-            _, action, name, callback = event
-            if self.post_edit().act(name, action) is None:
-                self.bot.answer(callback, "그 게시물은 이제 없어요 (최근 20개만 보관)")
-                return
-            labels = {"looks": "🎨 여섯 가지로 꾸며 볼게요", "fonts": "🔤 글씨체 견본 보낼게요", "story": "📱 스토리용 만들게요",
-                      "file": "📁 원본 파일 보낼게요", "captions": "💬 문구 더 써 볼게요", "undo": "↩️ 되돌릴게요",
-                      "cover": "📰 표지 바꿀게요", "restyle": "🔁 다시 만들게요", "retone": "🗣 말투 바꿔 다시 쓸게요"}
-            self.bot.answer(callback, labels.get(action.split(":")[0], "✂️ 다시 만들게요") + " (잠시만요)")
-            return
-        if event[0] == "study":
-            if self.study is None:
-                self.bot.answer(event[1], "이 PC에서는 유행 공부가 꺼져 있어요")
-                return
-            self.study(self.post_root(), self.now(), notify=True)
-            self.bot.answer(event[1], "📚 공부 시작! 5~10분 걸려요")
-            return
-        _, key, value, callback, message_id = event
-        root = self.post_root()
-        if key in ("textmenu", "back"):
-            settings = S.load_settings(root)
-            markup = S.text_keyboard(settings) if key == "textmenu" else S.style_keyboard(settings, self.recent_post())
-            self.edit_markup(message_id, markup)
-            self.bot.answer(callback, "글씨 색을 골라 주세요" if key == "textmenu" else "꾸미기로 돌아왔어요")
-            return
-        if key == "reset":
-            settings = S.reset_settings(root)
-            toast = "↺ 처음 모양으로 돌렸어요"
-        else:
-            got = S.setting_value(key, value)
-            if got is None:
-                self.bot.answer(callback, "모르는 설정이에요")
-                return
-            settings = S.save_setting(root, key, got)
-            if key == "font":
-                toast = f"✅ 기본 글씨체: {fonts.number(got)}. {fonts.BY_KEY[got].name}"
-            elif key == "tone":
-                toast = f"✅ 말투: {got}"
-            elif key == "effects":
-                toast = f"{'✅ 켬' if got in settings.get('effects', []) else '끔'}: {S.LABELS['effects'][got]}"
-            elif key == "datestamp":
-                toast = f"날짜 도장 {'켬' if got else '끔'}"
-            elif key == "text":
-                toast = f"✅ 글씨 색: {S.LABELS['text'].get(got, '상자에 맞게')}"
-            else:
-                toast = f"✅ {S.LABELS[key].get(got, got)}"
-        self.bot.answer(callback, toast)
-        job = self.recent_post()
-        if key == "font":
-            self.edit_markup(message_id, S.font_keyboard(settings.get("font", fonts.DEFAULT)))
-            if job:
-                self.post_saved(toast)
-        elif key == "tone":
-            self.edit_text(message_id, S.tone_text(settings), S.tone_keyboard(settings, job))
-        else:
-            markup = S.text_keyboard(settings) if key == "text" else S.style_keyboard(settings, job)
-            self.edit_text(message_id, self.style_text(settings), markup)
-
-    def edit_text(self, message_id: int, text: str, markup: dict) -> None:
-        if not message_id:
-            return
-        try:
-            self.bot._call("editMessageText", {"chat_id": self.bot.chat_id, "message_id": message_id,
-                                               "text": text[:4000], "reply_markup": markup})
-        except RuntimeError:
-            pass        # "message is not modified" and the like: the toast already said it
-
-    def edit_markup(self, message_id: int, markup: dict) -> None:
-        if not message_id:
-            return
-        try:
-            self.bot._call("editMessageReplyMarkup", {"chat_id": self.bot.chat_id, "message_id": message_id,
-                                                      "reply_markup": markup})
-        except RuntimeError:
-            pass
-
     def set_menu(self) -> None:
         """The "/" menu of the owner's chat, once per start of the radar (a failure only logs)."""
         if self.menu_set:
@@ -710,148 +525,6 @@ class Radar:
             self.bot._call("setMyCommands", menu(self.bot.chat_id))
         except (RuntimeError, ValueError, AttributeError):
             self.log("IG_TELEGRAM_FAILED")
-
-    def loose_photos(self) -> list:
-        """(path, time) of the photos the owner sent without words in the last LOOSE_MINUTES, newer than the
-        last post and the last "그냥 메시지예요" (their copies in the notes inbox), oldest first: the photos
-        of the next post (postedit/jobs.py)."""
-        from postedit.jobs import LOOSE_MINUTES
-        from .telegram_review import INBOX_PHOTOS, read_notes
-        since, cutoff = self.now() - LOOSE_MINUTES * 60, int(self.post_edit().cutoff())
-        folder = (self.local / INBOX_PHOTOS).resolve()
-        out = []
-        for note in read_notes(self.local, 80):
-            path = Path(str(note.get("photo") or ""))
-            try:
-                at = time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S"))
-            except ValueError:
-                continue
-            if note.get("photo") and not (note.get("text") or "").strip() and at >= since and at > cutoff \
-                    and path.resolve().parent == folder and path.is_file():
-                out.append((path, at))
-        return out
-
-    def post_text(self, text: str, reply_to: Optional[int]) -> bool:
-        """A text about a post (postedit/jobs.py): True when it was taken, with the owner told what happens.
-        A failure here never stops the radar: the text is then an ordinary message."""
-        try:
-            return self._post_text(text, reply_to)
-        except RuntimeError:
-            raise
-        except Exception:  # noqa: BLE001
-            self.log("POST_EDIT_FAILED")
-            return False
-
-    def _post_text(self, text: str, reply_to: Optional[int]) -> bool:
-        jobs = self.post_edit()
-        loose = self.loose_photos()
-        paths = [p for p, _ in loose]
-        edit = jobs.take_text(text, reply_to, paths)
-        if edit == "started":
-            self.bot.say(f"✂️ 사진 {min(len(paths), 20)}장으로 편집 시작!\n"
-                         "사진마다 멘트를 따로 쓰려면 30초 안에 \"편집 …\"을 이어서 보내 주세요. 1~2분 뒤 보내 드릴게요.")
-        elif edit == "added":
-            from postedit.jobs import read_job
-            newest = jobs.newest()
-            data = read_job(newest) if newest else {}
-            self.bot.say(f"✂️ {len([t for t in data.get('texts') or [] if t])}번째 멘트 받았어요.")
-        elif edit == "late":
-            self.bot.say("✂️ 앞 게시물은 이미 만들고 있어요. 이 멘트를 넣은 버전을 이어서 한 번 더 보내 드릴게요.")
-        elif edit == "changed":
-            self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
-        elif edit == "nophotos":
-            self.bot.say("✂️ 편집할 새 사진이 없어요. 사진을 먼저 보내고 1시간 안에 \"편집 멘트\"를 보내 주세요.\n"
-                         "방금 만든 게시물을 고치려면 완성본에 답장하거나 \"수정 …\"으로 보내 주세요.")
-        if edit:
-            return True
-        askable = [p for p, at in loose if at > jobs.quiet_before()]
-        held = jobs.hold(text, askable)
-        if held == "ask":
-            preview = text.strip().replace("\n", " ")
-            self.ask_post(f"📸 방금 사진 {len(askable)}장 + 멘트 \"{preview[:40]}{'…' if len(preview) > 40 else ''}\"\n"
-                          "이걸로 게시물 만들까요?")
-        elif held == "held":
-            self.bot.say("☝️ 위 질문의 버튼을 눌러 주세요. (✂️ 게시물 / 💬 그냥 메시지)")
-        return bool(held)
-
-    def ask_post(self, text: str) -> None:
-        from postedit.jobs import PENDING_MINUTES
-        pending = self.post_edit().pending() or {}
-        markup = {"inline_keyboard": [[{"text": "✂️ 게시물로 만들기", "callback_data": f"pe:go:{pending.get('id')}"},
-                                       {"text": "💬 그냥 메시지예요", "callback_data": f"pe:no:{pending.get('id')}"}]]}
-        result = self.bot._call("sendMessage", {"chat_id": self.bot.chat_id, "reply_markup": markup,
-                                                "text": text + f"\n({PENDING_MINUTES}분 안에 안 누르면 그냥 메시지로 처리해요)"})
-        self.post_edit().set_question(int((result or {}).get("message_id") or 0))
-
-    def post_button(self, action: str, pid: str, callback: str) -> None:
-        jobs = self.post_edit()
-        loose = [p for p, _ in self.loose_photos()]
-        outcome, texts = jobs.decide(action, pid, loose)
-        if outcome == "started":
-            self.bot.answer(callback, "✂️ 만들게요!")
-            self.bot.say(f"✂️ 사진 {min(len(loose), 20)}장으로 편집 시작! 1~2분 뒤 보내 드릴게요.")
-        elif outcome == "gone":
-            self.bot.answer(callback, "이미 처리한 질문이에요")
-        else:
-            self.bot.answer(callback, "💬 메시지로 받을게요" if outcome == "message" else "사진이 더는 없어요")
-            if outcome == "nophotos":
-                self.bot.say("✂️ 사진이 1시간이 지나 사라졌어요. 사진을 다시 보내고 \"편집 멘트\"를 보내 주세요.")
-            self.note_texts(texts)
-
-    def note_texts(self, texts: list) -> None:
-        """Held words that turned out to be messages: kept for the ops agent, with one answer."""
-        texts = [t for t in texts if (t or "").strip()]
-        if not texts:
-            return
-        from .telegram_review import keep_note
-        for text in texts[:-1]:
-            keep_note(self.local, text, self.now())
-        self.note(texts[-1])
-
-    def post_tick(self) -> None:
-        """Every cycle: an unanswered question becomes a message; photos left without words get one."""
-        try:
-            self._post_tick()
-        except RuntimeError:
-            raise
-        except Exception:  # noqa: BLE001 - never stops the radar
-            self.log("POST_EDIT_FAILED")
-
-    def _post_tick(self) -> None:
-        jobs = self.post_edit()
-        from postedit import trends
-        if self.study is not None and trends.due(jobs.root, self.now()):
-            self.study(jobs.root, self.now())           # the weekly study of what is in fashion
-        expired = jobs.expire()
-        if expired:
-            self.note_texts(expired)
-        loose = [(p, at) for p, at in self.loose_photos() if at > jobs.quiet_before()]
-        if jobs.nudge([at for _, at in loose]):
-            self.ask_post(f"📸 사진 {len(loose)}장을 받았어요. 게시물로 만들까요?\n"
-                          "멘트는 \"편집 …\"으로 보내도 되고, 버튼을 누르면 멘트 없이 알아서 만들어요.")
-
-    def edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
-        """A photo for a post ("편집" caption, or one more photo of that album): kept in its job, not as a note."""
-        try:
-            return self._edit_photo(file_id, caption, group, message_id)
-        except RuntimeError:
-            raise
-        except Exception:  # noqa: BLE001 - never stops the radar: the photo is then a note
-            self.log("POST_EDIT_FAILED")
-            return False
-
-    def _edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
-        jobs = self.post_edit()
-        if not jobs.wants(caption, group):
-            return False
-        try:
-            data = self.bot.download(file_id)
-        except RuntimeError:
-            self.log("IG_TELEGRAM_FAILED")
-            data = b""
-        if jobs.take_photo(data, caption, group, message_id) == "started":
-            self.bot.say("✂️ 편집 시작! 사진 다 받으면 1~2분 안에 보내 드릴게요.")
-        return True
 
     def note(self, text: str, photo: str = "") -> None:
         """Anything the owner writes that answers no question is kept for Claude (keep_note) and, while
@@ -865,10 +538,6 @@ class Radar:
             except RuntimeError:
                 self.log("IG_TELEGRAM_FAILED")
         keep_note(self.local, text, self.now(), photo=data)
-        if photo and not (text or "").strip():
-            # A photo without words waits quietly: a "편집 ..." text makes it a post (post_edit), and any
-            # other text that follows takes it to the ops agent with it (owner 2026-12-09).
-            return
         if enabled(self.local):
             self.bot.say("📝 받았습니다. 상태를 확인하고 몇 분 안에 답할게요.")
         else:

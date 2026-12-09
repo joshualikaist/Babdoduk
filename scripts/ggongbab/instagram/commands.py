@@ -19,12 +19,6 @@ LOCAL_FEED = Path(__file__).resolve().parents[3] / "data" / "ggongbab" / "latest
 COMMANDS = (
     ("today", "오늘 꽁밥 목록"),
     ("week", "앞으로 7일 꽁밥 목록"),
-    ("edit", "사진 편집 쓰는 법"),
-    ("font", "편집 글씨체 고르기"),
-    ("style", "편집 꾸미기 (상자·필터·효과)"),
-    ("tone", "편집 말투 고르기"),
-    ("trend", "요즘 유행 말 보기·공부"),
-    ("sign", "편집 사진에 서명 넣기"),
     ("status", "운영 상태 점검"),
     ("refresh", "꽁밥 지금 갱신"),
     ("login", "포털 로그인 요청"),
@@ -35,20 +29,6 @@ WEEKDAYS = "월화수목금토일"
 
 HELP = "🤖 쓸 수 있는 명령\n\n" + "\n".join(f"/{name} {label}" for name, label in COMMANDS) + \
     "\n\n채팅창에 / 만 쳐도 목록이 떠요."
-EDIT_HELP = ("✂️ 사진 편집 쓰는 법\n\n"
-             "기본: 사진들 보내기 (글 없이) → \"편집 멘트\" 보내기 → 1~2분 뒤 완성본\n\n"
-             "• 사진마다 다른 멘트: 사진 3장 → 편집 A → 편집 B → 편집 C (순서대로 짝지어요)\n"
-             "• 한 사진에 상자 여러 개: 한 메시지 안에서 줄을 바꿔 쓰기 (줄 하나 = 상자 하나)\n"
-             "• 게시물 여러 개: 사진 → 편집 → 사진 → 편집\n"
-             "• \"편집\"만 보내면 멘트는 알아서 짧게 넣어요\n"
-             "• \"편집\"을 깜빡하면 버튼으로 물어봐요 (✂️ 게시물 / 💬 그냥 메시지)\n"
-             "• 꾸미기 주문은 [ ] 안에: 편집 라멘 맛집 [노랑 상자, 손글씨, 네온]\n"
-             "• 강조할 말은 *별표*로: 오늘 학식 *고트*\n"
-             "• 원본 화질로 보내려면 사진을 파일로 보내도 돼요\n\n"
-             "고치기: 완성본에 답장하거나 \"수정 2번 글씨 위로\"처럼 보내기\n"
-             "완성본 아래 버튼: 다른 스타일 6개, 글씨체, 스토리용, 원본 파일, 표지, 문구 더, 되돌리기\n\n"
-             "기본 모양 정하기: /font 글씨체, /style 상자·필터·효과, /tone 말투, /sign 서명, /trend 유행 말\n"
-             "사진은 최대 20장, 보낸 뒤 1시간 안에 \"편집\"을 보내 주세요.")
 
 
 def command(text: str) -> str:
@@ -58,12 +38,6 @@ def command(text: str) -> str:
         return ""
     name = match.group(1).lower()
     return name if name in NAMES else "help"
-
-
-def argument(text: str) -> str:
-    """What follows the command ("/font 3" -> "3")."""
-    match = re.fullmatch(r"/[^\s@/]+(?:@\w+)?\s+(.*)", (text or "").strip(), re.S)
-    return match.group(1).strip() if match else ""
 
 
 def feed(opener: Callable = urllib.request.urlopen) -> Optional[dict]:
