@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T22:01:54+09:00",
+  "generatedAt": "2026-12-09T16:39:18+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
   "count": 71,
   "events": [
+    {
+      "id": "929e1b2b-4aaf-4fec-9f95-5dfd03823569",
+      "title": "물리학과 기말고사 간식 이벤트",
+      "summary": "과비를 납부한 물리학과 주/복수/부전공 학부생을 대상으로 버거킹 와퍼 세트를 제공합니다. 선착순 40명에게 제공됩니다.",
+      "startAt": "2026-12-09T12:10:00+09:00",
+      "endAt": "2026-12-09T12:50:00+09:00",
+      "dateText": "12월 9일 (수)",
+      "timeText": "12:10 ~ 12:50",
+      "location": {
+        "name": "물리학과 과방",
+        "building": "E6",
+        "room": "2301"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "버거킹 와퍼 세트",
+        "source": "text"
+      },
+      "organizer": "물리학과",
+      "eligibility": "과비를 납부한 물리학과 주/부/복수전공 학부생",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "과비를 납부한 물리학과 주/부/복수전공 학부생",
+        "basis": "stated"
+      }
+    },
     {
       "id": "fd0d1220-d711-4281-bce7-ce724b55dea2",
       "title": "2026 가을학기 기말고사 간식이벤트",
@@ -2436,37 +2468,6 @@
       "audience": {
         "text": "KAIST 교수, 연구자 및 학생",
         "basis": "stated"
-      }
-    },
-    {
-      "id": "09c87b50-4a0b-427d-893d-0af5c27f7c1a",
-      "title": "스승 류경채를 말하다 — 《류경채: 마음의 시》 연계 특강",
-      "summary": "KAIST 미술관에서 개최 중인 《류경채: 마음의 시》와 연계하여 류경채의 삶과 예술세계를 조명하는 특강입니다. 김복기 대표가 강연하며, 강의는 한국어로 진행됩니다.",
-      "startAt": "2026-11-09T16:00:00+09:00",
-      "endAt": null,
-      "dateText": "2026년 11월 9일 월요일",
-      "timeText": "16:00",
-      "location": {
-        "name": "KAIST 미술관",
-        "building": "E9-1",
-        "room": "2F 제2전시실"
-      },
-      "food": {
-        "provided": "unknown",
-        "type": "unknown",
-        "description": ""
-      },
-      "organizer": "KAIST 미술관",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "아트인컬처 최신호"
       }
     }
   ]
