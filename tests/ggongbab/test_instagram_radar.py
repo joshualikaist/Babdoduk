@@ -986,3 +986,32 @@ def test_an_album_captioned_edit_becomes_a_photo_post_job_not_notes(root):
     r.review()
     assert started[1] == (job, "2번 글씨 위로") and "고쳐 볼게요" in bot.said[-1]
     assert [n["text"] for n in read_notes(root / ".local")] == ["이건 메모"]
+
+
+def test_photos_sent_first_and_then_an_edit_text_become_a_post(root):
+    from postedit.jobs import Jobs, read_job
+    r, bot, _, _ = unsure(root)
+    r.review()
+    started = []
+    r.post_jobs = Jobs(root / ".local", now=r.now, start=lambda job, revise="": started.append((job, revise)))
+    me = {"chat": {"id": 42}, "from": {"id": 42}}
+    bot.pending = [
+        {"update_id": 30, "message": {**me, "message_id": 81, "photo": [{"file_id": "a"}]}},
+        {"update_id": 31, "message": {**me, "message_id": 82, "photo": [{"file_id": "b"}], "caption": "이건 메모"}},
+        {"update_id": 32, "message": {**me, "message_id": 83, "photo": [{"file_id": "c"}]}},
+    ]
+    r.review()
+    assert started == []
+    bot.pending = [{"update_id": 33, "message": {**me, "message_id": 84, "text": "편집 오늘 학식 오므라이스!!"}}]
+    r.review()
+    assert len(started) == 1 and started[0][1] == ""
+    job = started[0][0]
+    assert len(Jobs.photos(job)) == 2 and read_job(job)["text"] == "오늘 학식 오므라이스!!"
+    assert "방금 보낸 사진으로 편집 시작" in bot.said[-1]
+    # the same photos are not taken again: a second "편집" text is a change of that post
+    data = read_job(job)
+    data["state"] = "done"
+    (job / "job.json").write_text(json.dumps(data, ensure_ascii=False))
+    bot.pending = [{"update_id": 34, "message": {**me, "message_id": 85, "text": "편집 글씨 위로"}}]
+    r.review()
+    assert started[1] == (job, "글씨 위로")

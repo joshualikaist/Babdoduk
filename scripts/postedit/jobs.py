@@ -2,7 +2,9 @@
 """The radar's side of the photo posts (docs/POST_EDIT.md). A photo or album whose caption starts with
 "편집" opens a job folder .local/post-edit/<time>-<id>/ (job.json, the photos as <message id>.<ext>, readable
 by this user only) and starts the runner (postedit/run.py) at once; the runner waits until the album stops
-arriving. A reply to a result, or a text that starts with "편집" (the newest job), asks for a change."""
+arriving. Photos sent first without a caption and then a text "편집 ..." within LOOSE_MINUTES make a job too
+(owner 2026-12-09: the caption is easy to miss). A reply to a result, or a text that starts with "편집"
+when no such photos wait (the newest job), asks for a change."""
 from __future__ import annotations
 
 import json
@@ -18,6 +20,7 @@ from typing import Callable, Optional
 STATE = "post-edit"
 TRIGGER = re.compile(r"^\s*편집\s*[:：]?\s*")
 MAX_PHOTOS = 10         # one Instagram carousel / one Telegram album
+LOOSE_MINUTES = 15       # photos without a caption this recent go with a following "편집" text
 KEEP = 20               # job folders kept, oldest removed
 RUNNER = Path(__file__).resolve().parent / "run.py"
 
@@ -85,15 +88,18 @@ class Jobs:
     def wants(self, caption: str, group: str) -> bool:
         return is_edit(caption) or self.open_for(group) is not None
 
+    def new_job(self, text: str, group: str = "") -> Path:
+        self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+        job = self.root / f"{time.strftime('%Y%m%d-%H%M%S', time.localtime(self.now()))}-{uuid.uuid4().hex[:6]}"
+        job.mkdir(mode=0o700)
+        write_job(job, {"text": strip(text)[:2000], "group": group or "", "state": "collecting", "created": self.now()})
+        return job
+
     def take_photo(self, data: bytes, caption: str, group: str, message_id: int) -> str:
         """"started" for a new job, "added" for one more photo of its album, "" when it is not kept."""
         ext = photo_ext(data or b"")
         if is_edit(caption):
-            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
-            job = self.root / f"{time.strftime('%Y%m%d-%H%M%S', time.localtime(self.now()))}-{uuid.uuid4().hex[:6]}"
-            job.mkdir(mode=0o700)
-            write_job(job, {"text": strip(caption)[:2000], "group": group or "", "state": "collecting",
-                            "created": self.now()})
+            job = self.new_job(caption, group)
             if ext:
                 write_private(job / f"{int(message_id):012d}.{ext}", data)
             self.prune()
@@ -109,21 +115,37 @@ class Jobs:
     def photos(job: Path) -> list[Path]:
         return sorted(p for p in job.iterdir() if re.fullmatch(r"\d{12}\.(jpg|png|webp)", p.name))
 
-    def take_text(self, text: str, reply_to: Optional[int]) -> bool:
-        """A change to a result: a reply to one of its messages, or "편집 ..." for the newest job."""
+    def since_last_job(self) -> float:
+        jobs = self.jobs()
+        return float(read_job(jobs[-1]).get("created") or 0) if jobs else 0.0
+
+    def take_text(self, text: str, reply_to: Optional[int], loose: Optional[list] = None) -> str:
+        """"changed" for a change to a result (a reply to one of its messages, or "편집 ..." for the newest
+        job), "started" for "편집 ..." right after photos sent without a caption (`loose`: their paths, oldest
+        first, newer than the last job), "" when the text is not about a post."""
         job = None
         if reply_to:
             for candidate in reversed(self.jobs()):
                 if int(reply_to) in (read_job(candidate).get("replies") or []):
                     job = candidate
                     break
+        if job is None and is_edit(text) and loose:
+            job = self.new_job(text)
+            for i, path in enumerate(loose[:MAX_PHOTOS]):
+                data = Path(path).read_bytes()
+                ext = photo_ext(data)
+                if ext:
+                    write_private(job / f"{i:012d}.{ext}", data)
+            self.prune()
+            self.start(job)
+            return "started"
         if job is None and is_edit(text) and strip(text):
             done = [j for j in self.jobs() if read_job(j).get("state") == "done"]
             job = done[-1] if done else None
         if job is None:
-            return False
+            return ""
         self.start(job, strip(text) if is_edit(text) else text.strip())
-        return True
+        return "changed"
 
     def prune(self) -> None:
         for old in self.jobs()[:-KEEP]:

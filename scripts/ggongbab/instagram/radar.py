@@ -455,7 +455,10 @@ class Radar:
                 if not media_id or self.store.candidate(media_id) is None:
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
-                    if self.post_edit().take_text(text, reply_to):
+                    edit = self.post_edit().take_text(text, reply_to, self.loose_photos())
+                    if edit == "started":
+                        self.bot.say("✂️ 방금 보낸 사진으로 편집 시작! 1~2분 안에 보내 드릴게요.")
+                    elif edit == "changed":
                         self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
                     elif is_refresh_request(text):
                         self.refresh_now()
@@ -503,6 +506,25 @@ class Radar:
             from postedit.jobs import Jobs
             self.post_jobs = Jobs(self.local, now=self.now)
         return self.post_jobs
+
+    def loose_photos(self) -> list:
+        """Photos the owner sent without a caption in the last LOOSE_MINUTES, after the last post job (their
+        copies in the notes inbox), oldest first: a "편집" text that follows them makes them a post."""
+        from postedit.jobs import LOOSE_MINUTES
+        from .telegram_review import INBOX_PHOTOS, read_notes
+        since, last_job = self.now() - LOOSE_MINUTES * 60, int(self.post_edit().since_last_job())
+        folder = (self.local / INBOX_PHOTOS).resolve()
+        out = []
+        for note in read_notes(self.local, 30):
+            path = Path(str(note.get("photo") or ""))
+            try:
+                at = time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S"))
+            except ValueError:
+                continue
+            if note.get("photo") and not (note.get("text") or "").strip() and at >= since and at > last_job \
+                    and path.resolve().parent == folder and path.is_file():
+                out.append(path)
+        return out
 
     def edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
         """A photo for a post ("편집" caption, or one more photo of that album): kept in its job, not as a note."""
