@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "GS25 '강민경 김밥' 2030女 호응에 한 달 만에 100만개 팔려",
-    "summary": "가수 다비치 강민경이 유튜브에서 소개해 화제가 된 '식물원' 김밥이 GS25에서도 인기를 끌고 있다.",
     "source": "뉴시스",
-    "sourceId": "web-exa-trend",
-    "candidateId": "c_fe56c5bd1150e3bc",
     "url": "https://www.newsis.com/view/NISX20261126_0003883896",
     "medium": "news",
-    "discoveredAt": "2026-12-08T21:27:52+09:00",
-    "publishedAt": "2026-11-26T09:33:18+09:00",
     "image": "https://img1.newsis.com/2026/11/26/NISI20261126_0002302747_web.jpg",
+    "category": "trend",
+    "publishedAt": "2026-11-26T09:33:18+09:00",
+    "discoveredAt": "2026-12-08T21:27:52+09:00",
+    "sourceId": "web-exa-trend",
+    "candidateId": "c_fe56c5bd1150e3bc",
     "imageSource": "source_page_og",
+    "summary": "가수 다비치 강민경이 유튜브에서 소개해 화제가 된 '식물원' 김밥이 GS25에서도 인기를 끌고 있다.",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "sales_data"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,16 +28,16 @@
       "items": [
         {
           "title": "연말 편의점 시즌상품 경쟁",
-          "summary": "편의점업계가 12월 들어 계절 수요를 겨냥한 상품과 행사를 잇달아 내놓고 있다.",
           "source": "중소기업신문",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_d2be7dda05ebf3cc",
           "url": "https://www.smedaily.co.kr/news/articleView.html?idxno=367196",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T10:38:26+09:00",
           "image": "https://cdn.smedaily.co.kr/news/thumbnail/202612/367196_302271_359_v150.jpg",
+          "publishedAt": "2026-12-08T10:38:26+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_d2be7dda05ebf3cc",
           "imageSource": "source_page_og",
+          "summary": "편의점업계가 12월 들어 계절 수요를 겨냥한 상품과 행사를 잇달아 내놓고 있다.",
           "trendEvidence": [
             "explicit_source_claim",
             "sales_data"
@@ -45,16 +45,16 @@
         },
         {
           "title": "[알쏭달쏭Y] SNS 뜨자마자 편의점에?…빛의 속도로 나오는 신상품 비결",
-          "summary": "SNS에서 유행하는 디저트를 보고 '한번 먹어보고 싶다'고 생각했는데 어느새 집 앞 편의점에 등장했습니다.",
           "source": "뷰어스",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_64d8943b5419e1cf",
           "url": "https://theviewers.co.kr/View.aspx?No=4348847",
           "medium": "blog",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T16:01:07+09:00",
           "image": "https://cdn.coenworks.com/Files/30/News/202612/8305_20261208155113885.jpg",
+          "publishedAt": "2026-12-08T16:01:07+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_64d8943b5419e1cf",
           "imageSource": "source_page_og",
+          "summary": "SNS에서 유행하는 디저트를 보고 '한번 먹어보고 싶다'고 생각했는데 어느새 집 앞 편의점에 등장했습니다.",
           "trendEvidence": [
             "explicit_source_claim",
             "sales_data"
@@ -62,42 +62,42 @@
         },
         {
           "title": "세븐일레븐, 글로벌 디저트 상품 확대…저지우유푸딩 판매량 280만개 돌파",
-          "summary": "세븐일레븐이 해상 콜드체인 물류 인프라를 기반으로 글로벌 디저트 상품 경쟁력을 강화하고 있다.6일 세븐일레븐에 따르면 지난 2024년 12월부터 올해 11월까지 일본에서 들여온 '오하요 저지우유푸딩'의 누적…",
           "source": "뉴스핌",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_b1eed4f68b672600",
           "url": "https://newspim.com/news/view/20261206000110",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
           "publishedAt": "2026-12-06T15:33:00+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_b1eed4f68b672600",
+          "summary": "세븐일레븐이 해상 콜드체인 물류 인프라를 기반으로 글로벌 디저트 상품 경쟁력을 강화하고 있다.6일 세븐일레븐에 따르면 지난 2024년 12월부터 올해 11월까지 일본에서 들여온 '오하요 저지우유푸딩'의 누적…",
           "trendEvidence": [
             "sales_data"
           ]
         },
         {
           "title": "“100살 넘게 써야 하는데”…나도 모르게 치아 망치는 습관 5가지",
-          "summary": "일상 생활 습관을 소홀히 하면 치아와 잇몸에 회복하기 어려운 손상이 쌓일 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_b1a7274fc7438da1",
           "url": "https://kormedi.com/2919146/",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
           "publishedAt": "2026-12-08T21:05:00+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b1a7274fc7438da1",
+          "summary": "일상 생활 습관을 소홀히 하면 치아와 잇몸에 회복하기 어려운 손상이 쌓일 수 있다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "‘목욕탕 추억, 웰니스로 재해석’ 정식품, ‘목욕마켓2’서 베지밀 감성 전한다",
-          "summary": "목욕을 마친 뒤 시원한 두유 한 병을 들이켜던 대중의 친숙한 기억이 현대적인 사우나·웰니스 문화와 결합해 색다른 라이프스타일 경험으로 재탄생한다.정식품(대표 정연",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_075c09a34fe91ab7",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201665",
           "medium": "news",
-          "discoveredAt": "2026-11-17T17:59:30+09:00",
           "publishedAt": "2026-11-17T10:20:33+09:00",
+          "discoveredAt": "2026-11-17T17:59:30+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_075c09a34fe91ab7",
+          "summary": "목욕을 마친 뒤 시원한 두유 한 병을 들이켜던 대중의 친숙한 기억이 현대적인 사우나·웰니스 문화와 결합해 색다른 라이프스타일 경험으로 재탄생한다.정식품(대표 정연",
           "trendEvidence": [
             "sales_data",
             "corroborated"
@@ -110,62 +110,62 @@
       "items": [
         {
           "title": "알토란 장호준 셰프 초간단 소고기두부덮밥 만능간장양념장 만드는 법",
-          "summary": "알토란 622회에서는 손맛 좋은 밥상 한 상 편이 방송되었습니다.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_09e91682de8e1ed4",
           "url": "https://seon1982.tistory.com/4179",
           "medium": "blog",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T00:00:50+09:00",
           "image": "https://blog.kakaocdn.net/dn/7bs7z/dJMcaisdd8P/DuDtkWj8mKh9Uztf85SFW0/img.png",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-08T00:00:50+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_09e91682de8e1ed4",
+          "imageSource": "feed_html",
+          "summary": "알토란 622회에서는 손맛 좋은 밥상 한 상 편이 방송되었습니다."
         },
         {
           "title": "밀키트 낙새볶음, 간단한 재료 추가로 더 맛있게 만드는 법",
-          "summary": "밀키트 낙새볶음, 간단한 재료 추가로 더 맛있게 만드는 법 남편에게 손녀 이유식에 들어갈 식품 몇 가지를 부탁했더니 뜻밖에도 밀키트 낙새볶음을 사 왔습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_a9927d7ec6356e70",
           "url": "https://heysukim114.tistory.com/entry/%EB%B0%80%ED%82%A4%ED%8A%B8-%EB%82%99%EC%83%88%EB%B3%B6%EC%9D%8C",
           "medium": "blog",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T00:00:34+09:00",
           "image": "https://blog.kakaocdn.net/dn/vs90J/dJMcaieItYp/8g8av8RWWK8k8rjBbcyFRK/img.jpg",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-08T00:00:34+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_a9927d7ec6356e70",
+          "imageSource": "feed_html",
+          "summary": "밀키트 낙새볶음, 간단한 재료 추가로 더 맛있게 만드는 법 남편에게 손녀 이유식에 들어갈 식품 몇 가지를 부탁했더니 뜻밖에도 밀키트 낙새볶음을 사 왔습니다."
         },
         {
           "title": "오트밀로 반죽한 구수한 오트밀 배추전 만들기 요리 레시피",
-          "summary": "시골살이는 집에 작은 텃밭 하나 정도는 있잖아요.",
           "source": "배고픈맘의 행복레시피",
-          "sourceId": "blog-twins0807",
-          "candidateId": "c_437545b7a8b7990e",
           "url": "https://twins0807.tistory.com/entry/%EC%98%A4%ED%8A%B8%EB%B0%80%EB%A1%9C-%EB%B0%98%EC%A3%BD%ED%95%9C-%EA%B5%AC%EC%88%98%ED%95%9C-%EC%98%A4%ED%8A%B8%EB%B0%80-%EB%B0%B0%EC%B6%94%EC%A0%84-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
           "medium": "blog",
+          "publishedAt": "2026-12-07T20:54:28+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-07T20:54:28+09:00"
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_437545b7a8b7990e",
+          "summary": "시골살이는 집에 작은 텃밭 하나 정도는 있잖아요."
         },
         {
           "title": "김가연 오징어젓갈 무침 만들기｜물엿에 절인 무와 당근으로 만드는 밥도둑 반찬",
-          "summary": "유튜브 채널 ‘A급 장영란’에서 소개한 레시피로, 시판 오징어젓갈에 무와 당근을 더해 꼬들꼬들한 식감과 감칠맛을 살리는 것이 특징입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_8353b600a658d631",
           "url": "https://cultureagora.tistory.com/515",
           "medium": "blog",
+          "publishedAt": "2026-12-08T07:00:21+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T07:00:21+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_8353b600a658d631",
+          "summary": "유튜브 채널 ‘A급 장영란’에서 소개한 레시피로, 시판 오징어젓갈에 무와 당근을 더해 꼬들꼬들한 식감과 감칠맛을 살리는 것이 특징입니다."
         },
         {
           "title": "왕 커서 왕 맛있는 쪽파 배추 대왕 계란말이 만드는 법 알배추 요리 레시피",
-          "summary": "알배추 한 포기로 만드는 세 번째 레시피는 왕 커서 왕 맛있는 대왕 계란말이입니다.",
           "source": "배고픈맘의 행복레시피",
-          "sourceId": "blog-twins0807",
-          "candidateId": "c_554c736c9b058cbf",
           "url": "https://twins0807.tistory.com/entry/%EC%99%95-%EC%BB%A4%EC%84%9C-%EC%99%95-%EB%A7%9B%EC%9E%88%EB%8A%94-%EC%AA%BD%ED%8C%8C-%EB%B0%B0%EC%B6%94-%EB%8C%80%EC%99%95-%EA%B3%84%EB%9E%80%EB%A7%90%EC%9D%B4-%EB%A7%8C%EB%93%9C%EB%8A%94-%EB%B2%95-%EC%95%8C%EB%B0%B0%EC%B6%94-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
           "medium": "blog",
+          "publishedAt": "2026-12-08T20:59:49+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T20:59:49+09:00"
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_554c736c9b058cbf",
+          "summary": "알배추 한 포기로 만드는 세 번째 레시피는 왕 커서 왕 맛있는 대왕 계란말이입니다."
         }
       ]
     },
@@ -174,62 +174,62 @@
       "items": [
         {
           "title": "“간이 나쁘니 고기도 끊었다?”… 흔히 착각하는 식습관 실수 3가지",
-          "summary": "간경변 환자가 단백질 식품을 무작정 제한하면 영양결핍과 근육 감소 위험이 커질 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_8e793bacae98a58b",
           "url": "https://kormedi.com/2920516/",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T13:59:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/324453234252-1024x576.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-08T13:59:00+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_8e793bacae98a58b",
+          "imageSource": "feed_media",
+          "summary": "간경변 환자가 단백질 식품을 무작정 제한하면 영양결핍과 근육 감소 위험이 커질 수 있다."
         },
         {
           "title": "“수육엔 배추, 고등어엔 무”⋯근육 지키고 혈관 챙기는 겨울철 음식 궁합",
-          "summary": "겨울철 밥상에 자주 오르는 식재료를 잘 조합하면 서로 부족한 영양소를 보완할 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_7ed71f5a6df4f179",
           "url": "https://kormedi.com/2919560/",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T12:50:46+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/tip2490004157-2-edited.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-08T12:50:46+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_7ed71f5a6df4f179",
+          "imageSource": "feed_media",
+          "summary": "겨울철 밥상에 자주 오르는 식재료를 잘 조합하면 서로 부족한 영양소를 보완할 수 있다."
         },
         {
           "title": "디저트 끊기 어렵다면? 맛있고 건강하게 만드는 디저트 레시피 5",
-          "summary": "디저트는 일반적으로 설탕, 버터 등이 다량 함유돼 건강에 좋지 않다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_d2574cd46af33e44",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71142",
           "medium": "news",
+          "publishedAt": "2026-12-09T04:00:00+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-09T04:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_d2574cd46af33e44",
+          "summary": "디저트는 일반적으로 설탕, 버터 등이 다량 함유돼 건강에 좋지 않다."
         },
         {
           "title": "“차라리 설탕 먹는 게 낫다”… ‘제로 콜라’ 경고하는 의사, 이유는?",
-          "summary": "다이어트나 혈당 관리를 위해 제로 음료를 찾는 사람이 적지 않다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_160a04ecf0638982",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/07/2026120702612.html",
           "medium": "news",
+          "publishedAt": "2026-12-08T03:00:00+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T03:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_160a04ecf0638982",
+          "summary": "다이어트나 혈당 관리를 위해 제로 음료를 찾는 사람이 적지 않다."
         },
         {
           "title": "조이, 군살 없는 몸매 비결… “아침에 세 가지 음식 먹는다”",
-          "summary": "바나나·두유 조합 포만감 유지에 유리.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_cf34baaf367b1faa",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/04/2026120402373.html",
           "medium": "news",
+          "publishedAt": "2026-12-06T13:00:00+09:00",
           "discoveredAt": "2026-12-06T17:51:32+09:00",
-          "publishedAt": "2026-12-06T13:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_cf34baaf367b1faa",
+          "summary": "바나나·두유 조합 포만감 유지에 유리."
         }
       ]
     },
@@ -238,60 +238,60 @@
       "items": [
         {
           "title": "\"엄마도 밥하기 힘들다\"…중장년층도 '간편식' 주요 소비층으로",
-          "summary": "젊은층을 중심으로 인기를 끌었던 가정간편식(HMR)이 중장년층의 일상 식사로 자리 잡는 가운데 식품업계도 건강과 영양을 고려한 다양한 간편식 제품을 선보이고 있다.7일 업계에 따르면 주요 식품기업들은 저당·저염 등…",
           "source": "뉴시스",
-          "sourceId": "web-exa-habit",
-          "candidateId": "c_c284185e0b3d263a",
           "url": "https://www.newsis.com/view/NISX20261207_0003897819",
           "medium": "news",
-          "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-07T15:31:13+09:00",
           "image": "https://img1.newsis.com/2026/12/07/NISI20261207_0002312549_web.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-07T15:31:13+09:00",
+          "discoveredAt": "2026-12-08T21:27:52+09:00",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_c284185e0b3d263a",
+          "imageSource": "source_page_og",
+          "summary": "젊은층을 중심으로 인기를 끌었던 가정간편식(HMR)이 중장년층의 일상 식사로 자리 잡는 가운데 식품업계도 건강과 영양을 고려한 다양한 간편식 제품을 선보이고 있다.7일 업계에 따르면 주요 식품기업들은 저당·저염 등…"
         },
         {
           "title": "감자튀김·커피 속 ‘이 물질’⋯많이 먹은 사람 고혈압 위험 12%↑",
-          "summary": "노릇하게 익어 끝부분이 갈색을 띠는 감자튀김.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_3a21bdbee1f3218d",
           "url": "https://kormedi.com/2920925/",
           "medium": "news",
+          "publishedAt": "2026-12-08T15:00:29+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T15:00:29+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_3a21bdbee1f3218d",
+          "summary": "노릇하게 익어 끝부분이 갈색을 띠는 감자튀김."
         },
         {
           "title": "“자궁근종 환자 늘고 있는데”⋯자궁 건강에 좋은 음식 4가지",
-          "summary": "오렌지와 귤 등 감귤류를 꾸준히 섭취하는 식습관은 자궁근종 발생 위험 감소와 관련이 있는 것으로 나타났다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_870fefec8238fef5",
           "url": "https://kormedi.com/2919859/",
           "medium": "news",
+          "publishedAt": "2026-12-08T20:07:00+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T20:07:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_870fefec8238fef5",
+          "summary": "오렌지와 귤 등 감귤류를 꾸준히 섭취하는 식습관은 자궁근종 발생 위험 감소와 관련이 있는 것으로 나타났다."
         },
         {
           "title": "식후 혈당 관리 물보다 채소 착즙주스가 효과적",
-          "summary": "최근 혈당 관리에 대한 관심이 높은 가운데 셀러리·양배추·케일 등 채소 중심 착즙주스를 밥 먹기 30분 전에 마시면 식후 최고혈당이 낮아질 수 있다는 연구 결과가 나와 비상한 관심을 모으고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_4868de760a6646cc",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201823",
           "medium": "news",
+          "publishedAt": "2026-12-07T10:17:05+09:00",
           "discoveredAt": "2026-12-07T18:50:18+09:00",
-          "publishedAt": "2026-12-07T10:17:05+09:00"
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_4868de760a6646cc",
+          "summary": "최근 혈당 관리에 대한 관심이 높은 가운데 셀러리·양배추·케일 등 채소 중심 착즙주스를 밥 먹기 30분 전에 마시면 식후 최고혈당이 낮아질 수 있다는 연구 결과가 나와 비상한 관심을 모으고 있다."
         },
         {
           "title": "고기 많이 먹는 중년 남성, ‘남성호르몬 수치’ 낮았다",
-          "summary": "동물성 단백질을 많이 섭취하는 중년 남성은 남성호르몬인 테스토스테론 수치가 낮고, 식물성 단백질을 많이 섭취하는 남성은 반대로 높은 경향을 보였다는 연구 결과가 나왔다.동핀란드대 공중보건·임상영양연구소 이르키…",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_0def5365811fb3a9",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/08/2026120801423.html",
           "medium": "news",
+          "publishedAt": "2026-12-08T13:30:00+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T13:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_0def5365811fb3a9",
+          "summary": "동물성 단백질을 많이 섭취하는 중년 남성은 남성호르몬인 테스토스테론 수치가 낮고, 식물성 단백질을 많이 섭취하는 남성은 반대로 높은 경향을 보였다는 연구 결과가 나왔다.동핀란드대 공중보건·임상영양연구소 이르키…"
         }
       ]
     }
