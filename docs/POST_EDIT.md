@@ -7,10 +7,13 @@ is added, so the post looks made by hand. The post is not uploaded anywhere: the
 
 ## Use
 
-1. Send one photo or an album (up to 10) on the ops bot. The caption starts with `편집`, and the
-   owner's words follow it. A blank line between paragraphs gives one paragraph per photo.
-   Photos sent first without a caption, followed within 15 minutes by a text that starts with `편집`,
-   work too (the caption is easy to miss).
+1. Send the photos (up to 10) without words, then a text that starts with `편집` followed by the
+   owner's words, within 60 minutes. That is the usual way (owner 2026-12-09). Each `편집` text closes one
+   post with the photos sent before it, so photos, `편집`, photos, `편집` make two posts.
+   - A blank line between paragraphs gives one paragraph per photo.
+   - A photo or album whose own caption starts with `편집` works too.
+   - Photos alone get no answer. The ops agent waits for the words that follow them and takes only photos
+     of the last hour with those words (`ops_agent.photo_only`, `fresh`).
 2. The bot answers `✂️ 편집 시작!`. One to two minutes later the album comes back, followed by a note
    with a suggested post text.
 3. To change something, reply to the result, for example `2번 글씨 위로`, `3번 빼 줘` or

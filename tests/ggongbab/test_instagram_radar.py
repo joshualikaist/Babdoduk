@@ -459,7 +459,7 @@ def test_the_owners_own_messages_and_photos_are_kept_for_claude_with_secrets_mas
     assert photo.read_bytes()[:2] == b"\xff\xd8" and oct(photo.stat().st_mode)[-3:] == "600"
     assert "photo" not in notes[2]
     assert oct((root / ".local/telegram-inbox.jsonl").stat().st_mode)[-3:] == "600"
-    assert sum("메모로 저장했습니다" in t for t in bot.said) == 3
+    assert sum("메모로 저장했습니다" in t for t in bot.said) == 2     # a photo alone waits quietly
     assert r.store.candidate("Q0")["status"] == "pending_human"
 
 
@@ -1007,7 +1007,7 @@ def test_photos_sent_first_and_then_an_edit_text_become_a_post(root):
     assert len(started) == 1 and started[0][1] == ""
     job = started[0][0]
     assert len(Jobs.photos(job)) == 2 and read_job(job)["text"] == "오늘 학식 오므라이스!!"
-    assert "방금 보낸 사진으로 편집 시작" in bot.said[-1]
+    assert "방금 보낸 사진 2장으로 편집 시작" in bot.said[-1]
     # the same photos are not taken again: a second "편집" text is a change of that post
     data = read_job(job)
     data["state"] = "done"

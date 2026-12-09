@@ -464,9 +464,10 @@ class Radar:
                         continue
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
-                    edit = self.post_edit().take_text(text, reply_to, self.loose_photos())
+                    loose = self.loose_photos()
+                    edit = self.post_edit().take_text(text, reply_to, loose)
                     if edit == "started":
-                        self.bot.say("✂️ 방금 보낸 사진으로 편집 시작! 1~2분 안에 보내 드릴게요.")
+                        self.bot.say(f"✂️ 방금 보낸 사진 {min(len(loose), 10)}장으로 편집 시작! 1~2분 안에 보내 드릴게요.")
                     elif edit == "changed":
                         self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
                     elif is_refresh_request(text):
@@ -592,6 +593,10 @@ class Radar:
             except RuntimeError:
                 self.log("IG_TELEGRAM_FAILED")
         keep_note(self.local, text, self.now(), photo=data)
+        if photo and not (text or "").strip():
+            # A photo without words waits quietly: a "편집 ..." text makes it a post (post_edit), and any
+            # other text that follows takes it to the ops agent with it (owner 2026-12-09).
+            return
         if enabled(self.local):
             self.bot.say("📝 받았습니다. 상태를 확인하고 몇 분 안에 답할게요.")
         else:

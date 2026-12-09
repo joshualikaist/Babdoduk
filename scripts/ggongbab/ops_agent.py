@@ -164,6 +164,18 @@ def _readable(value):
     return value
 
 
+def photo_only(note: dict) -> bool:
+    return bool(note.get("photo")) and not str(note.get("text") or "").strip()
+
+
+def fresh(note: dict, now: float, minutes: int = 60) -> bool:
+    """A waiting photo goes with the next words only if it is this recent (else it was a post's photo or old)."""
+    try:
+        return time.mktime(time.strptime(str(note.get("at", "")), "%Y-%m-%d %H:%M:%S")) >= now - minutes * 60
+    except ValueError:
+        return False
+
+
 def record_answer(local: Path, action: str, ask_id: str, now: float) -> None:
     """The radar's half: the owner's ✅/❌ on one of these questions, for the next run to carry out."""
     path = Path(local) / HOME / ANSWERS
@@ -271,8 +283,13 @@ class Agent:
                 self.seen(state, "answers", [digest])
                 self.save(state)
                 self.apply(state, entry)
+            if notes and all(photo_only(e) for _, e in notes):
+                notes = []      # photos alone wait for the words that follow them (owner 2026-12-09)
+                if not answers:
+                    break
             if notes:
                 self.seen(state, "notes", [d for d, _ in notes])
+                notes = [(d, e) for d, e in notes if not photo_only(e) or fresh(e, self.now())]
                 self.save(state)
                 self.handle(state, [e for _, e in notes])
             self.save(state)

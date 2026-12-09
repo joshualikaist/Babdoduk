@@ -489,3 +489,25 @@ def test_inbox_answers_and_history_are_replaced_atomically_and_private(ops, monk
         note(root, "두 번째")
     assert (root / ".local" / tr.INBOX).read_text(encoding="utf-8") == before
     assert not [p for p in (root / ".local").rglob("*.tmp")]
+
+
+def test_photos_alone_wait_for_the_words_that_follow_them(ops):
+    root, build = ops
+    oa.set_enabled(root, True, NOW)
+    agent, bot, seen, _, clock = build()
+    clock["t"] = NOW + 60
+    note(root, "", NOW + 10, photo=jpeg())
+    note(root, "", NOW + 20, photo=jpeg())
+    agent.cycle()
+    assert seen == [] and bot.said == []                  # no "what do you want?" for photos alone
+    note(root, "이 화면 뭐야?", NOW + 60)
+    agent.cycle()
+    (content,) = seen
+    assert "이 화면 뭐야?" in content[0]["text"] and content[0]["text"].count("[사진 첨부]") == 2
+    agent.cycle()
+    assert len(seen) == 1
+    note(root, "", NOW - 7200, photo=jpeg())                # an old photo (a post's, or forgotten) goes alone
+    clock["t"] = NOW + 120
+    note(root, "또 질문", NOW + 120)
+    agent.cycle()
+    assert "[사진 첨부]" not in seen[-1][0]["text"].split("## 지난")[0]

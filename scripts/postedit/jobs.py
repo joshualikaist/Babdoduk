@@ -3,7 +3,7 @@
 "편집" opens a job folder .local/post-edit/<time>-<id>/ (job.json, the photos as <message id>.<ext>, readable
 by this user only) and starts the runner (postedit/run.py) at once; the runner waits until the album stops
 arriving. Photos sent first without a caption and then a text "편집 ..." within LOOSE_MINUTES make a job too
-(owner 2026-12-09: the caption is easy to miss). A reply to a result, or a text that starts with "편집"
+(owner 2026-12-09: that is the usual way: photos, then the words; each "편집" text closes one post). A reply to a result, or a text that starts with "편집"
 when no such photos wait (the newest job), asks for a change."""
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from typing import Callable, Optional
 STATE = "post-edit"
 TRIGGER = re.compile(r"^\s*편집\s*[:：]?\s*")
 MAX_PHOTOS = 10         # one Instagram carousel / one Telegram album
-LOOSE_MINUTES = 15       # photos without a caption this recent go with a following "편집" text
+LOOSE_MINUTES = 60       # photos without a caption this recent go with a following "편집" text
 KEEP = 20               # job folders kept, oldest removed
 RUNNER = Path(__file__).resolve().parent / "run.py"
 
