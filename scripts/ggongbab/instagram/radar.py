@@ -90,6 +90,9 @@ class Radar:
         self.login_child = None     # the Easy Login attempt the owner asked for (request_login)
         self.launch_login = launch_login
         self.post_jobs = None       # postedit.jobs.Jobs, made on first use (post_edit)
+        self.menu_set = False       # the "/" command menu was sent this run (set_menu)
+        from .commands import feed
+        self.feed = feed            # the published list, for /today and /week
 
     # --- alerts -------------------------------------------------------------------------------
     def alert(self, key: str, text: str, every: float = 24 * 3600) -> None:
@@ -329,6 +332,7 @@ class Radar:
         if self.bot is None or self.dry_run:
             return
         try:
+            self.set_menu()
             self.ask_pending()
             if self.tips is not None:
                 self.tips.poll()
@@ -453,6 +457,11 @@ class Radar:
                     continue
                 media_id = self.store.get(f"edit:{reply_to}") if reply_to else None
                 if not media_id or self.store.candidate(media_id) is None:
+                    from .commands import command
+                    name = command(text)
+                    if name:
+                        self.run_command(name)
+                        continue
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
                     edit = self.post_edit().take_text(text, reply_to, self.loose_photos())
@@ -506,6 +515,37 @@ class Radar:
             from postedit.jobs import Jobs
             self.post_jobs = Jobs(self.local, now=self.now)
         return self.post_jobs
+
+    def run_command(self, name: str) -> None:
+        """A slash command of the menu (commands.py, owner 2026-12-09)."""
+        from . import commands as c
+        if name in ("today", "week"):
+            self.bot.say(c.listing(self.feed(), self.now(), 1 if name == "today" else 7))
+        elif name == "edit":
+            self.bot.say(c.EDIT_HELP)
+        elif name == "refresh":
+            self.refresh_now()
+        elif name == "login":
+            self.request_login()
+        elif name == "status":
+            from ..ops_agent import enabled
+            if enabled(self.local):
+                self.note("지금 운영 상태 전체 점검해서 알려 줘")
+            else:
+                self.bot.say("운영 도우미가 꺼져 있어서 상태 점검을 못 해요.")
+        else:
+            self.bot.say(c.HELP)
+
+    def set_menu(self) -> None:
+        """The "/" menu of the owner's chat, once per start of the radar (a failure only logs)."""
+        if self.menu_set:
+            return
+        from .commands import menu
+        self.menu_set = True
+        try:
+            self.bot._call("setMyCommands", menu(self.bot.chat_id))
+        except (RuntimeError, ValueError, AttributeError):
+            self.log("IG_TELEGRAM_FAILED")
 
     def loose_photos(self) -> list:
         """Photos the owner sent without a caption in the last LOOSE_MINUTES, after the last post job (their

@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import json
 import urllib.parse
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -1015,3 +1015,37 @@ def test_photos_sent_first_and_then_an_edit_text_become_a_post(root):
     bot.pending = [{"update_id": 34, "message": {**me, "message_id": 85, "text": "편집 글씨 위로"}}]
     r.review()
     assert started[1] == (job, "글씨 위로")
+
+
+def test_slash_commands_answer_from_the_menu(root):
+    from ggongbab.instagram import commands as c
+    r, bot, _, clock = unsure(root)
+    now = r.now()
+    today = datetime.fromtimestamp(now, c.KST)
+    at = lambda days, hour: (today + timedelta(days=days)).replace(hour=hour, minute=0).isoformat()
+    r.feed = lambda: {"generatedAt": at(0, 8), "events": [
+        {"title": "오늘 간식", "startAt": at(0, 12), "endAt": at(0, 13), "timeText": "12:00 ~ 13:00",
+         "location": {"name": "학생회관"}, "food": {"description": "떡"}, "eligibility": "학부생"},
+        {"title": "모레 피자", "startAt": at(2, 18), "timeText": "18:00"},
+        {"title": "어제 끝남", "startAt": at(-1, 12), "endAt": at(-1, 13)}]}
+    me = {"chat": {"id": 42}, "from": {"id": 42}}
+    bot.pending = [{"update_id": 40 + i, "message": {**me, "message_id": 90 + i, "text": t}}
+                   for i, t in enumerate(["/today", "/week@babdoduk_bot", "/edit", "/뭐야", "/nope"])]
+    r.review()
+    today_text, week_text, edit_text = bot.said[-5:-2]
+    assert "오늘 꽁밥 1건" in today_text and "오늘 간식" in today_text and "📍 학생회관 · 떡" in today_text
+    assert "모레 피자" not in today_text and "어제 끝남" not in today_text
+    assert "앞으로 7일 꽁밥 2건" in week_text and "모레 피자" in week_text
+    assert "사진 편집 쓰는 법" in edit_text
+    assert "/today" in bot.said[-1]                      # an unknown command shows the menu
+    from ggongbab.instagram.telegram_review import read_notes
+    assert read_notes(root / ".local") == []
+    assert [m for m, _ in bot.sent if m == "setMyCommands"] == ["setMyCommands"]
+
+
+def test_command_parsing_and_the_menu_payload():
+    from ggongbab.instagram.commands import command, listing, menu
+    assert command("/today") == "today" and command(" /WEEK@bot 아무거나") == "week"
+    assert command("/start") == "help" and command("/xyz") == "help" and command("today") == "" and command("편집") == ""
+    assert menu("42")["scope"] == {"type": "chat", "chat_id": 42} and len(menu("42")["commands"]) == 7
+    assert "읽지 못했어요" in listing(None, 0, 1) and "아직 없어요" in listing({"events": []}, 0, 1)

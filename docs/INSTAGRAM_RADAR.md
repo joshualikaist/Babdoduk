@@ -192,3 +192,13 @@ lines (`scripts/ggongbab/source_origin.py`). Production needs that commit and `i
 main (the refresh runs there); the lab DB path needs migration 007.
 
 Photos captioned `편집` on the same bot are turned into Instagram posts, not notes: see [POST_EDIT.md](POST_EDIT.md).
+
+## Slash commands
+
+Typing `/` in the owner's chat shows a menu (`scripts/ggongbab/instagram/commands.py`, owner 2026-12-09). The radar sets it once per start (`setMyCommands`, for the owner's chat only).
+
+- `/today` and `/week` list today's events, or the next 7 days. They read the published list: the live `latest.json`, or this checkout's copy when the site is down.
+- `/edit` explains the photo posts ([POST_EDIT.md](POST_EDIT.md)).
+- `/status` asks the ops agent for a check, when the agent is on.
+- `/refresh` and `/login` do what `갱신` and `로그인` already do.
+- `/help`, `/start` or an unknown command shows the list.
