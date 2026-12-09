@@ -163,3 +163,30 @@ def test_the_model_is_called_with_read_only_tools_and_the_saved_token(tmp_path, 
     assert cmd[cmd.index("--model") + 1] == "sonnet" and cmd[cmd.index("--allowedTools") + 1] == "Read"
     assert kw["env"]["CLAUDE_CODE_OAUTH_TOKEN"] == "tok" and kw["cwd"] == str(job)
     assert "킹받는" in cmd[2] and "지어내지 마라" in cmd[2]
+
+
+def test_edit_texts_sent_one_after_another_are_one_paragraph_per_photo(tmp_path):
+    clock = [1_765_000_000.0]
+    started = []
+    jobs = J.Jobs(tmp_path / ".local", now=lambda: clock[0], start=lambda job, revise="": started.append((job, revise)))
+    loose = []
+    for i in range(3):
+        path = tmp_path / f"{i}.jpg"
+        path.write_bytes(jpeg((40 * i, 80, 120)))
+        loose.append(path)
+    assert jobs.take_text("편집 오늘 동측식당에서 오므라이스 먹음 야르", None, loose) == "started"
+    clock[0] += 1
+    assert jobs.take_text("편집 오늘 점심 라멘", None, []) == "added"
+    clock[0] += 30
+    assert jobs.take_text("편집 노브랜드버거 혜자", None, []) == "added"
+    job = started[0][0]
+    data = J.read_job(job)
+    assert len(started) == 1 and data["text"] == "오늘 동측식당에서 오므라이스 먹음 야르\n\n오늘 점심 라멘\n\n노브랜드버거 혜자"
+    assert R.plain(data["text"], 3)["pages"][2]["blocks"] == ["노브랜드버거 혜자"]
+    data["state"] = "drawing"
+    J.write_job(job, data)
+    assert jobs.take_text("편집 2번 글씨 위로", None, []) == "changed" and started[-1] == (job, "2번 글씨 위로")
+    data["state"] = "collecting"
+    J.write_job(job, data)
+    clock[0] += 200                                         # too late to be a paragraph: a change
+    assert jobs.take_text("편집 전부 검은 상자", None, []) == "changed"

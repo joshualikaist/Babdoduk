@@ -468,6 +468,8 @@ class Radar:
                     edit = self.post_edit().take_text(text, reply_to, loose)
                     if edit == "started":
                         self.bot.say(f"✂️ 방금 보낸 사진 {min(len(loose), 10)}장으로 편집 시작! 1~2분 안에 보내 드릴게요.")
+                    elif edit == "added":
+                        pass        # the next paragraph of the post just started: one answer is enough
                     elif edit == "changed":
                         self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
                     elif is_refresh_request(text):

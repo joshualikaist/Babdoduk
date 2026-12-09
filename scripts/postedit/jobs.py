@@ -21,6 +21,7 @@ STATE = "post-edit"
 TRIGGER = re.compile(r"^\s*편집\s*[:：]?\s*")
 MAX_PHOTOS = 10         # one Instagram carousel / one Telegram album
 LOOSE_MINUTES = 60       # photos without a caption this recent go with a following "편집" text
+BURST_SECONDS = 120      # more "편집" texts this soon after the first are its next paragraphs
 KEEP = 20               # job folders kept, oldest removed
 RUNNER = Path(__file__).resolve().parent / "run.py"
 
@@ -120,7 +121,7 @@ class Jobs:
         return float(read_job(jobs[-1]).get("created") or 0) if jobs else 0.0
 
     def take_text(self, text: str, reply_to: Optional[int], loose: Optional[list] = None) -> str:
-        """"changed" for a change to a result (a reply to one of its messages, or "편집 ..." for the newest
+        """"added" for one more "편집" paragraph right after the first (one per photo, in order), "changed" for a change to a result (a reply to one of its messages, or "편집 ..." for the newest
         job), "started" for "편집 ..." right after photos sent without a caption (`loose`: their paths, oldest
         first, newer than the last job), "" when the text is not about a post."""
         job = None
@@ -129,8 +130,21 @@ class Jobs:
                 if int(reply_to) in (read_job(candidate).get("replies") or []):
                     job = candidate
                     break
+        if job is None and is_edit(text) and strip(text):
+            newest = self.jobs()[-1] if self.jobs() else None
+            data = read_job(newest) if newest else {}
+            if data.get("state") == "collecting" and data.get("from_text") \
+                    and self.now() - float(data.get("created") or 0) <= BURST_SECONDS:
+                # "편집 A", "편집 B", "편집 C" sent one after another: one paragraph for each photo, in order
+                data["texts"] = (data.get("texts") or [data.get("text", "")]) + [strip(text)[:2000]]
+                data["text"] = "\n\n".join(data["texts"])
+                write_job(newest, data)
+                return "added"
         if job is None and is_edit(text) and loose:
             job = self.new_job(text)
+            data = read_job(job)
+            data.update(from_text=True, texts=[data["text"]])
+            write_job(job, data)
             for i, path in enumerate(loose[:MAX_PHOTOS]):
                 data = Path(path).read_bytes()
                 ext = photo_ext(data)
@@ -140,8 +154,7 @@ class Jobs:
             self.start(job)
             return "started"
         if job is None and is_edit(text) and strip(text):
-            done = [j for j in self.jobs() if read_job(j).get("state") == "done"]
-            job = done[-1] if done else None
+            job = self.jobs()[-1] if self.jobs() else None     # still drawing: the change waits for it (run.py lock)
         if job is None:
             return ""
         self.start(job, strip(text) if is_edit(text) else text.strip())

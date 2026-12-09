@@ -11,6 +11,9 @@ is added, so the post looks made by hand. The post is not uploaded anywhere: the
    owner's words, within 60 minutes. That is the usual way (owner 2026-12-09). Each `편집` text closes one
    post with the photos sent before it, so photos, `편집`, photos, `편집` make two posts.
    - A blank line between paragraphs gives one paragraph per photo.
+   - Several `편집` texts sent one after another (each within 2 minutes of the first) are one paragraph per
+     photo, in order: photos 1-3, then `편집 A`, `편집 B`, `편집 C`. The runner waits 25 seconds after the last
+     one before drawing.
    - A photo or album whose own caption starts with `편집` works too.
    - Photos alone get no answer. The ops agent waits for the words that follow them and takes only photos
      of the last hour with those words (`ops_agent.photo_only`, `fresh`).

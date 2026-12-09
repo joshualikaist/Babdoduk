@@ -33,14 +33,15 @@ from postedit.render import render  # noqa: E402
 ROOT = HERE.parents[2]
 CLAUDE = os.environ.get("POST_EDIT_CLAUDE", str(Path.home() / ".local/bin/claude"))
 TOKEN_FILE = Path.home() / ".config/babdoduk/credentials/claude-oauth-token"
-QUIET_SECONDS, MAX_WAIT = 6, 90     # the album has arrived when no photo came for QUIET_SECONDS
+QUIET_SECONDS, MAX_WAIT = 8, 240    # the album (and its 편집 texts) arrived when nothing came for QUIET_SECONDS
+TEXT_QUIET_SECONDS = 25     # a job started by a 편집 text: time to type the next paragraph
 MODEL_TIMEOUT = 300
 
 PROMPT = """너는 인스타그램 게시물 편집을 돕는다. 결과는 사진 위에 흰(또는 검은) 상자를 놓고 그 위에 글씨를 얹은 게시물이다.
 사진 {n}장 (Read 도구로 직접 보고 판단해라):
 {photos}
 
-주인이 쓴 멘트:
+주인이 쓴 멘트 (빈 줄로 나뉜 문단 수가 사진 수와 같으면 문단 하나가 사진 하나다: 그 순서와 짝을 지켜라):
 <<<
 {text}
 >>>
@@ -50,7 +51,7 @@ PROMPT = """너는 인스타그램 게시물 편집을 돕는다. 결과는 사�
 - 사실은 주인 멘트에 있는 것만. 시간·장소·숫자·이름·가격을 새로 지어내지 마라. 멘트가 모자라면 사실 주장이 없는 짧은 감탄 정도만.
 - 이모지 금지 (글꼴에 없다).
 - 사진 한 장에 상자 1~2개, 상자 하나는 1~3줄, 한 줄은 16자 안팎. 상자 안 줄바꿈은 \\n.
-- 첫 장은 가장 눈길을 끄는 사진. 사진 순서는 바꿔도 되고, 흔들렸거나 겹치는 사진은 빼도 된다.
+- 문단과 사진이 짝지어져 있지 않으면: 첫 장은 가장 눈길을 끄는 사진으로, 순서를 바꾸거나 흔들린 사진을 빼도 된다.
 - at: 상자 묶음의 세로 중심 (0.15 위 ~ 0.85 아래). 얼굴이나 음식의 핵심을 가리지 않는 곳. 보통 0.62 근처.
 - style: 보통 "white"(흰 상자 검은 글씨). 사진이 아주 밝으면 "black".
 - caption: 인스타 게시글 본문 제안. 같은 말투로 2~4줄, 끝에 해시태그 3~5개.
@@ -69,10 +70,10 @@ REVISION = """
 def wait_quiet(job: Path, sleep: Callable = time.sleep, now: Callable = time.time) -> None:
     start, seen, since = now(), -1, now()
     while now() - start < MAX_WAIT:
-        count = len(Jobs.photos(job))
+        count = len(Jobs.photos(job)) + len(read_job(job).get("texts") or [])
         if count != seen:
             seen, since = count, now()
-        elif now() - since >= QUIET_SECONDS:
+        elif now() - since >= (TEXT_QUIET_SECONDS if read_job(job).get("from_text") else QUIET_SECONDS):
             return
         sleep(1)
 
