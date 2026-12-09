@@ -190,3 +190,5 @@ with a link to the original post. The collector trusts only the radar's own task
 `[인스타 @<handle>]` subject whose handle is in `inputs/instagram/accounts.json`, and the `원본:` permalink
 lines (`scripts/ggongbab/source_origin.py`). Production needs that commit and `inputs/instagram/` on
 main (the refresh runs there); the lab DB path needs migration 007.
+
+Photos captioned `편집` on the same bot are turned into Instagram posts, not notes: see [POST_EDIT.md](POST_EDIT.md).

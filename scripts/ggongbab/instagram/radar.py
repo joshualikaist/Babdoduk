@@ -89,6 +89,7 @@ class Radar:
         self.dispatch: Optional[Callable[[bool], str]] = None
         self.login_child = None     # the Easy Login attempt the owner asked for (request_login)
         self.launch_login = launch_login
+        self.post_jobs = None       # postedit.jobs.Jobs, made on first use (post_edit)
 
     # --- alerts -------------------------------------------------------------------------------
     def alert(self, key: str, text: str, every: float = 24 * 3600) -> None:
@@ -394,7 +395,11 @@ class Radar:
         updates = self.bot.updates(offset, wait)
         if updates:
             self.store.put("telegram_offset", max(int(u.get("update_id", 0)) for u in updates) + 1)
-        for event in self.bot.events(updates):
+        events = self.bot.events(updates)
+        # The "편집" caption of an album opens its job before the album's other photos are looked at.
+        from postedit.jobs import is_edit
+        events.sort(key=lambda e: 0 if e[0] == "photo" and is_edit(e[2]) else 1)
+        for event in events:
             if event[0] == "tip":
                 _, action, tip_id, callback = event
                 if self.tips is None:
@@ -415,7 +420,9 @@ class Radar:
                 record_answer(self.local, action, ask_id, self.now())
                 self.bot.answer(callback, "확인했습니다. 곧 처리합니다")
             elif event[0] == "photo":
-                self.note(event[2], event[1])
+                _, file_id, caption, group, message_id = event
+                if not self.edit_photo(file_id, caption, group, message_id):
+                    self.note(caption, file_id)
             elif event[0] == "button":
                 _, action, media_id, callback = event
                 row = self.store.candidate(media_id)
@@ -448,7 +455,9 @@ class Radar:
                 if not media_id or self.store.candidate(media_id) is None:
                     from ..easy_login import is_request
                     from .telegram_review import is_refresh_request
-                    if is_refresh_request(text):
+                    if self.post_edit().take_text(text, reply_to):
+                        self.bot.say("✂️ 고쳐 볼게요! 1~2분 걸려요.")
+                    elif is_refresh_request(text):
                         self.refresh_now()
                     elif is_request(text):
                         self.request_login()
@@ -487,6 +496,27 @@ class Radar:
             self.bot.answer(callback, text)
         else:
             self.bot.say(text)
+
+    def post_edit(self):
+        """The owner's photo posts (postedit/jobs.py, docs/POST_EDIT.md, owner 2026-12-09)."""
+        if self.post_jobs is None:
+            from postedit.jobs import Jobs
+            self.post_jobs = Jobs(self.local, now=self.now)
+        return self.post_jobs
+
+    def edit_photo(self, file_id: str, caption: str, group: str, message_id: int) -> bool:
+        """A photo for a post ("편집" caption, or one more photo of that album): kept in its job, not as a note."""
+        jobs = self.post_edit()
+        if not jobs.wants(caption, group):
+            return False
+        try:
+            data = self.bot.download(file_id)
+        except RuntimeError:
+            self.log("IG_TELEGRAM_FAILED")
+            data = b""
+        if jobs.take_photo(data, caption, group, message_id) == "started":
+            self.bot.say("✂️ 편집 시작! 사진 다 받으면 1~2분 안에 보내 드릴게요.")
+        return True
 
     def note(self, text: str, photo: str = "") -> None:
         """Anything the owner writes that answers no question is kept for Claude (keep_note) and, while

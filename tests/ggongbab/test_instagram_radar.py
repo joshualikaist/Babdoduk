@@ -955,3 +955,34 @@ def test_the_owner_hears_of_a_cloud_dooray_outage_once_without_the_project_id(ro
     r.log, r.ingest = codes.append, down
     r.check_ingest()
     assert codes == ["IG_INGEST_CHECK_FAILED"]
+
+
+def test_an_album_captioned_edit_becomes_a_photo_post_job_not_notes(root):
+    from ggongbab.instagram.telegram_review import read_notes
+    from postedit.jobs import Jobs, read_job
+    r, bot, _, _ = unsure(root)
+    r.review()
+    started = []
+    r.post_jobs = Jobs(root / ".local", now=r.now, start=lambda job, revise="": started.append((job, revise)))
+    me = {"chat": {"id": 42}, "from": {"id": 42}}
+    bot.pending = [   # the caption is on the album's second message here, which still opens the job first
+        {"update_id": 20, "message": {**me, "message_id": 71, "media_group_id": "A", "photo": [{"file_id": "p1"}]}},
+        {"update_id": 21, "message": {**me, "message_id": 72, "media_group_id": "A", "photo": [{"file_id": "p2"}],
+                                      "caption": "편집 오늘 버스 또 잘못 탐"}},
+        {"update_id": 22, "message": {**me, "message_id": 73, "media_group_id": "A", "photo": [{"file_id": "p3"}]}},
+        {"update_id": 23, "message": {**me, "message_id": 74, "photo": [{"file_id": "p4"}], "caption": "이건 메모"}},
+    ]
+    r.review()
+    assert len(started) == 1
+    job = started[0][0]
+    assert len(Jobs.photos(job)) == 3 and read_job(job)["text"] == "오늘 버스 또 잘못 탐"
+    assert [n["text"] for n in read_notes(root / ".local")] == ["이건 메모"]
+    assert sum("편집 시작" in t for t in bot.said) == 1
+    data = read_job(job)
+    data.update(state="done", replies=[900])
+    (job / "job.json").write_text(json.dumps(data, ensure_ascii=False))
+    bot.pending = [{"update_id": 24, "message": {**me, "message_id": 75, "text": "2번 글씨 위로",
+                                                 "reply_to_message": {"message_id": 900}}}]
+    r.review()
+    assert started[1] == (job, "2번 글씨 위로") and "고쳐 볼게요" in bot.said[-1]
+    assert [n["text"] for n in read_notes(root / ".local")] == ["이건 메모"]

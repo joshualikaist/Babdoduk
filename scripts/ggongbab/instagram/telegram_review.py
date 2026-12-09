@@ -9,7 +9,8 @@ writes or sends as a photo is kept for Claude to read (keep_note, owner 2026-10-
 whose questions come back as agent:ok / agent:no. The 🔑 button under a login alert or code (login:go) and
 a message that is only "로그인" ask for a new KAIST login (ggongbab/easy_login.py, owner 2026-10-31).
 Events the cloud pipeline holds for review come as held:ok / held:no (ggongbab/held.py), and a message
-that is only "갱신" asks for the cloud refresh now (owner 2026-11-03).
+that is only "갱신" asks for the cloud refresh now (owner 2026-11-03). Photos whose caption starts with "편집"
+become an Instagram post (postedit/, docs/POST_EDIT.md, owner 2026-12-09).
 Only the allowed chat is ever read, and only what its owner sent (from.id equal to that private chat's id;
 security audit 2026-11-13): a group the bot is added to, or anyone else, is ignored. Long polling
 (getUpdates), because the operations PC has no public address. The bot is the existing Babdoduk ops bot unless
@@ -248,7 +249,7 @@ class Bot:
     def events(self, updates: list[dict]) -> list[tuple]:
         """("button", action, media_id, callback_id), ("tip", action, tip_id, callback_id),
         ("agent", action, ask_id, callback_id), ("held", action, event_id, callback_id), ("login", callback_id), ("text", text,
-        reply_to_message_id) and ("photo", file_id, caption), from the allowed chat only."""
+        reply_to_message_id) and ("photo", file_id, caption, media_group_id, message_id), from the allowed chat only."""
         out = []
         for update in updates:
             callback = update.get("callback_query")
@@ -278,5 +279,6 @@ class Bot:
                 reply = (message.get("reply_to_message") or {}).get("message_id")
                 out.append(("text", message["text"], reply))
             elif message.get("photo"):
-                out.append(("photo", str(message["photo"][-1].get("file_id") or ""), message.get("caption") or ""))
+                out.append(("photo", str(message["photo"][-1].get("file_id") or ""), message.get("caption") or "",
+                            str(message.get("media_group_id") or ""), int(message.get("message_id") or 0)))
         return out
