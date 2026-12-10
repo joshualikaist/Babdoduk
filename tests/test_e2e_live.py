@@ -33,11 +33,11 @@ def test_missing_window_is_live_and_gate_file_parses():
 
 
 def test_dedupe_links_keeps_same_origin_unique_and_capped():
-    base = "https://babdoduk.vercel.app"
-    hrefs = ["index.html", "/index.html#top", "https://babdoduk.vercel.app/index.html", "mailto:a@b.c",
+    base = "https://www.babdodukms.com"
+    hrefs = ["index.html", "/index.html#top", "https://www.babdodukms.com/index.html", "mailto:a@b.c",
              "https://example.com/x", "", None, "ggongbab.html?x=1", "ggongbab.html?x=1#y", "javascript:void(0)"]
     assert e2e.dedupe_links(hrefs, base) == [
-        "https://babdoduk.vercel.app/index.html", "https://babdoduk.vercel.app/ggongbab.html?x=1"]
+        "https://www.babdodukms.com/index.html", "https://www.babdodukms.com/ggongbab.html?x=1"]
     many = [f"p{i}.html" for i in range(100)]
     assert len(e2e.dedupe_links(many, base, cap=7)) == 7
 

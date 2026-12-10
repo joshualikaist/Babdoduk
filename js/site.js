@@ -77,7 +77,7 @@
   // browser's "do not track" or privacy-control setting on, or from a device that opted out by opening any
   // page once with ?nocount=1 (the owner's own phone; ?nocount=0 counts it again).
   function visitInfo(loc, nav) {
-    if (!/^(www\.babdodukms\.com|babdoduk\.vercel\.app|babdoduk-lab\.vercel\.app)$/.test(loc.hostname)) return null;
+    if (!/^(www\.babdodukms\.com|babdoduk-lab\.vercel\.app)$/.test(loc.hostname)) return null;
     if (nav.webdriver || nav.globalPrivacyControl || nav.doNotTrack === '1' || window.doNotTrack === '1') return null;
     var off = false;
     try {
