@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const SITES = new Set(['www.babdodukms.com', 'babdoduk.vercel.app', 'babdoduk-lab.vercel.app']);
+const SITES = new Set(['www.babdodukms.com', 'babdoduk-lab.vercel.app']);
 const PAGE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LANGS = new Set(['ko', 'en']);
 const DEVICES = new Set(['phone', 'tablet', 'computer']);

@@ -73,7 +73,7 @@
   applyLang(saved === 'en' ? 'en' : 'ko');
 
   function visitInfo(loc, nav) {
-    if (!/^(www\.babdodukms\.com|babdoduk\.vercel\.app|babdoduk-lab\.vercel\.app)$/.test(loc.hostname)) return null;
+    if (!/^(www\.babdodukms\.com|babdoduk-lab\.vercel\.app)$/.test(loc.hostname)) return null;
     if (nav.webdriver || nav.globalPrivacyControl || nav.doNotTrack === '1' || window.doNotTrack === '1') return null;
     var off = false;
     try {

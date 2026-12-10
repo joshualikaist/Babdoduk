@@ -2,7 +2,7 @@
 violation grouping, the image oversize ratio and the performance warnings."""
 import e2e_quality as eq
 
-BASE = "https://babdoduk.vercel.app"
+BASE = "https://www.babdodukms.com"
 
 
 def test_normalize_internal_drops_fragment_and_resolves_relative():

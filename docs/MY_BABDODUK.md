@@ -16,7 +16,7 @@ Phase 1 (save, share, calendar) is described in [GGONGBAB_LIVE.md](GGONGBAB_LIVE
 
 With the switch off, `my.html` shows "로그인은 준비 중이에요", and no page loads the login client.
 
-`my.html` is served on every host, and every page's top bar has a person icon beside Instagram that opens it (`js/site.js`); since 2026-11-12 (owner) 마이 밥도둑 also heads the 더보기 group, which is the second group of the phone menu panel (`shared/nav.html`). The sign-in buttons are raised, with each provider's mark. The configuration's `hosts` list names www.babdodukms.com, babdodukms.com, babdoduk.vercel.app and babdoduk-lab.vercel.app. Lab still shows the 먹킷리스트 counts; production's `js/my.js` hides them (`SHOW_PLACES = false` on `main`) because 밥약 메이커 is lab-only.
+`my.html` is served on every host, and every page's top bar has a person icon beside Instagram that opens it (`js/site.js`); since 2026-11-12 (owner) 마이 밥도둑 also heads the 더보기 group, which is the second group of the phone menu panel (`shared/nav.html`). The sign-in buttons are raised, with each provider's mark. The configuration's `hosts` list names www.babdodukms.com, babdodukms.com and babdoduk-lab.vercel.app. Lab still shows the 먹킷리스트 counts; production's `js/my.js` hides them (`SHOW_PLACES = false` on `main`) because 밥약 메이커 is lab-only.
 
 ## What visitors see
 
@@ -139,8 +139,7 @@ redirect; without a client id, Web Crypto or sessionStorage Google does too. Tes
 
 Owner setup, once: the Google web client lists each site's `/my.html` as an authorized redirect URI
 (`https://www.babdodukms.com/my.html`, `https://babdodukms.com/my.html`, `https://babdoduk-lab.vercel.app/my.html`),
-next to Supabase's callback, which stays. The old `https://babdoduk.vercel.app/my.html` is no longer needed: that address
-stopped answering around 2026-11-18 and `js/babdoduk-auth-config.js` no longer lists it. Optional: brand
+next to Supabase's callback, which stays. Optional: brand
 verification shows the name 밥도둑 and its logo.
 
 ## Before turning it on (owner)

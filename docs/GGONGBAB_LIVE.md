@@ -70,9 +70,8 @@
 
 ## 남은 일 (승인 필요)
 
-* **카카오톡 공유 카드**: 카카오 앱 키에 등록된 도메인이 `babdoduk.vercel.app`과 `babdoduk-lab.vercel.app`뿐이라
-  `www.babdodukms.com`에서는 카드가 실패합니다. 옛 주소는 2026-11-18쯤부터 열리지 않으므로, 운영에서 카드가 되려면 Kakao Developers에
-  `www.babdodukms.com`을 등록해야 합니다(외부 서비스 설정 변경, 소유자 작업으로 남아 있음).
+* **카카오톡 공유 카드**: 운영에서 카드가 되려면 Kakao Developers에
+  `https://www.babdodukms.com`과 시험 주소 `https://babdoduk-lab.vercel.app`이 등록되어 있어야 합니다(외부 서비스 설정 변경, 소유자 작업으로 남아 있음).
 * **행사별 미리보기(OG)**: 정적 사이트라 카카오톡 미리보기는 모든 링크에서 "오늘의 꽁밥" 공통 카드입니다.
   행사별 제목·이미지를 보이려면 Vercel 함수나 미리 만든 행사 페이지가 필요합니다. OG 주소는 이제 모두 `www.babdodukms.com`입니다(해결됨).
 * **취소 표시**: 파이프라인의 취소·변경 상태를 공개 데이터로 내보내려면 보호 영역(exporter, 공개 스키마)을 바꿔야 합니다.
