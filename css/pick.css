@@ -292,6 +292,7 @@
 .pick-go:focus-visible,
 .pick-btn:focus-visible,
 .pick-sound:focus-visible,
+.pick-other-menus summary:focus-visible,
 .pick-credit a:focus-visible {
   outline: 3px solid var(--color-ink);
   outline-offset: 3px;
@@ -356,6 +357,48 @@
 .pick-facts span {
   color: var(--color-ink-muted, #5a534a);
   font-weight: 700;
+}
+
+.pick-place-facts li,
+.pick-other-menus li span:first-child {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.pick-address {
+  flex-basis: 100%;
+}
+
+.pick-other-menus {
+  margin-top: 12px;
+  border-top: 1px solid rgba(30, 29, 26, 0.14);
+}
+
+.pick-other-menus summary {
+  min-height: 44px;
+  padding-block: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pick-other-menus ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.pick-other-menus li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.pick-other-menus li span:last-child {
+  white-space: nowrap;
 }
 
 .pick-note {

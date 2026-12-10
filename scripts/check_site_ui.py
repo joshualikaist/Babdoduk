@@ -426,8 +426,8 @@ def magazine_edition_time(page):
 def pick_tools(browser):
     """오늘 뭐 먹지 (choose.html, js/pick.js, owner 2026-11-05): one button and the world cup's capsule machine,
     no choices. A draw is a main-campus cafeteria meal still being served (its card reads the menu without
-    allergen numbers or the calorie line and leads to all cafeteria menus) or a delivery dish (its kind,
-    the shop note, the photo's credit, no delivery-app link yet). The button then says 다시 뽑기; a press
+    allergen numbers or the calorie line and leads to all cafeteria menus), a nearby restaurant dish,
+    or a fallback dish idea with its credited photo. The button then says 다시 뽑기; a press
     during a draw lands it at once; the machine is decoration only; sound starts off. Its contexts have a
     fixed clock (12:00 KST on a day the synthetic menu is for) and a fixed Math.random, so nothing here
     waits on chance, today's real menu or the time of day; one context keeps motion on to see the draw."""
@@ -448,14 +448,20 @@ def pick_tools(browser):
     campus = {"items": [{"store": "역전우동", "name": "우동", "priceWon": None, "drawable": True},
                          {"store": "별리달리", "name": "알밥+치킨+음료세트", "priceWon": 7600, "photoStatus": "품절", "drawable": True},
                          {"store": "별리달리", "name": "공기밥 추가", "priceWon": 1000, "drawable": False}]}
+    nearby = {"schemaVersion": 1, "source": {"url": "https://www.data.go.kr/data/3045247/fileData.do", "asOf": "2026-09-30"},
+              "restaurants": [{"name": "시험 식당", "address": "대전광역시 유성구 대학로 1",
+                               "menus": [{"name": "시험 국수", "priceWon": 5300},
+                                         {"name": "시험 덮밥", "priceWon": 7300}]}]}
 
-    def open_page(reduced, lang="ko"):
+    def open_page(reduced, lang="ko", nearby_payload=None):
         context = new_context(browser)
         page = context.new_page()
         page.clock.set_fixed_time("2026-10-14T12:00:00+09:00")
         page.add_init_script("window.__rand = 0.1; Math.random = () => window.__rand;")
         page.route("**/data/kaist-menu/latest.json", lambda route: route.fulfill(json=menu))
         page.route("**/data/foods/campus-kiosk.json", lambda route: route.fulfill(json=campus))
+        page.route("**/data/foods/nearby-menus.json", lambda route: route.fulfill(
+            json=nearby_payload) if nearby_payload is not None else route.fulfill(status=503, body=""))
         page.route("**/data/kaist-menu/week.json", lambda route: route.fulfill(json={"days": [{"date": today, "available": True}]}))
         page.route(f"**/data/kaist-menu/{today}.json", lambda route: route.fulfill(json=menu))
         page.emulate_media(reduced_motion="reduce" if reduced else "no-preference")
@@ -515,8 +521,9 @@ def pick_tools(browser):
     page.evaluate("window.__rand = 0.9")
     page.locator("#pickGo").click()
     page.locator(".pick-result:not([hidden]) .pick-note").wait_for()
-    check("배달" in page.locator(".pick-result-kicker").inner_text() and page.locator(".pick-result-title").inner_text().strip() != "",
-          "a delivery dish and its kind")
+    check("메뉴 아이디어" in page.locator(".pick-result-kicker").inner_text()
+          and page.locator(".pick-result-title").inner_text().strip() != "",
+          "a dish idea remains available if the nearby menu file fails")
     check(page.locator(".pick-credit a").count() == 2 and page.locator(".pk-cap img").count() == 1,
           "the capsule opens on the dish's photo, credited")
     check(page.locator('a[href^="baemin:"], a[href*="baemin"], [data-pick="baemin"]').count() == 0,
@@ -524,6 +531,29 @@ def pick_tools(browser):
     check(page.locator(".pk-cap").count() == 1, "one capsule at a time")
     page.locator("#pickSound").click()
     check(page.locator("#pickSound").get_attribute("aria-pressed") == "true", "sound turns on when asked")
+    context.close()
+
+    context, page = open_page(True, nearby_payload=nearby)
+    page.evaluate("window.__rand = 0.9")
+    page.locator("#pickGo").press("Space")
+    page.locator(".pick-other-menus summary").wait_for()
+    card = page.locator("#pickResult")
+    check(all(text in card.inner_text() for text in ["학교 근처 식당", "시험 덮밥", "시험 식당", "7,300",
+                                                     "유성구 대학로 1", "2026-09-30"]),
+          "the nearby draw ties a dish to its branch, price and source date")
+    href = card.get_by_role("link", name="네이버 지도에서 보기").get_attribute("href")
+    check(href.startswith("https://map.naver.com/p/search/") and
+          unquote(href).endswith("시험 식당 대전광역시 유성구 대학로 1"), "the map query includes the exact branch address")
+    details = card.locator(".pick-other-menus")
+    details.locator("summary").press("Enter")
+    check(details.get_attribute("open") is not None and details.locator("li span").all_text_contents() == ["시험 국수", "₩5,300"],
+          "the keyboard opens another dish from the same branch")
+    page.locator("#langToggle").click()
+    check("Restaurant near campus" in card.inner_text() and "More dishes at this restaurant" in card.inner_text()
+          and details.get_attribute("open") is not None and "시험 덮밥" in card.inner_text(),
+          "language changes preserve the drawn dish and the opened menu list")
+    check(page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"),
+          "the nearby card fits a phone")
     context.close()
 
     # With motion: the draw plays (the button is busy), lands by itself, and a press during it lands at once.
