@@ -2011,7 +2011,7 @@
   // The one place a third-party script is loaded: the official Kakao JS SDK, pinned to a version with
   // its SRI hash (computed from the file and checked against Kakao's download page), fetched only when
   // the result screen appears, never on another page and never before a winner exists. The JavaScript
-  // key is a public, domain-restricted value (the owner registered babdoduk.vercel.app and
+  // key is a public, domain-restricted value (keep the production host and
   // babdoduk-lab.vercel.app in Kakao Developers); it is the only copy and belongs in this constant.
   var KAKAO_JS_KEY = '92860c2f30dc6829c664d36be75e0b3d';
   var KAKAO_SDK = {

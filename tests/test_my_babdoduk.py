@@ -264,7 +264,8 @@ def test_on_for_lab_and_production():
     # (owner: "로그인은 푸시 및 배포가 안된거임? 이거까지 했어야지").
     assert re.search(r"enabled:\s*true", CONFIG)
     hosts = re.findall(r"'([^']+)'", re.search(r"hosts:\s*Object\.freeze\(\[([^\]]*)\]\)", CONFIG).group(1))
-    assert {"www.babdodukms.com", "babdodukms.com", "babdoduk.vercel.app", "babdoduk-lab.vercel.app"} <= set(hosts)
+    assert {"www.babdodukms.com", "babdodukms.com", "babdoduk-lab.vercel.app"} <= set(hosts)
+    assert "babdoduk.vercel.app" not in hosts
     for name in ("js/babdoduk-account.js", "js/babdoduk-auth-config.js", "js/my.js"):
         text = (ROOT / name).read_text(encoding="utf-8")
         assert "sb_secret_" not in text and "service_role" not in text, name

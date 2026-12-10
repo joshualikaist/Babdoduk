@@ -37,7 +37,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 KST = dt.timezone(dt.timedelta(hours=9))
-PROD_HOST = "www.babdodukms.com"   # babdoduk.vercel.app answers DEPLOYMENT_NOT_FOUND since about 2026-11-18
+PROD_HOST = "www.babdodukms.com"
 LAB_HOST = "babdoduk-lab.vercel.app"
 LANGS = ("ko", "en")
 VIEWPORTS = {"phone": (390, 844), "desktop": (1280, 800)}
