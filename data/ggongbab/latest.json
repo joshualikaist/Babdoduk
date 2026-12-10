@@ -1,47 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T12:22:28+09:00",
+  "generatedAt": "2026-12-10T19:26:52+09:00",
   "timezone": "Asia/Seoul",
-  "count": 5,
+  "count": 4,
   "events": [
-    {
-      "id": "97f432b3-5ef9-4154-9b34-3a2f066c8c93",
-      "title": "콜로퀴움 및 스탠딩 디너",
-      "summary": "녹색성장지속가능대학원 가을학기 마지막 콜로퀴움과 스탠딩 디너가 2026년 12월 10일 진행됩니다. 콜로퀴움 후 식사와 음료를 나누는 연말 교류 자리가 마련됩니다.",
-      "startAt": "2026-12-10T16:00:00+09:00",
-      "endAt": null,
-      "dateText": "2026년 12월 10일(목)",
-      "timeText": "오후 4시 / 오후 5시 30분",
-      "location": {
-        "name": "N26 1층 강당 및 N26 1층 로비",
-        "building": "N26",
-        "room": "1층 강당 및 1층 로비"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "간단한 저녁 식사(스탠딩 디너), 식사와 음료",
-        "source": "text"
-      },
-      "organizer": "녹색성장지속가능대학원",
-      "eligibility": "선착순 40명",
-      "registration": {
-        "required": "true",
-        "deadline": "2026-12-07T13:00:00+09:00",
-        "url": "https://forms.gle/6XnJUMVAcVbi3DXw5"
-      },
-      "confidence": 0.99,
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "audience": {
-        "text": "녹색성장지속가능대학원 재학생 및 진학에 관심 있는 학부생",
-        "basis": "stated"
-      }
-    },
     {
       "id": "46214b3c-e1e6-419e-9490-fa1be8538b53",
       "title": "수리과학과 간식이벤트",
