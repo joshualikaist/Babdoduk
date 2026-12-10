@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T20:59:24+09:00",
+  "generatedAt": "2026-12-11T01:07:15+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
   "count": 69,
@@ -20,7 +20,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "meal",
         "description": "상무초밥"
       },
       "organizer": "수리과학과 집행위원회",
@@ -179,7 +179,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "meal",
         "description": "맘스터치 싸이버거 (버거 + 음료)"
       },
       "organizer": "KAIST 바이오및뇌공학과",
@@ -450,7 +450,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "beverage",
         "description": "Coffee Break & Networking"
       },
       "organizer": "KAIST (제조AI 솔루션 개발 지원센터)",
@@ -637,7 +637,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "snack",
         "description": "다과 타임"
       },
       "organizer": "기계공학과",
@@ -874,7 +874,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "meal",
         "description": "Free burgers for the first 40 attendees!"
       },
       "organizer": "KISA",
@@ -1473,7 +1473,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "snack",
         "description": "간식"
       },
       "organizer": "디지털인문사회과학부",
@@ -1812,7 +1812,7 @@
       },
       "food": {
         "provided": "true",
-        "type": "unknown",
+        "type": "snack",
         "description": "성심당 간식"
       },
       "organizer": "녹색성장지속가능대학원",
