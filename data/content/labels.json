@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "freeFood": {
     "meal": {"ko": "식사", "en": "Meal"},
-    "lunchbox": {"ko": "도시락", "en": "Lunch box"},
+    "lunchbox": {"ko": "식사", "en": "Meal"},
     "snack": {"ko": "간식", "en": "Snack"},
-    "refreshment": {"ko": "다과", "en": "Refreshments"},
+    "refreshment": {"ko": "간식", "en": "Snack"},
     "beverage": {"ko": "음료", "en": "Drinks"},
-    "coupon": {"ko": "식권", "en": "Meal voucher"},
+    "coupon": {"ko": "식사", "en": "Meal"},
     "other": {"ko": "기타", "en": "Other"},
     "unknown": {"ko": "", "en": ""}
   },

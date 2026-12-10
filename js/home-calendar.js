@@ -474,6 +474,16 @@
       (meta.length ? '<span class="hc-ev-meta"> · ' + meta.join(' · ') + '</span>' : '') + '</span>' +
       (who ? '<span class="hc-ev-who">' + esc(fill(t('home.cal.ev.who', '대상 · {who}'), { who: who })) + '</span>' : '');
   }
+  // Food kind (식사 / 간식 / 음료 / 기타) and what it is, the same words as the 꽁밥 page's card.
+  function foodFact(ev) {
+    if (!F.hasFood(ev)) return '';
+    var food = ev.food || {}, kind = t('home.cal.food.' + food.type, '');
+    var what = String(food.description || '').trim();
+    var hangul = /[가-힣]/.test(what);
+    if (what && (window.babdodukGetLang && window.babdodukGetLang() === 'en' ? hangul : !hangul)) what = '';
+    if (kind && what && what.replace(/\s/g, '').indexOf(kind) === 0) what = what.slice(kind.length).replace(/^[\s·,:]+/, '');
+    return [kind, what].filter(Boolean).join(' · ');
+  }
   function detailHtml(item) {
     var ev = item.ev;
     var start = F.toKst(ev.startAt);
@@ -484,6 +494,8 @@
       : hm(start) + (end && F.ymd(end) === F.ymd(start) && end > start ? '–' + hm(end) : '')) : '';
     var line = [when, fullPlace(ev.location)].filter(Boolean).join(' · ');
     if (line) rows.push('<p class="hc-ev-line">' + esc(line) + '</p>');
+    var food = foodFact(ev);
+    if (food) rows.push('<p class="hc-ev-line">' + esc(fill(t('home.cal.ev.food', '음식 · {food}'), { food: food })) + '</p>');
     var gift = giftText(ev);
     if (gift) rows.push('<p class="hc-ev-line">' + esc(fill(t('home.cal.ev.giftDetail', '경품 · {gift}'), { gift: gift })) + '</p>');
     var who = whoText(ev);

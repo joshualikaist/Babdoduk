@@ -249,3 +249,13 @@ def test_refresh_dry_run_runs(settings, tmp_path, monkeypatch):
                             capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT)
     assert result.returncode == 0, result.stdout + result.stderr
     assert '"timezone": "Asia/Seoul"' in result.stdout
+
+
+def test_food_kind_is_read_from_the_description_only_when_the_parser_left_it_unknown():
+    from ggongbab.exporter import infer_food_kind
+    assert infer_food_kind("맘스터치 싸이버거 (버거 + 음료)") == "meal" and infer_food_kind("상무초밥") == "meal"
+    assert infer_food_kind("Free burgers for the first 40 attendees!") == "meal"
+    assert infer_food_kind("다과 타임") == "snack" and infer_food_kind("성심당 간식") == "snack"
+    assert infer_food_kind("치킨과 쿠키") == "meal" and infer_food_kind("커피와 케이크") == "snack"
+    assert infer_food_kind("도시락") == "lunchbox" and infer_food_kind("Coffee Break & Networking") == "beverage"
+    assert infer_food_kind("무언가 제공") == "unknown" and infer_food_kind(None) == "unknown"
