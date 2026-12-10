@@ -199,3 +199,12 @@ gh api repos/joshualikaist/Babdoduk/commits/<sha>/status --jq '.statuses[] | [.c
 - YouTube 소스 5개는 2026-10-12부터 꺼져 있다(운영 PC 사이드카가 9/29 이후 입력을 보내지 않음). 화면의 가로 매거진 레일은 제거되었다
 - 꽁밥 파이프라인(Dooray → OpenAI → Supabase → JSON)은 `docs/GGONGBAB_PAGE.md` 참고. 과거 메일 일괄 수집은 같은 문서 16절(메일함 backfill, 수동 1회 실행이며 cron 대상이 아님). Secrets: `DOORAY_API_TOKEN`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`(옛 이름 `SUPABASE_SERVICE_ROLE_KEY` 는 fallback), `OPENAI_API_KEY`
 - 이 액션은 기능 HTML/JS를 main에 실어 보내지 않는다. 슬롯·학식 UI 같은 코드는 기존처럼 lab에서 시험한 뒤 공개 반영할 때만 `main`에 merge한다
+
+## Release record: 2026-12-11 — retired address
+
+- Production release: `1f37d8d269cb93ea93a360fcd15ec235929d577d`, approved by the owner with “반영해줘.”
+- The release promotes the approved address cleanup and overview update from `587227b9`, plus the already-deployed lab host-removal changes from `86739211` and `3ffb2958`. It preserves the latest generated-data publication.
+- Active visit, authentication, calendar and push host lists use the current sites. Applied migrations, read-only historical visit totals and negative security fixtures keep the historical address where required.
+- The review panel, card-news preview and meal-meeting experiment remain lab-only; none was promoted.
+- Production's five local gates and deployed Korean/English smoke checks passed. Required remote checks passed after rerunning the aggregate job: its first attempt could not acquire a runner in five attempts, so it never executed. No check or assertion was relaxed.
+- Back-sync merge `6025c9f572739bf77d3234c4a84ba00d3f8df15a` includes the production release and has the same file tree as lab's `6ab2e6fd`. Its five local gates passed. This documentation-only follow-up records the release with a nonempty change for Git integration; it changes no deployed page or runtime code.
