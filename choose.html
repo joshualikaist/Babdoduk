@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=61206b7e58" />
-  <link rel="stylesheet" href="css/pick.css?v=0801139b13" />
+  <link rel="stylesheet" href="css/pick.css?v=d8958a075f" />
 </head>
 <body class="pick-body">
   <header class="site-nav" role="banner">
@@ -55,11 +55,12 @@
       </div>
       <div class="pick-stage" id="pickStage" aria-hidden="true">
         <div class="pk-gacha" id="pickMachine">
-          <div class="pk-dome"><i class="pk-ball"></i><i class="pk-ball"></i><i class="pk-ball"></i><i class="pk-ball"></i><i class="pk-ball"></i><i class="pk-ball"></i><i class="pk-ball"></i></div>
-          <div class="pk-body"><span class="pk-screen"><span class="pk-strip">🍽️</span></span><span class="pk-crank"></span><span class="pk-eye pk-eye--l"></span><span class="pk-eye pk-eye--r"></span><span class="pk-mouth"></span></div>
+          <img class="pk-machine-poster" src="images/pick/machine.webp" width="640" height="640" alt="" fetchpriority="high" />
+          <canvas class="pk-machine-canvas" hidden></canvas>
+          <span class="pk-mouth"></span>
         </div>
       </div>
-      <button type="button" class="pick-go" id="pickGo"><span aria-hidden="true">🎰</span> <span id="pickGoLabel">메뉴 뽑기</span></button>
+      <button type="button" class="pick-go" id="pickGo"><span id="pickGoLabel">메뉴 뽑기</span></button>
       <div class="pick-result" id="pickResult" hidden></div>
       <p class="pick-sr" id="pickStatus" aria-live="polite"></p>
     </section>
@@ -304,6 +305,8 @@
   <script src="js/food-engine.js?v=0f8dc4d175"></script>
   <script src="js/kaist-menu.js?v=6c909f8c8a"></script>
   <script src="js/pick-photos.js?v=bf5314dc2e"></script>
-  <script src="js/pick.js?v=eebfdd5969"></script>
+  <script src="js/pick.js?v=b05f4ab63e"></script>
+  <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>
+  <script type="module" src="js/pick-machine.js?v=0db64090ca"></script>
 </body>
 </html>

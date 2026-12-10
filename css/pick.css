@@ -52,155 +52,56 @@
 
 /* The night stage (the world cup's start gacha, in the page instead of a popover). */
 .pick-stage {
+  --stage-size: clamp(300px, 55vw, 388px);
   position: relative;
-  height: 320px;
+  height: var(--stage-size);
   margin-top: 20px;
   overflow: hidden;
+  border: 1px solid #e6ded6;
   border-radius: 28px;
-  background: radial-gradient(70% 60% at 50% 40%, #2b1755, #130d24 74%);
+  background: radial-gradient(ellipse at 48% 29%, #fffdf6 0%, #f7efe6 63%, #ede3e9 100%);
   isolation: isolate;
 }
 
 .pick-stage::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(60% 45% at 50% 58%, rgba(168, 85, 247, 0.36), rgba(236, 72, 153, 0.14) 55%, transparent 75%);
+  left: 50%;
+  bottom: 8%;
+  width: 52%;
+  max-width: 285px;
+  height: 9%;
+  translate: -50% 0;
+  background: radial-gradient(ellipse, rgba(65, 51, 95, 0.24), transparent 72%);
+  pointer-events: none;
 }
 
 .pk-gacha {
-  --k: 0.82;
   position: absolute;
   left: 50%;
-  bottom: 22px;
-  width: 220px;
-  height: 330px;
-  margin-left: -110px;
-  scale: var(--k);
-  transform-origin: 50% 100%;
+  bottom: 0;
+  width: min(100%, calc(var(--stage-size) - 2px));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  transform-origin: center 89%;
 }
 
-.pk-dome {
+.pk-machine-poster,
+.pk-machine-canvas {
   position: absolute;
-  left: 10px;
-  top: 0;
-  width: 200px;
-  height: 200px;
-  overflow: hidden;
-  border: 4px solid rgba(255, 255, 255, 0.85);
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5) 0 9%, rgba(255, 255, 255, 0.07) 10% 60%, rgba(99, 102, 241, 0.22) 100%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
-.pk-ball {
+.pk-mouth {
+  /* The outlet's projection in the square Blender camera. */
   position: absolute;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.75) 0 14%, transparent 15%), linear-gradient(var(--c) 0 50%, #fffdf8 50%);
-  box-shadow: inset 0 -3px 0 rgba(30, 29, 26, 0.18);
-}
-
-.pk-ball:nth-child(1) { --c: #ec4899; left: 22px; top: 120px; }
-.pk-ball:nth-child(2) { --c: #06b6d4; left: 70px; top: 134px; rotate: 20deg; }
-.pk-ball:nth-child(3) { --c: #a855f7; left: 118px; top: 124px; rotate: -15deg; }
-.pk-ball:nth-child(4) { --c: #6366f1; left: 40px; top: 76px; rotate: 40deg; }
-.pk-ball:nth-child(5) { --c: #fde047; left: 88px; top: 86px; }
-.pk-ball:nth-child(6) { --c: #ec4899; left: 134px; top: 78px; rotate: -30deg; }
-.pk-ball:nth-child(7) { --c: #06b6d4; left: 66px; top: 38px; rotate: 60deg; }
-
-.pk-body {
-  position: absolute;
-  left: 0;
-  top: 168px;
-  width: 220px;
-  height: 150px;
-  border-radius: 30px 30px 24px 24px;
-  background: linear-gradient(120deg, #ec4899, #a855f7 45%, #6366f1 80%);
-  box-shadow: inset 0 6px 0 rgba(255, 255, 255, 0.28), inset 0 -8px 0 rgba(30, 29, 26, 0.22);
-}
-
-.pk-body::before,
-.pk-body::after {                        /* feet */
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  width: 30px;
-  height: 14px;
-  border-radius: 8px;
-  background: #0f0e0c;
-}
-
-.pk-body::before { left: 34px; }
-.pk-body::after { right: 34px; }
-
-/* The screen runs through food while the crank turns and stops on the pick's. */
-.pk-screen {
-  position: absolute;
-  left: 20px;
-  top: 16px;
-  width: 72px;
-  height: 38px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: #0f0e0c;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2);
-}
-
-.pk-strip {
-  display: block;
-  font-size: 24px;
-  line-height: 38px;
-  text-align: center;
-  white-space: pre;
-}
-
-.pk-crank {
-  position: absolute;
-  right: 22px;
-  top: 12px;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #fffdf8;
-  box-shadow: inset 0 -3px 0 rgba(30, 29, 26, 0.15), 0 0 0 3px rgba(30, 29, 26, 0.25);
-}
-
-.pk-crank::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  top: 50%;
-  height: 10px;
-  margin-top: -5px;
-  border-radius: 5px;
-  background: #4f46e5;
-}
-
-.pk-eye {
-  position: absolute;
-  top: 66px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 58% 58%, #0f0e0c 0 32%, #fff 34%);
-  box-shadow: 0 0 0 2px #0f0e0c;
-}
-
-.pk-eye--l { left: 62px; }
-.pk-eye--r { right: 62px; }
-
-.pk-mouth {                              /* the chute: the capsule comes out of it */
-  position: absolute;
-  left: 50%;
-  top: 100px;
-  width: 66px;
-  height: 32px;
-  margin-left: -33px;
-  border-radius: 12px 12px 18px 18px;
-  background: #0f0e0c;
-  transform-origin: 50% 0;
+  left: 34.49%;
+  top: 74.71%;
+  width: 1px;
+  height: 1px;
 }
 
 /* The pick: a capsule that lands above the machine and opens on the dish (a photo, or an emoji for
@@ -208,7 +109,7 @@
 .pk-cap {
   position: absolute;
   left: 50%;
-  top: 40%;
+  top: 44%;
   width: 128px;
   height: 128px;
   margin: -64px 0 0 -64px;
@@ -225,10 +126,10 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  border: 4px solid #fff;
+  border: 4px solid #fff8eb;
   border-radius: 50%;
-  background: #fce7f3;
-  box-shadow: 0 0 0 3px #0f0e0c, 0 14px 30px rgba(0, 0, 0, 0.35);
+  background: #fff1df;
+  box-shadow: 0 0 0 1px #ded2d9, 0 14px 28px rgba(65, 51, 95, 0.26);
   font-size: 60px;
   line-height: 1;
 }
@@ -241,11 +142,22 @@
 
 .pk-cap-shell {
   position: absolute;
-  inset: -4px;
+  inset: -1px;
+  border: 1px solid rgba(65, 51, 95, 0.34);
   border-radius: 50%;
-  clip-path: inset(0 0 50% 0);
-  background: radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.75) 0 12%, transparent 13%), var(--c, #ec4899);
-  box-shadow: inset 0 0 0 3px #0f0e0c;
+}
+
+.pk-cap-shell--top {
+  clip-path: inset(0 0 49% 0);
+  background: radial-gradient(circle at 33% 26%, #fff9 0%, transparent 43%),
+              linear-gradient(150deg, var(--c, #ae96ea), #8f77c8);
+  box-shadow: inset 0 1px 4px #fff8;
+}
+
+.pk-cap-shell--bottom {
+  clip-path: inset(50% 0 0 0);
+  background: linear-gradient(120deg, #fff8ec, #dfc6ba);
+  box-shadow: inset 0 -6px 14px #6b52782b;
 }
 
 /* After a draw the machine steps back so the capsule reads. */
@@ -261,20 +173,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   width: 100%;
   min-height: 60px;
   margin-top: 14px;
   padding: 0 20px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(110deg, #be185d, #7e22ce 55%, #4338ca);
+  background: #514174;
   color: #fff;
   font: inherit;
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.01em;
-  box-shadow: 0 6px 0 #312e81;
+  box-shadow: 0 5px 0 #35284f;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 120ms ease, box-shadow 120ms ease;
@@ -282,7 +193,7 @@
 
 .pick-go:active {
   transform: translateY(4px);
-  box-shadow: 0 2px 0 #312e81;
+  box-shadow: 0 2px 0 #35284f;
 }
 
 .pick-go[aria-busy="true"] {
@@ -455,14 +366,6 @@
 @media (max-width: 640px) {
   .pick-head {
     padding-right: 84px;
-  }
-
-  .pick-stage {
-    height: 290px;
-  }
-
-  .pk-gacha {
-    --k: 0.74;
   }
 
   .pk-cap {

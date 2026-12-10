@@ -267,8 +267,7 @@
   // ---- the machine -----------------------------------------------------------------------------------
   var EASE = { out: 'cubic-bezier(0, 0, 0.15, 1)', io: 'cubic-bezier(0.35, 0, 0.35, 1)',
                bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)', arc: 'cubic-bezier(0.2, 0.6, 0.35, 1)' };
-  var SHELLS = ['#ec4899', '#06b6d4', '#a855f7', '#fde047', '#6366f1'];
-  var SCREEN = ['🍗', '🍕', '🍔', '🍱', '🍜', '🍣', '🥟', '🍝', '🍢', '🍚'];
+  var SHELLS = ['#b19cec', '#f28c8e', '#a8c591', '#f5bc79', '#98b9dc'];
   var CRANK = 260, CRANKS = 3;
   function node(tag, cls, parent) {
     var el = document.createElement(tag);
@@ -312,7 +311,8 @@
     } else {
       face.textContent = pickEmoji(pick);
     }
-    node('i', 'pk-cap-shell', y).style.setProperty('--c', SHELLS[state.drawn % SHELLS.length]);
+    node('i', 'pk-cap-shell pk-cap-shell--top', y).style.setProperty('--c', SHELLS[state.drawn % SHELLS.length]);
+    node('i', 'pk-cap-shell pk-cap-shell--bottom', y);
     return cap;
   }
 
@@ -321,53 +321,27 @@
     state.run = null;
     [].forEach.call(els.stage.querySelectorAll('.pk-cap'), function (c) { c.remove(); });
     els.stage.classList.remove('is-done');
+    els.stage.dispatchEvent(new Event('pick-machine-rest'));
   }
 
   function play(pick) {
     clearStage();
     state.drawn++;
     var cap = capsule(pick);
-    var finalEmoji = pickEmoji(pick);
-    var strip = SCREEN.filter(function (e) { return e !== finalEmoji; }).slice(0, 7).concat([finalEmoji]);
-    q('.pk-strip').textContent = strip.join('\n');
     if (!canAnimate()) { finish(pick); return; }
 
-    var run = { anims: [], pick: pick, done: false };
+    var run = { anims: [], pick: pick };
     state.run = run;
     els.go.setAttribute('aria-busy', 'true');
     els.goLabel.textContent = t('pick.drawing', '뽑는 중…');
-    var tP = CRANKS * CRANK, from = tP + 80, tOpen = from + 640, tEnd = tOpen + 300;
-    // 가샤: each turn of the crank jiggles the balls, shakes the body and makes the machine squint.
-    var crank = [], shake = [], eyes = [], balls = [[], [], [], [], [], [], []];
-    for (var c = 0; c < CRANKS; c++) {
-      var at = c * CRANK, amp = [0.6, 0.8, 1][c];
-      crank.push([at, { transform: 'rotate(' + c * 180 + 'deg)' }, EASE.io], [at + 200, { transform: 'rotate(' + (c + 1) * 180 + 'deg)' }]);
-      [0, 3, -3, 2, -1, 0].forEach(function (x, i) { shake.push([at + i * 48, { transform: 'translateX(' + x * amp + 'px)' }]); });
-      eyes.push([at, { transform: 'scaleY(1)' }], [at + 88, { transform: 'scaleY(0.25)' }], [at + 220, { transform: 'scaleY(1)' }]);
-      balls.forEach(function (steps, i) {
-        var d = (i % 2 ? 1 : -1) * amp, b = at + i * 10;
-        steps.push([b, { transform: 'none' }, 'ease-in-out'], [b + 60, { transform: pose(7 * d, -6 * amp, 14 * d) }, 'ease-in-out'],
-                   [b + 120, { transform: pose(-5 * d, 3 * amp, -10 * d) }, 'ease-in-out'],
-                   [b + 180, { transform: pose(3 * d, -2 * amp, 5 * d) }, 'ease-in-out'], [b + 240, { transform: 'none' }]);
-      });
-      sound.fx('tick', at + 100);
-    }
-    track(run, q('.pk-crank'), crank);
-    track(run, q('.pk-body'), shake);
-    [].forEach.call(els.machine.querySelectorAll('.pk-eye'), function (eye) { track(run, eye, eyes); });
-    [].forEach.call(els.machine.querySelectorAll('.pk-ball'), function (ball, i) { track(run, ball, balls[i]); });
-    track(run, q('.pk-strip'), [[0, { transform: 'translateY(0px)' }, 'steps(' + (strip.length - 1) + ', end)'],
-                                [tP, { transform: 'translateY(' + -(strip.length - 1) * 38 + 'px)' }]]);
-    track(run, q('.pk-screen'), [[tP, { transform: 'scale(1)' }, EASE.out], [tP + 96, { transform: 'scale(1.25)' }],
-                                 [tP + 320, { transform: 'scale(1)' }]]);
-    // 퐁: the machine squashes as the mouth opens, then steps back when the capsule opens.
-    track(run, els.machine, [[tP, { transform: pose(0, 0), opacity: 1 }, 'ease-in'], [tP + 110, { transform: pose(0, 0, 0, 1.08, 0.88), opacity: 1 }],
-                             [tP + 144, { transform: pose(0, 0, 0, 0.94, 1.1), opacity: 1 }, EASE.bouncy], [tP + 480, { transform: pose(0, 0), opacity: 1 }],
-                             [tOpen, { transform: pose(0, 0), opacity: 1 }, EASE.io], [tEnd, { transform: pose(0, 0), opacity: 0.32 }]]);
-    track(run, q('.pk-mouth'), [[tP, { transform: 'scaleY(1)' }], [tP + 76, { transform: 'scaleY(1.35)' }],
-                                [tP + 560, { transform: 'scaleY(1.35)' }], [tP + 640, { transform: 'scaleY(1)' }]]);
-    // The capsule: out of the mouth, up in an arc to its place above the machine, a bounce, then its
-    // shell flies off. Measured once; it moves from the mouth to its own CSS place.
+    var tP = CRANKS * CRANK, from = tP + 80, tOpen = from + 610, tEnd = tOpen + 300;
+    els.stage.dispatchEvent(new CustomEvent('pick-machine-cycle', { detail: { milliseconds: tEnd } }));
+    for (var c = 0; c < CRANKS; c++) sound.fx('tick', c * CRANK + 100);
+    track(run, els.machine, [[0, { transform: 'none', opacity: 1 }],
+                             [tP, { transform: 'none', opacity: 1 }],
+                             [tP + 95, { transform: pose(0, 0, -1.2, 1.025, .965), opacity: 1 }, EASE.bouncy],
+                             [from + 180, { transform: 'none', opacity: 1 }],
+                             [tOpen, { opacity: 1 }], [tEnd, { opacity: .32 }]]);
     var mouth = q('.pk-mouth').getBoundingClientRect(), home = cap.getBoundingClientRect();
     var dx = mouth.left + mouth.width / 2 - (home.left + home.width / 2);
     var dy = mouth.top + mouth.height / 2 - (home.top + home.height / 2);
@@ -377,8 +351,11 @@
                                 [from + 300, { transform: pose(dx * 0.4, Math.min(dy, 0) - 40, turn / 2, 0.7) }, 'cubic-bezier(0.55, 0, 0.85, 0.35)'],
                                 [from + 520, { transform: pose(0, 0, turn, 1) }], [from + 560, { transform: pose(0, 0, turn, 1.1, 0.9) }],
                                 [from + 600, { transform: pose(0, -8, turn, 0.97, 1.03) }], [tOpen, { transform: pose(0, 0, turn, 1) }]]);
-    track(run, cap.firstChild.lastChild, [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
-                                          [tEnd, { transform: pose(turn > 0 ? 20 : -20, -34, turn > 0 ? 40 : -40), opacity: 0 }]]);
+    var shells = cap.querySelectorAll('.pk-cap-shell');
+    track(run, shells[0], [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
+                           [tEnd, { transform: pose(20, -48, 38, .88), opacity: 0 }]]);
+    track(run, shells[1], [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
+                           [tEnd, { transform: pose(-20, 42, -36, .88), opacity: 0 }]]);
     sound.fx('ding', tOpen);
     var last = run.anims[run.anims.length - 1];
     last.finished.then(function () { if (state.run === run) finish(pick); }, function () {});
@@ -394,7 +371,7 @@
     if (state.run) state.run.anims.forEach(function (a) { a.cancel(); });
     state.run = null;
     els.stage.classList.add('is-done');
-    q('.pk-strip').textContent = pickEmoji(pick);      // the screen keeps the pick's food
+    els.stage.dispatchEvent(new Event('pick-machine-rest'));
     els.go.removeAttribute('aria-busy');
     els.goLabel.textContent = t('pick.again', '다시 뽑기');
     state.last = pick;
@@ -499,6 +476,11 @@
   }
 
   els.go.addEventListener('click', go);
+  [reducedQuery, forcedQuery].forEach(function (query) {
+    if (query && query.addEventListener) query.addEventListener('change', function () {
+      if (!canAnimate()) landNow();
+    });
+  });
   els.sound.addEventListener('click', function () { sound.toggle(); paintSound(); });
   // The button says what it does now (its label has no data-i18n: it changes with the draw); a language
   // change also rewrites the card in the new language.

@@ -9,8 +9,8 @@
 
 ## 흐름 (`js/pick.js`, `css/pick.css`)
 
-1. 화면: 제목, 한 줄 안내("고르기 귀찮을 땐 뽑기 한 번."), 밤하늘 무대 위의 뽑기 기계(먹방 월드컵과 같은 얼굴 달린 캡슐 기계, 220 × 330 을 화면에 맞게 줄임), 큰 버튼 **🎰 메뉴 뽑기**. 고를 것은 없다.
-2. **뽑기**(약 1.8초): 손잡이가 세 번 돌며 공이 흔들리고 기계가 눈을 찡그리고, 작은 화면에는 음식 이모지가 지나가다 뽑힌 것의 이모지에서 멈춘다. 기계가 찌그러지며 입이 열리고 캡슐 하나가 튀어나와 기계 위로 날아가 통통 튀고, 껍데기가 날아가며 메뉴 사진(사진이 없으면 이모지)이 보인다. 기계는 뒤로 흐려지고, 버튼 아래에 결과 카드가 나온다. 뽑는 중에 버튼을 한 번 더 누르면 바로 결과다. 움직임 줄이기·고대비(forced colors)·Web Animations 미지원이면 움직임 없이 바로 결과다. 움직이는 것은 transform 과 opacity 뿐이고 기계는 장식(`aria-hidden`)이다. 버튼은 "뽑는 중…", 그다음 "다시 뽑기"가 된다.
+1. **Idle view.** The single draw button sits under the original Babdoduk tabletop dispenser. The stage paints the Blender poster first and swaps in a lit WebGL model as soon as it renders.
+2. **Draw.** The WebGL model plays Blender's crank, chamber and outlet animation. The web capsule rises from the outlet and its two shells part, revealing the dish photo or an emoji. The result card opens under the button and receives keyboard focus. Pressing the button again during the draw reveals the result immediately. Reduced motion, forced colors and missing Web Animations reveal it directly. A failed model request, missing WebGL or lost graphics context leaves the Blender poster in place. The machine is decorative (`aria-hidden`).
 3. **Draw pools.** Cafeteria and campus restaurants retain a combined 70% share. The remaining 30% draws a nearby restaurant dish when that menu file is available. With cafeteria and campus dishes present, their shares are 20% and 50%. If the cafeteria pool is empty, campus restaurants take the full 70%. Available pools cover missing data (`BabdodukPick.draw`).
    - 학식: 오늘 날짜의 `data/kaist-menu/` 에서 본원 식당(건물 번호 E·W·N·S)의 끼니 중 아직 끝나지 않은 것(적힌 시간, 없으면 아침 9:30·점심 13:30·저녁 19:00) 하나. 카드: 🍱 학식 · 끼니, 식당, 메뉴(알레르기 번호와 칼로리 줄은 빼고), 시간·가격·건물, "학식 전체 보기"(`ggongbab.html#menu`).
    - **Nearby restaurant.** Draw a branch uniformly, then one of its listed dishes uniformly. The card shows the original dish and restaurant names, branch address, listed price, source date, and a Naver Map search scoped to that address. A disclosure shows other listed dishes from the same branch. The price reflects the dated source and can change before a visit. Nearby restaurant picks do not send taste votes.
@@ -21,6 +21,20 @@
 6. 언어를 바꾸면 버튼과 결과 카드가 그 언어로 다시 쓰인다(초점·스크롤은 그대로).
 
 `js/eat-slot.js`(슬롯 릴)는 이 페이지에서 더 쓰지 않는다. 메뉴 사전 종류 이름(`data/content/labels.json` → `// @labels:` 블록)의 동기화 대상이라 파일은 남아 있고, 정리는 따로 한다.
+
+## Blender source and web assets
+
+The model, materials, studio camera and animation are authored in `scripts/build_pick_machine.py`.
+From the repository root, run this command with Blender 4.5 LTS. It writes the editable scene to
+`.local/pick-machine.blend` and the deployed model and poster to `images/pick/`.
+
+```bash
+blender --background --factory-startup --threads 8 --python-exit-code 1 --python scripts/build_pick_machine.py
+```
+
+`js/pick-machine.js` uses the site's vendored Three.js and the exported glTF animation. It draws
+frames during the draw or when the stage size changes. The stage runs the capsule and result flow
+in `js/pick.js`.
 
 ## 검사
 

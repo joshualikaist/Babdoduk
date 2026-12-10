@@ -424,7 +424,7 @@ def magazine_edition_time(page):
 
 
 def pick_tools(browser):
-    """오늘 뭐 먹지 (choose.html, js/pick.js, owner 2026-11-05): one button and the world cup's capsule machine,
+    """오늘 뭐 먹지 (choose.html, js/pick.js): one button and the Babdoduk capsule machine,
     no choices. A draw is a main-campus cafeteria meal still being served (its card reads the menu without
     allergen numbers or the calorie line and leads to all cafeteria menus), a nearby restaurant dish,
     or a fallback dish idea with its credited photo. The button then says 다시 뽑기; a press
@@ -453,15 +453,16 @@ def pick_tools(browser):
                                "menus": [{"name": "시험 국수", "priceWon": 5300},
                                          {"name": "시험 덮밥", "priceWon": 7300}]}]}
 
-    def open_page(reduced, lang="ko", nearby_payload=None):
+    def open_page(reduced, lang="ko", nearby_payload=None, fail_model=False):
         context = new_context(browser)
         page = context.new_page()
         page.clock.set_fixed_time("2026-10-14T12:00:00+09:00")
-        page.add_init_script("window.__rand = 0.1; Math.random = () => window.__rand;")
         page.route("**/data/kaist-menu/latest.json", lambda route: route.fulfill(json=menu))
         page.route("**/data/foods/campus-kiosk.json", lambda route: route.fulfill(json=campus))
         page.route("**/data/foods/nearby-menus.json", lambda route: route.fulfill(
             json=nearby_payload) if nearby_payload is not None else route.fulfill(status=503, body=""))
+        if fail_model:
+            page.route("**/images/pick/machine.glb", lambda route: route.fulfill(status=503, body=""))
         page.route("**/data/kaist-menu/week.json", lambda route: route.fulfill(json={"days": [{"date": today, "available": True}]}))
         page.route(f"**/data/kaist-menu/{today}.json", lambda route: route.fulfill(json=menu))
         page.emulate_media(reduced_motion="reduce" if reduced else "no-preference")
@@ -469,6 +470,8 @@ def pick_tools(browser):
         page.goto("https://site-ui.invalid/index.html", wait_until="domcontentloaded")
         page.evaluate("lang => { localStorage.removeItem('babdoduk-pick-sound'); localStorage.setItem('babdoduk-lang', lang); }", lang)
         page.goto("https://site-ui.invalid/choose.html", wait_until="networkidle")
+        # Three.js needs real randomness for object IDs while loading the model.
+        page.evaluate("window.__rand = 0.1; Math.random = () => window.__rand;")
         return context, page
 
     context, page = open_page(True)
@@ -477,6 +480,8 @@ def pick_tools(browser):
     check(page.locator("#pickGo").inner_text().strip().endswith("메뉴 뽑기") and page.locator("#pickApp button").count() == 2
           and page.locator("[data-mode], .pick-tile").count() == 0, "one button to draw (and the sound toggle), no choices")
     check(page.locator("#pickStage").get_attribute("aria-hidden") == "true", "the machine is decoration only")
+    check(page.locator(".pk-machine-poster").evaluate("(img) => img.complete && img.naturalWidth === 640")
+          and page.locator(".pk-machine-canvas").is_hidden(), "the Blender poster renders with reduced motion")
     check(page.locator("#pickSound").get_attribute("aria-pressed") == "false", "sound starts off")
     check(page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth") <= 0,
           "no horizontal overflow at 360 px")
@@ -495,7 +500,8 @@ def pick_tools(browser):
     check(page.evaluate("document.activeElement.matches('.pick-result-title')"), "focus moves to the result")
     check("오늘은 카이마루 N11" in page.locator("#pickStatus").inner_text(), "the pick is announced")
     check(page.locator("#pickGoLabel").inner_text() == "다시 뽑기", "the button says 다시 뽑기")
-    check(page.locator(".pk-cap").count() == 1 and page.locator(".pk-strip").inner_text() == "🍱", "one capsule; the screen shows the pick")
+    check(page.locator(".pk-cap").count() == 1 and page.locator(".pk-cap-face").inner_text() == "🍱"
+          and page.locator(".pk-cap-shell").count() == 2, "one capsule opens to reveal the pick")
 
     # 0.65: on campus (< 0.7) but past the cafeteria's 2 in 7, so a campus restaurant (the second
     # store, 별리달리); the original set name and photographed price survive.
@@ -570,6 +576,15 @@ def pick_tools(browser):
     page.wait_for_timeout(60)
     check(page.locator("#pickGoLabel").inner_text() == "다시 뽑기" and page.locator("#pickResult").is_visible()
           and page.locator(".pick-stage.is-done").count() == 1, "a press during a draw lands it at once")
+    context.close()
+
+    context, page = open_page(False, nearby_payload=nearby, fail_model=True)
+    check(page.locator(".pk-machine-poster").is_visible() and page.locator(".pk-machine-canvas").is_hidden(),
+          "a missing model leaves the rendered poster visible")
+    page.evaluate("window.__rand = 0.9")
+    page.locator("#pickGo").press("Enter")
+    page.locator(".pick-other-menus summary").wait_for()
+    check(page.locator(".pick-result-title").inner_text() == "시험 덮밥", "a missing model does not interrupt the draw")
     context.close()
 
     # English.
