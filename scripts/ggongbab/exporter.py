@@ -61,6 +61,29 @@ def kst_iso(value: Any) -> Optional[str]:
     return dt.astimezone(KST).isoformat(timespec="seconds")
 
 
+# The kind of food from its own description, when the parser left it "unknown" (owner 2026-12-10: the card
+# shows 시간 / 장소 / 식사 종류). Only unambiguous words; anything else stays "unknown". A meal word wins
+# over a snack word ("치킨과 쿠키" is a meal), a snack word over a drink ("커피와 케이크" is a snack).
+FOOD_KIND_WORDS = (
+    ("lunchbox", ("도시락", "lunch box", "lunchbox", "box lunch")),
+    ("meal", ("식사", "점심", "저녁", "석식", "중식", "뷔페", "케이터링", "초밥", "스시", "버거", "햄버거", "피자", "치킨",
+              "족발", "보쌈", "비빔밥", "국밥", "덮밥", "라면", "김밥", "파스타", "쌀국수", "짜장", "짬뽕", "탕수육",
+              "삼겹살", "불고기", "샌드위치", "burger", "pizza", "chicken", "sushi", "lunch", "dinner", "meal", "buffet",
+              "catering", "sandwich")),
+    ("snack", ("간식", "다과", "과자", "쿠키", "케이크", "빵", "도넛", "마카롱", "떡", "아이스크림", "디저트", "스낵",
+               "snack", "cookie", "cake", "bread", "donut", "dessert", "refreshment")),
+    ("beverage", ("음료", "커피", "주스", "라떼", "coffee", "juice", "drink", "beverage")),
+)
+
+
+def infer_food_kind(description) -> str:
+    text = str(description or "").lower()
+    for kind, words in FOOD_KIND_WORDS:
+        if any(word in text for word in words):
+            return kind
+    return "unknown"
+
+
 def tri_state(value: Any) -> str:
     """Keep true/false/unknown intact. 'not stated' must never collapse into 'no'."""
     text = str(value or "unknown").strip().lower()
@@ -112,6 +135,8 @@ def public_event(row: dict[str, Any]) -> dict[str, Any]:
         "type": (row.get("food_type") or "unknown") if food_provided == "true" else "unknown",
         "description": row.get("food_description") or "",
     }
+    if food["type"] == "unknown" and food_provided == "true":
+        food["type"] = infer_food_kind(food["description"])
     if food_provided == "true" and row.get("food_evidence_source") in ("text", "poster"):
         food["source"] = row["food_evidence_source"]
     event = {

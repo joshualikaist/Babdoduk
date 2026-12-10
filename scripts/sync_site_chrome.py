@@ -172,6 +172,7 @@ def label_strings(page: str) -> dict[str, dict[str, str]]:
         out.update({f"gg.source.{group}": pair for group, pair in data["sourceLabels"].items()})
     if page == "index.html":
         out.update({f"home.cal.src.{group}": pair for group, pair in data["sourceLabels"].items()})
+        out.update({f"home.cal.food.{kind}": pair for kind, pair in data["freeFood"].items()})
         out.update({f"home.desk.{lane}": spec["name"] for lane, spec in data["magazineLanes"].items()})
     if page == "mukbang.html":
         for lane, spec in data["magazineLanes"].items():
