@@ -53,7 +53,16 @@ _FOOD_THEN_PROVIDE = re.compile(rf"((?:{_FOOD_WORDS})[^\n.。!?]{{0,30}}?(?:{_PR
 _PROVIDE_THEN_FOOD = re.compile(rf"((?:무료|free|complimentary)\s*(?:{_FOOD_WORDS}))", re.I)
 _FOOD_WITH = re.compile(r"((?:점심|간식|다과|피자|커피|도시락|음료)(?:과|와|을|를)?\s*(?:함께|드시면서|먹으면서|곁들여))")
 _LUNCH_TIME = re.compile(r"점심\s*시간|런치\s*타임|lunch\s*(?:time|session|hour|break)|(?<!\d)12\s*시|12:00", re.I)
-_NOT_PROVIDED = re.compile(r"(?:식사|점심|음식|다과)[^\n.]{0,10}(?:제공되지|제공하지|없습니다|미제공|not\s+provided)", re.I)
+# Disqualify only the matched clause, never unrelated food in another sentence.
+_FOOD_CLAUSES = re.compile(r"[\n.。!?;,]+|지만|(?:\s+및\s+)")
+_UNSUPPORTED_FOOD = re.compile(
+    r"미제공|제공\s*(?:되지|하지|안|없|불가|여부|미정|할\s*수도)|"
+    r"제공[^\n.。!?;,]{0,12}(?:미정|추후|수도)|유료|개인\s*구매|각자\s*(?:구매|지참)|"
+    r"(?:산업|시장|제조|강의|세미나)[^\n.。!?;,]{0,12}(?:자료|강좌)|"
+    r"\bno\s+(?:free\s+)?(?:lunch|dinner|breakfast|meal|food|coffee|drinks?|snacks?|refreshments?|pizza)\b|"
+    r"\bnot\s+(?:(?:be|being)\s+)?(?:provided|served|available|free|included)\b",
+    re.I,
+)
 
 _FOOD_TYPE_RULES: list[tuple[re.Pattern[str], FoodType]] = [
     (re.compile(r"도시락|lunch\s*box|bento", re.I), "lunchbox"),
@@ -121,7 +130,7 @@ _REGISTRATION_YES = re.compile(
 _REGISTRATION_NO = re.compile(
     r"신청\s*(?:없이|불필요|필요\s*없|하지\s*않아도)|별도\s*(?:의\s*)?(?:신청|등록|접수)\s*(?:없|불필요|하지)|"
     r"사전\s*(?:신청|등록)\s*(?:없이|불필요|필요\s*없)|등록\s*(?:없이|불필요|필요\s*없)|"
-    r"현장\s*(?:참여|참석|등록|접수)\s*(?:가능|하시면|만)|자유\s*(?:롭게\s*)?참(?:여|석)|누구나\s*(?:참여|참석|오)|"
+    r"자유\s*입장|현장\s*(?:참여|참석|등록|접수)\s*(?:가능|하시면|만)|자유\s*(?:롭게\s*)?참(?:여|석)|누구나\s*(?:참여|참석|오)|"
     r"no\s+registration|without\s+registration|registration\s+(?:is\s+)?not\s+(?:required|needed)|"
     r"walk[\s-]?ins?\s+welcome|drop[\s-]?in|open\s+to\s+all\s+without",
     re.I,
@@ -208,9 +217,11 @@ def _time_mentions(text: str) -> list[tuple[int, int, int, int, str]]:
     "kind order" keeps the historical output order of extract_times: all hh:mm first, then Korean, then English.
     """
     mentions: list[tuple[int, int, int, int, str]] = []
-    for m in _HM.finditer(text):
+    english = list(_EN_HOUR.finditer(text))
+    clock_text = _EN_HOUR.sub(lambda m: " " * len(m.group(0)), text)
+    for m in _HM.finditer(clock_text):
         mentions.append((m.start(), m.end(), int(m.group(1)), int(m.group(2)), "hm"))
-    stripped = _HM.sub(lambda m: " " * len(m.group(0)), text)   # same length, so positions still line up
+    stripped = _HM.sub(lambda m: " " * len(m.group(0)), clock_text)   # same length, so positions still line up
     for m in _KO_HOUR.finditer(stripped):
         prefix, hour_s, minute_s, half = m.groups()
         hour = int(hour_s)
@@ -224,8 +235,10 @@ def _time_mentions(text: str) -> list[tuple[int, int, int, int, str]]:
         elif prefix in ("새벽", "아침", "오전") and hour == 12:
             hour = 0
         mentions.append((m.start(2) if not prefix else m.start(), m.end(), hour % 24, minute, "ko" if prefix else "ko_bare"))
-    for m in _EN_HOUR.finditer(text):
+    for m in english:
         hour = int(m.group(1))
+        if not 1 <= hour <= 12:
+            continue
         minute = int(m.group(2) or 0)
         ampm = m.group(3).lower()
         if ampm == "pm" and hour < 12:
@@ -306,14 +319,15 @@ def explicit_food_evidence(text: str) -> list[str]:
     """Phrases that explicitly say food/drink is provided. Time-of-day words alone never match."""
     if not text:
         return []
-    if _NOT_PROVIDED.search(text):
-        return []
     phrases: list[str] = []
-    for pattern in (_FOOD_THEN_PROVIDE, _PROVIDE_THEN_FOOD, _FOOD_WITH):
-        for m in pattern.finditer(text):
-            phrase = re.sub(r"\s+", " ", m.group(1)).strip()
-            if phrase and phrase not in phrases:
-                phrases.append(phrase)
+    for clause in _FOOD_CLAUSES.split(text):
+        if _UNSUPPORTED_FOOD.search(clause):
+            continue
+        for pattern in (_FOOD_THEN_PROVIDE, _PROVIDE_THEN_FOOD, _FOOD_WITH):
+            for m in pattern.finditer(clause):
+                phrase = re.sub(r"\s+", " ", m.group(1)).strip()
+                if phrase and phrase not in phrases:
+                    phrases.append(phrase)
     return phrases
 
 
@@ -344,7 +358,10 @@ def is_real_eligibility(value: str) -> bool:
 
 def supply_limit(text: str) -> str:
     """The first phrase that limits a hand-out supply ("선착순 제공", "소진 시까지"), or ''."""
-    match = _SUPPLY_LIMIT.search(text or "")
+    supply_text = re.sub(_FIRST_COME_SIGNUP,
+                         lambda m: m.group(0) if _REGISTRATION_NO.search(m.group(0)) else " ",
+                         text or "", flags=re.I)
+    match = _SUPPLY_LIMIT.search(supply_text)
     return re.sub(r"\s+", " ", match.group(0)).strip()[:60] if match else ""
 
 

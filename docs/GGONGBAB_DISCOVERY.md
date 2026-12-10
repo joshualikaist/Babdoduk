@@ -99,6 +99,11 @@ cookies, internal task ids or personal information; the test fails if it looks l
 * eligibility cases;
 * ambiguous cases.
 
+The 2026-12-11 offline pass now includes 200 gold examples and the existing miss (201 samples).
+The added examples and measured before/after results are documented in
+[Offline food-evidence regression set](GGONGBAB_GOLD_EVAL.md). Exact date/time expectations include
+empty results and reject extra interpretations; CLI mismatches now return exit 1 in text and JSON modes.
+
 The miss registry is included automatically. The set grows toward 500–1000 samples; real mail
 enters only after sanitization and owner review.
 

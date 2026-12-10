@@ -71,7 +71,9 @@ def evaluate_rules(samples: list[dict]) -> dict:
     pre = Counter()
     food = Counter()
     fields = {name: Counter() for name in ("food_type", "registration", "supply", "end", "dates", "times")}
+    failed_ids = set()
     for s in samples:
+        before = len(miss)
         want, text, ref = s["expect"], f"{s['subject']}\n{s['body']}", received(s)
         predicted = classify(s["subject"], s["body"], ref).candidate
         if want["prefilter"]:
@@ -81,6 +83,8 @@ def evaluate_rules(samples: list[dict]) -> dict:
                 miss.append(f"{s['id']}: prefilter missed it")
         pre["candidates"] += predicted
         pre["correct_candidates"] += predicted and want["prefilter"]
+        if predicted and not want["prefilter"]:
+            miss.append(f"{s['id']}: unexpected prefilter candidate")
         evidence = explicit_food_evidence(text)
         got_food = "true" if evidence else "unknown"
         if want["food"] == "true":
@@ -97,8 +101,10 @@ def evaluate_rules(samples: list[dict]) -> dict:
             "registration": (want.get("registration"), registration_evidence(text)) if "registration" in want else None,
             "supply": (want.get("supply"), bool(supply_limit(text))) if "supply" in want else None,
             "end": (want.get("end"), end_condition(text)) if "end" in want else None,
-            "dates": (True, set(want["dates"]) <= set(extract_dates(text, ref.date()))) if want.get("dates") else None,
-            "times": (True, set(want["times"]) <= set(extract_times(text))) if want.get("times") else None,
+            "dates": (want["dates"], extract_dates(text, ref.date())) if want.get("exact_dates") else
+                     (True, set(want["dates"]) <= set(extract_dates(text, ref.date()))) if want.get("dates") else None,
+            "times": (want["times"], extract_times(text)) if want.get("exact_times") else
+                     (True, set(want["times"]) <= set(extract_times(text))) if want.get("times") else None,
         }
         for name, pair in checks.items():
             if pair is None:
@@ -108,8 +114,12 @@ def evaluate_rules(samples: list[dict]) -> dict:
                 fields[name]["correct"] += 1
             else:
                 miss.append(f"{s['id']}: {name} expected {pair[0]!r}, got {pair[1]!r}")
+        if len(miss) > before:
+            failed_ids.add(s["id"])
     return {
         "samples": len(samples),
+        "failed_samples": len(failed_ids),
+        "field_counts": {name: dict(c) for name, c in fields.items()},
         "prefilter": {"recall": ratio(pre["found"], pre["positives"]),
                       "precision": ratio(pre["correct_candidates"], pre["candidates"]),
                       "candidates": pre["candidates"]},
@@ -203,7 +213,7 @@ def main(argv=None) -> int:
         report["ai"] = evaluate_ai(samples, model, args.budget)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 0
+        return 1 if report["rules"]["mismatches"] or report.get("ai", {}).get("mismatches") else 0
     rules = report["rules"]
     print(f"samples: {rules['samples']}")
     print(f"prefilter  recall {rules['prefilter']['recall']}  precision {rules['prefilter']['precision']}")
@@ -222,7 +232,7 @@ def main(argv=None) -> int:
         print(f"tokens in {ai['tokens']['input']} out {ai['tokens']['output']}  ~${ai['estimated_cost_usd']}")
         for line in ai["mismatches"]:
             print(f"  - {line}")
-    return 0
+    return 1 if rules["mismatches"] or report.get("ai", {}).get("mismatches") else 0
 
 
 if __name__ == "__main__":

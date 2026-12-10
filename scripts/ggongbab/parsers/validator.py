@@ -212,7 +212,7 @@ def validate(ai: EventExtraction, facts: RuleFacts, source_text: str, *, source_
     food_source = None
     if food_provided == "true":
         quote = ai.evidence.food or ""
-        in_text = bool(explicit_food_evidence(quote)) and _evidence_supported(quote, source_text)
+        in_text = facts.explicit_food and bool(explicit_food_evidence(quote)) and _evidence_supported(quote, source_text)
         on_poster = not in_text and bool(explicit_food_evidence(quote)) and _from_poster(ai, "food", images)
         ok = in_text or on_poster
         food_source = "text" if in_text else ("poster" if on_poster else None)

@@ -118,7 +118,7 @@ def test_time_ranges_and_a_bare_range_end():
     assert extract_time_ranges("2시부터 4시까지") == [("02:00", "04:00")]
     assert extract_time_ranges("22:00~01:00") == [("22:00", "01:00")]
     assert extract_time_ranges("12:00 점심, 오후 3시 간식") == []
-    assert extract_times("1:30 pm") == ["01:30", "13:30"]
+    assert extract_times("1:30 pm") == ["13:30"], "an explicit PM time has only one interpretation"
 
 
 def test_rule_facts_positive_fixture():
