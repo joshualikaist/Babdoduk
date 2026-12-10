@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T19:51:52+09:00",
+  "generatedAt": "2026-12-10T12:22:28+09:00",
   "timezone": "Asia/Seoul",
   "count": 5,
   "events": [
@@ -116,6 +116,28 @@
         "provided": "true",
         "description": "상담회 참석자 전원 기념품 2종 증정"
       },
+      "sessions": [
+        {
+          "startAt": "2026-12-11T10:00:00+09:00",
+          "endAt": "2026-12-11T17:00:00+09:00",
+          "location": {
+            "name": "기계공학동 1층 로비",
+            "building": "N7",
+            "room": "1층 로비"
+          },
+          "foodDescription": "상담회 참석자 전원 기념품 2종 증정"
+        },
+        {
+          "startAt": "2026-12-11T12:00:00+09:00",
+          "endAt": "2026-12-11T13:00:00+09:00",
+          "location": {
+            "name": "창의학습관 터만홀",
+            "building": "E11",
+            "room": "터만홀"
+          },
+          "foodDescription": "설명회 사전신청자 대상 햄버거 SET 증정"
+        }
+      ],
       "audience": {
         "text": "잔여 학기 4학기 이내 석/박사 과정 재학생",
         "basis": "stated"
