@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SQL = (ROOT / "supabase/migrations/018_visit_counts.sql").read_text(encoding="utf-8")
 API = (ROOT / "api/visit.js").read_text(encoding="utf-8")
 SITE_JS = (ROOT / "js/site.js").read_text(encoding="utf-8")
-OUR_SITES = {"www.babdodukms.com", "babdoduk.vercel.app", "babdoduk-lab.vercel.app"}
+OUR_SITES = {"www.babdodukms.com", "babdoduk-lab.vercel.app"}
+HISTORICAL_SITES = set(re.findall(r"'([a-z.-]+\.(?:com|app))'", SQL))
 KST = timezone(timedelta(hours=9))
 
 
@@ -45,7 +46,8 @@ LAB_ONLY_PAGES = {"bobyak", "cardnews"}     # vercel.json answers 404 for them o
 
 
 def test_the_sites_and_pages_agree_everywhere():
-    assert set(re.findall(r"'([a-z.-]+\.(?:com|app))'", SQL)) == OUR_SITES
+    assert OUR_SITES <= HISTORICAL_SITES
+    assert set(usage_stats.SITES["all"]) == HISTORICAL_SITES, "historical counts remain readable"
     assert set(re.findall(r"'([a-z.-]+\.(?:com|app))'", API.split("const SITES", 1)[1].split(";", 1)[0])) == OUR_SITES
     counter = re.search(r"/\^\((.+?)\)\$/\.test\(loc\.hostname\)", SITE_JS).group(1)
     assert {h.replace("\\.", ".") for h in counter.split("|")} == OUR_SITES
@@ -54,7 +56,7 @@ def test_the_sites_and_pages_agree_everywhere():
     assert pages <= seeded, "a new page needs python scripts/usage_stats.py pages"
     # One database serves both sites: production lacks the lab-only pages, which stay seeded for the lab.
     assert seeded - pages <= LAB_ONLY_PAGES
-    assert usage_stats.SITES["all"] == tuple(sorted(OUR_SITES, key=["www.babdodukms.com", "babdoduk.vercel.app",
+    assert usage_stats.SITES["all"] == tuple(sorted(HISTORICAL_SITES, key=["www.babdodukms.com", "babdoduk.vercel.app",
                                                                     "babdoduk-lab.vercel.app"].index))
     config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))["functions"]["api/visit.js"]
     assert config["includeFiles"] == "js/ggongbab-public-config.js"
@@ -279,3 +281,12 @@ def test_the_policy_says_what_the_counter_and_the_report_do():
     assert f"{usage_stats.MIN_CELL}보다 작으면" in ko["privacy.s2.note"] and f"below {usage_stats.MIN_CELL}" in en["privacy.s2.note"]
     assert "globalPrivacyControl" in SITE_JS and "doNotTrack" in SITE_JS
     assert "date_trunc('hour'" in SQL
+
+
+def test_retired_count_hosts_are_rejected_at_the_public_api():
+    retired = HISTORICAL_SITES - OUR_SITES
+    assert retired, "keep a regression case for the retired counting host"
+    for host in retired:
+        result = call_visit('{"page":"index","lang":"ko","device":"phone"}',
+                            headers={**LAB, "host": host})
+        assert result["calls"] == [], "a retired host must never reach the counter RPC"

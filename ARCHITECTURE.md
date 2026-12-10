@@ -101,7 +101,7 @@ Portal: `main` contains the earlier Portal observation, discovery and queue diag
 
 ## Environment and deployment
 
-`main` is production and `lab` is integration/staging. Vercel's Git integration is active for both projects: GitHub deployment records from 2026-09-23 show a push to `main` creating a Production deployment of `babdoduk` (https://babdoduk.vercel.app), a push to `lab` creating a Production deployment of `babdoduk-lab`, and each project building the other's branch as a Preview. Treat merging to `main` as a production deploy. Generated content is pushed to both branches without promoting application code. Branch, worktree and release rules are in `AGENTS.md` (“Git / Multi-Agent Session Protocol”) and `docs/DEPLOYMENT_AND_BRANCHES.md`.
+`main` is production and `lab` is integration/staging. Vercel's Git integration is active for both projects: GitHub deployment records from 2026-09-23 show a push to `main` creating a Production deployment of `babdoduk` (https://www.babdodukms.com), a push to `lab` creating a Production deployment of `babdoduk-lab`, and each project building the other's branch as a Preview. Treat merging to `main` as a production deploy. Generated content is pushed to both branches without promoting application code. Branch, worktree and release rules are in `AGENTS.md` (“Git / Multi-Agent Session Protocol”) and `docs/DEPLOYMENT_AND_BRANCHES.md`.
 
 No tracked Web Push/service worker implementation exists. Do not add browser notification permission as a side effect of a redesign.
 
