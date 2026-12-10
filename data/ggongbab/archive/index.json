@@ -1,10 +1,42 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T12:22:28+09:00",
+  "generatedAt": "2026-12-10T19:26:52+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
   "count": 68,
   "events": [
+    {
+      "id": "97f432b3-5ef9-4154-9b34-3a2f066c8c93",
+      "title": "콜로퀴움 및 스탠딩 디너",
+      "summary": "녹색성장지속가능대학원 가을학기 마지막 콜로퀴움과 스탠딩 디너가 2026년 12월 10일 진행됩니다. 콜로퀴움 후 식사와 음료를 나누는 연말 교류 자리가 마련됩니다.",
+      "startAt": "2026-12-10T16:00:00+09:00",
+      "endAt": null,
+      "dateText": "2026년 12월 10일(목)",
+      "timeText": "오후 4시 / 오후 5시 30분",
+      "location": {
+        "name": "N26 1층 강당 및 N26 1층 로비",
+        "building": "N26",
+        "room": "1층 강당 및 1층 로비"
+      },
+      "food": {
+        "provided": "true",
+        "type": "meal",
+        "description": "간단한 저녁 식사(스탠딩 디너), 식사와 음료",
+        "source": "text"
+      },
+      "organizer": "녹색성장지속가능대학원",
+      "eligibility": "선착순 40명",
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "audience": {
+        "text": "녹색성장지속가능대학원 재학생 및 진학에 관심 있는 학부생",
+        "basis": "stated"
+      }
+    },
     {
       "id": "929e1b2b-4aaf-4fec-9f95-5dfd03823569",
       "title": "물리학과 기말고사 간식 이벤트",
@@ -2330,41 +2362,6 @@
       "giveaway": {
         "provided": "true",
         "description": "고급 키보드, 자연분해 타투 스티커, 빼빼로(맛 랜덤), NFC 전자명함, 레이저 마우스, AI 서비스 제휴들"
-      }
-    },
-    {
-      "id": "1d5a7de7-1ecd-4641-b465-8c3f12e852f2",
-      "title": "2026 전산학부 학과설명회",
-      "summary": "26학번 새내기를 대상으로 전산학부 소개와 학과 사업 소개, 학부장 연설 및 교수님과의 Q&A를 진행합니다. 사전 신청자 선착순 190명에게 상무초밥 세트를 증정합니다.",
-      "startAt": "2026-11-10T17:30:00+09:00",
-      "endAt": "2026-11-10T19:00:00+09:00",
-      "dateText": "11월 10일 화요일",
-      "timeText": "17:30~19:00",
-      "location": {
-        "name": "KAIST 본원 창의학습관 터만홀",
-        "building": "E11",
-        "room": "터만홀"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "상무초밥 세트 (사전 신청자 선착순 190명)"
-      },
-      "organizer": "전산학부 집행위원회 <TREE>",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "배달의 민족 기프티콘 5명 추첨"
-      },
-      "audience": {
-        "text": "26학번 새내기",
-        "basis": "stated"
       }
     }
   ]
