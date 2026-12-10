@@ -93,6 +93,14 @@
 .gg-row-reg:hover { text-decoration:underline; text-underline-offset:3px; }
 .gg-card .gg-featured-label { display:inline-flex; align-items:center; height:20px; margin:0; padding:0 6px; border-radius:6px; background:var(--color-accent-wash); color:var(--color-accent); font-size:11px; font-weight:800; line-height:18px; letter-spacing:.02em; }
 .gg-detail { position:relative; z-index:1; margin:10px 0 0 56px; padding-top:10px; border-top:1px solid #f0f0f2; cursor:auto; }
+.gg-facts { margin:0; display:grid; gap:6px; }
+.gg-fact { display:grid; grid-template-columns:40px minmax(0,1fr); column-gap:10px; align-items:baseline; margin:0; }
+.gg-fact dt { font-size:12px; font-weight:700; line-height:20px; color:#86868b; }
+.gg-fact dd { margin:0; font-size:14px; font-weight:600; line-height:20px; color:#1d1d1f; word-break:keep-all; overflow-wrap:anywhere; }
+.gg-fact.is-unknown dd { color:#86868b; font-weight:500; }
+.gg-fact a { color:var(--color-accent); font-size:12px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.gg-fact a:hover { text-decoration:underline; }
+.gg-fact a:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
 .gg-food-line { font-size:13px; font-weight:600; line-height:19px; color:#1d1d1f; word-break:keep-all; overflow-wrap:anywhere; }
 .gg-place { margin-top:5px; font-size:13px; font-weight:500; line-height:20px; color:#515154; overflow-wrap:anywhere; }
 .gg-detail > .gg-place:first-child { margin-top:0; }
@@ -105,6 +113,7 @@
 .gg-deadline { margin-top:8px; font-size:13px; font-weight:700; line-height:18px; color:#9f1239; }
 .gg-deadline.is-urgent,.gg-deadline.is-soft { display:inline-flex; padding:6px 8px; border-radius:8px; background:#fef2f2; color:#b91c1c; }
 .gg-deadline.is-soft { background:#f5f5f7; color:#86868b; }
+.gg-facts + .gg-giveaway,.gg-facts + .gg-eligibility,.gg-facts + .gg-organizer,.gg-facts + .gg-summary { margin-top:10px; }
 .gg-summary { margin-top:9px; font-size:13.5px; font-weight:400; line-height:21px; letter-spacing:-.01em; color:#3a3a3c; word-break:keep-all; overflow-wrap:anywhere; }
 .gg-actions { margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; }
 .gg-btn { height:40px; display:inline-flex; align-items:center; justify-content:center; padding:0 13px; border-radius:10px; font-size:13px; font-weight:700; text-decoration:none; background:#fff; border:1px solid #d2d2d7; color:#1d1d1f; }

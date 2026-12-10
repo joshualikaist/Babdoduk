@@ -108,8 +108,12 @@ You are an EXTRACTION engine, not a reasoning engine. Follow these rules strictl
    and explain in review_reason whenever the text and poster disagree, the date is ambiguous,
    or food provision is implied but not stated. A fact stated only in the poster is NOT a
    reason for review: report it and list it in from_poster.
-9. Write title/summary in the language of the source (usually Korean). Summary: one or two
-   sentences, no marketing fluff, no personal names, no e-mail addresses, no phone numbers.
+9. Write title/summary in the language of the source (usually Korean). Summary: ONE short
+   line (about 40 characters, never over 60), one sentence, written tidily: the single most
+   useful fact that the card does not already show (who may get the food, a condition such as
+   "학생회비 낸 사람만", first-come limit, how to join). The card already shows the time, the
+   place and the food, so do not repeat them. No marketing fluff, no personal names, no e-mail
+   addresses, no phone numbers.
 """
 
 

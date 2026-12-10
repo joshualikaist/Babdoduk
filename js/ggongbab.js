@@ -207,11 +207,52 @@
     var food = ev.food || {};
     return food.description && food.description.length <= 22 ? food.description : foodTypeLabel(food.type) || t('gg.foodFallback', '음식 제공');
   }
-  function foodDetailOf(ev) {
-    var text = String((ev.food || {}).description || '').trim();
-    if (!hasFood(ev) || !text || !F.inLang(text, pageLang())) return '';
-    var bare = function (value) { return value.replace(/제공|및|그리고|\band\b|[\s·,+&/()와과]/gi, '').toLowerCase(); };
-    return bare(text) === bare(F.dishLabel(ev, t)) ? '' : text;
+  // The three facts of a card, in this order: time, place (building + room), food kind (owner 2026-12-10).
+  function timeFact(ev) {
+    var s = toKst(ev.startAt), e = toKst(ev.endAt);
+    if (!s) return t('gg.timeTbd', '시간 미정');
+    var text = whenText(ev.startAt, ev.endAt);
+    if (!(e && e > s) && /소진|선착순/.test(String(ev.timeText || ''))) text += '–' + t('gg.untilGone', '소진 시');
+    return text;
+  }
+  // "E6 자연과학동 · 팀워크룸": the building (code and name), then the room; the room is never said twice.
+  function placeFact(ev) {
+    var loc = ev.location || {};
+    var building = String(loc.building || '').trim(), room = String(loc.room || '').trim(), name = String(loc.name || '').trim();
+    var rest = room ? name.split(room).join(' ') : name;
+    rest = rest.replace(/[\s·,;]+/g, ' ').trim();
+    if (!rest || (building && (building.indexOf(rest) >= 0 || rest.indexOf(building) >= 0)) || !F.inLang(rest, pageLang())) rest = '';
+    var head = [building, rest].filter(Boolean).join(' ');
+    var parts = [head, room].filter(function (v, i, all) { return v && all.indexOf(v) === i; });
+    return parts.length ? parts.join(' · ') : (F.inLang(name, pageLang()) ? name : '');
+  }
+  function foodFact(ev) {
+    if (!hasFood(ev)) return '';
+    var food = ev.food || {}, kind = foodTypeLabel(food.type);
+    var what = String(food.description || '').trim();
+    if (what && !F.inLang(what, pageLang())) what = '';
+    if (kind && what && what.replace(/\s/g, '').indexOf(kind) === 0) what = what.slice(kind.length).replace(/^[\s·,:]+/, '');
+    return [kind, what].filter(Boolean).join(' · ') || t('gg.foodFallback', '음식 제공');
+  }
+  function factRow(label, valueHtml, cls) {
+    return '<div class="gg-fact' + (cls ? ' ' + cls : '') + '"><dt>' + esc(label) + '</dt><dd>' + valueHtml + '</dd></div>';
+  }
+  function factsHtml(ev, deadlineOnly, map) {
+    var rows = '', place = placeFact(ev) || placeLabel(ev);
+    if (!deadlineOnly) rows += factRow(t('gg.fact.time', '시간'), esc(timeFact(ev)), isDeadlineOnly(ev) || toKst(ev.startAt) ? '' : 'is-unknown');
+    var placeHtml = place ? esc(place) + (map ? ' · <a href="' + esc(map) + '" target="_blank" rel="noopener">' + esc(t('gg.map', '지도')) + '</a>' : '')
+      : esc(t('gg.placeTbd', '장소 미정'));
+    rows += factRow(t('gg.fact.place', '장소'), placeHtml, 'gg-fact-place' + (place ? '' : ' is-unknown'));
+    var food = foodFact(ev);
+    if (food) rows += factRow(t('gg.fact.food', '음식'), esc(food));
+    return '<dl class="gg-facts">' + rows + '</dl>';
+  }
+  // One line of the notice's summary: its first sentence, cut when it is still long.
+  function oneLine(text) {
+    var one = String(text || '').replace(/\s+/g, ' ').trim();
+    var m = one.match(/^(.+?[.!?。])(\s|$)/);
+    if (m) one = m[1];
+    return one.length > 70 ? one.slice(0, 68).replace(/\s+\S*$/, '') + '…' : one;
   }
   function foodBadgeHtml(ev) {
     if (!hasFood(ev)) return '';
@@ -232,7 +273,7 @@
   function cardHtml(ev, now, featured) {
     var s = toKst(ev.startAt);
     var reg = ev.registration || {}, sign = F.signUp(ev);
-    var place = placeLabel(ev), map = mapLink(ev), where = shortPlace(ev);
+    var map = mapLink(ev), where = shortPlace(ev);
     var gift = hasGiveaway(ev), giftText = giveawayText(ev);
     var deadlineOnly = isDeadlineOnly(ev);
     var deadline = toKst(reg.deadline), closed = deadline && deadline < now;
@@ -262,18 +303,14 @@
     html += '</div>';
     html += '<div class="gg-detail" id="' + detailId + '"' + (open ? '' : ' hidden') + '>';
     html += changesHtml(ev, changed);
-    var foodText = foodDetailOf(ev);
-    if (foodText) html += '<p class="gg-food-line">' + esc(t('gg.foodLine', '음식 · {food}').replace('{food}', foodText)) + '</p>';
-    html += '<p class="gg-place' + (place ? '' : ' is-unknown') + '">' + esc(place || t('gg.placeTbd', '장소 미정'));
-    if (map) html += ' · <a href="' + esc(map) + '" target="_blank" rel="noopener">' + esc(t('gg.map','지도')) + '</a>';
-    html += '</p>';
+    html += factsHtml(ev, deadlineOnly, map);
     if (giftText) html += '<p class="gg-giveaway">' + esc(t('gg.giveaway.label', '경품')) + ' · ' + esc(giftText) + '</p>';
     var who = F.audienceOf(ev, function (name) { return t('gg.audience.estimated', '{who} (추정)').replace('{who}', name); });
     if (who) html += '<p class="gg-eligibility">' + esc(t('gg.eligibility','대상')) + ' · ' + esc(who) + '</p>';
     if (ev.organizer) html += '<p class="gg-organizer">' + esc(t('gg.organizer', '주최')) + ' · ' + esc(ev.organizer) + '</p>';
     if (sign.required === 'false') html += '<p class="gg-reg-note">' + esc(t('gg.regNotNeeded','신청 없이 참여')) + '</p>';
     if (!deadlineOnly) html += deadlineHtml(ev, now);
-    if (ev.summary) html += '<p class="gg-summary">' + esc(ev.summary) + '</p>';
+    if (ev.summary) html += '<p class="gg-summary">' + esc(oneLine(ev.summary)) + '</p>';
     var joinUrl = safeHref(sign.join);
     var source = publicSource(ev);
     if (regUrl || joinUrl || source) {

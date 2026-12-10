@@ -1478,7 +1478,7 @@ def run_checks(preview=False):
         assert "/data/ggongbab/latest.json" in requests
         assert not page.locator(".gg-diagnostic-toggle").count()
         assert not page.locator('.gg-btn--primary').count()
-        assert "N1 · 101호 · N1" not in page.locator('.gg-place').inner_text()
+        assert "N1 · 101호 · N1" not in page.locator('.gg-fact-place dd').inner_text()
         assert not errors, errors
         report["checks"] += 8
         page.evaluate("localStorage.setItem('babdoduk-ggongbab-filter', JSON.stringify({when:'today',food:'all'}))")
