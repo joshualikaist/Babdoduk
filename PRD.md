@@ -35,7 +35,7 @@ These are hypotheses from the current features, not measured audience segments.
 | Tier | Experience | Present implementation |
 | --- | --- | --- |
 | Core | **Check today's food**: KAIST cafeteria, publishable upcoming free food | `ggongbab.html`, `js/ggongbab.js`, `js/kaist-menu.js` |
-| Core | **Choose a dish** (오늘 뭐 먹지): one button and the world cup's capsule machine draw a KAIST cafeteria meal, a campus restaurant menu or a delivery dish, no choices to make | `choose.html` with `js/pick.js`, `js/food-engine.js` (owner 2026-11-04, the machine 2026-11-05; docs/PICK.md) |
+| Core | **Choose a dish** (오늘 뭐 먹지): one button draws a KAIST cafeteria meal, a campus restaurant menu or a nearby restaurant dish with its listed price and map link | `choose.html` with `js/pick.js`, `js/food-engine.js` and the public menu snapshot (docs/PICK.md) |
 | Secondary | Explore: the source-backed magazine, curated restaurant map, history and social channels | `mukbang.html` (`docs/MAGAZINE_DISCOVERY.md`), `history.html`, external links |
 | Secondary | Participate: verified events and collaborations | `event.html` |
 | Unreleased (lab only) | Food expense and meal log: personal, creator-authored or explicitly separated modes; owner decision open | `food.html` (noindex, nofollow; linked only from `lab.html`), `data/food-log.json`, browser localStorage |
@@ -59,7 +59,7 @@ The home page should show the service definition, primary check action, secondar
 | `index.html` | Orient and start the two core tasks | Today's food, picker, then editorial/events | Equal-weight directory of all features |
 | `ggongbab.html` | Answer what is available through free-food and cafeteria tabs | Approved registration or the dish picker | Treat catalog suggestions as live inventory |
 | `mukbang.html` | Publish four source-backed lanes (tips, trends, health, habits) with the dated cafeteria summary; a card at `#what` points to 오늘 뭐 먹지 | Original story; the hub for every cafeteria | Fabricated or unsourced stories |
-| `choose.html` | 오늘 뭐 먹지: the one dish picker, a direct navigation destination (owner 2026-11-04) | Today's cafeteria meal or a delivery dish | Treating catalog suggestions as live inventory; a second picker |
+| `choose.html` | 오늘 뭐 먹지: the one dish picker, a direct navigation destination (owner 2026-11-04) | Today's cafeteria meal or a dish with a restaurant, a listed price and a map link | Treating catalog suggestions as live inventory; a second picker |
 | `food.html` | Unreleased, lab only: record/review food and expenses once ownership is decided | `lab.html` | Any public navigation link; unlabelled mixture of personal and creator records |
 | `event.html` | Show now, coming up and past activity with verified status | Confirmed participation instructions | Past dates described as upcoming |
 | `history.html` | Explain Babdoduk's story and provenance | Relevant content and activities | Duplicate the live food dashboard |

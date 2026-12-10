@@ -76,6 +76,11 @@ VALID = {
 }
 VALID["magazine-sources"] = json.loads((sc.ROOT / "scripts/discovery/sources.json").read_text(encoding="utf-8"))
 VALID["campus-buildings"] = json.loads((sc.ROOT / "data/campus/buildings.json").read_text(encoding="utf-8"))
+VALID["nearby-menus"] = {
+    "schemaVersion": 1, "source": {"url": "https://www.data.go.kr/data/3045247/fileData.do", "asOf": "2026-09-30"},
+    "restaurants": [{"name": "시험 식당", "address": "대전 유성구 시험길 1",
+                     "menus": [{"name": "국수", "priceWon": 8000}]}],
+}
 for _name in ("labels", "events", "history", "worldcup"):
     VALID[f"content-{_name}"] = json.loads((sc.ROOT / f"data/content/{_name}.json").read_text(encoding="utf-8"))
 PLACE = {"id": "p-0001", "name": "시험 식당", "area": "eoeun", "address": "대전 유성구 대학로 1", "cuisine": "korean",
@@ -108,6 +113,10 @@ def _set(path, value):
 
 _set.DELETE = object()
 BREAKS = {
+    "nearby-menus": [("ambiguous price", _set("restaurants.0.menus.0.priceWon", "7,000~8,000")),
+                     ("missing place", _set("restaurants.0.address", _set.DELETE)),
+                     ("missing as-of date", _set("source.asOf", _set.DELETE)),
+                     ("unsupported source", _set("source.url", "https://example.com"))],
     "ggongbab-feed": [("a private field", _set("events.0.sender_email", "a@b.c")),
                       ("an unknown food type", _set("events.0.food.type", "pizza")),
                       ("a time without +09:00", _set("events.0.startAt", "2026-10-12T03:00:00Z")),
