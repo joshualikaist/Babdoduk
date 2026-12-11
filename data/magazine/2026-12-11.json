@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-12T01:16:29+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "1억개 팔린 빵의 몰락…‘연세우유 우유생크림빵’ 대학 브랜드 이미지 타격",
+    "summary": "누적 판매량 1억 개를 돌파하며 편의점 대표 인기 디저트로 자리 잡은 CU의 ‘연세우유 우유생크림빵’에서 식중독균이 검출돼 충격을 주고 있다.",
+    "source": "식품음료신문",
+    "sourceId": "news-thinkfood",
+    "candidateId": "c_1908044659819345",
+    "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201880",
+    "medium": "news",
+    "discoveredAt": "2026-12-12T01:16:29+09:00",
+    "publishedAt": "2026-12-11T10:28:54+09:00",
+    "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201880_202634_305.jpg",
+    "imageSource": "feed_html",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "sales_data"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "아침 공복에 먼저 먹지 말아야 할 것들…‘당뇨 전 단계’, 체중에 어떤 변화가?",
+          "summary": "아침 공복에는 채소나 달걀 먼저 먹고 빵을 먹는 게 혈당 관리에 좋다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_27e7b0ba9e25c465",
+          "url": "https://kormedi.com/2923318/",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T19:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“대장암 유방암 막는다”… 항암 성분 많은 ‘뜻밖의 채소’ 3가지",
+          "summary": "사진=클립아트코리아 암 치료 기술이 아무리 발달해도 암은 여전히 두려운 질병이다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_6fd570cfb314e339",
+          "url": "https://kormedi.com/2923516/",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T16:09:24+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "제너시스BBQ 신메뉴 ‘쏘이뿜’ 흥행 돌풍…출시 7일 만에 15만 마리 팔려",
+          "summary": "제너시스BBQ 그룹이 차별화된 조리법과 이색 사전 마케팅을 앞세워 내놓은 간장치킨 신메뉴가 출시 직후부터 가파른 판매 곡선을 그리고 있다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_9229ec314d6ae900",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201876",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T09:32:03+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        },
+        {
+          "title": "[식품안전 365] 알레르기 유발물질 미표시 ‘배로소 양념돼지갈비’ 회수",
+          "summary": "식품의약품안전처(처장 오유경)는 즉석판매제조·가공업체 태광푸드(전남광주통합특별시 나주시 소재)가 제조·판매한 ‘배로소 양념돼지갈비(식품유형: 양념육)’에서 알레르기 유발물질이 표시되지 않은 것이 확인돼, 판매…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_2acf3aff9c299b35",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121391",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T02:26:50+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "오뚜기 ‘동대문식 닭한마리 칼국수’, 출시 5개월 400만 개 판매 돌파",
+          "summary": "오뚜기는 지난 7월 출시한 ‘동대문식 닭한마리 칼국수’가 약 5개월 만에 누적 판매량 400만 개를 넘어섰다고 11일 밝혔다.서울 동대문 지역의 향토 외식 메뉴인 ‘닭한마리’를 간편식 형태로 구현한 이 제품은…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_12924ce368a2123e",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121379",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T19:19:15+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "맛있는 액젓으로 삭힌 고추 무침 양념 만들기 요리 레시피",
+          "summary": "동치미에 넣을 삭힌 고추를 시장 반찬 가게에서 사 와 동치미 담글 때 사용하고 남은 건 액젓 양념에 묻혔습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_9c512fd19a55f42e",
+          "url": "https://twins0807.tistory.com/entry/%EB%A7%9B%EC%9E%88%EB%8A%94-%EC%95%A1%EC%A0%93%EC%9C%BC%EB%A1%9C-%EC%82%AD%ED%9E%8C-%EA%B3%A0%EC%B6%94-%EB%AC%B4%EC%B9%A8-%EC%96%91%EB%85%90-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T20:13:40+09:00",
+          "image": "https://blog.kakaocdn.net/dn/bHEdpF/dJMcaaul9s5/ZFF4Bhf63z2w7krJDkxRE0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "신상출시 편스토랑 차승원 소고기뭇국 만드는 법",
+          "summary": "349회 신상출시 편스토랑에서 차승원은 밥 말아 먹으면 더 맛있는 시원하고 담백한 소고기뭇국 만드는 법을 공개했는데요.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_6f3cfd36cb1b8a2b",
+          "url": "https://seon1982.tistory.com/4183",
+          "medium": "blog",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T00:00:53+09:00"
+        },
+        {
+          "title": "클램차우더 스프 만들기｜바지락과 감자로 끓이는 진하고 고소한 조개 수프 레시피",
+          "summary": "클램차우더는 조개와 감자, 양파 등을 넣고 우유나 생크림으로 부드럽게 끓이는 미국식 수프입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_4378fdea081d6780",
+          "url": "https://cultureagora.tistory.com/503",
+          "medium": "blog",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T19:38:26+09:00"
+        },
+        {
+          "title": "토마토 바지락 술찜 만들기｜화이트와인 마늘 버터로 만드는 연말 홈파티 요리",
+          "summary": "토마토 바지락 술찜은 바지락에 방울토마토와 마늘, 화이트와인을 넣어 끓이는 간단한 해산물 요리입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_242af46795db2276",
+          "url": "https://cultureagora.tistory.com/499",
+          "medium": "blog",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T07:00:14+09:00"
+        },
+        {
+          "title": "온 가족이 모여 더 행복했던 생일축하, 특별한 가족 모임과 집밥",
+          "summary": "온 가족이 모여 더 행복했던 생일축하, 특별한 가족 모임과 집밥 2026년 12월 5일 토요일.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_dd3aa35da926e57b",
+          "url": "https://heysukim114.tistory.com/entry/%EC%98%A8-%EA%B0%80%EC%A1%B1%EC%9D%B4-%EB%AA%A8%EC%97%AC-%EB%8D%94-%ED%96%89%EB%B3%B5%ED%96%88%EB%8D%98-%EC%83%9D%EC%9D%BC%EC%B6%95%ED%95%98-%ED%8A%B9%EB%B3%84%ED%95%9C-%EA%B0%80%EC%A1%B1-%EB%AA%A8%EC%9E%84%EA%B3%BC-%EC%A7%91%EB%B0%A5",
+          "medium": "blog",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T00:00:28+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "“전골에 사리 대신 ‘이 음식’ 넣었더니?”…혈당 부담 덜고 단백질까지 챙긴다, 뭐길래?",
+          "summary": "전골을 끓일 때 당면 대신 팽이버섯이나 결대로 길게 찢은 느타리버섯을 활용하면 탄수화물 섭취량을 줄이면서 식이섬유를 보충할 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a4ccd5d6649a5d0e",
+          "url": "https://kormedi.com/2923294/",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T00:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/tip243t000538-edited.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "“몸에 좋은 채소, 그냥 먹기만 했는데?”…영양소 흡수 높이는 뜻밖의 음식 조합",
+          "summary": "당근에 풍부한 베타카로틴은 체내에서 비타민A로 전환돼 눈 건강과 면역 기능 유지에 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1eaaa10c41c41fdd",
+          "url": "https://kormedi.com/2921722/",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T08:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/pc003883969-edited.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "‘마파두부’로 맛보는 이국적인 얼얼함",
+          "summary": "중국 사천지방 요리인 ‘마파두부’는 두부, 고기, 채소 등을 매콤한 맛이 나는 소스에 볶아 만든 요리인데요.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_a1171543bae58688",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/10/2026121001275.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T09:00:00+09:00"
+        },
+        {
+          "title": "“혈관 건강 지키는 밥”… 흰쌀밥에 ‘오독오독 톳’ 올려라",
+          "summary": "톳은 칼슘, 철분, 식이섬유 등 각종 영양소가 풍부한 해조류다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_dd36a58c337d29b6",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/10/2026121002808.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T05:00:00+09:00"
+        },
+        {
+          "title": "기운 없을 때 찾는 '누룽지삼계탕'… 미처 몰랐던 건강 효과 3가지",
+          "summary": "﻿입맛이 없거나 기운이 떨어질 때 뜨끈한 삼계탕이 생각날 수 있다.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_13d80194463780f1",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71250",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T05:00:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "위고비 마운자로가 바꾼 식탁… 양 적어도 영양 많은 ‘스몰빌’ 식품 주목",
+          "summary": "위고비, 마운자로 등 비만 치료제의 확산이 먹거리 소비에도 변화를 일으키고 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_c6d4ed9347631dcf",
+          "url": "https://kormedi.com/2923140/",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T13:48:29+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/1-20-1-edited.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "2027 농식품 장바구니 공식, ‘필요한 만큼만 구매…건강·실속 소비는 증가’",
+          "summary": "2027년에는 농식품을 필요한 만큼만 사면서 건강과 실속을 챙기고, 장보기와 조리의 번거로움은 줄이려는 소비 경향이 더욱 뚜렷해질 전망이다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_2bd7d67403a7419d",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201874",
+          "medium": "news",
+          "discoveredAt": "2026-12-11T00:14:47+09:00",
+          "publishedAt": "2026-12-10T15:02:54+09:00",
+          "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201874_202625_251.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "“아침 굶기 vs 저녁 굶기, 뭐가 더 살 빠질까?”…간헐적 단식 6개월 비교했더니",
+          "summary": "간헐적 단식을 시작하면 어느 끼니를 건너뛰어야 살이 더 잘 빠질지 고민하게 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_fcdfdb118eb3c10a",
+          "url": "https://kormedi.com/2921462/",
+          "medium": "news",
+          "discoveredAt": "2026-12-11T00:14:47+09:00",
+          "publishedAt": "2026-12-10T13:02:00+09:00"
+        },
+        {
+          "title": "고물가 속 장바구니 ‘선택적 축소’…아침에 쌀밥 대신 ‘빵·시리얼’ 성인 비중 2배 이상 증가",
+          "summary": "고물가 기조가 이어지면서 소비자들이 식품 구매량을 줄이거나 저렴한 대체재를 찾는 ‘선택적 소비’에 나서고 있다.",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_0eac4f3fd08cf17f",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121390",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-12T01:23:33+09:00"
+        },
+        {
+          "title": "“건강한 호르몬을 만드는 식탁”…자주 먹으면 좋은 식품은?",
+          "summary": "호르몬 균형이 깨지면 신체는 물론 기분 등에 문제가 생길 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f8388ee86fde1d38",
+          "url": "https://kormedi.com/2922295/",
+          "medium": "news",
+          "discoveredAt": "2026-12-11T00:14:47+09:00",
+          "publishedAt": "2026-12-10T09:05:00+09:00"
+        }
+      ]
+    }
+  }
+}
