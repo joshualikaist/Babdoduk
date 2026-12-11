@@ -548,8 +548,8 @@ def pick_tools(browser):
                                                      "유성구 대학로 1", "2026-09-30"]),
           "the nearby draw ties a dish to its branch, price and source date")
     href = card.get_by_role("link", name="네이버 지도에서 보기").get_attribute("href")
-    check(href.startswith("https://map.naver.com/p/search/") and
-          unquote(href).endswith("시험 식당 대전광역시 유성구 대학로 1"), "the map query includes the exact branch address")
+    check(unquote(href) == "https://map.naver.com/p/search/시험 식당",
+          "the map query contains only the restaurant name")
     details = card.locator(".pick-other-menus")
     details.locator("summary").press("Enter")
     check(details.get_attribute("open") is not None and details.locator("li span").all_text_contents() == ["시험 국수", "₩5,300"],

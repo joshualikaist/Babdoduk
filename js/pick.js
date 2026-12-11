@@ -412,7 +412,7 @@
     } else if (pick.nearby) {
       var place = pick.nearby.restaurant, item = pick.nearby.menu, sourceData = state.nearby.source;
       name = item.name;
-      var mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(place.name + ' ' + place.address);
+      var mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(place.name);
       var otherMenus = place.menus.filter(function (menu) { return menu !== item; });
       var openMenus = relabel && els.result.querySelector('.pick-other-menus[open]');
       html = '<p class="pick-result-kicker">🍽️ ' + esc(t('pick.kind.nearby', '학교 근처 식당')) + '</p>' +
