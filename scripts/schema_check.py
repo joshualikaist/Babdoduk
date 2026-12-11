@@ -37,6 +37,7 @@ CONTRACTS = (
     ("research/magazine/source-health.json", "magazine-source-health", "magazine", False),
     ("scripts/discovery/sources.json", "magazine-sources", "magazine", False),
     ("data/foods/catalog.json", "foods-catalog", "authored", False),
+    ("data/foods/nearby-menus.json", "nearby-menus", "authored", False),
     ("data/foods/packs/*.json", "foods-pack", "authored", False),
     ("data/food-log.json", "food-log", "authored", False),
     ("inputs/ggongbab/manual.json", "ggongbab-manual", "authored", False),

@@ -127,3 +127,22 @@ def test_campus_pick_is_balanced_by_store_and_falls_back_when_sources_are_empty(
     assert draw(lunch, dish, [0.69, 0.28, 0.0])["meal"]["meal"] == "lunch"     # 0.28 < 2/7
     assert draw(lunch, dish, [0.69, 0.29, 0.9, 0.0])["campus"]["name"] == "b1" # 0.29 >= 2/7
     assert draw(lunch, dish, [0.7, 0.0])["dish"]["id"] == "d"
+
+
+def test_nearby_menus_keep_the_original_campus_share_and_draw_the_restaurant_first():
+    picked = run("""(() => {
+      const meals = [{meal:'lunch'}];
+      const campus = [{store:'Campus', name:'Campus dish'}];
+      const nearby = [
+        {name:'First', menus:[{name:'a1'},{name:'a2'},{name:'a3'}]},
+        {name:'Second', menus:[{name:'b1'}]}
+      ];
+      const catalog = [{id:'idea'}];
+      const draw = (values, restaurants=nearby) =>
+        P.draw(meals, catalog, () => values.shift(), campus, restaurants);
+      return [draw([0.69,0,0]), draw([0.7,0.49,0.99]), draw([0.7,0.50,0.99]), draw([0.7,0], [])];
+    })()""")
+    assert picked[0]["meal"]["meal"] == "lunch"
+    assert picked[1]["nearby"]["restaurant"]["name"] == "First" and picked[1]["nearby"]["menu"]["name"] == "a3"
+    assert picked[2]["nearby"]["restaurant"]["name"] == "Second" and picked[2]["nearby"]["menu"]["name"] == "b1"
+    assert picked[3]["dish"]["id"] == "idea"

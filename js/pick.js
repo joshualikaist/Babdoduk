@@ -98,15 +98,16 @@
       .filter(function (item) { return item && !/^\[?\s*칼로리/.test(item) && !/kcal\]?$/i.test(item); });
   }
 
-  // A daily cafeteria meal, a photographed campus restaurant menu, or a delivery dish.
+  // A daily cafeteria meal, a photographed campus restaurant menu, or a nearby restaurant dish.
   // On campus (cafeteria or campus restaurant) LOCAL_SHARE of the time, else delivery; when one side
   // has nothing to draw, the other side takes every draw. Delivery dishes are weighted by popularity.
-  function draw(meals, dishes, rand, campus) {
+  function draw(meals, dishes, rand, campus, nearby) {
     rand = rand || Math.random;
     meals = meals || [];
     dishes = dishes || [];
     campus = campus || [];
-    if ((meals.length || campus.length) && (!dishes.length || rand() < LOCAL_SHARE)) {
+    nearby = nearby || [];
+    if ((meals.length || campus.length) && (!(nearby.length || dishes.length) || rand() < LOCAL_SHARE)) {
       if (meals.length && (!campus.length || rand() < CAFETERIA_SHARE / LOCAL_SHARE)) {
         return { meal: meals[Math.floor(rand() * meals.length)] };
       }
@@ -115,6 +116,11 @@
       var store = stores[Math.floor(rand() * stores.length)];
       var choices = campus.filter(function (item) { return item.store === store; });
       return { campus: choices[Math.floor(rand() * choices.length)] };
+    }
+    if (nearby.length) {
+      var restaurant = nearby[Math.floor(rand() * nearby.length)];
+      var menu = restaurant.menus[Math.floor(rand() * restaurant.menus.length)];
+      return { nearby: { restaurant: restaurant, menu: menu } };
     }
     if (!dishes.length) return null;
     var weights = dishes.map(function (f) { return Math.max(1, Number(f.popularity) || 3); });
@@ -138,7 +144,7 @@
     status: document.getElementById('pickStatus'),
     sound: document.getElementById('pickSound'),
   };
-  var state = { cafeteria: null, dishes: null, campus: [], run: null, drawn: 0, last: null };
+  var state = { cafeteria: null, dishes: null, campus: [], nearby: null, run: null, drawn: 0, last: null };
 
   function lang() { return window.babdodukGetLang ? window.babdodukGetLang() : 'ko'; }
   function t(key, fallback) {
@@ -146,6 +152,7 @@
     return pack && pack[key] != null ? pack[key] : fallback;
   }
   function fill(s, v) { return String(s).replace(/\{(\w+)\}/g, function (a, k) { return v[k] != null ? v[k] : a; }); }
+  function won(value) { return '₩' + value.toLocaleString('en-US'); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -220,6 +227,22 @@
         typeof item.name === 'string' && item.name;
     }) : [];
   }, function () { state.campus = []; });
+  var nearbyReady = getJson('data/foods/nearby-menus.json').then(function (data) {
+    if (!data || data.schemaVersion !== 1 || !data.source ||
+        data.source.url !== 'https://www.data.go.kr/data/3045247/fileData.do' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(data.source.asOf) || !Array.isArray(data.restaurants)) return;
+    var restaurants = [];
+    data.restaurants.forEach(function (restaurant) {
+      if (!restaurant || typeof restaurant.name !== 'string' || !restaurant.name.trim() ||
+          typeof restaurant.address !== 'string' || !restaurant.address.trim() || !Array.isArray(restaurant.menus)) return;
+      var menus = restaurant.menus.filter(function (menu) {
+        return menu && typeof menu.name === 'string' && menu.name.trim() &&
+          Number.isInteger(menu.priceWon) && menu.priceWon > 0;
+      });
+      if (menus.length) restaurants.push({ name: restaurant.name, address: restaurant.address, menus: menus });
+    });
+    state.nearby = { restaurants: restaurants, source: data.source };
+  }, function () {});
   // The world cup's photos with their credits (js/pick-photos.js, written from data/content/worldcup.json):
   // only photographed dishes are drawn, each capsule opening on its photo. Without them every delivery
   // dish stays in, on its kind's emoji.
@@ -244,8 +267,7 @@
   // ---- the machine -----------------------------------------------------------------------------------
   var EASE = { out: 'cubic-bezier(0, 0, 0.15, 1)', io: 'cubic-bezier(0.35, 0, 0.35, 1)',
                bouncy: 'cubic-bezier(0.34, 1.56, 0.64, 1)', arc: 'cubic-bezier(0.2, 0.6, 0.35, 1)' };
-  var SHELLS = ['#ec4899', '#06b6d4', '#a855f7', '#fde047', '#6366f1'];
-  var SCREEN = ['🍗', '🍕', '🍔', '🍱', '🍜', '🍣', '🥟', '🍝', '🍢', '🍚'];
+  var SHELLS = ['#b19cec', '#f28c8e', '#a8c591', '#f5bc79', '#98b9dc'];
   var CRANK = 260, CRANKS = 3;
   function node(tag, cls, parent) {
     var el = document.createElement(tag);
@@ -271,7 +293,7 @@
     return a;
   }
   function q(sel) { return els.machine.querySelector(sel); }
-  function pickEmoji(pick) { return pick.meal ? '🍱' : pick.campus ? '🍽️' : pick.kind.emoji; }
+  function pickEmoji(pick) { return pick.meal ? '🍱' : (pick.campus || pick.nearby) ? '🍽️' : pick.kind.emoji; }
 
   // The capsule of a pick: its face (the photo or an emoji) under half a coloured shell.
   function capsule(pick) {
@@ -289,7 +311,8 @@
     } else {
       face.textContent = pickEmoji(pick);
     }
-    node('i', 'pk-cap-shell', y).style.setProperty('--c', SHELLS[state.drawn % SHELLS.length]);
+    node('i', 'pk-cap-shell pk-cap-shell--top', y).style.setProperty('--c', SHELLS[state.drawn % SHELLS.length]);
+    node('i', 'pk-cap-shell pk-cap-shell--bottom', y);
     return cap;
   }
 
@@ -298,53 +321,27 @@
     state.run = null;
     [].forEach.call(els.stage.querySelectorAll('.pk-cap'), function (c) { c.remove(); });
     els.stage.classList.remove('is-done');
+    els.stage.dispatchEvent(new Event('pick-machine-rest'));
   }
 
   function play(pick) {
     clearStage();
     state.drawn++;
     var cap = capsule(pick);
-    var finalEmoji = pickEmoji(pick);
-    var strip = SCREEN.filter(function (e) { return e !== finalEmoji; }).slice(0, 7).concat([finalEmoji]);
-    q('.pk-strip').textContent = strip.join('\n');
     if (!canAnimate()) { finish(pick); return; }
 
-    var run = { anims: [], pick: pick, done: false };
+    var run = { anims: [], pick: pick };
     state.run = run;
     els.go.setAttribute('aria-busy', 'true');
     els.goLabel.textContent = t('pick.drawing', '뽑는 중…');
-    var tP = CRANKS * CRANK, from = tP + 80, tOpen = from + 640, tEnd = tOpen + 300;
-    // 가샤: each turn of the crank jiggles the balls, shakes the body and makes the machine squint.
-    var crank = [], shake = [], eyes = [], balls = [[], [], [], [], [], [], []];
-    for (var c = 0; c < CRANKS; c++) {
-      var at = c * CRANK, amp = [0.6, 0.8, 1][c];
-      crank.push([at, { transform: 'rotate(' + c * 180 + 'deg)' }, EASE.io], [at + 200, { transform: 'rotate(' + (c + 1) * 180 + 'deg)' }]);
-      [0, 3, -3, 2, -1, 0].forEach(function (x, i) { shake.push([at + i * 48, { transform: 'translateX(' + x * amp + 'px)' }]); });
-      eyes.push([at, { transform: 'scaleY(1)' }], [at + 88, { transform: 'scaleY(0.25)' }], [at + 220, { transform: 'scaleY(1)' }]);
-      balls.forEach(function (steps, i) {
-        var d = (i % 2 ? 1 : -1) * amp, b = at + i * 10;
-        steps.push([b, { transform: 'none' }, 'ease-in-out'], [b + 60, { transform: pose(7 * d, -6 * amp, 14 * d) }, 'ease-in-out'],
-                   [b + 120, { transform: pose(-5 * d, 3 * amp, -10 * d) }, 'ease-in-out'],
-                   [b + 180, { transform: pose(3 * d, -2 * amp, 5 * d) }, 'ease-in-out'], [b + 240, { transform: 'none' }]);
-      });
-      sound.fx('tick', at + 100);
-    }
-    track(run, q('.pk-crank'), crank);
-    track(run, q('.pk-body'), shake);
-    [].forEach.call(els.machine.querySelectorAll('.pk-eye'), function (eye) { track(run, eye, eyes); });
-    [].forEach.call(els.machine.querySelectorAll('.pk-ball'), function (ball, i) { track(run, ball, balls[i]); });
-    track(run, q('.pk-strip'), [[0, { transform: 'translateY(0px)' }, 'steps(' + (strip.length - 1) + ', end)'],
-                                [tP, { transform: 'translateY(' + -(strip.length - 1) * 38 + 'px)' }]]);
-    track(run, q('.pk-screen'), [[tP, { transform: 'scale(1)' }, EASE.out], [tP + 96, { transform: 'scale(1.25)' }],
-                                 [tP + 320, { transform: 'scale(1)' }]]);
-    // 퐁: the machine squashes as the mouth opens, then steps back when the capsule opens.
-    track(run, els.machine, [[tP, { transform: pose(0, 0), opacity: 1 }, 'ease-in'], [tP + 110, { transform: pose(0, 0, 0, 1.08, 0.88), opacity: 1 }],
-                             [tP + 144, { transform: pose(0, 0, 0, 0.94, 1.1), opacity: 1 }, EASE.bouncy], [tP + 480, { transform: pose(0, 0), opacity: 1 }],
-                             [tOpen, { transform: pose(0, 0), opacity: 1 }, EASE.io], [tEnd, { transform: pose(0, 0), opacity: 0.32 }]]);
-    track(run, q('.pk-mouth'), [[tP, { transform: 'scaleY(1)' }], [tP + 76, { transform: 'scaleY(1.35)' }],
-                                [tP + 560, { transform: 'scaleY(1.35)' }], [tP + 640, { transform: 'scaleY(1)' }]]);
-    // The capsule: out of the mouth, up in an arc to its place above the machine, a bounce, then its
-    // shell flies off. Measured once; it moves from the mouth to its own CSS place.
+    var tP = CRANKS * CRANK, from = tP + 80, tOpen = from + 610, tEnd = tOpen + 300;
+    els.stage.dispatchEvent(new CustomEvent('pick-machine-cycle', { detail: { milliseconds: tEnd } }));
+    for (var c = 0; c < CRANKS; c++) sound.fx('tick', c * CRANK + 100);
+    track(run, els.machine, [[0, { transform: 'none', opacity: 1 }],
+                             [tP, { transform: 'none', opacity: 1 }],
+                             [tP + 95, { transform: pose(0, 0, -1.2, 1.025, .965), opacity: 1 }, EASE.bouncy],
+                             [from + 180, { transform: 'none', opacity: 1 }],
+                             [tOpen, { opacity: 1 }], [tEnd, { opacity: .32 }]]);
     var mouth = q('.pk-mouth').getBoundingClientRect(), home = cap.getBoundingClientRect();
     var dx = mouth.left + mouth.width / 2 - (home.left + home.width / 2);
     var dy = mouth.top + mouth.height / 2 - (home.top + home.height / 2);
@@ -354,8 +351,11 @@
                                 [from + 300, { transform: pose(dx * 0.4, Math.min(dy, 0) - 40, turn / 2, 0.7) }, 'cubic-bezier(0.55, 0, 0.85, 0.35)'],
                                 [from + 520, { transform: pose(0, 0, turn, 1) }], [from + 560, { transform: pose(0, 0, turn, 1.1, 0.9) }],
                                 [from + 600, { transform: pose(0, -8, turn, 0.97, 1.03) }], [tOpen, { transform: pose(0, 0, turn, 1) }]]);
-    track(run, cap.firstChild.lastChild, [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
-                                          [tEnd, { transform: pose(turn > 0 ? 20 : -20, -34, turn > 0 ? 40 : -40), opacity: 0 }]]);
+    var shells = cap.querySelectorAll('.pk-cap-shell');
+    track(run, shells[0], [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
+                           [tEnd, { transform: pose(20, -48, 38, .88), opacity: 0 }]]);
+    track(run, shells[1], [[tOpen, { transform: 'none', opacity: 1 }, EASE.out],
+                           [tEnd, { transform: pose(-20, 42, -36, .88), opacity: 0 }]]);
     sound.fx('ding', tOpen);
     var last = run.anims[run.anims.length - 1];
     last.finished.then(function () { if (state.run === run) finish(pick); }, function () {});
@@ -371,7 +371,7 @@
     if (state.run) state.run.anims.forEach(function (a) { a.cancel(); });
     state.run = null;
     els.stage.classList.add('is-done');
-    q('.pk-strip').textContent = pickEmoji(pick);      // the screen keeps the pick's food
+    els.stage.dispatchEvent(new Event('pick-machine-rest'));
     els.go.removeAttribute('aria-busy');
     els.goLabel.textContent = t('pick.again', '다시 뽑기');
     state.last = pick;
@@ -397,7 +397,7 @@
       var campus = pick.campus;
       name = campus.name;
       var price = Number.isInteger(campus.priceWon) && campus.priceWon >= 0
-        ? '<li><span>' + esc(t('pick.price', '가격')) + '</span> ₩' + campus.priceWon.toLocaleString('en-US') + '</li>' : '';
+        ? '<li><span>' + esc(t('pick.price', '가격')) + '</span> ' + won(campus.priceWon) + '</li>' : '';
       var status = campus.photoStatus === '품절' || campus.photoStatus === '일시품절'
         ? t('pick.photoSoldOut', '품절 표시가 있었어요')
         : campus.photoStatus === '화면별 상이' ? t('pick.photoMixed', '품절일 수 있어요') : '';
@@ -409,6 +409,29 @@
         (status ? '<p class="pick-note">' + esc(status) + '</p>' : '') +
         (seasonal ? '<p class="pick-note">' + esc(seasonal) + '</p>' : '') +
         '<p class="pick-note">' + esc(t('pick.campusNote', '가격·판매 여부는 매장에서 확인해 주세요.')) + '</p>';
+    } else if (pick.nearby) {
+      var place = pick.nearby.restaurant, item = pick.nearby.menu, sourceData = state.nearby.source;
+      name = item.name;
+      var mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(place.name);
+      var otherMenus = place.menus.filter(function (menu) { return menu !== item; });
+      var openMenus = relabel && els.result.querySelector('.pick-other-menus[open]');
+      html = '<p class="pick-result-kicker">🍽️ ' + esc(t('pick.kind.nearby', '학교 근처 식당')) + '</p>' +
+        '<h2 class="pick-result-title" tabindex="-1">' + esc(name) + '</h2>' +
+        '<ul class="pick-facts pick-place-facts">' +
+          '<li><span>' + esc(t('pick.restaurant', '식당')) + '</span> ' + esc(place.name) + '</li>' +
+          '<li><span>' + esc(t('pick.listedPrice', '자료 가격')) + '</span> ' + won(item.priceWon) + '</li>' +
+          '<li class="pick-address"><span>' + esc(t('pick.address', '주소')) + '</span> ' + esc(place.address) + '</li>' +
+        '</ul>' +
+        '<div class="pick-actions"><a class="pick-btn" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(t('pick.map', '네이버 지도에서 보기')) + '</a></div>' +
+        (otherMenus.length ? '<details class="pick-other-menus"' + (openMenus ? ' open' : '') + '><summary>' +
+          esc(t('pick.otherMenus', '이 식당의 다른 메뉴')) + '</summary><ul>' + otherMenus.map(function (menu) {
+            return '<li><span>' + esc(menu.name) + '</span> <span>' + won(menu.priceWon) + '</span></li>';
+          }).join('') + '</ul></details>' : '') +
+        '<p class="pick-credit"><a href="' + esc(sourceData.url) + '" target="_blank" rel="noopener noreferrer">' +
+          esc(t('pick.nearbySource', '행정안전부 착한가격업소')) + '</a> · ' +
+          esc(fill(t('pick.sourceDate', '{date} 기준'), { date: sourceData.asOf })) + '</p>' +
+        '<p class="pick-note">' + esc(t('pick.nearbyNote', '가격과 판매 여부는 방문 전에 확인해 주세요.')) + '</p>';
     } else {
       var dish = pick.dish, photo = photoOf(dish.id), credit = '';
       name = dishName(dish);
@@ -418,10 +441,10 @@
           (source ? '<a href="' + esc(source) + '" target="_blank" rel="noopener noreferrer">' + esc(photo.author) + '</a>' : esc(photo.author)) + ' · ' +
           (licence ? '<a href="' + esc(licence) + '" target="_blank" rel="noopener noreferrer">' + esc(photo.license) + '</a>' : esc(photo.license)) + '</p>';
       }
-      html = '<p class="pick-result-kicker">🛵 ' + esc(t('pick.kind.delivery', '배달')) + ' · ' + pick.kind.emoji + ' ' +
+      html = '<p class="pick-result-kicker">' + esc(t('pick.kind.idea', '메뉴 아이디어')) + ' · ' + pick.kind.emoji + ' ' +
         esc(t('pick.cat.' + pick.kind.id, pick.kind.id)) + '</p>' +
         '<h2 class="pick-result-title" tabindex="-1">' + esc(name) + '</h2>' +
-        '<p class="pick-note">' + esc(t('pick.shopNote', '가게와 가격은 배달앱에서 골라요.')) + '</p>' + credit;
+        '<p class="pick-note">' + esc(t('pick.shopNote', '메뉴 이름으로 지도에서 식당을 찾아보세요.')) + '</p>' + credit;
     }
     els.result.innerHTML = html;
     els.result.hidden = false;
@@ -437,8 +460,8 @@
     if (state.run) { landNow(); return; }
     els.go.setAttribute('aria-busy', 'true');
     els.goLabel.textContent = t('pick.loading', '메뉴 불러오는 중');
-    Promise.all([menuReady, foodsReady, campusReady]).then(function () {
-      var pick = draw(servingNow(), state.dishes, null, state.campus);
+    Promise.all([menuReady, foodsReady, campusReady, nearbyReady]).then(function () {
+      var pick = draw(servingNow(), state.dishes, null, state.campus, state.nearby && state.nearby.restaurants);
       if (pick && pick.dish) pick.kind = kindOf(pick.dish);
       if (!pick) {
         els.go.removeAttribute('aria-busy');
@@ -453,6 +476,11 @@
   }
 
   els.go.addEventListener('click', go);
+  [reducedQuery, forcedQuery].forEach(function (query) {
+    if (query && query.addEventListener) query.addEventListener('change', function () {
+      if (!canAnimate()) landNow();
+    });
+  });
   els.sound.addEventListener('click', function () { sound.toggle(); paintSound(); });
   // The button says what it does now (its label has no data-i18n: it changes with the draw); a language
   // change also rewrites the card in the new language.
