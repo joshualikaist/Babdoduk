@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T12:27:02+09:00",
+  "generatedAt": "2026-12-11T13:29:20+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 68,
+  "count": 67,
   "events": [
     {
       "id": "46214b3c-e1e6-419e-9490-fa1be8538b53",
@@ -2335,34 +2335,6 @@
         "provided": "true",
         "description": "주제 도서"
       }
-    },
-    {
-      "id": "5f85f0d8-28b1-4cdc-90a4-5cd4d389a5b1",
-      "title": "2026년 11월 첫수융합포럼: AI in Neuroscience",
-      "summary": "생명과학과와 전기및전자공학부가 공동 개최하는 영어 포럼으로, AI in Neuroscience를 주제로 진행됩니다. 간단한 간식이 제공됩니다.",
-      "startAt": "2026-11-11T12:00:00+09:00",
-      "endAt": "2026-11-11T13:00:00+09:00",
-      "dateText": "2026년 11월 11일(수)",
-      "timeText": "12:00~13:00",
-      "location": {
-        "name": "창의학습관",
-        "building": "E11",
-        "room": "102호"
-      },
-      "food": {
-        "provided": "true",
-        "type": "snack",
-        "description": "간단한 간식",
-        "source": "text"
-      },
-      "organizer": "생명과학과와 전기및전자공학부",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ]
     }
   ]
 }
