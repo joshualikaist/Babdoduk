@@ -14,4 +14,11 @@
 
 ## 화면
 
-`monthly.html`은 "밥 먹는 사람들의 천국" 콘셉트의 놀이터 같은 페이지입니다(주인 요청, 2026-12-12). 하늘 배경, 후광을 쓴 다섯 명의 캐릭터가 피크닉 식탁에서 먹는 장면, 도장판(10칸, 열 번째는 왕관), 월별 칭호(0회·1~2회·3~5회·6회 이상), 순위표의 메달과 막대가 있습니다. 장식은 모두 `aria-hidden`이고 움직임은 `prefers-reduced-motion`에서 멈춥니다. 이 페이지만 표제 글꼴로 Jua를 씁니다(Noto Sans KR은 본문). 모든 스타일은 `css/monthly.css`에 있습니다.
+`monthly.html`은 "밥 먹는 사람들의 천국" 콘셉트의 놀이터 같은 페이지입니다(주인 요청, 2026-12-12). 사람 캐릭터와 금빛·햇살·별 장식은 도박 사이트 같다는 의견(같은 날)으로 뺐고, 지금은 잔잔한 하늘과 구름 위에 Blender로 만든 장난감 질감의 음식 다섯 접시(밥, 김밥, 라면, 치킨, 떡볶이)가 피크닉 식탁보 위에 놓여 있습니다. 도장판(10칸, 열 번째는 왕관), 월별 칭호(0회·1~2회·3~5회·6회 이상), 순위표의 메달과 막대가 있습니다. 장식은 모두 `aria-hidden`이고 움직임은 `prefers-reduced-motion`에서 멈춥니다. 이 페이지만 표제 글꼴로 Jua를 씁니다(Noto Sans KR은 본문). 스타일은 `css/monthly.css`에 있습니다.
+
+접시 그림(`images/monthly/dish-*.webp`, 투명 배경 컷아웃)은 `scripts/build_monthly_feast.py`로 만듭니다. 모든 모델은 기본 도형에서 직접 만든 자체 작업이며 외부 에셋을 쓰지 않습니다. 그림자는 그림 파일이 아니라 CSS(`drop-shadow`)로 그립니다.
+
+```
+~/Apps/blender-5.2.3-linux-x64/blender --background --factory-startup --threads 8 \
+  --python scripts/build_monthly_feast.py -- 96 [rice ramen chicken kimbap tteok]
+```
