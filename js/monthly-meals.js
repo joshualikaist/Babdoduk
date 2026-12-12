@@ -25,6 +25,19 @@
   } catch { /* The invite still works from the URL. */ }
   if (!uuid.test(invite || '')) invite = null;
 
+  const plates = ['🍚', '🍜', '🍗', '🍙', '🍕', '🥟', '🍢', '🍣'];
+  const tierOf = (n) => n >= 6 ? 3 : n >= 3 ? 2 : n >= 1 ? 1 : 0;
+
+  function stamps(count) {
+    return Array.from({ length: 10 }, (_, i) => {
+      const slot = document.createElement('span');
+      slot.className = 'mm-stamp' + (i < count ? ' is-on' : '') + (i === 9 ? ' mm-stamp--goal' : '');
+      slot.style.setProperty('--r', ((i * 37) % 13 - 6) + 'deg');
+      slot.textContent = i === 9 ? '👑' : i < count ? '🍚' : String(i + 1);
+      return slot;
+    });
+  }
+
   function tr(key, values = {}) {
     const text = window.BABDODUK_STR[locale()]['monthly.' + key];
     return text.replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
@@ -53,8 +66,15 @@
     const formatter = new Intl.NumberFormat(locale());
     const priced = recap.records.filter((row) => row.won !== null);
     const amount = priced.reduce((total, row) => total + row.won, 0);
-    byId('summary').textContent = tr('count', { n: recap.records.length }) + ' · ' +
-      (priced.length ? tr('saved', { n: priced.length, won: formatter.format(amount) }) : tr('noPrice'));
+    const big = document.createElement('strong');
+    big.className = 'mm-big';
+    big.textContent = tr('count', { n: recap.records.length });
+    const saved = document.createElement('span');
+    saved.className = 'mm-saved';
+    saved.textContent = priced.length ? tr('saved', { n: priced.length, won: formatter.format(amount) }) : tr('noPrice');
+    byId('summary').replaceChildren(big, saved);
+    byId('tier').textContent = tr('tier' + tierOf(recap.records.length));
+    byId('stamps').replaceChildren(...stamps(recap.records.length));
 
     const selected = byId('event').value;
     const recorded = new Set(recap.records.map((row) => row.event));
@@ -65,9 +85,16 @@
     byId('event').disabled = !choices.length;
     byId('record').querySelector('button').disabled = !choices.length;
 
-    byId('log').replaceChildren(...recap.records.map((row) => {
+    byId('log').replaceChildren(...recap.records.map((row, index) => {
       const line = document.createElement('li');
-      line.textContent = events.get(row.event)?.title || tr('logLabel', { day: row.day });
+      const plate = document.createElement('span');
+      plate.className = 'mm-plate';
+      plate.setAttribute('aria-hidden', 'true');
+      plate.textContent = plates[index % plates.length];
+      const name = document.createElement('span');
+      name.className = 'mm-log-title';
+      name.textContent = events.get(row.event)?.title || tr('logLabel', { day: row.day });
+      line.append(plate, name);
       const undo = document.createElement('button');
       undo.type = 'button';
       undo.textContent = tr('undo');
@@ -80,10 +107,25 @@
     byId('join').hidden = !invite;
     byId('sharing').hidden = !recap.group;
     byId('invite').value = recap.group ? location.origin + location.pathname + '#monthly-meals=' + recap.group : '';
+    const most = Math.max(1, ...recap.leaders.map((row) => row.meals));
     byId('leaders').replaceChildren(...recap.leaders.map((row) => {
       const line = document.createElement('li');
-      line.textContent = tr('leader', { rank: row.rank, name: row.nickname, n: row.meals }) +
+      const medal = document.createElement('span');
+      medal.className = 'mm-medal';
+      medal.setAttribute('aria-hidden', 'true');
+      medal.textContent = ['🥇', '🥈', '🥉'][row.rank - 1] || String(row.rank);
+      const text = document.createElement('span');
+      text.className = 'mm-leader-text';
+      text.textContent = tr('leader', { rank: row.rank, name: row.nickname, n: row.meals }) +
         (row.own ? ' (' + tr('you') + ')' : '');
+      const bar = document.createElement('span');
+      bar.className = 'mm-bar';
+      bar.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('i');
+      fill.style.setProperty('--w', Math.round(row.meals / most * 100) + '%');
+      bar.append(fill);
+      line.className = (row.rank === 1 ? 'is-first ' : '') + (row.own ? 'is-own' : '');
+      line.append(medal, text, bar);
       return line;
     }));
   }

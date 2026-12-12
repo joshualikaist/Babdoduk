@@ -10,9 +10,9 @@
   <title>이달의 꽁밥왕 · 밥도둑 Babdoduk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=71967c9f54" />
-  <link rel="stylesheet" href="css/monthly.css?v=54e4c77fb3" />
+  <link rel="stylesheet" href="css/monthly.css?v=dc98b19a94" />
 </head>
 <body class="mm-body">
   <header class="site-nav" role="banner">
@@ -46,38 +46,142 @@
       <button type="button" class="site-nav-item site-nav-lang" id="langToggle" data-i18n="nav.langBtn" data-i18n-aria-key="nav.langAria" aria-label="Switch to English">English</button>
     </div>
   </header>
-    <main class="mm-page" id="main">
-    <section id="monthly-meals" class="mm-card" aria-labelledby="monthly-heading">
-      <h1 id="monthly-heading" class="page-title mm-title" data-i18n="monthly.title">이달의 꽁밥왕</h1>
-      <p data-i18n="monthly.intro">먹은 꽁밥을 기록하고 친구들과 이번 달 순위를 확인해 보세요.</p>
-      <p id="monthly-status" role="status"></p>
-      <a id="monthly-login" class="mm-btn" href="my.html?next=monthly" hidden data-i18n="monthly.login">로그인</a>
-      <button type="button" id="monthly-retry" class="mm-btn" hidden data-i18n="monthly.retry">다시 불러오기</button>
-      <fieldset id="monthly-controls" hidden>
-        <legend data-i18n="monthly.summary">월 결산</legend>
-        <label for="monthly-month" data-i18n="monthly.month">월 선택</label>
-        <select id="monthly-month"></select>
-        <p id="monthly-summary"></p>
-        <form id="monthly-record">
-          <label for="monthly-event" data-i18n="monthly.event">먹은 꽁밥 고르기</label>
-          <select id="monthly-event" required></select>
-          <button class="mm-btn" data-i18n="monthly.ate">먹었어요</button>
-        </form>
-        <ul id="monthly-log"></ul>
-        <h3 data-i18n="monthly.friends">친구 순위</h3>
-        <p data-i18n="monthly.privacy">친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.</p>
-        <form id="monthly-group">
-          <label for="monthly-nickname" data-i18n="monthly.nickname">순위표 별명</label>
-          <input id="monthly-nickname" required maxlength="20" autocomplete="off">
-          <button type="button" id="monthly-create" class="mm-btn" data-i18n="monthly.create">친구 모임 만들기</button>
-          <button id="monthly-join" class="mm-btn" hidden data-i18n="monthly.join">초대받은 모임 참여</button>
-        </form>
-        <div id="monthly-sharing" hidden>
-          <ul id="monthly-leaders"></ul>
-          <label for="monthly-invite" data-i18n="monthly.invite">친구 초대 링크</label>
-          <input id="monthly-invite" readonly>
-          <button type="button" id="monthly-copy" class="mm-btn" data-i18n="monthly.copy">링크 복사</button>
-          <button type="button" id="monthly-leave" class="mm-btn mm-btn--ghost" data-i18n="monthly.leave">모임 나가기</button>
+    <div class="mm-sky" aria-hidden="true">
+    <i class="mm-sun"></i>
+    <i class="mm-cloud mm-cloud--a"></i><i class="mm-cloud mm-cloud--b"></i><i class="mm-cloud mm-cloud--c"></i>
+    <span class="mm-float" style="--x:6%;--y:18%;--s:2.4rem;--d:7s">🍙</span>
+    <span class="mm-float" style="--x:84%;--y:12%;--s:2.9rem;--d:9s">🍜</span>
+    <span class="mm-float" style="--x:20%;--y:46%;--s:2rem;--d:8s">🍗</span>
+    <span class="mm-float" style="--x:90%;--y:44%;--s:2.2rem;--d:6.5s">🍕</span>
+    <span class="mm-float" style="--x:68%;--y:6%;--s:1.8rem;--d:10s">🥟</span>
+    <span class="mm-float" style="--x:34%;--y:8%;--s:2rem;--d:7.5s">🍢</span>
+    <span class="mm-float" style="--x:50%;--y:60%;--s:1.9rem;--d:8.5s">🍣</span>
+    <span class="mm-float" style="--x:4%;--y:62%;--s:2.1rem;--d:9.5s">🍰</span>
+    <span class="mm-twinkle" style="--x:14%;--y:30%;--d:2.2s">✦</span>
+    <span class="mm-twinkle" style="--x:78%;--y:28%;--d:3s">✦</span>
+    <span class="mm-twinkle" style="--x:58%;--y:16%;--d:2.6s">✦</span>
+    <span class="mm-twinkle" style="--x:92%;--y:66%;--d:3.4s">✦</span>
+    <span class="mm-twinkle" style="--x:28%;--y:70%;--d:2.8s">✦</span>
+  </div>
+  <svg class="mm-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="mm-person" viewBox="0 0 120 150">
+        <ellipse class="mm-halo" cx="60" cy="10" rx="24" ry="6.5" fill="none" stroke="#ffc933" stroke-width="5"/>
+        <path class="mm-shirt" d="M18 150 C18 112 38 98 60 98 C82 98 102 112 102 150 Z"/>
+        <path d="M48 99 L60 114 L72 99" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" opacity=".8"/>
+        <circle class="mm-skin" cx="26" cy="64" r="7"/><circle class="mm-skin" cx="94" cy="64" r="7"/>
+        <circle class="mm-skin" cx="60" cy="62" r="34"/>
+      </symbol>
+      <symbol id="mm-face" viewBox="0 0 120 150">
+        <path d="M44 60 q6 -8 12 0 M64 60 q6 -8 12 0" fill="none" stroke="#2d1f1a" stroke-width="3.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="72" rx="6.5" ry="4.5" fill="#ff7f9d" opacity=".7"/><ellipse cx="81" cy="72" rx="6.5" ry="4.5" fill="#ff7f9d" opacity=".7"/>
+        <g class="mm-chew"><ellipse cx="60" cy="77" rx="7.5" ry="6" fill="#8a2f45"/><ellipse cx="60" cy="80" rx="4.2" ry="2.6" fill="#ff8c9d"/></g>
+      </symbol>
+      <symbol id="mm-hair-short" viewBox="0 0 120 150"><path class="mm-hair" d="M24 62 C20 24 100 24 96 62 C90 46 76 40 60 40 C44 40 30 46 24 62 Z"/></symbol>
+      <symbol id="mm-hair-bun" viewBox="0 0 120 150"><circle class="mm-hair" cx="60" cy="22" r="13"/><path class="mm-hair" d="M24 62 C20 24 100 24 96 62 C90 46 76 40 60 40 C44 40 30 46 24 62 Z"/></symbol>
+      <symbol id="mm-hair-pigtails" viewBox="0 0 120 150"><circle class="mm-hair" cx="18" cy="80" r="12"/><circle class="mm-hair" cx="102" cy="80" r="12"/><circle cx="22" cy="64" r="4.5" fill="#ff5d9e"/><circle cx="98" cy="64" r="4.5" fill="#ff5d9e"/><path class="mm-hair" d="M24 62 C20 24 100 24 96 62 C90 46 76 40 60 40 C44 40 30 46 24 62 Z"/></symbol>
+      <symbol id="mm-hair-curly" viewBox="0 0 120 150"><g class="mm-hair"><circle cx="28" cy="48" r="15"/><circle cx="46" cy="30" r="16"/><circle cx="74" cy="30" r="16"/><circle cx="92" cy="48" r="15"/><circle cx="60" cy="38" r="20"/></g></symbol>
+      <symbol id="mm-hair-long" viewBox="0 0 120 150"><path class="mm-hair" d="M22 64 C16 96 22 112 36 116 L42 72 Z"/><path class="mm-hair" d="M98 64 C104 96 98 112 84 116 L78 72 Z"/><path class="mm-hair" d="M24 62 C20 24 100 24 96 62 C90 46 76 40 60 40 C44 40 30 46 24 62 Z"/></symbol>
+      <symbol id="mm-rice" viewBox="0 0 80 52">
+        <g class="mm-steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 8 q-5 -5 0 -9"/><path d="M42 8 q-5 -5 0 -9"/><path d="M54 8 q-5 -5 0 -9"/></g>
+        <path d="M8 22 C8 4 72 4 72 22 Z" fill="#fff" stroke="#e7d9cb" stroke-width="1.5"/>
+        <path d="M5 22 L75 22 C75 42 60 51 40 51 C20 51 5 42 5 22 Z" fill="#3f6bff" stroke="#1e1d1a" stroke-width="2.5"/>
+        <path d="M14 30 q8 6 16 0 q8 6 16 0 q8 6 16 0" fill="none" stroke="#fff" stroke-width="2.2" opacity=".75" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="mm-ramen" viewBox="0 0 80 52">
+        <g class="mm-steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 10 q-5 -5 0 -9"/><path d="M42 10 q-5 -5 0 -9"/><path d="M54 10 q-5 -5 0 -9"/></g>
+        <path d="M5 20 L75 20 C75 42 60 51 40 51 C20 51 5 42 5 20 Z" fill="#e8553d" stroke="#1e1d1a" stroke-width="2.5"/>
+        <ellipse cx="40" cy="20" rx="35" ry="9" fill="#ffcf5a" stroke="#1e1d1a" stroke-width="2.5"/>
+        <path d="M14 19 q6 -6 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#fff3c4" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="28" cy="18" rx="9" ry="5" fill="#fff" stroke="#1e1d1a" stroke-width="1.8"/><circle cx="28" cy="18" r="2.8" fill="#ff9d1c"/>
+        <circle cx="54" cy="17" r="5.2" fill="#fff" stroke="#ff5d9e" stroke-width="2"/><path d="M51.5 17 q2.5 -3 5 0" fill="none" stroke="#ff5d9e" stroke-width="1.6"/>
+        <circle cx="46" cy="22" r="1.6" fill="#3aa65a"/><circle cx="62" cy="21" r="1.6" fill="#3aa65a"/><circle cx="38" cy="14" r="1.6" fill="#3aa65a"/>
+      </symbol>
+      <symbol id="mm-chicken" viewBox="0 0 80 52">
+        <ellipse cx="40" cy="38" rx="37" ry="12" fill="#fff" stroke="#1e1d1a" stroke-width="2.5"/>
+        <g stroke="#1e1d1a" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M14 34 C6 20 20 8 32 14 C42 20 40 32 30 36 Z" fill="#d9822b"/><path d="M30 36 L38 42" stroke-width="5" stroke="#fff" stroke-linecap="round" fill="none"/><circle cx="39" cy="43" r="3.2" fill="#fff"/>
+          <path d="M44 32 C38 18 52 6 62 12 C72 18 68 30 58 34 Z" fill="#e89a3b"/><path d="M58 34 L66 41" stroke-width="5" stroke="#fff" stroke-linecap="round" fill="none"/><circle cx="67" cy="42" r="3.2" fill="#fff"/>
+        </g>
+        <path d="M18 20 q4 -4 8 -2 M50 16 q4 -4 8 -2" fill="none" stroke="#ffd58a" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="mm-kimbap" viewBox="0 0 80 52">
+        <ellipse cx="40" cy="38" rx="37" ry="12" fill="#fff" stroke="#1e1d1a" stroke-width="2.5"/>
+        <g stroke="#1e1d1a" stroke-width="2.2">
+          <circle cx="18" cy="30" r="11" fill="#2a2a2a"/><circle cx="18" cy="30" r="7.5" fill="#fff"/><circle cx="16" cy="29" r="2.2" fill="#ffd23f" stroke="none"/><circle cx="21" cy="32" r="2" fill="#e8553d" stroke="none"/>
+          <circle cx="40" cy="27" r="11" fill="#2a2a2a"/><circle cx="40" cy="27" r="7.5" fill="#fff"/><circle cx="38" cy="26" r="2.2" fill="#3aa65a" stroke="none"/><circle cx="43" cy="29" r="2" fill="#ff9d1c" stroke="none"/>
+          <circle cx="62" cy="30" r="11" fill="#2a2a2a"/><circle cx="62" cy="30" r="7.5" fill="#fff"/><circle cx="60" cy="29" r="2.2" fill="#ffd23f" stroke="none"/><circle cx="65" cy="32" r="2" fill="#3aa65a" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="mm-tteok" viewBox="0 0 80 52">
+        <g class="mm-steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M30 10 q-5 -5 0 -9"/><path d="M42 10 q-5 -5 0 -9"/><path d="M54 10 q-5 -5 0 -9"/></g>
+        <path d="M5 20 L75 20 C75 42 60 51 40 51 C20 51 5 42 5 20 Z" fill="#ffd23f" stroke="#1e1d1a" stroke-width="2.5"/>
+        <ellipse cx="40" cy="20" rx="35" ry="9" fill="#e63b2e" stroke="#1e1d1a" stroke-width="2.5"/>
+        <g stroke="#1e1d1a" stroke-width="1.8"><rect x="17" y="10" width="9" height="15" rx="4.5" fill="#ffe7bf" transform="rotate(-28 21 17)"/><rect x="31" y="8" width="9" height="16" rx="4.5" fill="#ffe7bf" transform="rotate(12 35 16)"/><rect x="45" y="9" width="9" height="15" rx="4.5" fill="#ffe7bf" transform="rotate(-14 49 16)"/><rect x="58" y="11" width="9" height="14" rx="4.5" fill="#ffe7bf" transform="rotate(30 62 18)"/></g>
+        <circle cx="30" cy="22" r="1.2" fill="#fff"/><circle cx="52" cy="23" r="1.2" fill="#fff"/><circle cx="41" cy="25" r="1.2" fill="#fff"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main class="mm-page" id="main">
+    <section id="monthly-meals" aria-labelledby="monthly-heading">
+      <div class="mm-hero">
+        <p class="mm-kicker" data-i18n="monthly.kicker">꽁밥 천국</p>
+        <h1 id="monthly-heading" class="mm-title"><span class="mm-crown" aria-hidden="true">👑</span><span data-i18n="monthly.title">이달의 꽁밥왕</span></h1>
+        <p class="mm-intro" data-i18n="monthly.intro">먹고, 기록하고, 친구들과 순위 대결!</p>
+        <p id="monthly-status" class="mm-status" role="status"></p>
+        <a id="monthly-login" class="mm-btn" href="my.html?next=monthly" hidden data-i18n="monthly.login">로그인하고 입장</a>
+        <button type="button" id="monthly-retry" class="mm-btn" hidden data-i18n="monthly.retry">다시 불러오기</button>
+        <div class="mm-scene" aria-hidden="true">
+          <svg class="mm-diner" style="--skin:#ffd9b8;--hair:#3b2a20;--shirt:#ff6fa5;--d:0s" viewBox="0 0 120 150"><use href="#mm-person"/><use href="#mm-hair-short"/><use href="#mm-face"/><use href="#mm-rice" x="22" y="100" width="76" height="50"/></svg>
+          <svg class="mm-diner" style="--skin:#f2c29b;--hair:#1f1a17;--shirt:#4fa3ff;--d:.35s" viewBox="0 0 120 150"><use href="#mm-person"/><use href="#mm-hair-bun"/><use href="#mm-face"/><use href="#mm-ramen" x="22" y="100" width="76" height="50"/></svg>
+          <svg class="mm-diner mm-diner--big" style="--skin:#ffe0c8;--hair:#c9552b;--shirt:#ffcc33;--d:.15s" viewBox="0 0 120 150"><use href="#mm-person"/><use href="#mm-hair-pigtails"/><use href="#mm-face"/><use href="#mm-chicken" x="22" y="100" width="76" height="50"/></svg>
+          <svg class="mm-diner" style="--skin:#d9a27a;--hair:#2b2118;--shirt:#59d49b;--d:.5s" viewBox="0 0 120 150"><use href="#mm-person"/><use href="#mm-hair-curly"/><use href="#mm-face"/><use href="#mm-kimbap" x="22" y="100" width="76" height="50"/></svg>
+          <svg class="mm-diner" style="--skin:#ffd9b8;--hair:#7a4dff;--shirt:#b78cff;--d:.25s" viewBox="0 0 120 150"><use href="#mm-person"/><use href="#mm-hair-long"/><use href="#mm-face"/><use href="#mm-tteok" x="22" y="100" width="76" height="50"/></svg>
+        </div>
+        <div class="mm-table" aria-hidden="true"></div>
+      </div>
+      <fieldset id="monthly-controls" class="mm-board" hidden>
+        <legend class="mm-sr" data-i18n="monthly.summary">월 결산</legend>
+        <div class="mm-panel mm-panel--stats">
+          <div class="mm-stats-l">
+            <label for="monthly-month" data-i18n="monthly.month">월 선택</label>
+            <select id="monthly-month"></select>
+            <p id="monthly-tier" class="mm-tier"></p>
+          </div>
+          <div class="mm-stats-r">
+            <p id="monthly-summary" class="mm-summary"></p>
+            <div id="monthly-stamps" class="mm-stamps" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="mm-panel mm-panel--eat">
+          <h2 data-i18n="monthly.eatTitle">오늘 먹은 꽁밥은?</h2>
+          <form id="monthly-record">
+            <label for="monthly-event" data-i18n="monthly.event">먹은 꽁밥 고르기</label>
+            <select id="monthly-event" required></select>
+            <button class="mm-btn mm-btn--eat" data-i18n="monthly.ate">먹었어요</button>
+          </form>
+          <ul id="monthly-log" class="mm-log"></ul>
+        </div>
+        <div class="mm-panel mm-panel--friends">
+          <h2 data-i18n="monthly.friends">친구 순위</h2>
+          <p class="mm-note" data-i18n="monthly.privacy">친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.</p>
+          <form id="monthly-group">
+            <label for="monthly-nickname" data-i18n="monthly.nickname">순위표 별명</label>
+            <input id="monthly-nickname" required maxlength="20" autocomplete="off">
+            <div class="mm-actions">
+              <button type="button" id="monthly-create" class="mm-btn" data-i18n="monthly.create">친구 모임 만들기</button>
+              <button id="monthly-join" class="mm-btn" hidden data-i18n="monthly.join">초대받은 모임 참여</button>
+            </div>
+          </form>
+          <div id="monthly-sharing" hidden>
+            <ul id="monthly-leaders" class="mm-leaders"></ul>
+            <label for="monthly-invite" data-i18n="monthly.invite">친구 초대 링크</label>
+            <input id="monthly-invite" readonly>
+            <div class="mm-actions">
+              <button type="button" id="monthly-copy" class="mm-btn" data-i18n="monthly.copy">링크 복사</button>
+              <button type="button" id="monthly-leave" class="mm-btn mm-btn--ghost" data-i18n="monthly.leave">모임 나가기</button>
+            </div>
+          </div>
         </div>
       </fieldset>
     </section>
@@ -168,20 +272,22 @@
         'monthly.count': '꽁밥 {n}회',
         'monthly.create': '친구 모임 만들기',
         'monthly.duplicate': '이 모임에 같은 별명이 있어요. 다른 별명을 입력해 주세요.',
+        'monthly.eatTitle': '오늘 먹은 꽁밥은?',
         'monthly.empty': '이달에 기록할 수 있는 꽁밥이 없어요.',
         'monthly.event': '먹은 꽁밥 고르기',
         'monthly.failed': '변경 사항을 저장하지 못했어요.',
         'monthly.feedError': '꽁밥 목록을 불러오지 못했어요. 기존 기록은 아래에 보여요.',
         'monthly.friends': '친구 순위',
-        'monthly.intro': '먹은 꽁밥을 기록하고 친구들과 이번 달 순위를 확인해 보세요.',
+        'monthly.intro': '먹고, 기록하고, 친구들과 순위 대결!',
         'monthly.invite': '친구 초대 링크',
         'monthly.join': '초대받은 모임 참여',
+        'monthly.kicker': '꽁밥 천국',
         'monthly.leader': '{rank}위 · {name} · {n}회',
         'monthly.leave': '모임 나가기',
         'monthly.leaveConfirm': '모임의 순위표에서 빠질까요? 내 기록은 남아요.',
         'monthly.loading': '기록을 불러오는 중이에요.',
         'monthly.logLabel': '{day} 꽁밥',
-        'monthly.login': '로그인',
+        'monthly.login': '로그인하고 입장',
         'monthly.month': '월 선택',
         'monthly.nickname': '순위표 별명',
         'monthly.noPrice': '비교 가격이 확인된 기록이 생기면 절약액을 보여드려요.',
@@ -190,6 +296,10 @@
         'monthly.saved': '비교 가격이 확인된 {n}회로 약 {won}원 절약',
         'monthly.signIn': '로그인하면 기록을 남기고 친구 모임에 참여할 수 있어요.',
         'monthly.summary': '월 결산',
+        'monthly.tier0': '🍽️ 아직 배고픈 중',
+        'monthly.tier1': '🌱 꽁밥 새내기',
+        'monthly.tier2': '🔥 꽁밥 단골',
+        'monthly.tier3': '👑 꽁밥왕',
         'monthly.title': '이달의 꽁밥왕',
         'monthly.unavailable': '월 결산을 불러오지 못했어요. 다시 시도해 주세요.',
         'monthly.undo': '기록 취소',
@@ -244,23 +354,25 @@
         'monthly.copied': 'Invite link copied.',
         'monthly.copy': 'Copy link',
         'monthly.copyManual': 'Invite link selected. Copy it to share.',
-        'monthly.count': '{n} free food visits',
+        'monthly.count': 'Free meals: {n}',
         'monthly.create': 'Create a group',
         'monthly.duplicate': 'This nickname is taken in the group. Choose another.',
+        'monthly.eatTitle': 'What did you eat?',
         'monthly.empty': 'There are no visits to log for this month.',
         'monthly.event': 'Choose what you ate',
         'monthly.failed': 'The change could not be saved.',
         'monthly.feedError': 'The event list could not be loaded. Your saved records are below.',
         'monthly.friends': 'Friends leaderboard',
-        'monthly.intro': 'Log the free food you ate and compare monthly totals with friends.',
+        'monthly.intro': 'Eat, log it, and outrank your friends!',
         'monthly.invite': 'Invite link',
         'monthly.join': 'Join the group you were invited to',
+        'monthly.kicker': 'Free-food heaven',
         'monthly.leader': 'Rank {rank} · {name} · {n} visits',
         'monthly.leave': 'Leave group',
         'monthly.leaveConfirm': 'Leave this leaderboard? Your personal records will stay.',
         'monthly.loading': 'Loading your records.',
         'monthly.logLabel': 'Free food on {day}',
-        'monthly.login': 'Sign in',
+        'monthly.login': 'Sign in to enter',
         'monthly.month': 'Choose a month',
         'monthly.nickname': 'Leaderboard nickname',
         'monthly.noPrice': 'Savings appear when a logged visit has a documented reference price.',
@@ -269,6 +381,10 @@
         'monthly.saved': 'Estimated savings of ₩{won} across {n} visits with reference prices',
         'monthly.signIn': 'Sign in to log visits and join a group.',
         'monthly.summary': 'Monthly recap',
+        'monthly.tier0': '🍽️ Still hungry',
+        'monthly.tier1': '🌱 Free-food rookie',
+        'monthly.tier2': '🔥 Free-food regular',
+        'monthly.tier3': '👑 Free-food king',
         'monthly.title': 'Free food challenge',
         'monthly.unavailable': 'The monthly recap is unavailable. Try again.',
         'monthly.undo': 'Remove record',
@@ -306,6 +422,6 @@
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
   <script src="js/babdoduk-account.js?v=cb87a0a005"></script>
-  <script src="js/monthly-meals.js?v=1366abd387"></script>
+  <script src="js/monthly-meals.js?v=bbe0b8d368"></script>
 </body>
 </html>
