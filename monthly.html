@@ -10,9 +10,9 @@
   <title>이달의 꽁밥왕 · 밥도둑 Babdoduk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=71967c9f54" />
-  <link rel="stylesheet" href="css/monthly.css?v=6a3686b034" />
+  <link rel="stylesheet" href="css/monthly.css?v=95d7f3196f" />
 </head>
 <body class="mm-body">
   <header class="site-nav" role="banner">
@@ -46,29 +46,69 @@
       <button type="button" class="site-nav-item site-nav-lang" id="langToggle" data-i18n="nav.langBtn" data-i18n-aria-key="nav.langAria" aria-label="Switch to English">English</button>
     </div>
   </header>
-    <div class="mm-sky" aria-hidden="true">
-    <i class="mm-cloud mm-cloud--a"></i><i class="mm-cloud mm-cloud--b"></i><i class="mm-cloud mm-cloud--c"></i>
-  </div>
   <main class="mm-page" id="main">
     <section id="monthly-meals" aria-labelledby="monthly-heading">
       <div class="mm-hero">
-        <p class="mm-kicker" data-i18n="monthly.kicker">꽁밥 천국</p>
-        <h1 id="monthly-heading" class="mm-title"><span data-i18n="monthly.title">이달의 꽁밥왕</span></h1>
-        <p class="mm-intro" data-i18n="monthly.intro">먹고, 기록하고, 친구들과 순위 대결!</p>
-        <p id="monthly-status" class="mm-status" role="status"></p>
-        <a id="monthly-login" class="mm-btn" href="my.html?next=monthly" hidden data-i18n="monthly.login">로그인하고 입장</a>
-        <button type="button" id="monthly-retry" class="mm-btn" hidden data-i18n="monthly.retry">다시 불러오기</button>
-        <div class="mm-scene" aria-hidden="true">
-          <img class="mm-dish" src="images/monthly/dish-rice.webp" alt="" width="560" height="560" style="--d:0s" />
-          <img class="mm-dish" src="images/monthly/dish-kimbap.webp" alt="" width="560" height="560" style="--d:.4s" />
-          <img class="mm-dish mm-dish--big" src="images/monthly/dish-ramen.webp" alt="" width="560" height="560" style="--d:.2s" />
-          <img class="mm-dish" src="images/monthly/dish-chicken.webp" alt="" width="560" height="560" style="--d:.6s" />
-          <img class="mm-dish" src="images/monthly/dish-tteok.webp" alt="" width="560" height="560" style="--d:.3s" />
+        <div class="mm-lobby">
+          <p class="mm-tag">BABDODUK &nbsp; / &nbsp; MONTHLY LEAGUE</p>
+          <h1 id="monthly-heading" data-i18n="monthly.title">이달의 꽁밥왕</h1>
+          <p class="mm-intro" data-i18n="monthly.intro"></p>
+          <div id="monthly-guest" hidden>
+            <ol class="mm-steps">
+              <li data-i18n="monthly.stepOne"></li>
+              <li data-i18n="monthly.stepTwo"></li>
+              <li data-i18n="monthly.stepThree"></li>
+            </ol>
+            <a id="monthly-login" class="mm-btn" href="my.html?next=monthly" data-i18n="monthly.login"></a>
+            <p class="mm-note" data-i18n="monthly.signIn"></p>
+          </div>
+          <a id="monthly-jump" class="mm-btn" href="#monthly-controls" hidden></a>
+          <p id="monthly-status" class="mm-status" role="status"></p>
+          <button type="button" id="monthly-retry" class="mm-btn" hidden data-i18n="monthly.retry">다시 불러오기</button>
         </div>
-        <div class="mm-table" aria-hidden="true"></div>
+        <section class="mm-game" id="monthly-game" aria-labelledby="game-title">
+          <div class="mm-score"><h2 id="game-title" data-i18n="monthly.game"></h2><span id="game-best"></span></div>
+          <button type="button" id="game-play" aria-describedby="game-hint">
+            <canvas id="burger" width="800" height="520" aria-hidden="true"></canvas>
+            <span id="game-button"></span>
+          </button>
+          <p id="game-hint" role="status"></p>
+          <div id="game-actions" class="mm-actions" hidden>
+            <button id="game-send" data-i18n="monthly.challenge"></button>
+            <button id="game-card" data-i18n="monthly.card"></button>
+          </div>
+        </section>
       </div>
-      <fieldset id="monthly-controls" class="mm-board" hidden>
+      <fieldset tabindex="-1" id="monthly-controls" class="mm-board" hidden>
         <legend class="mm-sr" data-i18n="monthly.summary">월 결산</legend>
+        <div class="mm-panel mm-panel--friends">
+          <h2 data-i18n="monthly.friends">친구 순위</h2>
+          <p class="mm-note" data-i18n="monthly.privacy">친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.</p>
+          <p id="monthly-room"></p>
+          <form id="monthly-group">
+            <p class="mm-note" data-i18n="monthly.rules"></p>
+            <label for="monthly-nickname" data-i18n="monthly.nickname">순위표 별명</label>
+            <input id="monthly-nickname" required maxlength="20" autocomplete="off">
+            <div class="mm-actions">
+              <button type="button" id="monthly-create" class="mm-btn" data-i18n="monthly.create">친구 모임 만들기</button>
+              <button id="monthly-join" class="mm-btn" hidden data-i18n="monthly.join">초대받은 모임 참여</button>
+            </div>
+          </form>
+          <button id="monthly-dismiss" type="button" hidden data-i18n="monthly.dismiss"></button>
+          <div id="monthly-sharing" hidden>
+            <p id="monthly-chase" role="status"></p>
+            <ul id="monthly-leaders" class="mm-leaders"></ul>
+            <button id="monthly-result" type="button" data-i18n="monthly.result"></button>
+            <label for="monthly-invite" data-i18n="monthly.invite">친구 초대 링크</label>
+            <input id="monthly-invite" readonly>
+            <div class="mm-actions">
+              <button type="button" id="monthly-share" class="mm-btn" data-i18n="monthly.send"></button>
+              <button type="button" id="monthly-refresh" data-i18n="monthly.refresh"></button>
+              <button type="button" id="monthly-copy" class="mm-btn" data-i18n="monthly.copy">링크 복사</button>
+              <button type="button" id="monthly-leave" class="mm-btn mm-btn--ghost" data-i18n="monthly.leave">모임 나가기</button>
+            </div>
+          </div>
+        </div>
         <div class="mm-panel mm-panel--stats">
           <div class="mm-stats-l">
             <label for="monthly-month" data-i18n="monthly.month">월 선택</label>
@@ -89,27 +129,7 @@
           </form>
           <ul id="monthly-log" class="mm-log"></ul>
         </div>
-        <div class="mm-panel mm-panel--friends">
-          <h2 data-i18n="monthly.friends">친구 순위</h2>
-          <p class="mm-note" data-i18n="monthly.privacy">친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.</p>
-          <form id="monthly-group">
-            <label for="monthly-nickname" data-i18n="monthly.nickname">순위표 별명</label>
-            <input id="monthly-nickname" required maxlength="20" autocomplete="off">
-            <div class="mm-actions">
-              <button type="button" id="monthly-create" class="mm-btn" data-i18n="monthly.create">친구 모임 만들기</button>
-              <button id="monthly-join" class="mm-btn" hidden data-i18n="monthly.join">초대받은 모임 참여</button>
-            </div>
-          </form>
-          <div id="monthly-sharing" hidden>
-            <ul id="monthly-leaders" class="mm-leaders"></ul>
-            <label for="monthly-invite" data-i18n="monthly.invite">친구 초대 링크</label>
-            <input id="monthly-invite" readonly>
-            <div class="mm-actions">
-              <button type="button" id="monthly-copy" class="mm-btn" data-i18n="monthly.copy">링크 복사</button>
-              <button type="button" id="monthly-leave" class="mm-btn mm-btn--ghost" data-i18n="monthly.leave">모임 나가기</button>
-            </div>
-          </div>
-        </div>
+        <p id="monthly-feedback" role="status"></p>
       </fieldset>
     </section>
   </main>
@@ -191,22 +211,37 @@
         'footer.sources': '꽁밥 정보는 학교 공지·학과 메일·인스타그램·제보에서 모았어요. 가기 전에 원문을 확인해 주시고, 잘못된 정보는 알려 주세요.',
         'footer.tagline': 'KAIST 꽁밥과 학식을 한곳에서',
         'footer.unofficial': '밥도둑은 개인이 운영하는 비공식 사이트로, KAIST나 학과의 공식 안내가 아니에요.',
+        'monthly.again': '다시 도전 ↻',
+        'monthly.ahead': '단독 1위! 2위와 {n}끼 차이예요.',
+        'monthly.aim': '흰 선이 연두색 안에 오면 버거를 누르세요.',
         'monthly.ate': '먹었어요',
+        'monthly.behind': '현재 {r}위 · 단독 1위까지 {n}끼',
+        'monthly.best': '최고 {n}층',
+        'monthly.card': '스토리 이미지 저장',
+        'monthly.challenge': '친구에게 도전장 보내기',
         'monthly.choose': '행사를 선택해 주세요',
         'monthly.copied': '초대 링크를 복사했어요.',
         'monthly.copy': '링크 복사',
         'monthly.copyManual': '초대 링크를 선택했어요. 직접 복사해 주세요.',
         'monthly.count': '꽁밥 {n}회',
-        'monthly.create': '친구 모임 만들기',
+        'monthly.create': '방 만들기',
+        'monthly.dismiss': '초대 닫기',
+        'monthly.drop': '{n}층 · 지금 쌓기!',
         'monthly.duplicate': '이 모임에 같은 별명이 있어요. 다른 별명을 입력해 주세요.',
         'monthly.eatTitle': '오늘 먹은 꽁밥은?',
         'monthly.empty': '이달에 기록할 수 있는 꽁밥이 없어요.',
+        'monthly.end': '{n}층 완성!',
         'monthly.event': '먹은 꽁밥 고르기',
         'monthly.failed': '변경 사항을 저장하지 못했어요.',
         'monthly.feedError': '꽁밥 목록을 불러오지 못했어요. 기존 기록은 아래에 보여요.',
-        'monthly.friends': '친구 순위',
-        'monthly.intro': '먹고, 기록하고, 친구들과 순위 대결!',
+        'monthly.friends': '우리 방 순위',
+        'monthly.game': '버거 쌓기',
+        'monthly.go': '내 기록과 순위 보기',
+        'monthly.hint': '로그인 없이 도전하세요. 방 순위에는 반영되지 않아요.',
+        'monthly.intro': '이번 달, 누가 제일 많이 얻어먹었을까?',
         'monthly.invite': '친구 초대 링크',
+        'monthly.inviteStep': '초대가 도착했어요. 로그인 후 별명을 정하세요.',
+        'monthly.invited': '초대받은 방에 로그인하고 참여',
         'monthly.join': '초대받은 모임 참여',
         'monthly.kicker': '꽁밥 천국',
         'monthly.leader': '{rank}위 · {name} · {n}회',
@@ -214,23 +249,42 @@
         'monthly.leaveConfirm': '모임의 순위표에서 빠질까요? 내 기록은 남아요.',
         'monthly.loading': '기록을 불러오는 중이에요.',
         'monthly.logLabel': '{day} 꽁밥',
-        'monthly.login': '로그인하고 시작',
+        'monthly.login': '로그인하고 방 만들기',
+        'monthly.manual': '도전 링크를 복사하세요.',
         'monthly.month': '월 선택',
         'monthly.nickname': '순위표 별명',
         'monthly.noPrice': '비교 가격이 확인된 기록이 생기면 절약액을 보여드려요.',
+        'monthly.pending': '방 #{id}에 초대받았어요.',
+        'monthly.play': '무료로 한 판 →',
+        'monthly.poster': '내 기록 깰 수 있어?',
         'monthly.privacy': '친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.',
+        'monthly.rank': '우리 방 {n}위',
+        'monthly.refresh': '순위 새로고침',
+        'monthly.result': '내 순위 스토리 이미지 저장',
         'monthly.retry': '다시 불러오기',
+        'monthly.room': '우리 방 #{id} · {n}/30명',
+        'monthly.rules': '한 사람당 한 방에 참여할 수 있어요. 친구가 보낸 링크를 열면 그 방에 들어갈 수 있어요.',
         'monthly.saved': '비교 가격이 확인된 {n}회로 약 {won}원 절약',
-        'monthly.signIn': '로그인하면 기록을 남기고 친구 모임에 참여할 수 있어요.',
+        'monthly.send': '친구 초대하기',
+        'monthly.sent': '도전 링크를 복사했어요.',
+        'monthly.signIn': '이미 방이 있다면 로그인 후 내 순위가 보여요.',
+        'monthly.solo': '첫 상대를 초대해 보세요. 한 끼에 1점!',
+        'monthly.stepOne': '별명 하나로 우리 방 만들기',
+        'monthly.stepThree': '먹은 꽁밥을 기록하고 월말에 승부 보기',
+        'monthly.stepTwo': '단톡방에 링크 보내기 · 최대 30명',
         'monthly.summary': '월 결산',
-        'monthly.tier0': '🍽️ 아직 배고픈 중',
-        'monthly.tier1': '🌱 꽁밥 새내기',
-        'monthly.tier2': '🔥 꽁밥 단골',
-        'monthly.tier3': '👑 꽁밥왕',
+        'monthly.switch': '방 #{id}에 참여하려면 현재 방에서 먼저 나가세요.',
+        'monthly.target': '친구의 {n}층을 넘겨 보세요.',
+        'monthly.tie': '공동 1위! 한 끼 더 먹으면 단독 선두예요.',
+        'monthly.tier0': '첫 끼 도전',
+        'monthly.tier1': '꽁밥 새내기',
+        'monthly.tier2': '꽁밥 단골',
+        'monthly.tier3': '꽁밥왕',
         'monthly.title': '이달의 꽁밥왕',
         'monthly.unavailable': '월 결산을 불러오지 못했어요. 다시 시도해 주세요.',
         'monthly.undo': '기록 취소',
         'monthly.updated': '반영했어요.',
+        'monthly.win': '친구 기록 돌파!',
         'monthly.wrongInvite': '이 초대로 참여할 수 없어요. 친구에게 새 링크를 요청해 주세요.',
         'monthly.you': '나',
         'nav.choose': '오늘 뭐 먹지',
@@ -276,22 +330,37 @@
         'footer.sources': 'Listings come from campus notices, department mail, Instagram and reader tips. Check the original before you go, and tell us if something is wrong.',
         'footer.tagline': 'KAIST free food and cafeteria menus in one place',
         'footer.unofficial': 'Babdoduk is an unofficial site run by an individual, not an official KAIST or department notice.',
+        'monthly.again': 'Play again ↻',
+        'monthly.ahead': 'You lead by {n} meals!',
+        'monthly.aim': 'Tap the burger when the marker hits green.',
         'monthly.ate': 'I ate this',
+        'monthly.behind': 'Rank {r} · {n} more meals to take the lead',
+        'monthly.best': 'Best {n}',
+        'monthly.card': 'Save story image',
+        'monthly.challenge': 'Challenge a friend',
         'monthly.choose': 'Select an event',
         'monthly.copied': 'Invite link copied.',
         'monthly.copy': 'Copy link',
         'monthly.copyManual': 'Invite link selected. Copy it to share.',
         'monthly.count': 'Free meals: {n}',
-        'monthly.create': 'Create a group',
+        'monthly.create': 'Create room',
+        'monthly.dismiss': 'Dismiss invite',
+        'monthly.drop': '{n} layers · Drop!',
         'monthly.duplicate': 'This nickname is taken in the group. Choose another.',
         'monthly.eatTitle': 'What did you eat?',
         'monthly.empty': 'There are no visits to log for this month.',
+        'monthly.end': '{n} layers!',
         'monthly.event': 'Choose what you ate',
         'monthly.failed': 'The change could not be saved.',
         'monthly.feedError': 'The event list could not be loaded. Your saved records are below.',
-        'monthly.friends': 'Friends leaderboard',
-        'monthly.intro': 'Eat, log it, and outrank your friends!',
+        'monthly.friends': 'Room standings',
+        'monthly.game': 'Burger stack',
+        'monthly.go': 'My meals and standings',
+        'monthly.hint': 'No login needed. This game is separate from room rankings.',
+        'monthly.intro': 'Who scored the most free meals this month?',
         'monthly.invite': 'Invite link',
+        'monthly.inviteStep': 'You’re invited. Sign in and choose a nickname.',
+        'monthly.invited': 'Sign in to join this room',
         'monthly.join': 'Join the group you were invited to',
         'monthly.kicker': 'Free-food heaven',
         'monthly.leader': 'Rank {rank} · {name} · {n} visits',
@@ -299,23 +368,42 @@
         'monthly.leaveConfirm': 'Leave this leaderboard? Your personal records will stay.',
         'monthly.loading': 'Loading your records.',
         'monthly.logLabel': 'Free food on {day}',
-        'monthly.login': 'Sign in to start',
+        'monthly.login': 'Sign in to start a room',
+        'monthly.manual': 'Copy your challenge link.',
         'monthly.month': 'Choose a month',
         'monthly.nickname': 'Leaderboard nickname',
         'monthly.noPrice': 'Savings appear when a logged visit has a documented reference price.',
+        'monthly.pending': 'Invitation to room #{id}',
+        'monthly.play': 'Play free →',
+        'monthly.poster': 'Can you beat me?',
         'monthly.privacy': 'Friends see your nickname and total for the month. Each person logs their own meals.',
+        'monthly.rank': 'Rank {n}',
+        'monthly.refresh': 'Refresh ranks',
+        'monthly.result': 'Save my rank for Stories',
         'monthly.retry': 'Reload',
+        'monthly.room': 'Room #{id} · {n}/30',
+        'monthly.rules': 'One room per person. Open a friend’s invitation link to join their room.',
         'monthly.saved': 'Estimated savings of ₩{won} across {n} visits with reference prices',
-        'monthly.signIn': 'Sign in to log visits and join a group.',
+        'monthly.send': 'Invite friends',
+        'monthly.sent': 'Challenge link copied.',
+        'monthly.signIn': 'Already in a room? Sign in to see your rank.',
+        'monthly.solo': 'Invite your first rival. One point per meal!',
+        'monthly.stepOne': 'Start a room with a nickname',
+        'monthly.stepThree': 'Log free meals and race to the end of the month',
+        'monthly.stepTwo': 'Drop the link in your chat · up to 30',
         'monthly.summary': 'Monthly recap',
-        'monthly.tier0': '🍽️ Still hungry',
-        'monthly.tier1': '🌱 Free-food rookie',
-        'monthly.tier2': '🔥 Free-food regular',
-        'monthly.tier3': '👑 Free-food king',
+        'monthly.switch': 'Leave your current room first to join #{id}.',
+        'monthly.target': 'Beat your friend’s {n} layers.',
+        'monthly.tie': 'Tied for first. One more meal takes the lead.',
+        'monthly.tier0': 'First bite',
+        'monthly.tier1': 'Rookie',
+        'monthly.tier2': 'Regular',
+        'monthly.tier3': 'Meal champ',
         'monthly.title': 'Free food challenge',
         'monthly.unavailable': 'The monthly recap is unavailable. Try again.',
         'monthly.undo': 'Remove record',
         'monthly.updated': 'Updated.',
+        'monthly.win': 'You beat your friend!',
         'monthly.wrongInvite': 'This invite cannot be used. Ask a friend for a current link.',
         'monthly.you': 'you',
         'nav.choose': 'What to eat',
@@ -349,6 +437,7 @@
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
   <script src="js/babdoduk-account.js?v=cb87a0a005"></script>
-  <script src="js/monthly-meals.js?v=bbe0b8d368"></script>
+  <script type="module" src="js/monthly-game.js?v=09835c6164"></script>
+  <script src="js/monthly-meals.js?v=4773bb4d22"></script>
 </body>
 </html>

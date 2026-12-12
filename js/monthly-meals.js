@@ -33,7 +33,7 @@
       const slot = document.createElement('span');
       slot.className = 'mm-stamp' + (i < count ? ' is-on' : '') + (i === 9 ? ' mm-stamp--goal' : '');
       slot.style.setProperty('--r', ((i * 37) % 13 - 6) + 'deg');
-      slot.textContent = i === 9 ? '👑' : i < count ? '🍚' : String(i + 1);
+      slot.textContent = i < count ? '✓' : String(i + 1);
       return slot;
     });
   }
@@ -47,12 +47,27 @@
     return new Option(text, value);
   }
 
+  let clearFeedback;
   function setStatus(key) {
+    clearTimeout(clearFeedback);
+    if (['copied', 'updated'].includes(key)) clearFeedback = setTimeout(() => setStatus(''), 3000);
     status = key;
-    byId('status').textContent = key ? tr(key) : '';
+    byId('status').textContent = !recap && key ? tr(key) : '';
+    byId('feedback').textContent = recap && key ? tr(key) : '';
+  }
+
+  function dismissInvite() {
+    invite = null;
+    try { sessionStorage.removeItem(inviteKey); } catch { /* Optional storage. */ }
+    if (location.hash.startsWith('#monthly-meals=')) history.replaceState(null, '', location.pathname);
   }
 
   function render() {
+    if (invite && invite === recap?.group) dismissInvite();
+    byId('login').textContent = tr(invite ? 'invited' : 'login');
+    byId('guest').querySelector('li').textContent = tr(invite ? 'inviteStep' : 'stepOne');
+    byId('jump').hidden = !recap;
+    byId('jump').textContent = tr(recap?.group ? 'go' : invite ? 'join' : 'create');
     setStatus(status);
     byId('retry').hidden = !unavailable && !feedFailed;
     byId('controls').hidden = !recap;
@@ -105,6 +120,19 @@
 
     byId('group').hidden = !!recap.group;
     byId('join').hidden = !invite;
+    byId('create').hidden = !!invite;
+    byId('dismiss').hidden = !invite;
+    const room = recap.group ? tr('room', { id: recap.group.slice(0, 6), n: recap.leaders.length }) : '';
+    const pending = invite ? tr(recap.group ? 'switch' : 'pending', { id: invite.slice(0, 6) }) : '';
+    byId('room').textContent = [room, pending].filter(Boolean).join(' · ');
+    const me = recap.leaders.find(row => row.own);
+    const rivals = recap.leaders.filter(row => !row.own);
+    const gap = (me?.meals || 0) - Math.max(0, ...rivals.map(row => row.meals));
+    byId('result').hidden = !me;
+    byId('result').dataset.rank = me?.rank || '';
+    byId('result').dataset.meals = me?.meals || 0;
+    byId('chase').textContent = !rivals.length || !me ? tr('solo') :
+      gap > 0 ? tr('ahead', { n: gap }) : gap === 0 ? tr('tie') : tr('behind', { r: me.rank, n: 1 - gap });
     byId('sharing').hidden = !recap.group;
     byId('invite').value = recap.group ? location.origin + location.pathname + '#monthly-meals=' + recap.group : '';
     const most = Math.max(1, ...recap.leaders.map((row) => row.meals));
@@ -113,7 +141,7 @@
       const medal = document.createElement('span');
       medal.className = 'mm-medal';
       medal.setAttribute('aria-hidden', 'true');
-      medal.textContent = ['🥇', '🥈', '🥉'][row.rank - 1] || String(row.rank);
+      medal.textContent = String(row.rank).padStart(2, '0');
       const text = document.createElement('span');
       text.className = 'mm-leader-text';
       text.textContent = tr('leader', { rank: row.rank, name: row.nickname, n: row.meals }) +
@@ -165,11 +193,7 @@
       recap = data;
       month = nextMonth;
       unavailable = false;
-      if (action === 'join') {
-        invite = null;
-        try { sessionStorage.removeItem(inviteKey); } catch { /* Optional storage. */ }
-        history.replaceState(null, '', '#monthly-meals');
-      }
+      if (action === 'join') dismissInvite();
       setStatus(feedFailed ? 'feedError' : action === 'read' ? '' : 'updated');
     } catch (error) {
       unavailable = action === 'read';
@@ -186,13 +210,16 @@
     byId('retry').hidden = true;
     try {
       if (!account?.hasSession() || !await account.currentUser()) {
-        byId('login').hidden = false;
-        setStatus('signIn');
+        byId('guest').hidden = false;
+        setStatus('');
+        render();
         return;
       }
-      byId('login').hidden = true;
+      byId('guest').hidden = true;
       client = await account.client();
+      const firstVisit = !recap;
       await Promise.all([loadEvents(), update('read')]);
+      if (firstVisit && recap && invite) byId('controls').scrollIntoView();
       if (feedFailed && recap && !unavailable) setStatus('feedError');
       render();
     } catch {
@@ -208,6 +235,7 @@
     update('record', { p_event: byId('event').value });
   });
   function submitGroup(action) {
+    byId('nickname').value = byId('nickname').value.trim();
     if (!byId('group').reportValidity()) return;
     const params = { p_nickname: byId('nickname').value };
     if (action === 'join') params.p_group = invite;
@@ -220,6 +248,16 @@
   });
   byId('leave').addEventListener('click', () => {
     if (window.confirm(tr('leaveConfirm'))) update('leave');
+  });
+  byId('refresh').addEventListener('click', () => update('read'));
+  byId('dismiss').addEventListener('click', () => { dismissInvite(); render(); });
+  byId('share').hidden = !navigator.share;
+  byId('share').addEventListener('click', async () => {
+    try {
+      await navigator.share({ title: tr('title'), text: tr('intro'), url: byId('invite').value });
+    } catch (error) {
+      if (error.name !== 'AbortError') byId('copy').click();
+    }
   });
   byId('copy').addEventListener('click', async () => {
     try {
@@ -234,7 +272,13 @@
   byId('invite').addEventListener('focus', (event) => event.target.select());
   byId('retry').addEventListener('click', start);
   document.addEventListener('babdoduk-lang', render);
-  if (invite && location.hash.includes('=')) byId('meals').scrollIntoView();
+  window.addEventListener('hashchange', () => {
+    const token = location.hash.slice('#monthly-meals='.length);
+    if (!location.hash.startsWith('#monthly-meals=') || !uuid.test(token)) return;
+    invite = token;
+    try { sessionStorage.setItem(inviteKey, invite); } catch { /* Optional storage. */ }
+    render();
+  });
   setStatus('loading');
   start();
 }());
