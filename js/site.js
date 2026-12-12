@@ -37,7 +37,7 @@
   };
   var LAB_HOST = 'babdoduk-lab.vercel.app';
   var LAB_LINKS = [
-    ['lab.html#monthly-meals', 'nav.labMonthly', '이달의 꽁밥왕'],
+    ['monthly.html', 'nav.labMonthly', '이달의 꽁밥왕'],
     ['cardnews.html', 'nav.labCards', '카드뉴스'],
     ['panel.html', 'nav.labPanel', '가상 평가단']
   ];
@@ -89,7 +89,7 @@
     } catch (e) {}
     if (off) return null;
     var page = (loc.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(page) || page === 'panel') return null;
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(page) || page === 'panel' || page === 'monthly') return null;
     var ua = nav.userAgent || '';
     var tablet = /iPad|Tablet/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1) ||
       (/Android/.test(ua) && !/Mobile/.test(ua));

@@ -57,7 +57,7 @@ def test_monthly_recap_and_group_invite():
             return request.fulfill(status=404)
 
         page.route("**/*", route)
-        page.goto(f"https://babdoduk-lab.vercel.app/lab.html#monthly-meals={GROUP}",
+        page.goto(f"https://babdoduk-lab.vercel.app/monthly.html#monthly-meals={GROUP}",
                   wait_until="networkidle")
         assert page.locator("#monthly-event option").count() == 2
         page.locator("#monthly-nickname").fill("Student")

@@ -452,7 +452,7 @@
         location.replace('panel.html'); return;
       }
       if (state.next === 'monthly' && location.hostname === 'babdoduk-lab.vercel.app') {
-        location.replace('lab.html#monthly-meals'); return;
+        location.replace('monthly.html'); return;
       }
       var pushKnown = P ? P.status().then(function (s) { state.push = s; }, function () { state.push = 'hidden'; }) : null;
       return Promise.all([loadAccount(), loadFeed(), pushKnown]).then(function () {

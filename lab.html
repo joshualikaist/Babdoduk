@@ -202,18 +202,6 @@
       color: #4338ca;
     }
 
-    .monthly-meals fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-    .monthly-meals input, .monthly-meals select {
-      display: block;
-      width: min(100%, 26rem);
-      box-sizing: border-box;
-      margin: .4rem 0 .65rem;
-      padding: .6rem;
-      font: inherit;
-    }
-    .monthly-meals li { overflow-wrap: anywhere; margin-bottom: .45rem; }
-    .monthly-meals li button { margin-inline-start: .5rem; }
-    .monthly-meals [hidden] { display: none !important; }
     .lab-panel--gb-draft .event-detail-sheet {
       display: flex;
       flex-direction: column;
@@ -308,7 +296,7 @@
             <a class="nav-mega-link" href="history.html" data-i18n="nav.history">역사</a>
             <a class="nav-mega-link" href="tip.html" data-i18n="nav.tip">꽁밥 제보</a>
             <a class="nav-mega-link" href="https://naver.me/5NeqUPzI" target="_blank" rel="noopener" data-i18n="nav.map">맛집 지도</a>
-            <a class="nav-mega-link" href="lab.html#monthly-meals" data-i18n="nav.labMonthly">이달의 꽁밥왕</a>
+            <a class="nav-mega-link" href="monthly.html" data-i18n="nav.labMonthly">이달의 꽁밥왕</a>
             <a class="nav-mega-link" href="cardnews.html" data-i18n="nav.labCards">카드뉴스</a>
             <a class="nav-mega-link" href="panel.html" data-i18n="nav.labPanel">가상 평가단</a>
           </div>
@@ -323,46 +311,6 @@
     <h1 class="lab-title" data-i18n="lab.title">실험실</h1>
     <p class="lab-kicker" data-i18n="lab.kicker">Beta / draft</p>
     <p class="lab-lead" data-i18n="lab.lead">정식 서비스와 따로 시험하는 곳이에요.</p>
-    <section id="monthly-meals" class="lab-panel monthly-meals" aria-labelledby="monthly-heading">
-      <h2 id="monthly-heading" data-i18n="lab.monthly.title">이달의 꽁밥왕</h2>
-      <p data-i18n="lab.monthly.intro">먹은 꽁밥을 기록하고 친구들과 이번 달 순위를 확인해 보세요.</p>
-      <details>
-        <summary data-i18n="lab.monthly.setup">운영자용 DB 설정</summary>
-        <p data-i18n="lab.monthly.setupHelp">SQL 파일을 내려받아 Supabase SQL Editor에서 실행하면 기록과 친구 순위가 활성화돼요.</p>
-        <a class="lab-btn" href="data/lab/019_monthly_meals.sql" download data-i18n="lab.monthly.downloadSql">SQL 파일 다운로드</a>
-        <a class="lab-btn lab-btn--ghost" href="https://supabase.com/dashboard/project/myjglfynhnptlclawlcc/sql/new" target="_blank" rel="noopener" data-i18n="lab.monthly.openSql">Supabase SQL Editor 열기</a>
-      </details>
-      <p id="monthly-status" role="status"></p>
-      <a id="monthly-login" class="lab-btn" href="my.html?next=monthly" hidden data-i18n="lab.monthly.login">로그인</a>
-      <button type="button" id="monthly-retry" class="lab-btn" hidden data-i18n="lab.monthly.retry">다시 불러오기</button>
-      <fieldset id="monthly-controls" hidden>
-        <legend data-i18n="lab.monthly.summary">월 결산</legend>
-        <label for="monthly-month" data-i18n="lab.monthly.month">월 선택</label>
-        <select id="monthly-month"></select>
-        <p id="monthly-summary"></p>
-        <form id="monthly-record">
-          <label for="monthly-event" data-i18n="lab.monthly.event">먹은 꽁밥 고르기</label>
-          <select id="monthly-event" required></select>
-          <button class="lab-btn" data-i18n="lab.monthly.ate">먹었어요</button>
-        </form>
-        <ul id="monthly-log"></ul>
-        <h3 data-i18n="lab.monthly.friends">친구 순위</h3>
-        <p data-i18n="lab.monthly.privacy">친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.</p>
-        <form id="monthly-group">
-          <label for="monthly-nickname" data-i18n="lab.monthly.nickname">순위표 별명</label>
-          <input id="monthly-nickname" required maxlength="20" autocomplete="off">
-          <button type="button" id="monthly-create" class="lab-btn" data-i18n="lab.monthly.create">친구 모임 만들기</button>
-          <button id="monthly-join" class="lab-btn" hidden data-i18n="lab.monthly.join">초대받은 모임 참여</button>
-        </form>
-        <div id="monthly-sharing" hidden>
-          <ul id="monthly-leaders"></ul>
-          <label for="monthly-invite" data-i18n="lab.monthly.invite">친구 초대 링크</label>
-          <input id="monthly-invite" readonly>
-          <button type="button" id="monthly-copy" class="lab-btn" data-i18n="lab.monthly.copy">링크 복사</button>
-          <button type="button" id="monthly-leave" class="lab-btn lab-btn--ghost" data-i18n="lab.monthly.leave">모임 나가기</button>
-        </div>
-      </fieldset>
-    </section>
     <section class="lab-panel" aria-labelledby="lab-how-heading">
       <h2 id="lab-how-heading" data-i18n="lab.panelUseTitle">이 페이지 쓰는 법</h2>
       <ul class="lab-list">
@@ -515,46 +463,6 @@
         'lab.icsUpcomingSummary': '앞으로 예정 30건 (필터 없음 · 디버그)',
         'lab.kicker': 'Beta / draft',
         'lab.lead': '정식 서비스와 따로 시험하는 곳이에요.',
-        'lab.monthly.ate': '먹었어요',
-        'lab.monthly.choose': '행사를 선택해 주세요',
-        'lab.monthly.copied': '초대 링크를 복사했어요.',
-        'lab.monthly.copy': '링크 복사',
-        'lab.monthly.copyManual': '초대 링크를 선택했어요. 직접 복사해 주세요.',
-        'lab.monthly.count': '꽁밥 {n}회',
-        'lab.monthly.create': '친구 모임 만들기',
-        'lab.monthly.downloadSql': 'SQL 파일 다운로드',
-        'lab.monthly.duplicate': '이 모임에 같은 별명이 있어요. 다른 별명을 입력해 주세요.',
-        'lab.monthly.empty': '이달에 기록할 수 있는 꽁밥이 없어요.',
-        'lab.monthly.event': '먹은 꽁밥 고르기',
-        'lab.monthly.failed': '변경 사항을 저장하지 못했어요.',
-        'lab.monthly.feedError': '꽁밥 목록을 불러오지 못했어요. 기존 기록은 아래에 보여요.',
-        'lab.monthly.friends': '친구 순위',
-        'lab.monthly.intro': '먹은 꽁밥을 기록하고 친구들과 이번 달 순위를 확인해 보세요.',
-        'lab.monthly.invite': '친구 초대 링크',
-        'lab.monthly.join': '초대받은 모임 참여',
-        'lab.monthly.leader': '{rank}위 · {name} · {n}회',
-        'lab.monthly.leave': '모임 나가기',
-        'lab.monthly.leaveConfirm': '모임의 순위표에서 빠질까요? 내 기록은 남아요.',
-        'lab.monthly.loading': '기록을 불러오는 중이에요.',
-        'lab.monthly.logLabel': '{day} 꽁밥',
-        'lab.monthly.login': '로그인',
-        'lab.monthly.month': '월 선택',
-        'lab.monthly.nickname': '순위표 별명',
-        'lab.monthly.noPrice': '비교 가격이 확인된 기록이 생기면 절약액을 보여드려요.',
-        'lab.monthly.openSql': 'Supabase SQL Editor 열기',
-        'lab.monthly.privacy': '친구에게는 별명과 그 달의 전체 횟수가 보여요. 기록은 직접 입력해요.',
-        'lab.monthly.retry': '다시 불러오기',
-        'lab.monthly.saved': '비교 가격이 확인된 {n}회로 약 {won}원 절약',
-        'lab.monthly.setup': '운영자용 DB 설정',
-        'lab.monthly.setupHelp': 'SQL 파일을 내려받아 Supabase SQL Editor에서 실행하면 기록과 친구 순위가 활성화돼요.',
-        'lab.monthly.signIn': '로그인하면 기록을 남기고 친구 모임에 참여할 수 있어요.',
-        'lab.monthly.summary': '월 결산',
-        'lab.monthly.title': '이달의 꽁밥왕',
-        'lab.monthly.unavailable': '월 결산을 불러오지 못했어요. 다시 시도해 주세요.',
-        'lab.monthly.undo': '기록 취소',
-        'lab.monthly.updated': '반영했어요.',
-        'lab.monthly.wrongInvite': '이 초대로 참여할 수 없어요. 친구에게 새 링크를 요청해 주세요.',
-        'lab.monthly.you': '나',
         'lab.next1': '먹방 가계부 기록 내보내기·가져오기(JSON) — 서버 없이 브라우저 기록을 백업',
         'lab.panelNextTitle': '다음에 붙일 수 있는 것',
         'lab.panelUseTitle': '이 페이지 쓰는 법',
@@ -632,46 +540,6 @@
         'lab.icsUpcomingSummary': 'Next 30 events (unfiltered · debug)',
         'lab.kicker': 'Beta / draft',
         'lab.lead': 'A place to try things apart from the public service.',
-        'lab.monthly.ate': 'I ate this',
-        'lab.monthly.choose': 'Select an event',
-        'lab.monthly.copied': 'Invite link copied.',
-        'lab.monthly.copy': 'Copy link',
-        'lab.monthly.copyManual': 'Invite link selected. Copy it to share.',
-        'lab.monthly.count': '{n} free food visits',
-        'lab.monthly.create': 'Create a group',
-        'lab.monthly.downloadSql': 'Download SQL file',
-        'lab.monthly.duplicate': 'This nickname is taken in the group. Choose another.',
-        'lab.monthly.empty': 'There are no visits to log for this month.',
-        'lab.monthly.event': 'Choose what you ate',
-        'lab.monthly.failed': 'The change could not be saved.',
-        'lab.monthly.feedError': 'The event list could not be loaded. Your saved records are below.',
-        'lab.monthly.friends': 'Friends leaderboard',
-        'lab.monthly.intro': 'Log the free food you ate and compare monthly totals with friends.',
-        'lab.monthly.invite': 'Invite link',
-        'lab.monthly.join': 'Join the group you were invited to',
-        'lab.monthly.leader': 'Rank {rank} · {name} · {n} visits',
-        'lab.monthly.leave': 'Leave group',
-        'lab.monthly.leaveConfirm': 'Leave this leaderboard? Your personal records will stay.',
-        'lab.monthly.loading': 'Loading your records.',
-        'lab.monthly.logLabel': 'Free food on {day}',
-        'lab.monthly.login': 'Sign in',
-        'lab.monthly.month': 'Choose a month',
-        'lab.monthly.nickname': 'Leaderboard nickname',
-        'lab.monthly.noPrice': 'Savings appear when a logged visit has a documented reference price.',
-        'lab.monthly.openSql': 'Open Supabase SQL Editor',
-        'lab.monthly.privacy': 'Friends see your nickname and total for the month. Each person logs their own meals.',
-        'lab.monthly.retry': 'Reload',
-        'lab.monthly.saved': 'Estimated savings of ₩{won} across {n} visits with reference prices',
-        'lab.monthly.setup': 'Database setup for the site owner',
-        'lab.monthly.setupHelp': 'Download the SQL file and run it in the Supabase SQL Editor to enable meal records and leaderboards.',
-        'lab.monthly.signIn': 'Sign in to log visits and join a group.',
-        'lab.monthly.summary': 'Monthly recap',
-        'lab.monthly.title': 'Free food challenge',
-        'lab.monthly.unavailable': 'The monthly recap is unavailable. Try again.',
-        'lab.monthly.undo': 'Remove record',
-        'lab.monthly.updated': 'Updated.',
-        'lab.monthly.wrongInvite': 'This invite cannot be used. Ask a friend for a current link.',
-        'lab.monthly.you': 'you',
         'lab.next1': 'Food-log export/import (JSON) to back up browser entries without a server',
         'lab.panelNextTitle': 'What you can add next',
         'lab.panelUseTitle': 'How to use this page',
@@ -703,12 +571,8 @@
       }
     };
   </script>
-  <script src="js/site.js?v=eeacca7e9a"></script>
+  <script src="js/site.js?v=2f4bd81142"></script>
   <!-- @end i18n -->
-  <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
-  <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
-  <script src="js/babdoduk-account.js?v=cb87a0a005"></script>
-  <script src="js/monthly-meals.js?v=e81ea75cce"></script>
 
   <script>
     (function () {

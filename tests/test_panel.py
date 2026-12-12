@@ -164,7 +164,7 @@ def test_the_page_is_lab_only_and_uncounted():
     assert "panel\\\\.html|data/panel/.+" in vercel
     html = (ROOT / "panel.html").read_text(encoding="utf-8")
     assert '<meta name="robots" content="noindex, nofollow" />' in html
-    assert "page === 'panel') return null;" in (ROOT / "js/site.js").read_text(encoding="utf-8")
+    assert "page === 'panel' || page === 'monthly') return null;" in (ROOT / "js/site.js").read_text(encoding="utf-8")
 
 
 def test_the_split_screen_replays_each_reviewer_in_its_own_pane(browser):

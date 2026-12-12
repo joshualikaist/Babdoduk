@@ -16,8 +16,8 @@ from deploy_headers import response_headers
 ROOT = Path(__file__).resolve().parents[1]
 LAB_HOST = "babdoduk-lab.vercel.app"
 LAB_ONLY = ("food.html", "lab.html", "lab-ggongbab.html", "cardnews.html", "data/cardnews/index.json",
-            "data/cardnews/2026-11-02/1.png", "panel.html", "data/panel/latest.json", "bobyak.html", "data/places/latest.json", "calendar.ics",
-            "data/food-log.json", "data/lab/019_monthly_meals.sql")
+            "data/cardnews/2026-11-02/1.png", "panel.html", "data/panel/latest.json", "bobyak.html", "monthly.html", "data/places/latest.json", "calendar.ics",
+            "data/food-log.json")
 SITE = ("index.html", "ggongbab.html", "mukbang.html", "event.html", "history.html", "choose.html", "tip.html", "privacy.html", "my.html",
         "manifest.json", "css/site.css", "js/home.js", "images/og-babdoduk.png", "data/ggongbab/latest.json",
         "data/kaist-menu/week.json", "data/magazine/index.json")
@@ -207,11 +207,3 @@ def test_html_policy_keeps_the_existing_script_font_and_map_sources():
         assert "wss://myjglfynhnptlclawlcc.supabase.co" in directives["connect-src"].split()
         assert directives["worker-src"] == "'self' blob:"
         assert "https:" in directives["img-src"].split()
-
-
-def test_monthly_meals_download_matches_the_migration():
-    path = "data/lab/019_monthly_meals.sql"
-    assert (ROOT / path).read_bytes() == (ROOT / "supabase/migrations/019_monthly_meals.sql").read_bytes()
-    [route] = [r for r in routes() if re.fullmatch(r["src"], "/" + path)
-               and "Content-Disposition" in r.get("headers", {})]
-    assert route["headers"]["Content-Disposition"] == "attachment; filename=019_monthly_meals.sql"

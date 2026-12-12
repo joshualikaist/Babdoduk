@@ -26,7 +26,7 @@
   if (!uuid.test(invite || '')) invite = null;
 
   function tr(key, values = {}) {
-    const text = window.BABDODUK_STR[locale()]['lab.monthly.' + key];
+    const text = window.BABDODUK_STR[locale()]['monthly.' + key];
     return text.replace(/\{(\w+)\}/g, (_, field) => values[field] ?? '');
   }
 
