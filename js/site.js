@@ -36,10 +36,15 @@
     return document.documentElement.lang === 'en' ? 'en' : 'ko';
   };
   var LAB_HOST = 'babdoduk-lab.vercel.app';
-  var LAB_LINKS = [['cardnews.html', 'nav.labCards', '카드뉴스'], ['panel.html', 'nav.labPanel', '가상 평가단']];
+  var LAB_LINKS = [
+    ['lab.html#monthly-meals', 'nav.labMonthly', '이달의 꽁밥왕'],
+    ['cardnews.html', 'nav.labCards', '카드뉴스'],
+    ['panel.html', 'nav.labPanel', '가상 평가단']
+  ];
   var morePanel = document.getElementById('navMorePanel');
-  if (location.hostname === LAB_HOST && morePanel && !morePanel.querySelector('a[href="cardnews.html"]')) {
+  if (location.hostname === LAB_HOST && morePanel) {
     LAB_LINKS.forEach(function (link) {
+      if (morePanel.querySelector('a[href="' + link[0] + '"]')) return;
       var a = document.createElement('a');
       a.className = 'nav-mega-link';
       a.href = link[0];

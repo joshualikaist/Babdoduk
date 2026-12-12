@@ -51,6 +51,7 @@ I18N = ROOT / "i18n"
 COMMON_STRINGS = ("a11y", "nav", "footer")
 
 LAB_LINKS = [
+    '<a class="nav-mega-link" href="lab.html#monthly-meals" data-i18n="nav.labMonthly">이달의 꽁밥왕</a>',
     '<a class="nav-mega-link" href="cardnews.html" data-i18n="nav.labCards">카드뉴스</a>',
     '<a class="nav-mega-link" href="panel.html" data-i18n="nav.labPanel">가상 평가단</a>',
 ]

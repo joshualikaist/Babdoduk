@@ -86,7 +86,15 @@
       "dest": "/api/cal?t=$1&profile=1"
     },
     {
-      "src": "/(food\\.html|lab\\.html|lab-ggongbab\\.html|cardnews\\.html|data/cardnews/.+|panel\\.html|data/panel/.+|bobyak\\.html|data/places/.+|calendar\\.ics|data/food-log\\.json)",
+      "src": "/data/lab/019_monthly_meals\\.sql",
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Disposition": "attachment; filename=019_monthly_meals.sql"
+      },
+      "continue": true
+    },
+    {
+      "src": "/(food\\.html|lab\\.html|lab-ggongbab\\.html|cardnews\\.html|data/cardnews/.+|panel\\.html|data/panel/.+|bobyak\\.html|data/places/.+|calendar\\.ics|data/food-log\\.json|data/lab/019_monthly_meals\\.sql)",
       "missing": [
         {
           "type": "host",

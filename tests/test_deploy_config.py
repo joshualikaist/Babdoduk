@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAB_HOST = "babdoduk-lab.vercel.app"
 LAB_ONLY = ("food.html", "lab.html", "lab-ggongbab.html", "cardnews.html", "data/cardnews/index.json",
             "data/cardnews/2026-11-02/1.png", "panel.html", "data/panel/latest.json", "bobyak.html", "data/places/latest.json", "calendar.ics",
-            "data/food-log.json")
+            "data/food-log.json", "data/lab/019_monthly_meals.sql")
 SITE = ("index.html", "ggongbab.html", "mukbang.html", "event.html", "history.html", "choose.html", "tip.html", "privacy.html", "my.html",
         "manifest.json", "css/site.css", "js/home.js", "images/og-babdoduk.png", "data/ggongbab/latest.json",
         "data/kaist-menu/week.json", "data/magazine/index.json")
@@ -100,7 +100,7 @@ def test_only_our_domain_may_read_the_data_from_another_site_and_the_rights_noti
     for path in SITE:
         if not path.startswith("data/"):
             assert not re.fullmatch(data[0]["src"], "/" + path), path
-    [notice] = [r for r in header_routes if "Content-Type" in r["headers"]]
+    [notice] = [r for r in header_routes if re.fullmatch(r["src"], "/LICENSE") and "Content-Type" in r["headers"]]
     assert re.fullmatch(notice["src"], "/LICENSE")
     assert notice["headers"] == {"Content-Type": "text/plain; charset=utf-8"}
     assert "status" in routes()[-1]
@@ -207,3 +207,11 @@ def test_html_policy_keeps_the_existing_script_font_and_map_sources():
         assert "wss://myjglfynhnptlclawlcc.supabase.co" in directives["connect-src"].split()
         assert directives["worker-src"] == "'self' blob:"
         assert "https:" in directives["img-src"].split()
+
+
+def test_monthly_meals_download_matches_the_migration():
+    path = "data/lab/019_monthly_meals.sql"
+    assert (ROOT / path).read_bytes() == (ROOT / "supabase/migrations/019_monthly_meals.sql").read_bytes()
+    [route] = [r for r in routes() if re.fullmatch(r["src"], "/" + path)
+               and "Content-Disposition" in r.get("headers", {})]
+    assert route["headers"]["Content-Disposition"] == "attachment; filename=019_monthly_meals.sql"
