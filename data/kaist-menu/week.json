@@ -1,58 +1,58 @@
 {
   "schemaVersion": 1,
-  "weekStart": "2026-12-07",
-  "weekEnd": "2026-12-13",
-  "generatedAt": "2026-12-13T23:35:53+09:00",
+  "weekStart": "2026-12-14",
+  "weekEnd": "2026-12-20",
+  "generatedAt": "2026-12-14T00:18:13+09:00",
   "timezone": "Asia/Seoul",
   "days": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-14",
       "available": true,
-      "restaurantCount": 8,
+      "restaurantCount": 7,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-07T19:10:35+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "available": true,
-      "restaurantCount": 8,
+      "restaurantCount": 7,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-08T21:46:22+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "available": true,
-      "restaurantCount": 8,
+      "restaurantCount": 7,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-09T21:48:40+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-17",
       "available": true,
-      "restaurantCount": 8,
+      "restaurantCount": 6,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-10T18:02:22+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-18",
       "available": true,
-      "restaurantCount": 8,
+      "restaurantCount": 6,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-11T19:38:04+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-12",
+      "date": "2026-12-19",
       "available": true,
-      "restaurantCount": 5,
+      "restaurantCount": 4,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-12T01:29:36+09:00"
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     },
     {
-      "date": "2026-12-13",
+      "date": "2026-12-20",
       "available": true,
-      "restaurantCount": 5,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-13T00:46:59+09:00"
+      "restaurantCount": 4,
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-14T00:18:13+09:00"
     }
   ]
 }
