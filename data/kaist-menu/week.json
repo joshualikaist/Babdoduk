@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "weekStart": "2026-12-07",
   "weekEnd": "2026-12-13",
-  "generatedAt": "2026-12-13T00:46:59+09:00",
+  "generatedAt": "2026-12-13T23:35:53+09:00",
   "timezone": "Asia/Seoul",
   "days": [
     {
@@ -51,7 +51,7 @@
       "date": "2026-12-13",
       "available": true,
       "restaurantCount": 5,
-      "status": "AVAILABLE",
+      "status": "STALE_SAVED_DATA",
       "fetchedAt": "2026-12-13T00:46:59+09:00"
     }
   ]
