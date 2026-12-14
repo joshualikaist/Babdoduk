@@ -256,10 +256,15 @@ class SupabaseRepository:
             raw_ids = sorted({raw for ids in raw_ids_by_event.values() for raw in ids})
             runs: list[dict[str, Any]] = []
             for i in range(0, len(raw_ids), RUN_BATCH):
-                runs += self.client.select_all("ai_parse_runs", {
+                page = self.client.select_all("ai_parse_runs", {
                     "raw_item_id": f"in.({','.join(raw_ids[i:i + RUN_BATCH])})",
                     "prompt_version": f"eq.{PROMPT_VERSION}", "status": "eq.ok", "role": "eq.primary",
-                    "select": "id,raw_item_id,parsed_json,created_at", "order": "id.asc"})
+                    "select": ("raw_item_id,created_at,event_start:parsed_json->event_start,"
+                               "sessions:parsed_json->sessions,audience:parsed_json->audience"),
+                    "order": "id.asc"})
+                for row in page:
+                    runs.append({"raw_item_id": row["raw_item_id"], "created_at": row["created_at"],
+                                 "parsed_json": {key: row[key] for key in ("event_start", "sessions", "audience")}})
             attach_extras(events, raw_ids_by_event, runs)
         except Exception:  # noqa: BLE001 - optional detail must never stop an export
             return
