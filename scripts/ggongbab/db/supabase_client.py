@@ -7,11 +7,13 @@ or the frontend.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import ssl
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from typing import Any, Optional
 
 UA = "BabdodukGgongbab/1.0 (+https://github.com/joshualikaist/Babdoduk)"
@@ -39,6 +41,7 @@ class SupabaseClient:
             "apikey": self.key,
             "Authorization": f"Bearer {self.key}",
             "Accept": "application/json",
+            "Accept-Encoding": "gzip",
             "Content-Type": "application/json",
             "User-Agent": UA,
         }
@@ -46,11 +49,21 @@ class SupabaseClient:
             headers["Prefer"] = prefer
         data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
         req = urllib.request.Request(url, data=data, method=method, headers=headers)
+
+        def read_body(response):
+            data = response.read()
+            if response.headers.get("Content-Encoding", "").lower() == "gzip":
+                try:
+                    return gzip.decompress(data)
+                except (OSError, EOFError, zlib.error) as exc:
+                    raise SupabaseError(f"{method} {table}: invalid gzip response") from exc
+            return data
+
         try:
             with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
-                raw = res.read()
+                raw = read_body(res)
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", "replace")[:300]
+            detail = read_body(exc).decode("utf-8", "replace")[:300]
             raise SupabaseError(f"{method} {table}: HTTP {exc.code} {detail}") from exc
         except (urllib.error.URLError, TimeoutError) as exc:
             raise SupabaseError(f"{method} {table}: {exc.__class__.__name__}") from exc
