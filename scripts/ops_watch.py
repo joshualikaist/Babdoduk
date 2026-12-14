@@ -52,7 +52,11 @@ def collect(state, now):
     complete = [r for r in recent if r["status"] == "completed" and r["conclusion"] != "cancelled"]
     if not complete or complete[0]["conclusion"] != "success":
         issues.add("꽁밥 갱신 실패 또는 기록 없음")
-    if not any(r["conclusion"] == "success" and
+    successes = [dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00")).timestamp()
+                 for r in complete if r["conclusion"] == "success"]
+    if successes:
+        state["last_refresh"] = max(successes)
+    if 11 <= now.hour < 22 and not any(r["conclusion"] == "success" and
                (now - dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00"))).total_seconds()
                < 10800 for r in complete):
         issues.add("최근 3시간 갱신 성공 기록 없음")
