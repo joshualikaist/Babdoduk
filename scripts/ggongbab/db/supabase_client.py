@@ -90,17 +90,30 @@ class SupabaseClient:
         return result if isinstance(result, list) else []
 
     def upsert(self, table: str, rows: list[dict[str, Any]] | dict[str, Any], on_conflict: str,
-               ignore_duplicates: bool = False) -> list[dict[str, Any]]:
+               ignore_duplicates: bool = False, *, select: str = "*") -> list[dict[str, Any]]:
         body = rows if isinstance(rows, list) else [rows]
         resolution = "ignore-duplicates" if ignore_duplicates else "merge-duplicates"
-        result = self._request("POST", table, {"on_conflict": on_conflict}, body,
+        result = self._request("POST", table, {"on_conflict": on_conflict, "select": select}, body,
                                prefer=f"resolution={resolution},return=representation")
         return result if isinstance(result, list) else []
 
-    def update(self, table: str, match: dict[str, Any], values: dict[str, Any]) -> list[dict[str, Any]]:
+    def update(self, table: str, match: dict[str, Any], values: dict[str, Any], *,
+               returning: bool = True) -> list[dict[str, Any]]:
         params = {k: f"eq.{v}" for k, v in match.items()}
-        result = self._request("PATCH", table, params, values, prefer="return=representation")
+        result = self._request("PATCH", table, params, values,
+                               prefer="return=representation" if returning else "return=minimal")
         return result if isinstance(result, list) else []
+
+    def touch_cached_rows(self, source_id: str, ids: list[str], hashes: list[str], seen_at: str) -> bool:
+        """Only acknowledge rows whose stored content still matches the cache probe."""
+        if not ids or not hashes:
+            return False
+        result = self._request("PATCH", "raw_items", {
+            "source_id": f"eq.{source_id}", "id": f"in.({','.join(ids)})",
+            "content_hash": f"in.({','.join(hashes)})", "select": "id,content_hash",
+        }, {"last_seen_at": seen_at}, prefer="return=representation")
+        return (isinstance(result, list) and len(result) == len(ids)
+                and {(row["id"], row["content_hash"]) for row in result} == set(zip(ids, hashes)))
 
     def rpc(self, fn: str, body: dict[str, Any], *, returning: bool = False) -> Any:
         return self._request("POST", f"rpc/{fn}", body=body,

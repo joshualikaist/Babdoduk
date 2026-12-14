@@ -17,8 +17,9 @@ from ..config import KST, PROMPT_VERSION
 from ..parse_extras import RUN_BATCH, attach_extras
 from ..models import RawAttachment, RawItem
 from ..source_origin import public_type
-from .supabase_client import SupabaseClient
+from .supabase_client import SupabaseClient, SupabaseError
 
+CACHE_BATCH_SIZE = 25  # Bound URL length for UUID and SHA-256 filters.
 SOURCE_NAMES = content_labels.source_data_names()   # data/content/labels.json
 SOURCE_PRIORITY = {"manual": 5, "dooray": 10, "dooray_mailbox": 15, "kaist_public": 20, "portal": 30}
 
@@ -32,6 +33,7 @@ class Repository(Protocol):
     def find_raw_item(self, source_type: str, external_id: str) -> Optional[dict[str, Any]]: ...
     def upsert_raw_item(self, item: RawItem) -> dict[str, Any]: ...
     def touch_raw_item(self, raw_item_id: str) -> None: ...
+    def touch_cached_batch(self, items: list[RawItem]) -> bool: ...
     def upsert_attachments(self, raw_item_id: str, attachments: list[RawAttachment]) -> None: ...
     def cached_parse(self, raw_item_id: str, content_hash: str, prompt_version: str = ...) -> Optional[dict[str, Any]]: ...
     def insert_ai_run(self, row: dict[str, Any]) -> None: ...
@@ -93,11 +95,52 @@ class SupabaseRepository:
             "metadata": item.metadata,
             "last_seen_at": _now(),
         }
-        rows = self.client.upsert("raw_items", row, on_conflict="source_id,external_id")
+        rows = self.client.upsert("raw_items", row, on_conflict="source_id,external_id", select="id")
         return rows[0]
 
     def touch_raw_item(self, raw_item_id: str) -> None:
-        self.client.update("raw_items", {"id": raw_item_id}, {"last_seen_at": _now()})
+        self.client.update("raw_items", {"id": raw_item_id}, {"last_seen_at": _now()}, returning=False)
+
+    def touch_cached_batch(self, items: list[RawItem]) -> bool:
+        """Fast path for an entire unchanged batch. Any uncertainty uses the normal item path."""
+        if len(items) < 2 or len(items) > CACHE_BATCH_SIZE:
+            return False
+        source = items[0].source_type
+        # Portal has an additional ordering check for replayed revisions.
+        if source == "portal" or any(item.source_type != source for item in items):
+            return False
+        by_hash = {item.content_hash: item for item in items}
+        if len(by_hash) != len(items) or len({item.external_id for item in items}) != len(items):
+            return False
+        source_id = self.source_id(source)
+        params = {
+            "source_id": f"eq.{source_id}", "content_hash": f"in.({','.join(by_hash)})",
+            "select": ("id,external_id,content_hash,origin:metadata->>origin,"
+                       "ai_parse_runs(content_hash,is_event:parsed_json->is_event),event_sources(event_id)"),
+            "ai_parse_runs.prompt_version": f"eq.{PROMPT_VERSION}",
+            "ai_parse_runs.role": "eq.primary", "ai_parse_runs.status": "eq.ok",
+            "ai_parse_runs.order": "created_at.desc", "ai_parse_runs.limit": 1,
+            "event_sources.limit": 1, "limit": len(items),
+        }
+        try:
+            rows = self.client.select("raw_items", params)
+        except SupabaseError:
+            # Older PostgREST schema caches may not yet see the embedded relationships.
+            return False
+        if len(rows) != len(items) or {row.get("content_hash") for row in rows} != by_hash.keys():
+            return False
+        for row in rows:
+            item = by_hash[row["content_hash"]]
+            if row.get("external_id") != item.external_id or row.get("origin") != item.metadata.get("origin"):
+                return False
+            runs = row.get("ai_parse_runs")
+            if not runs or runs[0].get("content_hash") != row["content_hash"]:
+                return False
+            event = runs[0].get("is_event")
+            if event is not False and not (event is True and row.get("event_sources")):
+                return False
+        return self.client.touch_cached_rows(source_id, [row["id"] for row in rows],
+                                             [row["content_hash"] for row in rows], _now())
 
     def upsert_attachments(self, raw_item_id: str, attachments: list[RawAttachment]) -> None:
         if not attachments:
@@ -339,6 +382,9 @@ class MemoryRepository:
         }
         self.raw_items[row["id"]] = row
         return dict(row)
+
+    def touch_cached_batch(self, items: list[RawItem]) -> bool:
+        return False  # No network round trips in the memory implementation.
 
     def touch_raw_item(self, raw_item_id: str) -> None:
         if raw_item_id in self.raw_items:
