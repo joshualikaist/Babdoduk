@@ -15,7 +15,7 @@ from typing import Any, Callable, Optional
 from . import qr
 from .collectors.base import Collector, CollectorError
 from .config import KST, PROMPT_VERSION, Settings
-from .db.repository import SOURCE_PRIORITY, Repository
+from .db.repository import CACHE_BATCH_SIZE, SOURCE_PRIORITY, Repository
 from .db.supabase_client import SupabaseError
 from .dedup import find_match, keep_published_version, merge_into
 from .models import EventCandidate, EventExtraction, ParseOutcome, RawItem
@@ -113,13 +113,23 @@ class Pipeline:
                 self.repo.finish_ingest_run(run_id, status="failed", error_message=str(exc)[:500])
                 print(f"[error] collector {collector.source_type}: {exc}")
                 continue
+            cached_until = 0
             for index, item in enumerate(items):
+                if index < cached_until:
+                    continue
                 if self.stats.fatal_category:
                     # Count what was never tried rather than reporting it as a
                     # pile of identical extraction errors.
                     self.stats.ai_skipped_quota += len(items) - index
                     break
                 try:
+                    if index % CACHE_BATCH_SIZE == 0:
+                        batch = items[index:index + CACHE_BATCH_SIZE]
+                        if self.repo.touch_cached_batch(batch):
+                            cached_until = index + len(batch)
+                            self.stats.items_seen += len(batch)
+                            self.stats.ai_skipped += len(batch)
+                            continue
                     self.process_item(item)
                 except SupabaseError:
                     self.stats.ai_errors += 1
