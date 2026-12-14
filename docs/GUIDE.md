@@ -575,7 +575,7 @@ Total estimated API cost:
   따로 적용되므로, 한도는 OpenAI 대시보드에서 직접 확인해야 합니다.
 - Luna는 추출 작업 기준으로 단가가 낮습니다. 위 예시처럼 39건 수집이 약 $0.06 수준입니다.
 - **content hash 캐시** 덕분에 내용이 그대로인 항목은 AI를 다시 부르지 않습니다.
-  30분마다 도는 cron이 매번 전체를 재추출하지 않습니다.
+  예약 작업이 매번 전체를 재추출하지 않습니다.
 - **규칙 전처리**가 먼저 걸러서, 메일함 전체가 아니라 후보만 모델로 갑니다.
 - Terra 자동 fallback이 꺼져 있습니다. Terra는 token당 약 10배라, 후보의 1/5만 fallback을
   타도 Luna 본 run 전체보다 비싸집니다.
@@ -695,13 +695,13 @@ python scripts/check_real_fonts.py   # 7개 페이지(choose·실험실 전용 f
 
 | 워크플로 | 주기 | 하는 일 |
 |----------|------|---------|
-| `.github/workflows/ggongbab-refresh.yml` | 30분 | 수집·파싱·저장 후 `data/ggongbab/` 를 lab·main에 푸시하고, 그다음 Supabase 공개 테이블을 같은 내용으로 동기화(`scripts/sync_public_feed.py`) |
+| `.github/workflows/ggongbab-refresh.yml` | 한국 시간 08~22시 | 수집·파싱·저장 후 `data/ggongbab/` 를 lab·main에 푸시하고, 그다음 Supabase 공개 테이블을 같은 내용으로 동기화(`scripts/sync_public_feed.py`) |
 | `.github/workflows/magazine-daily.yml` | 매일 | 매거진·학식 데이터 갱신 |
 | `.github/workflows/ui-guardian.yml` | 프론트엔드 변경 push·PR | 공통 내비·푸터 동기화 확인과 시각 기준 비교(읽기 전용, 배포 없음) |
 
 `ggongbab-refresh.yml` 은 YAML 문법 오류로 GitHub에서 실행되지 않다가 2026-09-25 에 고쳐졌고, 수동 `check`·`dry-run`·
 `review-report` 실행이 main 에서 통과한 뒤 2026-09-26 에 예약(`*/30 * * * *`, UTC, 항상 `full`)을 다시 켰습니다.
-2026-10-12부터는 예약이 몰려 늦거나 빠지는 정각·30분을 피해 매시 7분·37분(`7,37 * * * *`)에 돕니다. 매거진·학식
+한국 시간 평일 08시는 30분마다, 09~18시는 15분마다, 18~22시는 한 시간마다 예약합니다. 주말에는 08:07과 09:07부터 21:07까지 두 시간마다 예약합니다. 공휴일은 해당 요일을 따릅니다. 매거진·학식
 예약(`magazine-daily.yml`)도 같은 이유로 05:47·10:07·10:53·12:23·16:17(KST)로 옮겼고, 매거진은 오늘 호가 아직 없을 때만 만듭니다.
 `full` 은 Supabase 쓰기·OpenAI 호출·lab/main 푸시를 합니다. 행사 내용이 같고 `generatedAt` 만 바뀌면 커밋하지 않으므로
 새 소식이 없는 실행은 배포를 만들지 않습니다.
