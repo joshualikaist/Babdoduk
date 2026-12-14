@@ -82,3 +82,31 @@ def test_individual_writes_never_return_raw_content(batch):
     touch, upsert = repo.client._request.call_args_list
     assert touch.kwargs["prefer"] == "return=minimal"
     assert upsert.args[2]["select"] == "id"
+
+
+@pytest.mark.parametrize("encoding", ["gzip", "identity", "truncated", "error"])
+def test_postgrest_compression_preserves_json_and_errors(monkeypatch, encoding):
+    import gzip
+    import io
+    import urllib.error
+
+    client = SupabaseClient("https://synthetic.invalid", "synthetic")
+
+    def serve(request, **kwargs):
+        assert request.get_header("Accept-encoding") == "gzip"
+        headers = {"Content-Encoding": "gzip"} if encoding != "identity" else {}
+        if encoding == "error":
+            raise urllib.error.HTTPError(request.full_url, 400, "invalid", headers,
+                                         io.BytesIO(gzip.compress(b'{"code":"42703"}')))
+        raw = b'[{"id":1}]'
+        data = gzip.compress(raw) if headers else raw
+        response = io.BytesIO(data[:-3] if encoding == "truncated" else data)
+        response.headers = headers
+        return response
+
+    monkeypatch.setattr("urllib.request.urlopen", serve)
+    if encoding in ("error", "truncated"):
+        with pytest.raises(SupabaseError, match="42703" if encoding == "error" else "invalid gzip"):
+            client.select("events")
+    else:
+        assert client.select("events") == [{"id": 1}]

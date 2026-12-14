@@ -285,7 +285,7 @@ def test_the_supabase_read_asks_only_for_current_successful_primary_parses_in_sh
     raw_ids = [f"raw-{n:03d}" for n in range(parse_extras.RUN_BATCH + 5)]
     events = [{"id": "e1", "event_start": utc(at(0, 12))}]
     runs = [{"raw_item_id": "raw-001", "created_at": "2026-10-18T09:00:00+00:00",
-             "parsed_json": {"event_start": at(0, 12), "sessions": concert_sessions(), "audience": None}}]
+             "event_start": at(0, 12), "sessions": concert_sessions(), "audience": None}]
     client = FakeClient(runs)
     SupabaseRepository(client)._attach_extras(events, {"e1": raw_ids})
     assert len(client.calls) == 2                                     # 55 ids -> two requests, never one long URL
@@ -293,7 +293,9 @@ def test_the_supabase_read_asks_only_for_current_successful_primary_parses_in_sh
     assert table == "ai_parse_runs"
     assert params["prompt_version"] == f"eq.{PROMPT_VERSION}" and params["status"] == "eq.ok"
     assert params["role"] == "eq.primary" and params["order"] == "id.asc"          # select_all needs a unique order
-    assert params["raw_item_id"].startswith("in.(raw-000,") and params["select"] == "id,raw_item_id,parsed_json,created_at"
+    assert params["raw_item_id"].startswith("in.(raw-000,") and params["select"] == (
+        "raw_item_id,created_at,event_start:parsed_json->event_start,"
+        "sessions:parsed_json->sessions,audience:parsed_json->audience")
     assert events[0]["_extras"]["sessions"] == concert_sessions()
 
 
