@@ -16,6 +16,8 @@ import urllib.request
 import zlib
 from typing import Any, Optional
 
+from ..run_budget import budget
+
 UA = "BabdodukGgongbab/1.0 (+https://github.com/joshualikaist/Babdoduk)"
 
 
@@ -52,6 +54,8 @@ class SupabaseClient:
 
         def read_body(response):
             data = response.read()
+            if budget:
+                budget.received(len(data))
             if response.headers.get("Content-Encoding", "").lower() == "gzip":
                 try:
                     return gzip.decompress(data)
@@ -59,6 +63,8 @@ class SupabaseClient:
                     raise SupabaseError(f"{method} {table}: invalid gzip response") from exc
             return data
 
+        if budget:
+            budget.before_db()
         try:
             with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
                 raw = read_body(res)

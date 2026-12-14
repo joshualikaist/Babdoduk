@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 from typing import Optional, Protocol
 
 from ..config import PROMPT_VERSION
+from ..run_budget import budget
 from .ai_errors import classify_exception, classify_message
 from ..models import EventExtraction
 
@@ -166,7 +167,7 @@ class OpenAIExtractor:
     def __init__(self, api_key: str, timeout: float = 90.0):
         from openai import OpenAI  # imported lazily so tests run without the package configured
 
-        self.client = OpenAI(api_key=api_key, timeout=timeout, max_retries=2)
+        self.client = OpenAI(api_key=api_key, timeout=timeout, max_retries=0 if budget else 2)
 
     def extract(self, text: str, images: list[tuple[str, bytes]], model: str) -> AIResult:
         content: list[dict] = [{"type": "input_text", "text": text}]
@@ -174,6 +175,8 @@ class OpenAIExtractor:
             b64 = base64.b64encode(data).decode("ascii")
             content.append({"type": "input_image", "image_url": f"data:{mime};base64,{b64}", "detail": "auto"})
         input_kind = "text+image" if images else "text"
+        if budget:
+            budget.before_ai()
         try:
             response = self.client.responses.parse(
                 model=model,

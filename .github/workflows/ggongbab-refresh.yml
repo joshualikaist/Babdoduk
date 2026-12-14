@@ -113,6 +113,7 @@ jobs:
       - name: Refresh ggongbab
         id: refresh
         env:
+          BABDODUK_BUDGET_STAGE: refresh
           DOORAY_API_TOKEN: ${{ secrets.DOORAY_API_TOKEN }}
           DOORAY_PROJECT_ID: ${{ vars.DOORAY_PROJECT_ID || '4424523215847914253' }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -178,6 +179,7 @@ jobs:
       - name: Sync the public DB feed
         if: steps.refresh.outputs.publish == '1' && (env.MODE == 'export-only' || env.MODE == 'full')
         env:
+          BABDODUK_BUDGET_STAGE: sync
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
