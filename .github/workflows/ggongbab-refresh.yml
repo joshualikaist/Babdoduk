@@ -9,11 +9,10 @@ name: ggongbab-refresh
 
 on:
   schedule:
-    # UTC. KST weekdays 08:07/37, 09-17 every 15 min, 18-21 hourly.
+    # UTC. KST weekdays 08:07 through 21:37 every 30 minutes.
     # KST weekends 08:07 and odd hours through 21:07.
     - cron: '7,37 23 * * 0-4'
-    - cron: '7,22,37,52 0-8 * * 1-5'
-    - cron: '7 9-12 * * 1-5'
+    - cron: '7,37 0-12 * * 1-5'
     - cron: '7 23 * * 5,6'
     - cron: '7 0,2,4,6,8,10,12 * * 0,6'
   workflow_dispatch:
