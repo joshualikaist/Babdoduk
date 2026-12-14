@@ -179,3 +179,22 @@ def test_keepalive_refreshes_after_half_an_hour_without_a_dispatch(tmp_path):
     assert quiet(T0 + dispatch.KEEPALIVE_SECONDS, keepalive=False) == dispatch.NOTHING_NEW
     assert quiet(T0 + dispatch.KEEPALIVE_SECONDS) == dispatch.DISPATCHED
     assert len(opener.requests) == 2 and all(r["body"]["inputs"]["mode"] == "full" for r in opener.requests)
+
+
+def test_idle_schedule_and_cloud_success(tmp_path):
+    import json
+    from datetime import datetime
+    state = tmp_path / "dispatch-state.json"
+    def due(day, hour, elapsed):
+        now = datetime(2026, 12, day, hour, tzinfo=dispatch.KST).timestamp()
+        return dispatch.quiet_refresh_due(state, now - elapsed, now)
+    assert not due(15, 7, 86400)
+    assert not due(15, 22, 86400)
+    assert due(15, 8, 1800)
+    assert not due(15, 18, 3599)
+    assert due(15, 21, 3600)
+    assert not due(19, 10, 7199)
+    assert due(20, 11, 7200)
+    recent = datetime(2026, 12, 15, 10, 55, tzinfo=dispatch.KST).timestamp()
+    (tmp_path / "ops-watch.json").write_text(json.dumps({"last_refresh": recent}))
+    assert not due(15, 11, 4000)

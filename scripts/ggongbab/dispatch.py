@@ -160,6 +160,25 @@ def read_token() -> Optional[str]:
 
 
 # --- request ----------------------------------------------------------------------
+def quiet_refresh_due(state_path: Path, last_dispatch: float, now: float) -> bool:
+    """Back up delayed cloud schedules, with no idle full runs overnight."""
+    local = datetime.fromtimestamp(now, KST)
+    if not 8 <= local.hour < 22:
+        return False
+    try:
+        recent = json.loads(state_path.with_name("ops-watch.json").read_text())["last_refresh"]
+        if isinstance(recent, (float, int)) and 0 < recent <= now:
+            last_dispatch = max(last_dispatch, recent)
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    interval = KEEPALIVE_SECONDS
+    if local.weekday() >= 5:
+        interval = 7200
+    elif local.hour >= 18:
+        interval = 3600
+    return now - last_dispatch >= interval
+
+
 def request_refresh(state_path: Path, *, new_candidates: bool, source: str = "radar",
                     now: Optional[float] = None, keepalive: bool = False,
                     token_provider: Optional[Callable[[], Optional[str]]] = None,
@@ -174,8 +193,8 @@ def request_refresh(state_path: Path, *, new_candidates: bool, source: str = "ra
         state.day, state.count = today, 0
     if new_candidates:
         state.pending = True
-    elif keepalive and now - state.last_dispatch_at >= KEEPALIVE_SECONDS:
-        state.pending = True      # nothing new for half an hour: refresh anyway (the schedule is starved)
+    elif keepalive and quiet_refresh_due(state_path, state.last_dispatch_at, now):
+        state.pending = True
     if not state.pending:
         return NOTHING_NEW
     if state.last_dispatch_at and now - state.last_dispatch_at < MIN_INTERVAL_SECONDS:
