@@ -145,12 +145,18 @@ def test_button_only_starts_on_click_and_handles_ack_limit_outage_and_language(b
     def endpoint(req):
         if req.method == 'POST':
             posts.append(req.post_data_json)
+            if current[0] is False:
+                return 503, {'code': 'offline'}
+            if current[0]['state'] == 'rate_limit':
+                return 429, current[0]
             return 202, {'state': 'requested', 'requestId': posts[-1]['requestId']}
         return (503, {}) if current[0] is False else (200, current[0])
     context, page, errors = open_panel(browser, control=endpoint, now=NOW, width=360)
     start = page.locator('#pnStart')
     page.wait_for_function("!document.querySelector('#pnStart').disabled")
+    page.clock.fast_forward(180000)
     assert posts == []
+    assert not page.evaluate("window.__requests.some(u => u.startsWith('/api/panel-'))")
     start.click()
     assert page.locator('#pnControlLogin').is_visible() and posts == []
     page.evaluate("""() => { window.BabdodukAccount = {hasSession:()=>true, client:()=>Promise.resolve({auth:{
@@ -170,24 +176,33 @@ def test_button_only_starts_on_click_and_handles_ack_limit_outage_and_language(b
     page.clock.fast_forward(5000)
     page.wait_for_function("document.querySelector('.pn-overall').textContent.includes('새 평가 결과')")
     assert start.is_enabled()
+    reads = page.evaluate("window.__requests.filter(u => u.startsWith('/api/panel-')).length")
+    page.clock.fast_forward(60000)
+    assert page.evaluate("window.__requests.filter(u => u.startsWith('/api/panel-')).length") == reads
     current[0] = {**READY, 'state': 'rate_limit', 'retryAt': '2026-11-26T19:55:00+09:00'}
-    page.clock.fast_forward(30000)
+    start.click()
     page.wait_for_function("document.querySelector('#pnControl').dataset.state === 'rate_limit'")
     assert '이후에 다시 눌러' in page.locator('#pnControlStatus').inner_text() and start.is_disabled()
     page.locator('#langToggle').click()
     assert 'usage limit' in page.locator('#pnControlStatus').inner_text()
-    current[0] = False
-    page.clock.fast_forward(30000)
-    page.wait_for_function("document.querySelector('#pnControl').dataset.state === 'offline'")
-    assert 'Cannot reach' in page.locator('#pnControlStatus').inner_text() and start.is_disabled()
+    context.close()
+
+    context, page, second_errors = open_panel(browser, control=lambda req: (503, {'code': 'offline'}), now=NOW, lang='en')
+    page.evaluate("""() => { window.BabdodukAccount = {hasSession:()=>true, client:()=>Promise.resolve({auth:{
+      getSession:()=>Promise.resolve({data:{session:{access_token:'synthetic-token'}}})}})}; }""")
+    start = page.locator('#pnStart')
+    start.click()
+    page.wait_for_function("document.querySelector('#pnControlStatus').textContent.includes('Cannot reach')")
+    assert start.is_enabled()
+    assert not second_errors
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth') and errors == []
     context.close()
 
 
 
 def test_hidden_panel_pauses_storage_requests_and_refreshes_on_return(browser):
-    context, page, errors = open_panel(browser, control=READY, now=NOW)
-    page.wait_for_function("!document.querySelector('#pnStart').disabled")
+    context, page, errors = open_panel(browser, control={**READY, 'state': 'running'}, now=NOW, watching=True)
+    page.wait_for_function("document.querySelector('#pnControl').dataset.state === 'running'")
     page.evaluate("""() => {
       window.testHidden = true;
       Object.defineProperty(document, 'hidden', {get: () => window.testHidden});

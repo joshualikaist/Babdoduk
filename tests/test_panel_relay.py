@@ -32,7 +32,7 @@ def body(*, complete=False, at='2026-11-26T06:00:00+00:00'):
 
 def test_a_lab_page_follows_a_running_review_and_reports_outages(browser):
     current = [body()]
-    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW)
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW, watching=True)
     root = page.locator('#pnLive')
     page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'live'")
     assert root.get_attribute('data-mode') == 'live'
@@ -55,21 +55,23 @@ def test_a_lab_page_follows_a_running_review_and_reports_outages(browser):
     context.close()
 
 
-def test_an_open_replay_switches_to_a_new_run_then_the_finished_review(browser):
+def test_a_tab_following_a_review_switches_from_replay_to_live_then_finished(browser):
     current = [False]
-    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW, lang='en', width=768)
+    state = [{'state': 'running', 'updatedAt': NOW.isoformat()}]
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0],
+                                       control=lambda request: (200, state[0]), now=NOW, watching=True, lang='en', width=768)
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'replay'")
+    page.wait_for_function("window.__requests.includes('/api/panel-live')")
     current[0] = body()
-    page.clock.fast_forward(5000)
-    assert page.locator("#pnLive").get_attribute("data-mode") == "replay"
-    assert page.evaluate("window.__requests.filter(u => u === '/api/panel-live').length") == 1
-    page.clock.fast_forward(55000)
+    page.clock.fast_forward(6000)
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'live'")
     assert 'Live' in page.locator('.pn-live-badge').inner_text()
     current[0] = body(complete=True)
+    state[0] = {**state[0], 'state': 'complete'}
     page.clock.fast_forward(5000)
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'replay'")
-    assert page.locator('.pn-live-phase').inner_text() == 'The review is over'
+    page.wait_for_function("document.querySelector('.pn-live-phase').textContent === 'The review is over'")
+    assert page.evaluate("sessionStorage.getItem('babdoduk-panel-watch')") is None
     assert page.locator('.pn-line').count() == len(TIMELINE['events'])
     assert page.locator('.pn-live-badge--on').count() == 0
     assert page.locator('.pn-term--designer1 .pn-term-status').get_attribute('data-status') == 'done'
@@ -80,7 +82,7 @@ def test_an_open_replay_switches_to_a_new_run_then_the_finished_review(browser):
 
 def test_parallel_events_inserted_before_existing_lines_are_rebuilt(browser):
     current = [body()]
-    context, page, errors = open_panel(browser, remote=lambda: current[0], now=NOW, width=360)
+    context, page, errors = open_panel(browser, remote=lambda: current[0], now=NOW, watching=True, width=360)
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'live'")
     current[0] = body()
     current[0]['timeline']['events'].insert(1, {'t': 1, 'pane': 'critic', 'kind': 'say', 'text': '증거를 확인해요.'})
@@ -227,7 +229,7 @@ def test_storage_upload_only_updates_the_dedicated_object():
 def test_usage_limit_status_is_shown_on_lab_with_a_fixed_retry_time(browser):
     b = body()
     b['status'] = {'code': 'rate_limit', 'retryAt': '2026-11-26T19:55:00+09:00'}
-    context, page, errors = open_panel(browser, remote=b, now=NOW)
+    context, page, errors = open_panel(browser, remote=b, now=NOW, watching=True)
     page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'limited'")
     assert '사용량 한도 대기' in page.locator('.pn-live-badge').inner_text()
     assert '07:55' in page.locator('.pn-live-phase').inner_text()
@@ -290,7 +292,7 @@ def test_a_requested_review_shows_preparing_instead_of_the_old_stopped_run(brows
     # "연결 확인 필요" and paused reviewers for the ~2 minutes of screen capture.
     state = [{'state': 'running', 'updatedAt': '2026-11-26T06:00:00+00:00', 'requestId': 'a' * 8}]
     current = [body(at='2026-11-26T03:00:00+00:00')]
-    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW,
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW, watching=True,
                                        control=lambda request: (200, state[0]))
     root = page.locator('#pnLive')
     page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'preparing'")
@@ -321,7 +323,7 @@ def test_a_finished_new_review_is_being_saved_not_prepared_and_the_steps_follow_
     # more. The page then said "준비 중 · 아래 기록은 지난 평가예요" over a frozen record and looked stuck.
     state = [{'state': 'starting', 'updatedAt': '2026-11-26T06:00:00+00:00', 'requestId': 'b' * 8}]
     current = [body(complete=True, at='2026-11-26T03:00:00+00:00')]
-    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW,
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: current[0], now=NOW, watching=True,
                                        control=lambda request: (200, state[0]))
     root = page.locator('#pnLive')
     step = page.locator('#pnSteps li[aria-current="step"]')
@@ -360,7 +362,7 @@ def test_publishing_with_an_unfinished_feed_is_saving_not_a_lost_connection(brow
     # A run cut off at ten minutes never marks its feed complete; while its results are saved the page must not
     # report a lost connection or keep the reviewers "working".
     state = {'state': 'publishing', 'updatedAt': '2026-11-26T06:00:00+00:00', 'requestId': 'c' * 8}
-    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: body(), now=NOW,
+    context, page, errors = open_panel(browser, timeline=TIMELINE, remote=lambda: body(), now=NOW, watching=True,
                                        control=lambda request: (200, state))
     page.wait_for_function("document.querySelector('#pnLive').dataset.connection === 'wrapping'")
     page.clock.fast_forward(95000)

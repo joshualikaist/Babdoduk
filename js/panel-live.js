@@ -5,8 +5,8 @@
   if (!root) return;
   var LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
   var LAB = location.hostname === 'babdoduk-lab.vercel.app';
-  var ACTIVE_POLL_MS = 5000, IDLE_POLL_MS = 60000;
-  var pollTimer, polling = false;
+  var POLL_MS = 5000;
+  var pollTimer, polling = false, finalRead = false;
   var source = LAB ? '/api/panel-live' : (LOCAL ? 'data/panel/live.json' : null);
   var KINDS = { step: 1, say: 1, finding: 1, comment: 1, start: 1, done: 1 };
   var SPEEDS = [1, 10, 60];
@@ -230,7 +230,8 @@
 
   function poll() {
     clearTimeout(pollTimer);
-    if (!source || polling || document.hidden) return;
+    if (!source || polling || document.hidden || (LAB && !busy && !finalRead)) return;
+    finalRead = false;
     polling = true;
     fetch(source, { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function (res) {
       if (!res.ok) throw new Error('off');
@@ -269,8 +270,8 @@
     }).finally(function () {
       polling = false;
       if (document.hidden) return;
-      var recent = live && Date.now() - updatedAt <= 90000;
-      pollTimer = setTimeout(poll, !LAB || busy || recent ? ACTIVE_POLL_MS : IDLE_POLL_MS);
+      if (finalRead) poll();
+      else if (!LAB || busy) pollTimer = setTimeout(poll, POLL_MS);
     });
   }
 
@@ -309,7 +310,10 @@
     busy = !!(e.detail && e.detail.busy);
     phase = busy && e.detail && typeof e.detail.state === 'string' ? e.detail.state : '';
     if (busy && !was) baseRun = (data && data.run) || null;
-    if (busy !== was) poll();
+    if (busy !== was) {
+      finalRead = !busy;
+      poll();
+    }
     if (data) paint();
   });
   document.addEventListener('babdoduk-lang', function () {
@@ -324,7 +328,11 @@
   load('data/panel/timeline.json').then(function (d) {
     if (!data) start(d, false);
   }).catch(function () { if (!data) root.hidden = true; });
-  // A visible replay still discovers runs started outside this browser.
   document.addEventListener('visibilitychange', poll);
-  poll();
+  if (LOCAL) poll();
+  // The control script emits its initial state before this script loads.
+  if (LAB && document.querySelector('#pnSteps:not([hidden])')) {
+    busy = true;
+    poll();
+  }
 }());

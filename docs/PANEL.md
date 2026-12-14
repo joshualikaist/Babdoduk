@@ -46,7 +46,7 @@ the session's larger default model used about 50 million tokens before it was st
 ## On-demand runs (ops PC)
 
 Owner correction 2026-11-26: start the panel with **평가 시작!** on the lab page and follow it there.
-Opening the page only polls; it never starts a paid review. This replaces the earlier hourly schedule.
+Opening the page loads the saved replay. Live requests start after an authenticated click is accepted or an existing review is reported by the start API. This replaces the earlier hourly schedule.
 The ops PC does the five steps above after an authenticated request. The runner is `scripts/panel/auto.sh`;
 `~/.config/babdoduk/panel-auto.sh` is its local launcher.
 
@@ -149,11 +149,12 @@ file read, code searched, findings, comments). File paths become base names and 
 The reviewers say one Korean sentence before each step (`.claude/agents/panel-*.md`), so the panes read
 as narration.
 
-* **Live, on lab:** a visible tab checks the timeline every 5 seconds during a review
-  and every 60 seconds during a replay or an idle outage. It checks the start status
-  every 5 seconds during a review or a pending request, and every 30 seconds otherwise.
-  Start and completion signals trigger a timeline check. Both browser checks pause
-  while the tab is hidden. `scripts/panel/relay.py` follows only panel workflows and sends a sanitized timeline to a
+* **Live, on lab:** a visible tab checks the status and timeline every 5 seconds
+  after the start API accepts a request or reports a review already running. The tab
+  checks the timeline once more when it stops following the review. Both browser checks
+  pause while the tab is hidden. Reloading the same tab can resume a review it was
+  following. A replay alone makes no live requests. The ops worker still polls its
+  private inbox to receive the click from the lab site. `scripts/panel/relay.py` follows only panel workflows and sends a sanitized timeline to a
   dedicated public Storage object whenever the source or safe status changes. This needs no Git commit, deployment or browser
   connection to the ops PC per step. The API accepts GET only on the lab host and uses the existing
   publishable configuration server-side; the page loads no Supabase client or backend configuration.

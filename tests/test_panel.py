@@ -57,9 +57,11 @@ TIMELINE = {
 }
 
 
-def open_panel(browser, report=REPORT, width=390, lang="ko", timeline=None, remote=None, now=None, control=None):
+def open_panel(browser, report=REPORT, width=390, lang="ko", timeline=None, remote=None, now=None, control=None, watching=False):
     context = browser.new_context(viewport={"width": width, "height": 900}, service_workers="block")
     context.add_init_script(f"localStorage.setItem('babdoduk-lang', '{lang}'); localStorage.setItem('babdoduk-nocount', '1');")
+    if watching:
+        context.add_init_script("sessionStorage.setItem('babdoduk-panel-watch', JSON.stringify({startedAt: Date.now()}));")
     errors = []
 
     def handle(route):
@@ -174,7 +176,7 @@ def test_the_split_screen_replays_each_reviewer_in_its_own_pane(browser):
     assert live.get_attribute("data-mode") == "replay" and live.is_visible()
     assert live.locator(".pn-term").count() == 2
     requests = page.evaluate("window.__requests")
-    assert "/api/panel-live" in requests, "the lab checks for a running review even while replaying"
+    assert not any(url.startswith("/api/panel-") for url in requests), "replay uses static files only"
     assert "data/panel/live.json" not in requests, "the lab never connects to a local-only server"
     live.locator("button", has_text="끝까지 보기").click()
     assert live.locator(".pn-live-phase").inner_text() == "평가가 끝났어요"
