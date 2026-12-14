@@ -115,14 +115,14 @@ The page reuses the existing account client, loading the SDK only after a signed
 the button; sign-in on `my.html?next=panel` returns to the lab panel. No backend key is deployed.
 
 `scripts/panel/control.py` uses the existing ops backend key. It provisions **private** Storage bucket
-`panel-requests` (JSON only, 16 KB), accepting only `pending.json`. It publishes a five-second heartbeat
-and a two-hour, single-object, overwrite-only signed upload capability in `panel-live/control.json`.
+`panel-requests` (JSON only, 16 KB), accepting only `pending.json`. It publishes a heartbeat every 15 seconds when idle and every 5 seconds during a review,
+along with a two-hour, single-object, overwrite-only signed upload capability in `panel-live/control.json`.
 The lab API projects status only on GET; on authorized POST it uses the capability to upload a private
 request containing a UUID, timestamp and short-lived user access token. A capability alone grants no
 read or review execution. The worker independently revalidates the token and operator flag, rejects
 stale/extra-field/replayed requests, removes the private inbox object, then starts only the fixed
 systemd unit. Accepted UUIDs are persisted before launch, and a running unit or active quota blocks
-another start. A missing acknowledgment after 30 seconds lets the owner retry without claiming success.
+another start. A missing acknowledgment after 45 seconds lets the owner retry without claiming success.
 
 The public write capability is deliberately bounded to one small private object. Someone who bypasses
 the API can replace that inbox and delay a valid request; they cannot read its token or start a review
@@ -149,8 +149,11 @@ file read, code searched, findings, comments). File paths become base names and 
 The reviewers say one Korean sentence before each step (`.claude/agents/panel-*.md`), so the panes read
 as narration.
 
-* **Live, on lab:** the lab page polls `/api/panel-live` every
-  5 seconds. `scripts/panel/relay.py` follows only panel workflows and sends a sanitized timeline to a
+* **Live, on lab:** a visible tab checks the timeline every 5 seconds during a review
+  and every 60 seconds during a replay or an idle outage. It checks the start status
+  every 5 seconds during a review or a pending request, and every 30 seconds otherwise.
+  Start and completion signals trigger a timeline check. Both browser checks pause
+  while the tab is hidden. `scripts/panel/relay.py` follows only panel workflows and sends a sanitized timeline to a
   dedicated public Storage object whenever the source or safe status changes. This needs no Git commit, deployment or browser
   connection to the ops PC per step. The API accepts GET only on the lab host and uses the existing
   publishable configuration server-side; the page loads no Supabase client or backend configuration.

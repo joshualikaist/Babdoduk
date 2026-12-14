@@ -6,6 +6,8 @@
   var message = document.getElementById('pnControlStatus');
   var login = document.getElementById('pnControlLogin');
   var steps = document.getElementById('pnSteps');
+  var ACTIVE_POLL_MS = 5000, IDLE_POLL_MS = 30000;
+  var pollTimer, polling = false;
   var lab = location.hostname === 'babdoduk-lab.vercel.app';
   var state = null, failed = false, sending = false, pending = null, pendingAt = 0, notice = '', announced = null;
 
@@ -15,9 +17,13 @@
     Object.keys(vars || {}).forEach(function (k) { text = text.split('{' + k + '}').join(String(vars[k])); });
     return text;
   }
+  function isBusy() {
+    return !!state && ['starting', 'running', 'publishing'].indexOf(state.state) !== -1;
+  }
+
   function paint() {
     var code = state && state.state;
-    var busy = ['starting', 'running', 'publishing'].indexOf(code) !== -1;
+    var busy = isBusy();
     var limited = code === 'rate_limit' && Date.parse(state.retryAt) > Date.now();
     button.disabled = !lab || !state || failed || sending || !!pending || busy || limited;
     button.textContent = t(sending || pending ? 'requesting' : busy ? 'busy' : 'start');
@@ -51,7 +57,15 @@
       document.dispatchEvent(new CustomEvent('babdoduk-panel-busy', { detail: { busy: working, state: stage } }));
     }
   }
+  function schedulePoll(delay) {
+    clearTimeout(pollTimer);
+    if (lab && !polling && !document.hidden) pollTimer = setTimeout(poll, delay);
+  }
+
   function poll() {
+    clearTimeout(pollTimer);
+    if (!lab || polling || document.hidden) return;
+    polling = true;
     fetch('/api/panel-control', { cache: 'no-store', signal: AbortSignal.timeout(8000) }).then(function (res) {
       if (!res.ok) throw new Error('offline');
       return res.json();
@@ -65,9 +79,11 @@
         document.dispatchEvent(new CustomEvent('babdoduk-panel-complete'));
       }
       if (pending && body.requestId === pending) { pending = null; notice = ''; }
-      else if (pending && Date.now() - pendingAt > 30000) { pending = null; notice = 'unconfirmed'; }
+      else if (pending && Date.now() - pendingAt > 45000) { pending = null; notice = 'unconfirmed'; }
     }).catch(function () { failed = true; }).finally(function () {
-      paint(); setTimeout(poll, 5000);
+      polling = false;
+      paint();
+      schedulePoll(pending || (!failed && isBusy()) ? ACTIVE_POLL_MS : IDLE_POLL_MS);
     });
   }
   button.addEventListener('click', function () {
@@ -92,9 +108,14 @@
         else if (res.status === 409 || res.status === 429) { state = body; notice = ''; }
         else notice = 'offline';
       });
-    }).catch(function () { notice = 'offline'; }).finally(function () { sending = false; paint(); });
+    }).catch(function () { notice = 'offline'; }).finally(function () {
+      sending = false;
+      paint();
+      if (pending || isBusy()) schedulePoll(ACTIVE_POLL_MS);
+    });
   });
   document.addEventListener('babdoduk-lang', paint);
   paint();
-  if (lab) poll();
+  document.addEventListener('visibilitychange', poll);
+  poll();
 })();

@@ -154,7 +154,9 @@ test('DELETE needs only old primary key and unknown deletion is a no-op', async 
   assert.deepEqual(h.latest().events, []); assert.equal(h.frames.length, before + 1);
 });
 test('full periodic reconciliation removes stale IDs and is authoritative empty', async () => {
-  const h = harness(); await h.live(); const reads = h.snapshots; h.rows = []; await h.tick(60000);
+  const h = harness(); await h.live(); const reads = h.snapshots; h.rows = [];
+  assert.ok(![...h.timers.values()].some(timer => timer.delay === 60000));
+  await h.tick(300000);
   assert.deepEqual(h.latest().events, []); assert.equal(h.snapshots, reads);
 });
 test('initial empty DB is successful, replaces the early snapshot and does not fall back', async () => {

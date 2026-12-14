@@ -96,7 +96,7 @@ own UI state. States are `loading`, `db-live`, `snapshot-fallback`, `reconnectin
    performs a fresh full SELECT; offline-deleted IDs disappear.
 6. Backoff with downward jitter: nominal 1, 2, 4, 8, 16, then 30 seconds capped;
    actual delay is 80–100% of nominal. No duplicate channels or tight loops.
-   Every 60 seconds while visible, reconcile again to heal silently missed
+   Every 5 minutes while visible, reconcile again to heal silently missed
    changes. A separate 60-second renderer tick applies expiry even with no DB
    deletion. Both stop when hidden/pagehide; visibility/pageshow resume with
    fresh reconciliation, including browser back-forward cache restoration.

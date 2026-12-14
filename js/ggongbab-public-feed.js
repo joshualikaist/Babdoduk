@@ -5,6 +5,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   var TABLE = 'ggongbab_public_events';
+  var RECONCILE_MS = 5 * 60 * 1000;
   var COLUMNS = 'id,title,summary,start_at,end_at,date_text,time_text,location_name,building,room,food_provided,food_type,food_description,organizer,eligibility,registration_required,registration_deadline,registration_url,source_types,confidence,food_source,giveaway,giveaway_description,source_links,content_revision,updated_at';
   var LEGACY_COLUMNS = COLUMNS.replace(',source_links', '');
   var LINKED = Object.freeze({ kaist_public: true, manual: true, instagram: true });
@@ -226,7 +227,7 @@
           state = 'db-live'; reconciling = false; attempt = 0;
           cancel(deadlineTimer);
           if (changed) emit();
-          refreshTimer = schedule(function () { reconcile(token); }, 60000);
+          refreshTimer = schedule(function () { reconcile(token); }, RECONCILE_MS);
           return;
         }
         throw new Error('public feed busy');

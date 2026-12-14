@@ -29,6 +29,10 @@ OBJECT = 'pending.json'
 PUBLIC = 'panel-live'
 LIMIT = 16_384
 UNIT = 'babdoduk-panel.service'
+ACTIVE_STATES = frozenset({'starting', 'running', 'publishing'})
+ACTIVE_POLL_SECONDS = 5
+# Keep the heartbeat within the lab API's 30-second freshness window.
+IDLE_POLL_SECONDS = 15
 
 
 def stamp(now):
@@ -217,11 +221,12 @@ def main():
         return 2
     controller = Controller(client, args.state_dir)
     while True:
+        state = None
         try:
-            controller.tick(time.time())
+            state = controller.tick(time.time())
         except (StorageError, OSError, ValueError, KeyError, subprocess.SubprocessError):
             print('Panel control unavailable; retrying', file=sys.stderr, flush=True)
-        time.sleep(5)
+        time.sleep(ACTIVE_POLL_SECONDS if state and state['state'] in ACTIVE_STATES else IDLE_POLL_SECONDS)
 
 
 if __name__ == '__main__':

@@ -61,6 +61,9 @@ def test_an_open_replay_switches_to_a_new_run_then_the_finished_review(browser):
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'replay'")
     current[0] = body()
     page.clock.fast_forward(5000)
+    assert page.locator("#pnLive").get_attribute("data-mode") == "replay"
+    assert page.evaluate("window.__requests.filter(u => u === '/api/panel-live').length") == 1
+    page.clock.fast_forward(55000)
     page.wait_for_function("document.querySelector('#pnLive').dataset.mode === 'live'")
     assert 'Live' in page.locator('.pn-live-badge').inner_text()
     current[0] = body(complete=True)

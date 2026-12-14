@@ -171,14 +171,34 @@ def test_button_only_starts_on_click_and_handles_ack_limit_outage_and_language(b
     page.wait_for_function("document.querySelector('.pn-overall').textContent.includes('새 평가 결과')")
     assert start.is_enabled()
     current[0] = {**READY, 'state': 'rate_limit', 'retryAt': '2026-11-26T19:55:00+09:00'}
-    page.clock.fast_forward(5000)
+    page.clock.fast_forward(30000)
     page.wait_for_function("document.querySelector('#pnControl').dataset.state === 'rate_limit'")
     assert '이후에 다시 눌러' in page.locator('#pnControlStatus').inner_text() and start.is_disabled()
     page.locator('#langToggle').click()
     assert 'usage limit' in page.locator('#pnControlStatus').inner_text()
     current[0] = False
-    page.clock.fast_forward(5000)
+    page.clock.fast_forward(30000)
     page.wait_for_function("document.querySelector('#pnControl').dataset.state === 'offline'")
     assert 'Cannot reach' in page.locator('#pnControlStatus').inner_text() and start.is_disabled()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth') and errors == []
+    context.close()
+
+
+
+def test_hidden_panel_pauses_storage_requests_and_refreshes_on_return(browser):
+    context, page, errors = open_panel(browser, control=READY, now=NOW)
+    page.wait_for_function("!document.querySelector('#pnStart').disabled")
+    page.evaluate("""() => {
+      window.testHidden = true;
+      Object.defineProperty(document, 'hidden', {get: () => window.testHidden});
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.clock.fast_forward(180000)
+    assert page.evaluate("window.__requests.filter(u => u.startsWith('/api/panel-')).length") == 2
+    page.evaluate("""() => {
+      window.testHidden = false;
+      document.dispatchEvent(new Event('visibilitychange'));
+    }""")
+    page.wait_for_function("window.__requests.filter(u => u.startsWith('/api/panel-')).length === 4")
+    assert errors == []
     context.close()
