@@ -174,8 +174,6 @@ def quiet_refresh_due(state_path: Path, last_dispatch: float, now: float) -> boo
     interval = KEEPALIVE_SECONDS
     if local.weekday() >= 5:
         interval = 7200
-    elif local.hour >= 18:
-        interval = 3600
     return now - last_dispatch >= interval
 
 

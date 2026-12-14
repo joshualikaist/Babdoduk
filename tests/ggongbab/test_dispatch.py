@@ -191,8 +191,9 @@ def test_idle_schedule_and_cloud_success(tmp_path):
     assert not due(15, 7, 86400)
     assert not due(15, 22, 86400)
     assert due(15, 8, 1800)
-    assert not due(15, 18, 3599)
-    assert due(15, 21, 3600)
+    for hour in range(8, 22):
+        assert not due(15, hour, 1799)
+        assert due(15, hour, 1800)
     assert not due(19, 10, 7199)
     assert due(20, 11, 7200)
     recent = datetime(2026, 12, 15, 10, 55, tzinfo=dispatch.KST).timestamp()
