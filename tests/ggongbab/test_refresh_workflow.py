@@ -73,7 +73,7 @@ def test_schedule_runs_in_korean_daytime_as_a_full_refresh():
     """Re-enabled after check, dry-run and review-report passed on main."""
     code = "\n".join(line for line in _text().splitlines() if not line.lstrip().startswith("#"))
     assert re.findall(r"(?m)^\s*- cron:\s*'([^']+)'", code) == [
-        "7,37 23 * * 0-4", "7,22,37,52 0-8 * * 1-5", "7 9-12 * * 1-5",
+        "7,37 23 * * 0-4", "7,37 0-12 * * 1-5",
         "7 23 * * 5,6", "7 0,2,4,6,8,10,12 * * 0,6"]
     assert re.search(r"(?m)^\s*schedule:\s*$", code) and re.search(r"(?m)^\s*workflow_dispatch:\s*$", code)
     # A scheduled run has no inputs; it must fall back to full, never to a diagnostic mode.
