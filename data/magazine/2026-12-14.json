@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "인기 빵의 배신, 식품안전은 매출이 아니라 과학으로 증명해야-하상도의 식품 바로보기(458)",
-    "summary": "최근 CU의 대표 상품인 ‘연세우유 우유생크림빵’에서 식중독균인 황색포도상구균이 검출돼 판매 중단과 회수 조치가 이뤄졌다.",
     "source": "식품음료신문",
-    "sourceId": "news-thinkfood",
-    "candidateId": "c_3998a4528895b54c",
     "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201860",
     "medium": "news",
-    "discoveredAt": "2026-12-15T00:29:33+09:00",
-    "publishedAt": "2026-12-14T07:41:00+09:00",
     "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201860_202606_288.jpg",
+    "category": "trend",
+    "publishedAt": "2026-12-14T07:41:00+09:00",
+    "discoveredAt": "2026-12-15T00:29:33+09:00",
+    "sourceId": "news-thinkfood",
+    "candidateId": "c_3998a4528895b54c",
     "imageSource": "feed_html",
+    "summary": "최근 CU의 대표 상품인 ‘연세우유 우유생크림빵’에서 식중독균인 황색포도상구균이 검출돼 판매 중단과 회수 조치가 이뤄졌다.",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "sales_data"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,70 +28,70 @@
       "items": [
         {
           "title": "고물가에 식품 구매량 줄이고 저렴한 제품 찾는다…20대 아침식사, 쌀밥보다 빵·시리얼",
-          "summary": "고물가 장기화로 소비자들이 가격이 많이 오른 식품의 구매량을 줄이거나 동일 품목 중 저렴한 제품을 선택하는 등 실속형 소비 성향을 보이고 있다.식품 구매는 여전히 오프라인 중심이지만 모바일을 활용한 온라인 구매가…",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_88460ead84e41734",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36717",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
           "publishedAt": "2026-12-14T18:30:00+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_88460ead84e41734",
+          "summary": "고물가 장기화로 소비자들이 가격이 많이 오른 식품의 구매량을 줄이거나 동일 품목 중 저렴한 제품을 선택하는 등 실속형 소비 성향을 보이고 있다.식품 구매는 여전히 오프라인 중심이지만 모바일을 활용한 온라인 구매가…",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "“덜 먹는데 왜 안 빠지지?”⋯체중계 멈췄다면 ‘이것’부터 살펴보세요",
-          "summary": "삶은 달걀, 야채로 식단을 짜도 실제 먹는 양은 조금씩 달라진다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_c4afc6b0009c2f7e",
           "url": "https://kormedi.com/2923635/",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
           "publishedAt": "2026-12-14T23:02:00+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_c4afc6b0009c2f7e",
+          "summary": "삶은 달걀, 야채로 식단을 짜도 실제 먹는 양은 조금씩 달라진다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "아침 공복에 시리얼, 빵 먹었더니… 당뇨 전 단계, 체중에 어떤 변화가?",
-          "summary": "식빵, 시리얼 등은 성분표를 살펴서 설탕, 당분이 적은 제품을 구입해야 한다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_31dd5fde95b29bbe",
           "url": "https://kormedi.com/2924285/",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
           "publishedAt": "2026-12-14T19:01:00+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_31dd5fde95b29bbe",
+          "summary": "식빵, 시리얼 등은 성분표를 살펴서 설탕, 당분이 적은 제품을 구입해야 한다.",
           "trendEvidence": [
             "explicit_source_claim"
           ]
         },
         {
           "title": "매일유업 임직원, 겨울 새벽길에 독거 어르신 ‘우유안부’ 전달…4년째 온정 전달",
-          "summary": "매일유업 임직원들이 겨울 추위를 뚫고 이른 새벽부터 본사 인근 독거 어르신들의 건강과 안부를 챙기는 현장 봉사에 나섰다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_7f02bd70363f7175",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201890",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
           "publishedAt": "2026-12-14T11:45:43+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_7f02bd70363f7175",
+          "summary": "매일유업 임직원들이 겨울 추위를 뚫고 이른 새벽부터 본사 인근 독거 어르신들의 건강과 안부를 챙기는 현장 봉사에 나섰다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "동서·샘표 ‘CCM 3회 연속 지정’…주요 식품·외식사 대거 이름 올려",
-          "summary": "국내 주요 식품·외식·건강기능식품 기업들이 소비자 중심의 품질관리와 소통 역량을 인정받아 ‘2026년 소비자중심경영(CCM)’ 사업자로 대거 지정됐다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_54e10b2e165a7b22",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201885",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
           "publishedAt": "2026-12-14T09:39:43+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_54e10b2e165a7b22",
+          "summary": "국내 주요 식품·외식·건강기능식품 기업들이 소비자 중심의 품질관리와 소통 역량을 인정받아 ‘2026년 소비자중심경영(CCM)’ 사업자로 대거 지정됐다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -103,62 +103,62 @@
       "items": [
         {
           "title": "집에 남아있는 재료로 뚝딱, 밑반찬 4가지",
-          "summary": "밑반찬 4가지 만들기 김장하고 남은 무, 손녀 이유식을 만들고 남은 단호박, 사돈께서 보내주신 수삼까지!",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_f0e4ffcd5fadd7d2",
           "url": "https://heysukim114.tistory.com/entry/%EC%A7%91%EC%97%90-%EC%9E%88%EB%8A%94-%EC%9E%AC%EB%A3%8C%EB%A1%9C-%EB%9A%9D%EB%94%B1-%EB%B0%91%EB%B0%98%EC%B0%AC-4%EA%B0%80%EC%A7%80",
           "medium": "blog",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-15T00:00:32+09:00",
           "image": "https://blog.kakaocdn.net/dn/Xprcs/dJMcafCkxKS/Bcc8YxNi6cKpvssfumUKi0/img.png",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-15T00:00:32+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_f0e4ffcd5fadd7d2",
+          "imageSource": "feed_html",
+          "summary": "밑반찬 4가지 만들기 김장하고 남은 무, 손녀 이유식을 만들고 남은 단호박, 사돈께서 보내주신 수삼까지!"
         },
         {
           "title": "계란찜 황금레시피｜부드럽고 촉촉한 당뇨에 좋은 계란찜 만드는 법",
-          "summary": "계란찜은 재료가 간단하고 부드러워 매일 먹는 집밥 반찬으로 좋아요.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_5063376713f30e23",
           "url": "https://cultureagora.tistory.com/466",
           "medium": "blog",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-13T15:30:31+09:00",
           "image": "https://blog.kakaocdn.net/dn/d6JFHP/dJMcagHS18L/cmglrmlXJZqC6De1CwXZM1/tfile.png",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-13T15:30:31+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_5063376713f30e23",
+          "imageSource": "feed_html",
+          "summary": "계란찜은 재료가 간단하고 부드러워 매일 먹는 집밥 반찬으로 좋아요."
         },
         {
           "title": "알토란 가수 이루네 양배추된장국 만드는 법",
-          "summary": "알토란 623회에서는 상상 초월 별미 열전 편이 방송되었습니다.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_cfc7744939f1e0c4",
           "url": "https://seon1982.tistory.com/4186",
           "medium": "blog",
+          "publishedAt": "2026-12-15T00:00:47+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-15T00:00:47+09:00"
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_cfc7744939f1e0c4",
+          "summary": "알토란 623회에서는 상상 초월 별미 열전 편이 방송되었습니다."
         },
         {
           "title": "신상출시 편스토랑 차승원 육개장 만드는 법",
-          "summary": "349회 신상출시 편스토랑에서 차승원은 김치와 잘 어울리는 꿀조합 메뉴로 속까지 따뜻해지는 얼큰한 육개장 만드는 법을 공개했는데요.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_9851d6525a50f1c2",
           "url": "https://seon1982.tistory.com/4184",
           "medium": "blog",
+          "publishedAt": "2026-12-14T00:00:27+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T00:00:27+09:00"
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_9851d6525a50f1c2",
+          "summary": "349회 신상출시 편스토랑에서 차승원은 김치와 잘 어울리는 꿀조합 메뉴로 속까지 따뜻해지는 얼큰한 육개장 만드는 법을 공개했는데요."
         },
         {
           "title": "중국집 사장님 진짜진짜정말 죄송합니다.",
-          "summary": "초간단 짬뽕을 만들어 보자 [재료] 냉동 중화면, 냉동 새우, 양파, 대파, 숙주, 부추, 다진 마늘, 짬뽕분말 [만드는 법] 1.",
           "source": "자취요리신",
-          "sourceId": "yt-jachwiyorisin",
-          "candidateId": "c_f72be01f0b375b98",
           "url": "https://www.youtube.com/watch?v=rHwn0K9HJpc",
           "medium": "youtube",
+          "publishedAt": "2026-12-14T19:38:27+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T19:38:27+09:00"
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_f72be01f0b375b98",
+          "summary": "초간단 짬뽕을 만들어 보자 [재료] 냉동 중화면, 냉동 새우, 양파, 대파, 숙주, 부추, 다진 마늘, 짬뽕분말 [만드는 법] 1."
         }
       ]
     },
@@ -167,60 +167,60 @@
       "items": [
         {
           "title": "“핏속이 끈적끈적”…뭘 먹었길래? 고지혈증 높이는 이유가?",
-          "summary": "탄수화물도 항상 과식하면 중성지방을 늘려서 고지혈증 위험을 높일 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_e0b3ea735a80bbf3",
           "url": "https://kormedi.com/2924177/",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T14:01:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/03/unnamed-file-210.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-14T14:01:00+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_e0b3ea735a80bbf3",
+          "imageSource": "feed_media",
+          "summary": "탄수화물도 항상 과식하면 중성지방을 늘려서 고지혈증 위험을 높일 수 있다."
         },
         {
           "title": "감기 걸렸을 때 챙겨 먹으면 좋은 음식 3가지",
-          "summary": "감기 걸렸을 때 챙겨 먹으면 좋은 음식 3가지 기온이 뚝 떨어지고 아침저녁으로 일교차가 커지는 겨울철이면 어김없이 찾아오는 불청객이 있습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_29548bdb12dafb03",
           "url": "https://heysukim114.tistory.com/entry/%EA%B0%90%EA%B8%B0-%EA%B1%B8%EB%A0%B8%EC%9D%84-%EB%95%8C-%EC%B1%99%EA%B2%A8-%EB%A8%B9%EC%9C%BC%EB%A9%B4-%EC%A2%8B%EC%9D%80-%EC%9D%8C%EC%8B%9D-3%EA%B0%80%EC%A7%80",
           "medium": "blog",
+          "publishedAt": "2026-12-14T00:04:54+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T00:04:54+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_29548bdb12dafb03",
+          "summary": "감기 걸렸을 때 챙겨 먹으면 좋은 음식 3가지 기온이 뚝 떨어지고 아침저녁으로 일교차가 커지는 겨울철이면 어김없이 찾아오는 불청객이 있습니다."
         },
         {
           "title": "“인공눈물 넣어도 그때뿐”… 안구건조증에 좋은 식품 총정리",
-          "summary": "하루 종일 스마트폰과 모니터를 들여다보다 보면 눈이 뻑뻑하고 모래가 들어간 듯 불편해지는 순간이 찾아온다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_e485a2867f65f221",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71269",
           "medium": "news",
+          "publishedAt": "2026-12-15T03:00:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-15T03:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_e485a2867f65f221",
+          "summary": "하루 종일 스마트폰과 모니터를 들여다보다 보면 눈이 뻑뻑하고 모래가 들어간 듯 불편해지는 순간이 찾아온다."
         },
         {
           "title": "“혈당지수 낮고, 피로 해소 효과” 이미숙이 ‘겨울에 꼭 먹는다’는 과일",
-          "summary": "배는 달콤하고 아삭한 식감 덕분에 많은 이들에게 사랑받는 과일이다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_1acf416cc50f67c9",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/14/2026121402140.html",
           "medium": "news",
+          "publishedAt": "2026-12-14T18:30:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T18:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_1acf416cc50f67c9",
+          "summary": "배는 달콤하고 아삭한 식감 덕분에 많은 이들에게 사랑받는 과일이다."
         },
         {
           "title": "“식후혈당 치솟을라”… 다이어트 위해 고른 외식 메뉴, 사실은 살 찌우는 중",
-          "summary": "다이어트 중 먹는 초밥, 의외로 혈당 치솟을 위험.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_ad60f8f11d7ac77b",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/11/2026121101514.html",
           "medium": "news",
+          "publishedAt": "2026-12-12T04:00:00+09:00",
           "discoveredAt": "2026-12-13T00:34:55+09:00",
-          "publishedAt": "2026-12-12T04:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_ad60f8f11d7ac77b",
+          "summary": "다이어트 중 먹는 초밥, 의외로 혈당 치솟을 위험."
         }
       ]
     },
@@ -229,60 +229,60 @@
       "items": [
         {
           "title": "올해 소비자, 식품 지출 늘었지만 실질 구매액은 감소",
-          "summary": "올해 우리 국민들의 식품 지출은 늘었지만 실질 구매액은 오히려 감소한 것으로 나타났다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_bd790cf00e5a5af8",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201884",
           "medium": "news",
-          "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T15:40:25+09:00",
           "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201884_202647_63.jpg",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-14T15:40:25+09:00",
+          "discoveredAt": "2026-12-15T00:29:33+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_bd790cf00e5a5af8",
+          "imageSource": "feed_html",
+          "summary": "올해 우리 국민들의 식품 지출은 늘었지만 실질 구매액은 오히려 감소한 것으로 나타났다."
         },
         {
           "title": "“아침 공복에 먹으면 독소 배출”… 의사가 실제로 먹는 식단 보니",
-          "summary": "하루를 건강하게 보내는 첫걸음은 좋은 식재료로 차린 아침을 챙기는 일이다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_8ac6565e4af97ef2",
           "url": "https://kormedi.com/2924694/",
           "medium": "news",
+          "publishedAt": "2026-12-14T22:55:29+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T22:55:29+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_8ac6565e4af97ef2",
+          "summary": "하루를 건강하게 보내는 첫걸음은 좋은 식재료로 차린 아침을 챙기는 일이다."
         },
         {
           "title": "소비자 절반 “식품 선택에 AI 활용”…전통 정보원 대체 아닌 ‘보완’",
-          "summary": "생성형 인공지능(AI)이 식생활 정보 탐색과 외식 메뉴 선택 등 식품소비 전반으로 빠르게 확산하는 가운데, AI가 기존 식품 정보원이나 포장지 표시를 대체하기보다 검색·SNS와 결합한 ‘디지털 탐색 묶음’으로…",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_2a4479e41587ee22",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201881",
           "medium": "news",
+          "publishedAt": "2026-12-14T15:40:10+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T15:40:10+09:00"
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_2a4479e41587ee22",
+          "summary": "생성형 인공지능(AI)이 식생활 정보 탐색과 외식 메뉴 선택 등 식품소비 전반으로 빠르게 확산하는 가운데, AI가 기존 식품 정보원이나 포장지 표시를 대체하기보다 검색·SNS와 결합한 ‘디지털 탐색 묶음’으로…"
         },
         {
           "title": "“47세에 시험관 한 방 성공?”… 한다감, 20대부터 ‘이 음식’ 끊은 덕분",
-          "summary": "47세에 출산에 성공한 배우 한다감이 늦은 나이 임신과 출산에 성공한 비결로 몸에 안 좋은 음식을 가려 먹은 습관을 꼽았다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_d6268fd678d3cfef",
           "url": "https://kormedi.com/2923410/",
           "medium": "news",
+          "publishedAt": "2026-12-14T15:06:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T15:06:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d6268fd678d3cfef",
+          "summary": "47세에 출산에 성공한 배우 한다감이 늦은 나이 임신과 출산에 성공한 비결로 몸에 안 좋은 음식을 가려 먹은 습관을 꼽았다."
         },
         {
           "title": "“초가공식품 많이 먹더라도, ‘채소 위주’면 괜찮다”… 하버드대 연구",
-          "summary": "건강한 식물성 식단을 섭취하는 사람들은 초가공식품 섭취량과 관계없이 심장병, 당뇨병 등으로 인한 사망 위험이 낮다는 연구 결과가 나왔다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_17cb9bed45465243",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/14/2026121401412.html",
           "medium": "news",
+          "publishedAt": "2026-12-14T13:40:06+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T13:40:06+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_17cb9bed45465243",
+          "summary": "건강한 식물성 식단을 섭취하는 사람들은 초가공식품 섭취량과 관계없이 심장병, 당뇨병 등으로 인한 사망 위험이 낮다는 연구 결과가 나왔다."
         }
       ]
     }
