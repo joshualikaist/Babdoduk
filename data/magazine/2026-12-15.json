@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "CJ ‘비비고 김’, 건강 스낵 입소문 타며 美 메인스트림 안착",
-    "summary": "‘비비고 김’은 미국 현지에서 ‘건강 스낵’으로 즐기는 소비자가 늘면서 올해 1~10월 매출이 전년 동기 대비 약 30% 성장했다.(제공=CJ제일제당) CJ제일제당 ‘비비고 김’이 미국 시장 메인스트림에 안착하고…",
     "source": "식품음료신문",
-    "sourceId": "news-thinkfood",
-    "candidateId": "c_2aab820a97c6c78a",
     "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201897",
     "medium": "news",
-    "discoveredAt": "2026-12-15T12:42:52+09:00",
-    "publishedAt": "2026-12-15T12:08:51+09:00",
     "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201897_202666_829.jpg",
+    "category": "trend",
+    "publishedAt": "2026-12-15T12:08:51+09:00",
+    "discoveredAt": "2026-12-15T12:42:52+09:00",
+    "sourceId": "news-thinkfood",
+    "candidateId": "c_2aab820a97c6c78a",
     "imageSource": "feed_html",
+    "summary": "‘비비고 김’은 미국 현지에서 ‘건강 스낵’으로 즐기는 소비자가 늘면서 올해 1~10월 매출이 전년 동기 대비 약 30% 성장했다.(제공=CJ제일제당) CJ제일제당 ‘비비고 김’이 미국 시장 메인스트림에 안착하고…",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "sales_data"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,16 +28,16 @@
       "items": [
         {
           "title": "편의점 신상 12월 3주차, 머랭롤·성시경 육개장칼면·딸기 디저트 4사 정리",
-          "summary": "편의점 신상 12월 3주차를 CU·GS25·세븐일레븐·이마트24 발표 기준으로 정리함.",
           "source": "sayaduck.shop",
-          "sourceId": "web-exa-trend",
-          "candidateId": "c_1597c8a41ba533c9",
           "url": "https://sayaduck.shop/12%ec%9b%94-3%ec%a3%bc%ec%b0%a8-%ed%8e%b8%ec%9d%98%ec%a0%90-%ec%8b%a0%ec%83%81-cu-%eb%a8%b8%eb%9e%ad%eb%a1%a4%eb%b6%80%ed%84%b0-%ec%9d%b4%eb%a7%88%ed%8a%b824-%eb%94%b8%ea%b8%b0-%eb%94%94%ec%a0%80/",
           "medium": "blog",
-          "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-14T08:00:00+09:00",
           "image": "https://sayaduck.shop/wp-content/uploads/2026/12/cvs-w3-e24-strawberry.jpg",
+          "publishedAt": "2026-12-14T08:00:00+09:00",
+          "discoveredAt": "2026-12-15T12:42:52+09:00",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_1597c8a41ba533c9",
           "imageSource": "source_page_og",
+          "summary": "편의점 신상 12월 3주차를 CU·GS25·세븐일레븐·이마트24 발표 기준으로 정리함.",
           "trendEvidence": [
             "explicit_source_claim",
             "sales_data",
@@ -46,16 +46,16 @@
         },
         {
           "title": "실증제 2년차 숙취해소제 시장 재편…‘임상 데이터·비음료 제형’이 승부처",
-          "summary": "연말 송년회 시즌을 맞아 약 3500억 원 규모로 추산되는 국내 숙취해소제 시장이 ‘과학적 효능 입증’과 ‘비음료 제형’을 중심으로 빠르게 재편되고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_883dea2da3174694",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201862",
           "medium": "news",
-          "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T07:53:00+09:00",
           "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201862_202609_1757.jpg",
+          "publishedAt": "2026-12-15T07:53:00+09:00",
+          "discoveredAt": "2026-12-15T12:42:52+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_883dea2da3174694",
           "imageSource": "feed_html",
+          "summary": "연말 송년회 시즌을 맞아 약 3500억 원 규모로 추산되는 국내 숙취해소제 시장이 ‘과학적 효능 입증’과 ‘비음료 제형’을 중심으로 빠르게 재편되고 있다.",
           "trendEvidence": [
             "explicit_source_claim",
             "sales_data",
@@ -64,42 +64,42 @@
         },
         {
           "title": "GLP-1 비만치료제가 바꾼 미국 식탁과 K-푸드의 해법-제이 리(Jay Lee)의 미국 통신(185)",
-          "summary": "이종찬 대표(J&B Food Consulting) 미국 식음료 산업의 지형도가 거대한 지각변동을 겪고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_a5795be10fc1b634",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201775",
           "medium": "news",
-          "discoveredAt": "2026-12-15T12:42:52+09:00",
           "publishedAt": "2026-12-15T07:40:00+09:00",
+          "discoveredAt": "2026-12-15T12:42:52+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_a5795be10fc1b634",
+          "summary": "이종찬 대표(J&B Food Consulting) 미국 식음료 산업의 지형도가 거대한 지각변동을 겪고 있다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "조민아, 43㎏에 매일 운동해도 총콜레스테롤 '248'…원인은",
-          "summary": "강주연 인턴 기자 = 그룹 쥬얼리 출신 조민아가 평소 꾸준한 운동과 식단 관리에도 높은 콜레스테롤 수치를 기록했다며 건강검진 결과를 공개했다.",
           "source": "뉴시스",
-          "sourceId": "news-newsis-health",
-          "candidateId": "c_eb35a4091b248004",
           "url": "https://www.newsis.com/view/NISX20261214_0003907958",
           "medium": "news",
-          "discoveredAt": "2026-12-15T12:42:52+09:00",
           "publishedAt": "2026-12-15T04:00:00+09:00",
+          "discoveredAt": "2026-12-15T12:42:52+09:00",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_eb35a4091b248004",
+          "summary": "강주연 인턴 기자 = 그룹 쥬얼리 출신 조민아가 평소 꾸준한 운동과 식단 관리에도 높은 콜레스테롤 수치를 기록했다며 건강검진 결과를 공개했다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "‘18kg 감량’ 황재균, 하루 세 끼 다 먹었다는데…매 끼 지킨 ‘이 식단’은?",
-          "summary": "황재균은 바디프로필 촬영을 준비하며 먹었던 식단을 소개했다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_994202f01e8fca82",
           "url": "https://kormedi.com/2923741/",
           "medium": "news",
-          "discoveredAt": "2026-12-15T12:42:52+09:00",
           "publishedAt": "2026-12-15T11:01:00+09:00",
+          "discoveredAt": "2026-12-15T12:42:52+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_994202f01e8fca82",
+          "summary": "황재균은 바디프로필 촬영을 준비하며 먹었던 식단을 소개했다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -111,58 +111,58 @@
       "items": [
         {
           "title": "이민정 시금치 치즈 그라탕 만들기｜크림 스피니치 레시피 크리스마스 홈파티 요리",
-          "summary": "배우 이민정이 유튜브에서 크리스마스 요리로 소개한 시금치 치즈 그라탕, 크림 스피니치(Creamed Spinach)입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_21ca65750df8d89c",
           "url": "https://cultureagora.tistory.com/521",
           "medium": "blog",
+          "publishedAt": "2026-12-15T07:00:15+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T07:00:15+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_21ca65750df8d89c",
+          "summary": "배우 이민정이 유튜브에서 크리스마스 요리로 소개한 시금치 치즈 그라탕, 크림 스피니치(Creamed Spinach)입니다."
         },
         {
           "title": "편스토랑 차승원 소고기뭇국 끓이는 법｜참치액으로 감칠맛을 살린 소고기무국 레시피",
-          "summary": "KBS 에서 차승원이 시원하고 깊은 국물 맛이 일품인 소고기뭇국 레시피를 공개했습니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_39b7ee4db0d8ff87",
           "url": "https://cultureagora.tistory.com/519",
           "medium": "blog",
+          "publishedAt": "2026-12-14T07:00:22+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T07:00:22+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_39b7ee4db0d8ff87",
+          "summary": "KBS 에서 차승원이 시원하고 깊은 국물 맛이 일품인 소고기뭇국 레시피를 공개했습니다."
         },
         {
           "title": "해방이다! 할머니의 일상탈출, 남편과 함께한 여유로운 주말",
-          "summary": "할머니의 일상탈출, 남편과 함께한 여유로운 주말 목요일과 금요일, 언니네와 함께 김장을 마쳤습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_1a7deaea46bd2702",
           "url": "https://heysukim114.tistory.com/entry/%ED%95%B4%EB%B0%A9%EC%9D%B4%EB%8B%A4-%EC%9D%BC%EC%83%81%ED%83%88%EC%B6%9C-%EB%82%A8%ED%8E%B8%EA%B3%BC-%ED%95%A8%EA%BB%98%ED%95%9C-%EC%97%AC%EC%9C%A0%EB%A1%9C%EC%9A%B4-%EC%A3%BC%EB%A7%90",
           "medium": "blog",
+          "publishedAt": "2026-12-09T00:00:47+09:00",
           "discoveredAt": "2026-12-09T21:35:51+09:00",
-          "publishedAt": "2026-12-09T00:00:47+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_1a7deaea46bd2702",
+          "summary": "할머니의 일상탈출, 남편과 함께한 여유로운 주말 목요일과 금요일, 언니네와 함께 김장을 마쳤습니다."
         },
         {
           "title": "Bacon-Wrapped Air Fryer Pork Tenderloin",
-          "summary": "This Bacon-Wrapped Air Fryer Pork Tenderloin is proof you don’t need a complicated ingredient list or hours in the…",
           "source": "Budget Bytes",
-          "sourceId": "blog-budgetbytes",
-          "candidateId": "c_7c8d975e68ceaaf1",
           "url": "https://www.budgetbytes.com/bacon-wrapped-air-fryer-pork-tenderloin/",
           "medium": "blog",
+          "publishedAt": "2026-12-14T23:30:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T23:30:00+09:00"
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_7c8d975e68ceaaf1",
+          "summary": "This Bacon-Wrapped Air Fryer Pork Tenderloin is proof you don’t need a complicated ingredient list or hours in the…"
         },
         {
           "title": "15 Easy Dutch Oven Recipes",
-          "summary": "If there’s one piece of cookware I think is worth making room for in your kitchen, it’s an oven-proof Dutch oven.",
           "source": "Budget Bytes",
-          "sourceId": "blog-budgetbytes",
-          "candidateId": "c_570d445d61b7fe87",
           "url": "https://www.budgetbytes.com/dutch-oven-recipes/",
           "medium": "blog",
+          "publishedAt": "2026-12-12T23:30:00+09:00",
           "discoveredAt": "2026-12-13T00:34:55+09:00",
-          "publishedAt": "2026-12-12T23:30:00+09:00"
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_570d445d61b7fe87",
+          "summary": "If there’s one piece of cookware I think is worth making room for in your kitchen, it’s an oven-proof Dutch oven."
         }
       ]
     },
@@ -171,58 +171,58 @@
       "items": [
         {
           "title": "“혈당 관리에 도움”… 내분비내과 의사가 매주 먹는 음식 4가지",
-          "summary": "혈당을 관리하려면 탄수화물 섭취량뿐 아니라 식이섬유, 단백질, 불포화지방산 등 다른 영양소 섭취에도 신경 써야 한다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_db3aeb7f65417024",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/14/2026121402456.html",
           "medium": "news",
+          "publishedAt": "2026-12-15T08:00:00+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T08:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_db3aeb7f65417024",
+          "summary": "혈당을 관리하려면 탄수화물 섭취량뿐 아니라 식이섬유, 단백질, 불포화지방산 등 다른 영양소 섭취에도 신경 써야 한다."
         },
         {
           "title": "몸이 보내는 이상 신호…음식으로 다스리는 방법은?",
-          "summary": "설포라판 성분이 풍부한 양배추는 위궤양을 막는 데 도움이 되는 식품으로 꼽힌다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_6fd10e5d3dc3eaee",
           "url": "https://kormedi.com/2924738/",
           "medium": "news",
+          "publishedAt": "2026-12-15T10:05:00+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T10:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_6fd10e5d3dc3eaee",
+          "summary": "설포라판 성분이 풍부한 양배추는 위궤양을 막는 데 도움이 되는 식품으로 꼽힌다."
         },
         {
           "title": "이혜정 “100개도 더 먹을 것 같다”… 설사·구토 많이 겪던데, 굴 괜찮나?",
-          "summary": "굴, 면역 기능 유지에 필요한 아연 풍부.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_9c78cbe276666fa7",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/11/2026121101559.html",
           "medium": "news",
+          "publishedAt": "2026-12-11T15:30:00+09:00",
           "discoveredAt": "2026-12-12T01:16:29+09:00",
-          "publishedAt": "2026-12-11T15:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_9c78cbe276666fa7",
+          "summary": "굴, 면역 기능 유지에 필요한 아연 풍부."
         },
         {
           "title": "“밥 줄였더니 금세 배고파”⋯살 뺄 때 포만감 채워주는 채소 4가지",
-          "summary": "살 빼려고 밥부터 줄였더니 금세 출출해진다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_1e9e000e7422fa70",
           "url": "https://kormedi.com/2919259/",
           "medium": "news",
+          "publishedAt": "2026-12-08T08:05:00+09:00",
           "discoveredAt": "2026-12-08T21:27:52+09:00",
-          "publishedAt": "2026-12-08T08:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1e9e000e7422fa70",
+          "summary": "살 빼려고 밥부터 줄였더니 금세 출출해진다."
         },
         {
           "title": "[제445호 레시피] 양송이미트볼조림",
-          "summary": "은은한 향과 부드러운 식감의 ‘양송이버섯’양송이버섯은 특유의 은은한 향과 부드러운 맛으로 널리 소비되는 식용 버섯 중 하나다.",
           "source": "대한급식신문",
-          "sourceId": "news-fsnews",
-          "candidateId": "c_a6d7cb1b70a6b5cf",
           "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=62950",
           "medium": "news",
+          "publishedAt": "2026-12-15T05:50:50+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-15T05:50:50+09:00"
+          "sourceId": "news-fsnews",
+          "candidateId": "c_a6d7cb1b70a6b5cf",
+          "summary": "은은한 향과 부드러운 식감의 ‘양송이버섯’양송이버섯은 특유의 은은한 향과 부드러운 맛으로 널리 소비되는 식용 버섯 중 하나다."
         }
       ]
     },
@@ -231,58 +231,58 @@
       "items": [
         {
           "title": "통곡물로 만든 빵·시리얼도 초가공식품?⋯가공 여부보다 영양가 더 중요",
-          "summary": "미국 하버드대 보건대학원 연구팀이 성인 20만여 명을 장기간 추적한 결과, 초가공 여부와 관계없이 영양가 높은 식물성 식품을 많이 섭취한 사람은 제2형 당뇨병 위험이 33~34%, 심혈관병 위험이 14~18%…",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_acf8892ec33d70e7",
           "url": "https://kormedi.com/2924206/",
           "medium": "news",
+          "publishedAt": "2026-12-14T10:59:06+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T10:59:06+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_acf8892ec33d70e7",
+          "summary": "미국 하버드대 보건대학원 연구팀이 성인 20만여 명을 장기간 추적한 결과, 초가공 여부와 관계없이 영양가 높은 식물성 식품을 많이 섭취한 사람은 제2형 당뇨병 위험이 33~34%, 심혈관병 위험이 14~18%…"
         },
         {
           "title": "“고속노화 부르는 ‘이 음식’ 조심하세요”⋯피부까지 늙게 하는 음식 4가지는?",
-          "summary": "이탈리아 성인 2만2495명을 분석한 연구에서 초가공식품을 가장 많이 먹은 그룹은 가장 적게 먹은 그룹보다 혈액 지표로 추정한 생물학적 나이가 약 4개월 앞서 있었다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_9b6ab73f1a30a391",
           "url": "https://kormedi.com/2923760/",
           "medium": "news",
+          "publishedAt": "2026-12-15T08:01:00+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T08:01:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_9b6ab73f1a30a391",
+          "summary": "이탈리아 성인 2만2495명을 분석한 연구에서 초가공식품을 가장 많이 먹은 그룹은 가장 적게 먹은 그룹보다 혈액 지표로 추정한 생물학적 나이가 약 4개월 앞서 있었다."
         },
         {
           "title": "\"야식은 정말 못 참겠어요\"…'이 질환' 의심할 수도",
-          "summary": "저녁 식사를 하고도 밤마다 음식을 먹고 싶은 충동을 느끼거나 잠을 자다가 깨서 음식을 찾는 행동이 반복된다면 야식증후군을 의심해 볼 수 있다.",
           "source": "뉴시스",
-          "sourceId": "news-newsis-health",
-          "candidateId": "c_14c637297b5c66be",
           "url": "https://www.newsis.com/view/NISX20261214_0003908394",
           "medium": "news",
+          "publishedAt": "2026-12-15T01:01:00+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T01:01:00+09:00"
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_14c637297b5c66be",
+          "summary": "저녁 식사를 하고도 밤마다 음식을 먹고 싶은 충동을 느끼거나 잠을 자다가 깨서 음식을 찾는 행동이 반복된다면 야식증후군을 의심해 볼 수 있다."
         },
         {
           "title": "빵 먹으면 살찐다고?…오히려 체중 감량 돕는 ‘이 빵’의 비밀",
-          "summary": "통밀빵에는 식이 섬유와 비타민B군, 마그네슘, 철분 등이 풍부해 건강에 여러 가지 이점이 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_1ef3513cac8f7f2f",
           "url": "https://kormedi.com/2924120/",
           "medium": "news",
+          "publishedAt": "2026-12-14T09:05:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T09:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1ef3513cac8f7f2f",
+          "summary": "통밀빵에는 식이 섬유와 비타민B군, 마그네슘, 철분 등이 풍부해 건강에 여러 가지 이점이 있다."
         },
         {
           "title": "염증의 불 끄는⋯‘식탁 위의 소화기’, 들기름 등 3가지",
-          "summary": "들기름, 고등어, 브로콜리 외에도 항염 식품이 많다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_2684ce7c45e434b3",
           "url": "https://kormedi.com/2924038/",
           "medium": "news",
+          "publishedAt": "2026-12-14T07:01:00+09:00",
           "discoveredAt": "2026-12-15T00:29:33+09:00",
-          "publishedAt": "2026-12-14T07:01:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_2684ce7c45e434b3",
+          "summary": "들기름, 고등어, 브로콜리 외에도 항염 식품이 많다."
         }
       ]
     }
