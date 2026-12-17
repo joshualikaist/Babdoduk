@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-18",
   "dateLabel": "12월 18일",
-  "fetchedAt": "2026-12-17T02:56:56+09:00",
+  "fetchedAt": "2026-12-17T16:48:22+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -19,7 +19,6 @@
       "breakfast": {
         "hours": "",
         "items": [
-          "천원의 아침밥(1,000원) / 대학생, 대학원 재학생 대상 / 조식(3,500원) /*교직원 및 일반인에게는 과일제공이 제한됩니다.",
           "쌀밥",
           "매생이국",
           "돈민찌알감자조림(5,6,10)",
@@ -28,7 +27,7 @@
           "도시락김/숭늉",
           "(672Kcal)"
         ],
-        "price": "1,000원",
+        "price": "3,500원",
         "kcal": ""
       },
       "lunch": {
