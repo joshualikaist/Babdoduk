@@ -5,23 +5,23 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "이번 주 음식 신상 12월 3주차, 성시경 육개장칼면부터 최자의 해장 와퍼까지",
-    "summary": "2026년 12월 3주차 음식 신상 정리.",
     "source": "수맵로그",
-    "sourceId": "web-exa-trend",
-    "candidateId": "c_c880e80da56a36b7",
     "url": "https://sumaplog.com/food-weekly/weekly-food-2026-w51/",
     "medium": "blog",
-    "discoveredAt": "2026-12-15T12:42:52+09:00",
-    "publishedAt": "2026-12-14T21:49:04+09:00",
     "image": "https://sumaplog.com/wp-content/uploads/2026/12/image-2.png",
+    "category": "trend",
+    "publishedAt": "2026-12-14T21:49:04+09:00",
+    "discoveredAt": "2026-12-15T12:42:52+09:00",
+    "sourceId": "web-exa-trend",
+    "candidateId": "c_c880e80da56a36b7",
     "imageSource": "source_page_og",
+    "summary": "2026년 12월 3주차 음식 신상 정리.",
+    "heroKind": "pick",
     "trendEvidence": [
       "explicit_source_claim",
       "sales_data",
       "corroborated"
-    ],
-    "category": "trend",
-    "heroKind": "pick"
+    ]
   },
   "lanes": {
     "trend": {
@@ -29,70 +29,70 @@
       "items": [
         {
           "title": "고령친화식품, 초고령사회서 신성장 동력 주목",
-          "summary": "65세 이상 인구가 전체 20%를 넘는 초고령사회에 접어 들며 고령친화식품이 식품업계 신성장동력으로 주목받으며 진화하고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_12ce666494508f69",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201845",
           "medium": "news",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
           "publishedAt": "2026-12-16T07:54:00+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_12ce666494508f69",
+          "summary": "65세 이상 인구가 전체 20%를 넘는 초고령사회에 접어 들며 고령친화식품이 식품업계 신성장동력으로 주목받으며 진화하고 있다.",
           "trendEvidence": [
             "sales_data"
           ]
         },
         {
           "title": "굽네, 필리핀 3호점 ‘트리노마점’ 개점…K-오븐요리 현지화 가속",
-          "summary": "굽네가 현지 식문화를 반영한 메뉴 전략과 K-콘텐츠 인지도를 발판 삼아 필리핀 외식 시장 공략에 속도를 내고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_a7f40da99c69fe98",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201905",
           "medium": "news",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
           "publishedAt": "2026-12-16T09:46:14+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_a7f40da99c69fe98",
+          "summary": "굽네가 현지 식문화를 반영한 메뉴 전략과 K-콘텐츠 인지도를 발판 삼아 필리핀 외식 시장 공략에 속도를 내고 있다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "“밥 먹고 10분만 걸어도”…혈당 급상승 막는 돈 안 드는 생활습관 5가지 / ‘18kg 감량’ 황재균, 하루 세 끼 다 먹었다는데…매 끼 지킨 ‘이 식단’은? / “귤도 씻어서 먹는다고?”⋯껍질 벗겨 먹는데도 씻어야 하는 이유는?",
-          "summary": "“밥 먹고 10분만 걸어도”…혈당 급상승 막는 돈 안 드는 생활습관 5가지 혈당을 관리하기 위해 꼭 돈을 들이거나 고강도 운동을 해야 하는 것은 아니다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_daa3caf75f978e7c",
           "url": "https://kormedi.com/2925309/",
           "medium": "news",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
           "publishedAt": "2026-12-16T06:00:00+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_daa3caf75f978e7c",
+          "summary": "“밥 먹고 10분만 걸어도”…혈당 급상승 막는 돈 안 드는 생활습관 5가지 혈당을 관리하기 위해 꼭 돈을 들이거나 고강도 운동을 해야 하는 것은 아니다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "“생굴만 조심하면 된다?”⋯노로바이러스, 매일 쓰는 ‘이것’도 관리해야",
-          "summary": "수세미가 깨끗하지 않으면 설거지가 오히려 세균을 옮기는 과정이 될 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_80b2be201be46d80",
           "url": "https://kormedi.com/2925321/",
           "medium": "news",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
           "publishedAt": "2026-12-16T00:01:00+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_80b2be201be46d80",
+          "summary": "수세미가 깨끗하지 않으면 설거지가 오히려 세균을 옮기는 과정이 될 수 있다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "부산서 시작된 ‘피자설기’ 유행… 당뇨병 환자는 어떻게 먹을까?",
-          "summary": "",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_90ce2f25356762aa",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/03/2026120302536.html",
           "medium": "news",
-          "discoveredAt": "2026-12-04T10:55:49+09:00",
           "publishedAt": "2026-12-04T09:00:00+09:00",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_90ce2f25356762aa",
+          "summary": "",
           "trendEvidence": [
             "explicit_source_claim",
             "corroborated"
@@ -105,60 +105,60 @@
       "items": [
         {
           "title": "골프장 대파 샤브샤브 만들기｜육수 없이 대파와 소고기로 만드는 초간단 샤브샤브 레시피",
-          "summary": "SNS 에서 골프장 샤브샤브라는 이름으로 소개되고 있는 대파 샤브샤브입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_a318e78e70724298",
           "url": "https://cultureagora.tistory.com/524",
           "medium": "blog",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T07:00:40+09:00",
           "image": "https://blog.kakaocdn.net/dn/S8JIf/dJMcaiTxUDN/L4ZyP3KRGuil4ed8kpqIIK/img.png",
-          "imageSource": "feed_html"
+          "publishedAt": "2026-12-16T07:00:40+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_a318e78e70724298",
+          "imageSource": "feed_html",
+          "summary": "SNS 에서 골프장 샤브샤브라는 이름으로 소개되고 있는 대파 샤브샤브입니다."
         },
         {
           "title": "알토란 천상현 셰프 오리만두 만두초간장 만드는 법",
-          "summary": "알토란 623회에서는 상상 초월 별미 열전 편이 방송되었습니다.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_cb0ad74a5742d7f8",
           "url": "https://seon1982.tistory.com/4185",
           "medium": "blog",
+          "publishedAt": "2026-12-16T00:00:05+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T00:00:05+09:00"
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_cb0ad74a5742d7f8",
+          "summary": "알토란 623회에서는 상상 초월 별미 열전 편이 방송되었습니다."
         },
         {
           "title": "어머님이 미역국이 시원하고 맛있데요. 새우 소고기 미역국 끓이는 법 요리 레시피",
-          "summary": "시어머님 생신날 새우 소고기 미역국을 끓여 갔더니 국물이 시원하니 맛있다고 합니다.",
           "source": "배고픈맘의 행복레시피",
-          "sourceId": "blog-twins0807",
-          "candidateId": "c_47123b8b97304987",
           "url": "https://twins0807.tistory.com/entry/%EC%96%B4%EB%A8%B8%EB%8B%98%EC%9D%B4-%EB%AF%B8%EC%97%AD%EA%B5%AD%EC%9D%B4-%EC%8B%9C%EC%9B%90%ED%95%98%EA%B3%A0-%EB%A7%9B%EC%9E%88%EB%8D%B0%EC%9A%94-%EC%83%88%EC%9A%B0-%EC%86%8C%EA%B3%A0%EA%B8%B0-%EB%AF%B8%EC%97%AD%EA%B5%AD-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
           "medium": "blog",
+          "publishedAt": "2026-12-15T20:53:56+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-15T20:53:56+09:00"
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_47123b8b97304987",
+          "summary": "시어머님 생신날 새우 소고기 미역국을 끓여 갔더니 국물이 시원하니 맛있다고 합니다."
         },
         {
           "title": "동화처럼 예쁜 크리스마스 케이크 진하고 촉촉한 초콜릿 케이크 만들기 | Christmas Chocolate Layer Cake with Chocolate Buttercream",
-          "summary": "브라운버터의 고소한 풍미를 더한 촉촉한 초콜릿 시트와 부드러운 버터크림, 홈메이드 마지팬으로 장식한 크리스마스 초콜릿 케이크를 만들었어요.",
           "source": "쿠킹트리 Cooking tree",
-          "sourceId": "yt-cookingtree",
-          "candidateId": "c_e114e9364a27c7f3",
           "url": "https://www.youtube.com/watch?v=Jdi8WpnnDVA",
           "medium": "youtube",
+          "publishedAt": "2026-12-15T20:00:09+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-15T20:00:09+09:00"
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_e114e9364a27c7f3",
+          "summary": "브라운버터의 고소한 풍미를 더한 촉촉한 초콜릿 시트와 부드러운 버터크림, 홈메이드 마지팬으로 장식한 크리스마스 초콜릿 케이크를 만들었어요."
         },
         {
           "title": "귀여운 손녀 할미표 수제 이유식 3단계, 쇠고기 8배죽과 채소 4가지",
-          "summary": "귀여운 손녀 할미표 수제 이유식 3단계, 쇠고기 8배죽과 채소 4가지 귀여운 손녀를 위한 할미표 수제 이유식 3단계입니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_5b51e6c763e8b372",
           "url": "https://heysukim114.tistory.com/entry/%EA%B7%80%EC%97%AC%EC%9A%B4-%EC%86%90%EB%85%80-3%EB%8B%A8%EA%B3%84-%EC%88%98%EC%A0%9C-%EC%9D%B4%EC%9C%A0%EC%8B%9D16%EC%9D%BC%EC%B0%A8-8%EB%B0%B0%EC%A3%BD",
           "medium": "blog",
+          "publishedAt": "2026-12-16T00:00:09+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T00:00:09+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_5b51e6c763e8b372",
+          "summary": "귀여운 손녀 할미표 수제 이유식 3단계, 쇠고기 8배죽과 채소 4가지 귀여운 손녀를 위한 할미표 수제 이유식 3단계입니다."
         }
       ]
     },
@@ -167,60 +167,60 @@
       "items": [
         {
           "title": "저렴한데, 꼭 먹어야 할 영양 덩어리… ‘보약 채소’, 정체는 고구마순",
-          "summary": "그런데 고구마 못지않게 영양가가 풍부한 것이 있다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_0ab828eb41660f90",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/15/2026121502570.html",
           "medium": "news",
-          "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T07:00:00+09:00",
           "image": "https://health.chosun.com/site/data/img_dir/2026/12/15/2026121502567_0.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-16T07:00:00+09:00",
+          "discoveredAt": "2026-12-16T11:55:47+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_0ab828eb41660f90",
+          "imageSource": "source_page_og",
+          "summary": "그런데 고구마 못지않게 영양가가 풍부한 것이 있다."
         },
         {
           "title": "“혈당 잡고 발암물질 배출 돕고”… 방울양배추의 건강 효능 4가지",
-          "summary": "방울양배추에는 몸에 이로운 성분이 많다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_4fd916fdbf0c5f44",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71477",
           "medium": "news",
+          "publishedAt": "2026-12-16T07:00:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T07:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_4fd916fdbf0c5f44",
+          "summary": "방울양배추에는 몸에 이로운 성분이 많다."
         },
         {
           "title": "심혈관 건강에 좋다는 올리브오일… 당뇨병 환자 매일 먹어도 괜찮나",
-          "summary": "올리브오일은 불포화지방산이 풍부해 건강에 유익하다고 알려진 식품입니다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_102c263567c7baff",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/14/2026121402184.html",
           "medium": "news",
+          "publishedAt": "2026-12-16T09:00:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T09:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_102c263567c7baff",
+          "summary": "올리브오일은 불포화지방산이 풍부해 건강에 유익하다고 알려진 식품입니다."
         },
         {
           "title": "60세 이후에는 약간 통통한 게 좋아…나이대별 건강 체중은?",
-          "summary": "나이 들어서 체중을 지나치게 줄이면 근육 손실과 영양 부족, 신체 기능 저하로 이어질 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_2b940d274948a426",
           "url": "https://kormedi.com/2925426/",
           "medium": "news",
+          "publishedAt": "2026-12-16T09:05:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T09:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_2b940d274948a426",
+          "summary": "나이 들어서 체중을 지나치게 줄이면 근육 손실과 영양 부족, 신체 기능 저하로 이어질 수 있다."
         },
         {
           "title": "우유, 물보다 체내 수분 보유율 1.7배 높아…겨울철 수분·영양 보충에 주목",
-          "summary": "우유가 체내 수분 유지에 효과적이라는 해외 연구 결과가 잇따라 보고되면서 겨울철 수분과 영양을 함께 보충할 수 있는 식품으로 주목받고 있다.",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_815a5e6697140749",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36763",
           "medium": "news",
+          "publishedAt": "2026-12-16T04:43:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T04:43:00+09:00"
+          "sourceId": "news-foodicon",
+          "candidateId": "c_815a5e6697140749",
+          "summary": "우유가 체내 수분 유지에 효과적이라는 해외 연구 결과가 잇따라 보고되면서 겨울철 수분과 영양을 함께 보충할 수 있는 식품으로 주목받고 있다."
         }
       ]
     },
@@ -229,58 +229,58 @@
       "items": [
         {
           "title": "쉬어도 피곤한 뜻밖의 이유 …평소 ‘이 음식’ 안 먹어서?",
-          "summary": "철분이 부족하면 산소 공급과 에너지 대사에 문제가 생겨 쉽게 지치고 무기력해질 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_d904c6fbd7d42a1a",
           "url": "https://kormedi.com/2923371/",
           "medium": "news",
+          "publishedAt": "2026-12-15T22:05:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-15T22:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d904c6fbd7d42a1a",
+          "summary": "철분이 부족하면 산소 공급과 에너지 대사에 문제가 생겨 쉽게 지치고 무기력해질 수 있다."
         },
         {
           "title": "“밥 먹고 10분만 걸어도”…혈당 급상승 막는 돈 안 드는 생활습관 5가지",
-          "summary": "식사 후 잠깐 걷거나 음식을 먹는 순서를 바꾸는 등 일상 속 작은 습관만으로도 혈당이 급격히 오르는 것을 막는 데 도움이 된다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_a50f14dea3987a1e",
           "url": "https://kormedi.com/2924668/",
           "medium": "news",
+          "publishedAt": "2026-12-15T12:48:07+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-15T12:48:07+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a50f14dea3987a1e",
+          "summary": "식사 후 잠깐 걷거나 음식을 먹는 순서를 바꾸는 등 일상 속 작은 습관만으로도 혈당이 급격히 오르는 것을 막는 데 도움이 된다."
         },
         {
           "title": "다이어트 중 우유 마시면 살찐다?… 과체중 비만 성인 연구 결과 보니",
-          "summary": "다이어트나 건강 관리를 할 때 우유 속 지방을 걱정해 섭취를 꺼리는 사람들이 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_4f147d16899ced3c",
           "url": "https://kormedi.com/2922752/",
           "medium": "news",
+          "publishedAt": "2026-12-16T09:01:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T09:01:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_4f147d16899ced3c",
+          "summary": "다이어트나 건강 관리를 할 때 우유 속 지방을 걱정해 섭취를 꺼리는 사람들이 있다."
         },
         {
           "title": "“골수 속 ‘암의 싹’ 꼼짝 마!”⋯혈액암 예방·관리에 좋은 식품 3",
-          "summary": "가족이 환한 모습으로 식사를 하고 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_3ba7a5b221ec3564",
           "url": "https://kormedi.com/2924997/",
           "medium": "news",
+          "publishedAt": "2026-12-16T07:01:00+09:00",
           "discoveredAt": "2026-12-16T11:55:47+09:00",
-          "publishedAt": "2026-12-16T07:01:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_3ba7a5b221ec3564",
+          "summary": "가족이 환한 모습으로 식사를 하고 있다."
         },
         {
           "title": "초가공식품 먹으면 빨리 늙는다지만⋯요구르트는 달랐다",
-          "summary": "미국 연구팀이 중장년층과 노인 1769명을 분석한 결과 가공육과 가당 음료는 빠른 생물학적 노화와 관련이 있었지만 초가공 요구르트는 반대였다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_f8298e83672c0e32",
           "url": "https://kormedi.com/2922320/",
           "medium": "news",
+          "publishedAt": "2026-12-10T10:04:00+09:00",
           "discoveredAt": "2026-12-11T00:14:47+09:00",
-          "publishedAt": "2026-12-10T10:04:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f8298e83672c0e32",
+          "summary": "미국 연구팀이 중장년층과 노인 1769명을 분석한 결과 가공육과 가당 음료는 빠른 생물학적 노화와 관련이 있었지만 초가공 요구르트는 반대였다."
         }
       ]
     }
