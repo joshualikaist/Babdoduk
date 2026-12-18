@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T15:25:53+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "\"남 줄 땐 커피, 내 건 입생로랑\"…카톡 선물하기 소비 공식 바꼈다",
+    "summary": "이용자들이 올해 카카오톡 선물하기를 통해 자신에게 선물한 상품 수는 4100만개로 나타났다.",
+    "source": "뉴시스",
+    "sourceId": "news-newsis-health",
+    "candidateId": "c_e1344e153bfd33a9",
+    "url": "https://www.newsis.com/view/NISX20261218_0003914576",
+    "medium": "news",
+    "discoveredAt": "2026-12-18T15:25:53+09:00",
+    "publishedAt": "2026-12-18T10:47:17+09:00",
+    "image": "https://image.newsis.com/2026/12/18/NISI20261218_0002323483_web.jpg?rnd=20261218100542",
+    "imageSource": "feed_html",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "sales_data"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "CU, SNS 인기 디저트 '머랭롤' 업계 최초 출시",
+          "summary": "편의점 CU가 소셜미디어(SNS)에서 화제인 '머랭롤'을 17일부터 선보인다고 13일 밝혔다.",
+          "source": "뉴스핌",
+          "sourceId": "web-exa-trend",
+          "candidateId": "c_01116187ee348ee3",
+          "url": "https://ir.newspim.com/news/view/20261213000085",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-13T15:48:00+09:00",
+          "image": "https://img.newspim.com/news/2026/12/13/2612131530092280_t1.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "sales_data"
+          ]
+        },
+        {
+          "title": "BBQ 빌리지, 연말연시 고객들로 ‘북적’… “송년회엔 치킨에 화덕피자”",
+          "summary": "연말연시를 맞아 치킨부터 화덕피자, 파스타까지 한자리에서 즐길 수 있는 BBQ 빌리지가 직장 회식과 가족 외식, 친구들과의 송년 모임 장소로 인기를 끌고 있다.제너시스BBQ 그룹(회장 윤홍근)은 연말연시를 앞두고…",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_5e194c20edaccf8c",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36814",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T18:05:30+09:00",
+          "image": "http://www.foodicon.co.kr/news/photo/202612/36814_56017_513.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "sales_data",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "건강빵도 맛있게…파리바게뜨 ‘파란라벨’, 3800만 개 판매 돌파",
+          "summary": "파리바게뜨의 건강 베이커리 브랜드 ‘파란라벨’이 누적 판매량 3800만 개를 넘어섰다.파리바게뜨는 지난해 2월 첫선을 보인 파란라벨이 빠르게 안착한 배경으로 독자적인 발효 기술을 꼽았다.파리바게뜨는 핀란드…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_94c566a84ce725f2",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121457",
+          "medium": "news",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-12-17T19:06:31+09:00",
+          "image": "https://cdn.foodnews.co.kr/news/thumbnail/202612/121457_88134_3254_v150.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "sales_data",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "한다감, ‘46세에 출산한 비결’로 꼽은 생활 습관… “안 먹는 음식 있다”",
+          "summary": "인스턴트 식품 과다 섭취, 성호르몬 균형 교란해.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_0e7d5bec00b896f0",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/11/2026121101079.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-12T01:16:29+09:00",
+          "publishedAt": "2026-12-11T11:17:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“나도 모르게 꾸벅꾸벅” 식후 졸음, 혈당 스파이크 탓?⋯당뇨 신호 3가지",
+          "summary": "점심을 먹고 자리에 앉으면 눈꺼풀이 무거워지는 사람이 많다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_7815a46dc8fd029d",
+          "url": "https://kormedi.com/2925835/",
+          "medium": "news",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-12-17T12:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "편스토랑 전인화 콩나물고추장찌개 레시피｜콩나물 넣어 얼큰하고 시원한 돼지고기 고추장찌개 만들기",
+          "summary": "KBS 에서 전인화가 공개한 집밥 레시피 중 하나인 콩나물고추장찌개입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_aeee99431dad23d9",
+          "url": "https://cultureagora.tistory.com/528",
+          "medium": "blog",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T10:00:41+09:00"
+        },
+        {
+          "title": "편스토랑 차승원 닭곰탕 레시피｜임영웅도 반한 얼큰한 닭곰탕 끓이는 법",
+          "summary": "KBS 연말특집 '국민 집밥 프로젝트' 에서 차승원씨가 임영웅도 반했던 닭곰탕 레시피 를 선보였습니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_706432aa3e4e8936",
+          "url": "https://cultureagora.tistory.com/527",
+          "medium": "blog",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-17T19:30:50+09:00"
+        },
+        {
+          "title": "김장하고 남은 배추 활용 요리, 차돌박이배춧국과 바삭한 배추전",
+          "summary": "김장하고 남은 배추 활용 요리, 차돌박이배춧국과 바삭한 배추전 김장을 하고 나면 넉넉하게 남는 배추, 어떻게 활용하고 계시나요?",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_af9279848bb8af14",
+          "url": "https://heysukim114.tistory.com/entry/%EA%B9%80%EC%9E%A5%ED%95%98%EA%B3%A0-%EB%82%A8%EC%9D%80-%EB%B0%B0%EC%B6%94-%EC%B0%A8%EB%8F%8C%EB%B0%95%EC%9D%B4%EB%B0%B0%EC%B6%A7%EA%B5%AD%EA%B3%BC-%EB%B0%B0%EC%B6%94%EC%A0%84",
+          "medium": "blog",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T00:00:48+09:00"
+        },
+        {
+          "title": "브라운버터로 더 맛있는 촉촉한 초콜릿 케이크 시트 만들기 Rich Flavor, Fine Crumb! Moist Brown Butter Chocolate Sponge Cake",
+          "summary": "브라운버터 초콜릿 케이크 이번에 정말 마음에 들었던 케이크 시트예요.",
+          "source": "쿠킹트리 Cooking tree",
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_fda945c64bd6521a",
+          "url": "https://www.youtube.com/watch?v=5bj69P08qAU",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-17T20:00:24+09:00"
+        },
+        {
+          "title": "일년을 두고 먹는 말린 무청 시래기 삶는 법 냉동 보관 방법",
+          "summary": "무청을 빨랫줄에 널어 바삭하게 잘 말라 가고 있었는데 강풍에 마구 날려 떨어지는 바람에 몽땅 걷어 김장 비닐봉지에 넣어 두었습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_3b43b2e748d83051",
+          "url": "https://twins0807.tistory.com/entry/%EC%9D%BC%EB%85%84%EC%9D%84-%EB%91%90%EA%B3%A0-%EB%A8%B9%EB%8A%94-%EB%A7%90%EB%A6%B0-%EB%AC%B4%EC%B2%AD-%EC%8B%9C%EB%9E%98%EA%B8%B0-%EC%82%B6%EB%8A%94-%EB%B2%95-%EB%83%89%EB%8F%99-%EB%B3%B4%EA%B4%80-%EB%B0%A9%EB%B2%95",
+          "medium": "blog",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-17T20:28:14+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "“60대 이상이면 꼭 먹어라”… 눈·뇌·근육 모두에 좋은 ‘식재료’ 한 가지",
+          "summary": "달걀은 비타민, 무기질, 단백질 등을 고루 함유한 영양식품이다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_c41ab40802baba9a",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/17/2026121702692.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T01:00:00+09:00",
+          "image": "https://health.chosun.com/site/data/img_dir/2026/12/17/2026121702684_0.jpg",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "근육 키우려면 운동만큼 중요해…챙겨 먹어야 할 음식은?",
+          "summary": "단백질이 풍부한 콩을 삶아 발효시켜 만들어지는 청국장은 근육에 좋은 음식으로 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_39873b4b19684d3a",
+          "url": "https://kormedi.com/2927065/",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T10:05:00+09:00"
+        },
+        {
+          "title": "배앓이·피부트러블 잦다면⋯‘이 식품’으로 면역력 높여야",
+          "summary": "배앓이, 피부 트러블이 잦다면 장 건강을 의심해봐야 하며 식이섬유와 발효식품이 증상 완화에 도움이 될 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d4cda4019a39b323",
+          "url": "https://kormedi.com/2926507/",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T08:01:00+09:00"
+        },
+        {
+          "title": "“방광염에 크랜베리만 좋을까?”…요로 건강에 주목할 만한 영양 성분 5가지",
+          "summary": "소변을 볼 때 찌릿한 통증이나 불편감을 느끼면서도, 부끄럽고 민망하다는 이유로 증상을 숨기는 이들이 많다.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_923b5a82b01f1d57",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71497",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T16:00:00+09:00"
+        },
+        {
+          "title": "“혈관 때 싹 씻어준다” 살짝 데쳐 아삭아삭하게 먹으면 좋은 ‘연근’",
+          "summary": "혈관 건강을 위해선 연근을 식탁에 올리자.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_f73cc5791a72a0f1",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/17/2026121702095.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-17T17:30:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "혈관 건강에 좋은 오메가3, 항암치료에도 도움 될까?⋯동물실험서 생존기간 59% 길어",
+          "summary": "연어와 같은 기름진 생선은 견과류, 씨앗류와 함께 오메가3 지방산의 주요 식품 공급원이다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_407433dd5e58a9b3",
+          "url": "https://kormedi.com/2926879/",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-17T17:09:10+09:00"
+        },
+        {
+          "title": "운동해도 뱃살 안 빠진다면…혹시 이 음식 때문?",
+          "summary": "설탕이 많이 든 음식, 특히 가당 음료는 뱃살을 늘리는 데 가장 큰 영향을 미치는 식품으로 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_bb5864dca317322f",
+          "url": "https://kormedi.com/2926211/",
+          "medium": "news",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-12-17T10:05:00+09:00"
+        },
+        {
+          "title": "푸드인플레이션 시대 대학생 1인 가구의 절약적 식생활 행동 유형과 영향요인 - 논문",
+          "summary": "",
+          "source": "dbpia.co.kr",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_019e438e27e00e08",
+          "url": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE13033728",
+          "medium": "research",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-04-01T00:00:00+09:00"
+        },
+        {
+          "title": "식후혈당만 신경 썼는데… 밥 먹고 어지러운 증상, ‘식후 혈압’ 때문",
+          "summary": "식사 후 유독 어지럽거나 온몸에 힘이 빠진다면 음식 섭취 후 혈압이 비정상적으로 떨어지는 ‘식후 저혈압’을 의심해 보자.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_a4b3500013dbf715",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/18/2026121800990.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T10:44:42+09:00"
+        },
+        {
+          "title": "“사무실에서 꺼억, 뿡”⋯시도 때도 없는 생리현상, 건강에 무슨 문제가?",
+          "summary": "트림과 방귀는 누구나 하루에도 여러 번 겪는 자연스러운 생리현상이다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5b098fc33662e73b",
+          "url": "https://kormedi.com/2926037/",
+          "medium": "news",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-12-17T08:01:00+09:00"
+        }
+      ]
+    }
+  }
+}
