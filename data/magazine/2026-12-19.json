@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T15:02:55+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "먼작귀부터 산리오까지 유통가 점령한 캐릭터들[유통가 IP 전쟁①]",
+    "summary": "인기 캐릭터와 게임을 활용한 협업 상품들이 잇달아 품절되고 오픈런 행렬까지 이어지면서 소비자들의 발길을 잡기 위한 유통업계의 지식재산권(IP) 확보 경쟁이 치열해지고 있다.",
+    "source": "뉴시스",
+    "sourceId": "news-newsis-health",
+    "candidateId": "c_05eee289ec088a4f",
+    "url": "https://www.newsis.com/view/NISX20261218_0003915623",
+    "medium": "news",
+    "discoveredAt": "2026-12-19T15:02:55+09:00",
+    "publishedAt": "2026-12-19T10:00:00+09:00",
+    "image": "https://image.newsis.com/2026/12/17/NISI20261217_0002322100_web.jpg?rnd=20261217090435",
+    "imageSource": "feed_html",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "sales_data"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "“줄여서 쓰고, 미식엔 아낌없이”…KREI 식품소비 트렌드 모니터 선정 ‘7대 이슈ㆍ트렌드ㆍ히트상품’",
+          "summary": "한국농촌경제연구원(KREIㆍ원장 박준기)은 2013년부터 매년 전국 단위로 우리 국민의 식품 소비 패턴과 식생활 인식을 분석, 발표하고 있다.",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_9e48d183721cb284",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121478",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T20:17:30+09:00",
+          "image": "https://cdn.foodnews.co.kr/news/thumbnail/202612/121478_88160_530_v150.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "원할머니 보쌈족발, 단체도시락 주문 30.1% 증가",
+          "summary": "원앤원이 운영하는 원할머니 보쌈족발의 단체도시락 판매 실적이 성장세를 기록했다.",
+          "source": "식품외식경제",
+          "sourceId": "news-foodbank",
+          "candidateId": "c_5940621a687bb4fc",
+          "url": "http://www.foodbank.co.kr/news/articleView.html?idxno=68948",
+          "medium": "news",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T20:21:07+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        },
+        {
+          "title": "“‘이렇게’ 먹었더니 오히려 살 빠져”…베스티 다혜가 밝힌 관리법은?",
+          "summary": "그룹 베스티 멤버 다혜가 몸매 관리법에 대해 이야기했다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_8046a82c0851c95f",
+          "url": "https://kormedi.com/2926974/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T06:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“빵 먹으면서 혈당 관리한다”…잼 대신 ‘이 음식’ 바르면 포만감까지, 뭐길래? / 황재균, 6개월 만에 20㎏ 뺐다가…“눈앞이 깜깜” 무슨 일? / 배앓이·피부트러블 잦다면⋯‘이 식품’으로 면역력 높여야",
+          "summary": "“빵 먹으면서 혈당 관리한다”…잼 대신 ‘이 음식’ 바르면 포만감까지, 뭐길래?",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_8210b6fc87bbea86",
+          "url": "https://kormedi.com/2927719/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T06:05:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "\"과일도 마음 놓고 먹으면 안 돼\"…서울대 교수가 짚은 콩팥 건강의 적",
+          "summary": "허준희 인턴 기자 = 몸에 좋다고 알려진 과일도 콩팥 기능이 떨어진 사람에게는 오히려 부담이 될 수 있다는 전문가의 조언이 나왔다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_033265daefd6dbc8",
+          "url": "https://www.newsis.com/view/NISX20261217_0003913418",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T00:00:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "닭볶음용으로 간단하고 빠르게 끓이는 닭곰탕 만들기 요리 레시피",
+          "summary": "찬바람 불면 뜨끈한 국물이 제일입니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_6a41681a4903a73d",
+          "url": "https://twins0807.tistory.com/entry/%EB%8B%AD%EB%B3%B6%EC%9D%8C%EC%9A%A9%EC%9C%BC%EB%A1%9C-%EA%B0%84%EB%8B%A8%ED%95%98%EA%B3%A0-%EB%B9%A0%EB%A5%B4%EA%B2%8C-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%8B%AD%EA%B3%B0%ED%83%95-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-18T19:29:48+09:00",
+          "image": "https://blog.kakaocdn.net/dn/cXOqQ2/dJMcahAiKuy/gjBoCoQxoucHkeuqdRu3j0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "낙지 연포탕 끓이는 법｜시원하고 깔끔한 국물의 연포탕 황금레시피",
+          "summary": "연포탕은 낙지와 무, 각종 채소를 넣어 맑게 끓이는 국물 요리 입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_007a7fdce5b82020",
+          "url": "https://cultureagora.tistory.com/529",
+          "medium": "blog",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T07:00:55+09:00",
+          "image": "https://blog.kakaocdn.net/dn/b9MRUA/dJMcadkqVIw/ImkeVKprQJBfxZERC8MEK1/img.png",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "신상출시 편스토랑 차승원 들기름볶음김치 만드는 법",
+          "summary": "350회 신상출시 편스토랑에서 배우 차승원은 오래된 맛김치를 활용해 1인 가구를 위한 만능 반찬으로 들기름볶음김치 만드는 법을 공개했는데요.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_fe583c695e986e11",
+          "url": "https://seon1982.tistory.com/4192",
+          "medium": "blog",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T00:00:35+09:00",
+          "image": "https://blog.kakaocdn.net/dn/cWRy0j/dJMcaanqla9/SQB77j1LKPC1TPWJ8PtQE0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "류수영 제육볶음 레시피｜어남선생 갈배제육 양념 황금레시피",
+          "summary": "류수영이 KBS 에서 소개한 갈배제육은 갈아만든 배 음료를 활용해 만드는 제육볶음입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_6e85c06490b5d4b1",
+          "url": "https://cultureagora.tistory.com/531",
+          "medium": "blog",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T13:04:53+09:00"
+        },
+        {
+          "title": "신상출시 편스토랑 전인화 콩나물고추장찌개 만드는 법",
+          "summary": "350회 신상출시 편스토랑에서 배우 전인화는 집밥 레시피로 외할머니표 콩나물고추장찌개 만드는 법을 공개했는데요.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_6fed50d448af61cb",
+          "url": "https://seon1982.tistory.com/4188",
+          "medium": "blog",
+          "discoveredAt": "2026-12-18T15:25:53+09:00",
+          "publishedAt": "2026-12-18T00:00:52+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "아침 공복에 삶은 달걀부터 먹었더니…혈당, 뇌기능에 어떤 변화가?",
+          "summary": "달걀은 단백질 외에 콜린 성분도 많아 뇌기능 향상에 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_50e29924eed4985b",
+          "url": "https://kormedi.com/2927434/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-18T19:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2025/09/unnamed-file-227.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "‘겨울 보약’으로 불리는 귤…매일 한두 개씩 먹으면 몸에 생기는 변화",
+          "summary": "겨울이 제철인 귤에는 비타민C 등 영양소가 풍부해 건강에 여러 가지 도움을 준다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_03b7bcd602eb8706",
+          "url": "https://kormedi.com/2927851/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T10:05:00+09:00"
+        },
+        {
+          "title": "혈당 관리한다고 과일 끊어야 할까…과일 섭취의 오해",
+          "summary": "장인혜 인턴 기자 = 과일의 당분을 걱정해 섭취를 피하기보다 채소와 과일을 주스로 만들어 먹는 방법도 활용할 수 있다는 한약사의 조언이 나왔다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_b84ac23bbd0bff81",
+          "url": "https://www.newsis.com/view/NISX20261218_0003915021",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-19T06:00:00+09:00"
+        },
+        {
+          "title": "‘감기 막는 어벤져스’ 네 가지 영양소 챙겨라",
+          "summary": "찬바람이 옷깃을 파고들면 감기가 말썽을 부리기 시작한다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_9b00b2e2bcf597a8",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/18/2026121801874.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-18T21:00:00+09:00"
+        },
+        {
+          "title": "“평생 잘못 먹고 있었네” 귤 껍질 까기 전, 꼭 해야 할 일",
+          "summary": "껍질 씻지 않고 먹으면 오염물질 옮겨갈 수 있어.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_60da057dd6cb4796",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/16/2026121601945.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-17T16:02:51+09:00",
+          "publishedAt": "2026-12-16T20:00:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "“건강하게 오래 살고 싶으면 ‘이 음식’ 자주 드세요”…건강 장수에 좋은 생활 습관 5가지",
+          "summary": "블루베리와 포도, 자색 양배추, 가지 등 진한 보라색이나 자주색을 띠는 식품에는 안토시아닌을 비롯한 폴리페놀 성분이 들어 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f037fc8e2f587273",
+          "url": "https://kormedi.com/2927587/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-18T22:05:00+09:00"
+        },
+        {
+          "title": "똑같이 먹어도 ‘하루 걸러’ 굶으면 혈당 뚝, 왜?",
+          "summary": "여성이 주스를 마시면서 가족의 건강 식단을 궁리하고 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_72b01ef91156c213",
+          "url": "https://kormedi.com/2927138/",
+          "medium": "news",
+          "discoveredAt": "2026-12-19T15:02:55+09:00",
+          "publishedAt": "2026-12-18T18:01:00+09:00"
+        },
+        {
+          "title": "6개월간 빠지던 원형 탈모, ‘이 음식’ 끊었더니 1년 만에 풍성해져",
+          "summary": "원형 탈모로 고생하던 40대 여성이 글루텐프리 식단을 실천하고 다시 머리숱이 풍성해진 사례가 보고됐다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_3598d30ab842a188",
+          "url": "https://kormedi.com/2922922/",
+          "medium": "news",
+          "discoveredAt": "2026-12-13T00:34:55+09:00",
+          "publishedAt": "2026-12-12T20:01:00+09:00"
+        },
+        {
+          "title": "“오후 3시 이후엔 커피 마시지 마라”…의사가 조언한 심장 건강 지키는 원칙은?",
+          "summary": "영국 매체 미러 등 보도에 따르면 수면의학 전문의 스리람 아이어 박사는 심혈관 건강을 위해 규칙적인 수면 습관을 유지하는 것이 중요하다고 강조했다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d476ec2b5de2b7ec",
+          "url": "https://kormedi.com/2922255/",
+          "medium": "news",
+          "discoveredAt": "2026-12-13T00:34:55+09:00",
+          "publishedAt": "2026-12-12T13:05:00+09:00"
+        },
+        {
+          "title": "“워런 버핏도 운동은 꾸준히 했다”…건강한 노화와 운동의 연관성",
+          "summary": "운동은 건강한 노화를 돕는 중요한 생활 습관 중 하나라는 사실이 여러 연구를 통해 밝혀졌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5e00f053625ba544",
+          "url": "https://kormedi.com/2918379/",
+          "medium": "news",
+          "discoveredAt": "2026-12-04T10:55:49+09:00",
+          "publishedAt": "2026-12-04T09:05:00+09:00"
+        }
+      ]
+    }
+  }
+}
