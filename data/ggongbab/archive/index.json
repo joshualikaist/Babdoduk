@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T20:43:29+09:00",
+  "generatedAt": "2026-12-19T20:35:06+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 48,
+  "count": 46,
   "events": [
     {
       "id": "aee4ddd8-9d5e-47da-8fc0-a3dd038bd92a",
@@ -1611,78 +1611,6 @@
       ],
       "audience": {
         "text": "KAIST 구성원",
-        "basis": "stated"
-      }
-    },
-    {
-      "id": "1f338e46-0c42-46eb-81a1-3d06a8b9835e",
-      "title": "2026 항공우주공학과 학과설명회",
-      "summary": "항공우주공학과 학과설명회에서 학과 정보를 안내하며 참석자에게 식사를 제공합니다.",
-      "startAt": "2026-11-19T17:30:00+09:00",
-      "endAt": "2026-11-19T19:10:00+09:00",
-      "dateText": "2026년 11월 19일(목)",
-      "timeText": "17:30~19:10",
-      "location": {
-        "name": "N7 대회의실",
-        "building": "N7",
-        "room": "대회의실"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "참석자에게 식사를 제공합니다.",
-        "source": "text"
-      },
-      "organizer": "항공우주공학과",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "manual",
-          "name": "Manual"
-        }
-      ],
-      "audience": {
-        "text": "새내기 학생",
-        "basis": "stated"
-      }
-    },
-    {
-      "id": "135dc464-d460-4837-a3f4-255548f22218",
-      "title": "2026 생명화학공학과 학과설명회",
-      "summary": "생명화학공학과 학과설명회에서 학과 정보 안내와 식사 제공 및 경품 추첨이 진행됩니다.",
-      "startAt": "2026-11-19T17:00:00+09:00",
-      "endAt": "2026-11-19T18:30:00+09:00",
-      "dateText": "2026년 11월 19일(목)",
-      "timeText": "17:00~18:30",
-      "location": {
-        "name": "인문사회과학부동",
-        "building": "N4",
-        "room": "시청각실"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "식사",
-        "source": "text"
-      },
-      "organizer": "생명화학공학과",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "manual",
-          "name": "Manual"
-        },
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "경품"
-      },
-      "audience": {
-        "text": "새내기 학생",
         "basis": "stated"
       }
     }
