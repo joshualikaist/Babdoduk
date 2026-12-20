@@ -136,7 +136,7 @@ def build_extractor(settings: Settings, dry_run: bool):
 def build_collectors(settings: Settings, repo, only: str) -> list:
     collectors = []
     if only in ("all", "dooray"):
-        collectors.append(DoorayCollector(settings))
+        collectors.append(DoorayCollector(settings, known=getattr(repo, "settled_posts", None)))
     if only in ("all", "kaist"):
         collectors.append(KaistPublicCollector(settings))
     if only in ("all", "manual"):

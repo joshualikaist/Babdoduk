@@ -113,6 +113,12 @@ class Pipeline:
                 self.repo.finish_ingest_run(run_id, status="failed", error_message=str(exc)[:500])
                 print(f"[error] collector {collector.source_type}: {exc}")
                 continue
+            # Posts the collector did not download because they were stored and unchanged
+            # count as seen and cached, as the cached batch path counts them.
+            skipped = getattr(collector, "skipped_known", 0)
+            if isinstance(skipped, int) and not isinstance(skipped, bool) and skipped > 0:
+                self.stats.items_seen += skipped
+                self.stats.ai_skipped += skipped
             cached_until = 0
             for index, item in enumerate(items):
                 if index < cached_until:
