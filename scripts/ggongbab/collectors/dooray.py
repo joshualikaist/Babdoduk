@@ -14,9 +14,11 @@ recorded on the attachment; it never fails the collector.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import ssl
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -59,10 +61,14 @@ class AttachmentError(Exception):
 class DoorayClient:
     """Thin urllib client. Token only ever goes into the Authorization header."""
 
+    # Seconds to wait before each retry of a dropped connection: two retries, three tries in all.
+    retry_waits = (2.0, 5.0)
+
     def __init__(self, base: str, token: str, timeout: int = 25):
         self.base = base.rstrip("/")
         self.token = token
         self.timeout = timeout
+        self._sleep = time.sleep
         self._ctx = ssl.create_default_context()
         # Trust anchor for redirects, derived from the configured base rather than
         # hard-coded: api.gov-dooray.com -> gov-dooray.com, so file-api.gov-dooray.com
@@ -88,13 +94,23 @@ class DoorayClient:
         if params:
             url += "?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers=self._headers())
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
-                payload = json.loads(res.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            raise CollectorError(f"dooray {path}: HTTP {exc.code}") from exc
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+        # The API sometimes closes a connection without answering (RemoteDisconnected; it failed
+        # six refreshes between 2026-12-16 and 12-20): urllib lets that one escape raw, so the
+        # whole refresh used to crash. A dropped connection is retried a bounded number of times;
+        # an answer that arrived (an HTTP status, malformed JSON) never is.
+        for attempt in range(len(self.retry_waits) + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
+                    payload = json.loads(res.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                raise CollectorError(f"dooray {path}: HTTP {exc.code}") from exc
+            except json.JSONDecodeError as exc:
+                raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+                if attempt >= len(self.retry_waits):
+                    raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+                self._sleep(self.retry_waits[attempt])
         header = payload.get("header") or {}
         if header and header.get("isSuccessful") is False:
             raise CollectorError(f"dooray {path}: {header.get('resultMessage', 'not successful')}")
