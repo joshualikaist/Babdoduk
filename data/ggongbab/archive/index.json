@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T20:07:25+09:00",
+  "generatedAt": "2026-12-21T02:21:28+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 44,
+  "count": 43,
   "events": [
     {
       "id": "aee4ddd8-9d5e-47da-8fc0-a3dd038bd92a",
@@ -1514,37 +1514,6 @@
       "audience": {
         "text": "XR·AI 및 스마트안경 연구·개발에 관심 있는 학부생 및 대학원생",
         "basis": "stated"
-      }
-    },
-    {
-      "id": "fa5de66b-c66a-40e1-9264-ef354501f0a2",
-      "title": "2026년 하반기 교내 입주업체 만족도조사",
-      "summary": "교내 식당, 카페 및 생활편의시설에 대한 만족도 온라인 설문조사입니다. 성실히 참여한 사람 중 4명을 추첨해 신세계 상품권 10만원권을 제공합니다.",
-      "startAt": "2026-11-20T23:59:00+09:00",
-      "endAt": "2026-11-20T23:59:00+09:00",
-      "dateText": "11월 20일(금) 23:59까지",
-      "timeText": "23:59까지",
-      "location": {
-        "name": "",
-        "building": "",
-        "room": ""
-      },
-      "food": {
-        "provided": "unknown",
-        "type": "unknown",
-        "description": ""
-      },
-      "organizer": "입주업체모니터링위원회",
-      "eligibility": "졸업생 및 외부인은 본 설문에 참여하실 수 없습니다.",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "신세계 상품권 10만원권 (4명 추첨)"
       }
     }
   ]
