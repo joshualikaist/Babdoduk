@@ -199,3 +199,35 @@ def test_idle_schedule_and_cloud_success(tmp_path):
     recent = datetime(2026, 12, 15, 10, 55, tzinfo=dispatch.KST).timestamp()
     (tmp_path / "ops-watch.json").write_text(json.dumps({"last_refresh": recent}))
     assert not due(15, 11, 4000)
+
+
+def test_winter_break_keepalive_only_backs_up_a_missed_slot(tmp_path):
+    """January and February: the cloud schedule runs at 09:07, 12:07 and 18:07 KST; the radar steps in
+    for a slot only when no refresh started within 45 minutes of it."""
+    import json
+    from datetime import datetime
+    state = tmp_path / "dispatch-state.json"
+
+    def at(month, day, hour, minute=0):
+        return datetime(2027, month, day, hour, minute, tzinfo=dispatch.KST).timestamp()
+
+    def due(now, last):
+        return dispatch.quiet_refresh_due(state, last, now)
+    day = at(1, 6, 0)                                   # a Wednesday, no refresh yet that day
+    for hour, minute in ((8, 59), (9, 0), (9, 44), (12, 44), (18, 44), (22, 30)):
+        assert not due(at(1, 6, hour, minute), day - 3600), (hour, minute)   # before a slot, inside the grace, or after 22
+    assert due(at(1, 6, 9, 45), day - 3600)             # the 09:07 run never started
+    assert due(at(1, 6, 11, 30), day - 3600)            # and it is still owed later in the morning
+    assert due(at(1, 6, 12, 45), at(1, 6, 9, 50))       # nothing since the morning slot
+    assert due(at(1, 6, 18, 45), at(1, 6, 12, 10))
+    assert not due(at(1, 6, 9, 45), at(1, 6, 9, 10))    # the scheduled run did start
+    assert not due(at(1, 6, 15, 0), at(1, 6, 12, 20))   # between slots nothing is due
+    assert due(at(2, 27, 9, 45), at(2, 26, 18, 10))     # February too, and a Saturday-or-weekday alike
+    assert due(at(1, 9, 9, 45), at(1, 8, 18, 10))       # a Saturday is the same
+    recent = at(1, 6, 9, 12)
+    (tmp_path / "ops-watch.json").write_text(json.dumps({"last_refresh": recent}))
+    assert not due(at(1, 6, 9, 50), day - 3600)         # the watch saw the cloud run
+    # Outside the break the old 30-minute rule is unchanged, including 1 March.
+    assert due(at(3, 1, 8, 30), at(3, 1, 8, 0))
+    assert due(at(12, 31, 12, 30), at(12, 31, 12, 0))
+

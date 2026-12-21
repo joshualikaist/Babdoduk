@@ -9,12 +9,17 @@ name: ggongbab-refresh
 
 on:
   schedule:
-    # UTC. KST weekdays 08:07 through 21:37 every 30 minutes.
+    # UTC. Term time (March to December): KST weekdays 08:07 through 21:37 every 30 minutes.
     # KST weekends 08:07 and odd hours through 21:07.
-    - cron: '7,37 23 * * 0-4'
-    - cron: '7,37 0-12 * * 1-5'
-    - cron: '7 23 * * 5,6'
-    - cron: '7 0,2,4,6,8,10,12 * * 0,6'
+    - cron: '7,37 23 * 3-12 0-4'
+    - cron: '7,37 0-12 * 3-12 1-5'
+    - cron: '7 23 * 3-12 5,6'
+    - cron: '7 0,2,4,6,8,10,12 * 3-12 0,6'
+    # Winter break (January and February, owner 2026-12-21): once at KST 09:07, 12:07 and 18:07.
+    # The months are UTC months; these three hours fall on the same date in KST. Off by one run at
+    # each end: the 08:07/08:37 KST runs of 1 January still match the term-time lines (31 December
+    # UTC) and those of 1 March do not match anything (28 February UTC).
+    - cron: '7 0,3,9 * 1,2 *'
   workflow_dispatch:
     inputs:
       mode:

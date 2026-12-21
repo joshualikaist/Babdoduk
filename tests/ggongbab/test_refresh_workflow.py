@@ -73,8 +73,9 @@ def test_schedule_runs_in_korean_daytime_as_a_full_refresh():
     """Re-enabled after check, dry-run and review-report passed on main."""
     code = "\n".join(line for line in _text().splitlines() if not line.lstrip().startswith("#"))
     assert re.findall(r"(?m)^\s*- cron:\s*'([^']+)'", code) == [
-        "7,37 23 * * 0-4", "7,37 0-12 * * 1-5",
-        "7 23 * * 5,6", "7 0,2,4,6,8,10,12 * * 0,6"]
+        "7,37 23 * 3-12 0-4", "7,37 0-12 * 3-12 1-5",
+        "7 23 * 3-12 5,6", "7 0,2,4,6,8,10,12 * 3-12 0,6",
+        "7 0,3,9 * 1,2 *"]
     assert re.search(r"(?m)^\s*schedule:\s*$", code) and re.search(r"(?m)^\s*workflow_dispatch:\s*$", code)
     assert re.search(r"(?m)^\s*MODE:\s*\$\{\{\s*github\.event\.inputs\.mode \|\| 'full'\s*\}\}\s*$", code)
 
@@ -266,13 +267,14 @@ def test_scheduled_magazine_runs_build_only_a_missing_edition():
     """Every schedule but the early KAIST one runs the magazine with --if-missing: the first run that
     starts publishes today's edition and the others are backups. A manual run always rebuilds."""
     path = WORKFLOWS / "magazine-daily.yml"
-    assert _crons(path) == ["47 20 * * *", "7 1 * * *", "53 1 * * *", "23 3 * * *", "17 7 * * *"]
+    assert _crons(path) == ["47 20 * 3-12 *", "7 1 * 3-12 *", "53 1 * 3-12 *", "23 3 * 3-12 *", "17 7 * 3-12 *",
+                            "7 0,3,9 * 1,2 *"]
     steps = _steps(path.read_text(encoding="utf-8"))
     pick = steps["Choose jobs"]
     dispatch = pick[pick.index('case "${TARGET:-both}" in'):pick.index('case "${SCHEDULE}" in')]
     scheduled = pick[pick.index('case "${SCHEDULE}" in'):]
     assert "once=1" not in dispatch
-    assert "'47 20 * * *') kaist=1 ;;" in scheduled and "*) mag=1; kaist=1; once=1 ;;" in scheduled
+    assert "'47 20 * 3-12 *') kaist=1 ;;" in scheduled and "*) mag=1; kaist=1; once=1 ;;" in scheduled
     assert 'echo "once=${once}" >> "$GITHUB_OUTPUT"' in pick
     refresh = steps["Refresh magazine"]
     assert "ONCE: ${{ steps.pick.outputs.once }}" in refresh
@@ -284,3 +286,54 @@ def test_the_content_job_runs_only_from_main_with_a_time_limit():
     job = content[content.index("  refresh:"):]
     assert re.search(r"(?m)^    if: github\.ref == 'refs/heads/main'\s*$", job[:600])
     assert re.search(r"(?m)^    timeout-minutes: 30\s*$", job[:600])
+
+
+def _fires(cron: str, when_utc) -> bool:
+    """Whether a five-field UTC cron line matches an instant (lists, ranges and *; no steps)."""
+    minute, hour, dom, month, dow = cron.split()
+
+    def has(field: str, value: int) -> bool:
+        if field == "*":
+            return True
+        for part in field.split(","):
+            low, _, high = part.partition("-")
+            if int(low) <= value <= int(high or low):
+                return True
+        return False
+    return (has(minute, when_utc.minute) and has(hour, when_utc.hour) and has(dom, when_utc.day)
+            and has(month, when_utc.month) and has(dow, (when_utc.weekday() + 1) % 7))
+
+
+def _kst_runs(path: Path, day) -> list[str]:
+    """KST HH:MM of every scheduled start on one KST calendar day."""
+    from datetime import datetime, timedelta, timezone
+    kst = timezone(timedelta(hours=9))
+    out = []
+    for hour in range(24):
+        for minute in range(60):
+            local = datetime(day.year, day.month, day.day, hour, minute, tzinfo=kst)
+            if any(_fires(cron, local.astimezone(timezone.utc)) for cron in _crons(path)):
+                out.append(f"{hour:02d}:{minute:02d}")
+    return out
+
+
+def test_winter_break_runs_three_times_a_day_in_both_workflows():
+    """January and February (owner 2026-12-21): 09:07, 12:07 and 18:07 KST and nothing else."""
+    from datetime import date
+    for path in (WORKFLOW, WORKFLOWS / "magazine-daily.yml"):
+        for day in (date(2027, 1, 4), date(2027, 1, 9), date(2027, 1, 10), date(2027, 2, 26), date(2027, 2, 28)):
+            assert _kst_runs(path, day) == ["09:07", "12:07", "18:07"], (path.name, day)
+
+
+def test_term_time_keeps_its_cadence_around_the_break():
+    from datetime import date
+    # Weekday term time: every 30 minutes from 08:07 to 21:37 (28 runs), as before the break.
+    weekday = _kst_runs(WORKFLOW, date(2026, 12, 16))
+    assert weekday[0] == "08:07" and weekday[-1] == "21:37" and len(weekday) == 28
+    assert _kst_runs(WORKFLOW, date(2027, 3, 3))[:2] == ["08:07", "08:37"]
+    # The content job is back on its five daily runs.
+    assert _kst_runs(WORKFLOWS / "magazine-daily.yml", date(2026, 12, 16)) == [
+        "05:47", "10:07", "10:53", "12:23", "16:17"]
+    assert _kst_runs(WORKFLOWS / "magazine-daily.yml", date(2027, 3, 3)) == [
+        "05:47", "10:07", "10:53", "12:23", "16:17"]
+

@@ -19,6 +19,20 @@ after scheduled runs left 4–9 h gaps and a confirmed tip waited half a day. Th
 
 A quiet call (`new_candidates=False`) only sends a request that the 5-minute debounce held back.
 
+**Winter break (owner 2026-12-21, "1월부터 3월 되기 전에는 … 9시 12시 6시에 한번씩 갱신"):** in January and
+February the refresh runs three times a day, KST 09:07, 12:07 and 18:07, and nothing else on a schedule.
+
+* `ggongbab-refresh.yml` and `magazine-daily.yml` (the content job) keep their term-time lines for the months
+  3–12 and gain `7 0,3,9 * 1,2 *`. The month field is in UTC; the break hours fall on the same date in KST.
+  Edges: 08:07/08:37 KST on 1 January still run (31 December UTC) and the same slots on 1 March do not
+  (28 February UTC). The first run of the content job on a break day builds a missing magazine edition and
+  the menu; there is no 05:47 menu run, so the day's cafeteria menu appears at 09:07.
+* The radar's keep-alive (`quiet_refresh_due`, `BREAK_MONTHS`, `BREAK_SLOT_HOURS`, `BREAK_GRACE_SECONDS`) asks for a
+  run only when the latest slot (09:00, 12:00 or 18:00) is 45 minutes old and neither the radar nor the cloud
+  has started a refresh since. A new candidate still dispatches at once: a mail is worth publishing
+  whenever it arrives.
+* Nothing changes until 1 January, and March needs no action: the term-time lines match again on their own.
+
 **2026-11-03 audit ("지금 많은 부분을 서로서로 놓치고 있는거 같아"; owner approved the fixes):**
 
 * **Keep-alive.** GitHub still ran the schedule only 4–6 times a day, and nothing asked for a run after an

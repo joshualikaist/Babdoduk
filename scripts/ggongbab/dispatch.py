@@ -42,6 +42,11 @@ CREDENTIAL_TARGET = "babdoduk/ggongbab-refresh-dispatch"
 MIN_INTERVAL_SECONDS = 300
 DAILY_CAP = 96                # 48 keep-alive runs plus candidates (owner 2026-11-03: near real time)
 KEEPALIVE_SECONDS = 1800
+# Winter break (owner 2026-12-21): in January and February the cloud schedule runs once at KST 09:07,
+# 12:07 and 18:07, and the keep-alive only backs up a slot whose run did not start in 45 minutes.
+BREAK_MONTHS = (1, 2)
+BREAK_SLOT_HOURS = (9, 12, 18)
+BREAK_GRACE_SECONDS = 2700
 SOURCES = ("radar", "manual")
 UA = "BabdodukGgongbabRadar/1.0 (+https://github.com/joshualikaist/Babdoduk)"
 
@@ -161,7 +166,7 @@ def read_token() -> Optional[str]:
 
 # --- request ----------------------------------------------------------------------
 def quiet_refresh_due(state_path: Path, last_dispatch: float, now: float) -> bool:
-    """Back up delayed cloud schedules, with no idle full runs overnight."""
+    """Back up delayed cloud schedules, with no idle full runs overnight (and three slots a day in the break)."""
     local = datetime.fromtimestamp(now, KST)
     if not 8 <= local.hour < 22:
         return False
@@ -171,6 +176,12 @@ def quiet_refresh_due(state_path: Path, last_dispatch: float, now: float) -> boo
             last_dispatch = max(last_dispatch, recent)
     except (OSError, ValueError, KeyError, TypeError):
         pass
+    if local.month in BREAK_MONTHS:
+        slots = [hour for hour in BREAK_SLOT_HOURS if local.hour >= hour]
+        if not slots:
+            return False
+        slot = local.replace(hour=slots[-1], minute=0, second=0, microsecond=0).timestamp()
+        return now - slot >= BREAK_GRACE_SECONDS and last_dispatch < slot
     interval = KEEPALIVE_SECONDS
     if local.weekday() >= 5:
         interval = 7200
