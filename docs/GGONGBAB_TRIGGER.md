@@ -6,6 +6,18 @@ runs only from main. **Issuing the credential and activating it in production ne
 owner approval.** The code (`scripts/ggongbab/dispatch.py`, the workflow guard, the agent flag)
 stays on lab until activation is approved.
 
+**Winter break (owner 2026-12-21, "1월부터 3월 되기 전에는 … 9시 12시 6시에 한번씩 갱신"):** in January and
+February the refresh runs three times a day, KST 09:07, 12:07 and 18:07, and nothing else on a schedule.
+
+* `ggongbab-refresh.yml` and `magazine-daily.yml` (the content job) keep their term-time lines for the months
+  3–12 and gain `7 0,3,9 * 1,2 *`. The month field is in UTC; the break hours fall on the same date in KST.
+  Edges: 08:07/08:37 KST on 1 January still run (31 December UTC) and the same slots on 1 March do not
+  (28 February UTC). The first run of the content job on a break day builds a missing magazine edition and
+  the menu; there is no 05:47 menu run, so the day's cafeteria menu appears at 09:07.
+* The keep-alive on the operations computer follows the same three hours; its code (`scripts/ggongbab/dispatch.py`)
+  is on the `lab` branch only.
+* Nothing changes until 1 January, and March needs no action: the term-time lines match again on their own.
+
 ## Why
 
 The cloud refresh was scheduled `*/30 * * * *`, but GitHub started it far less often. Since 2026-10-12 it
