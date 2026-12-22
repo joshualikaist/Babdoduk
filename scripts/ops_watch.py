@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path.home() / "Babdoduk-ops"
 STATE = ROOT / ".local" / "ops-watch.json"
 KST = ZoneInfo("Asia/Seoul")
+BREAK_ALARM_SECONDS = 5400
 
 
 def github(path):
@@ -39,6 +40,31 @@ def totals(notes):
     return [sum(col) for col in zip(*seen.values())]
 
 
+def break_slots(now):
+    """The day's refresh hours (KST) in the winter break, or () in term time. One definition, shared
+    with the radar's keep-alive, so the schedule and its alarm cannot drift apart."""
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    from ggongbab.dispatch import BREAK_MONTHS, BREAK_SLOT_HOURS
+    return BREAK_SLOT_HOURS if now.month in BREAK_MONTHS else ()
+
+
+def refresh_overdue(now, successes):
+    """The warning to raise when the daytime refresh is late, or "". Term time: no success for three
+    hours. Winter break: no success since a slot that is 90 minutes old (the radar backs up a missed
+    scheduled run after 45), because the slots themselves are three and six hours apart."""
+    slots = break_slots(now)
+    if not slots:
+        late = 11 <= now.hour < 22 and not any(now.timestamp() - t < 10800 for t in successes)
+        return "최근 3시간 갱신 성공 기록 없음" if late else ""
+    if now.hour >= 22:
+        return ""
+    starts = [now.replace(hour=h, minute=0, second=0, microsecond=0).timestamp() for h in slots]
+    due = [t for t in starts if now.timestamp() - t >= BREAK_ALARM_SECONDS]
+    late = bool(due) and not any(t >= due[-1] for t in successes)
+    return "방학 정해진 시각 갱신 성공 기록 없음" if late else ""
+
+
 def collect(state, now):
     rows = state.setdefault("rows", {})
     runs = github("actions/workflows/ggongbab-refresh.yml/runs?branch=main&per_page=50")["workflow_runs"]
@@ -56,10 +82,9 @@ def collect(state, now):
                  for r in complete if r["conclusion"] == "success"]
     if successes:
         state["last_refresh"] = max(successes)
-    if 11 <= now.hour < 22 and not any(r["conclusion"] == "success" and
-               (now - dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00"))).total_seconds()
-               < 10800 for r in complete):
-        issues.add("최근 3시간 갱신 성공 기록 없음")
+    overdue = refresh_overdue(now, successes)
+    if overdue:
+        issues.add(overdue)
     for r in complete:
         key = str(r["id"]) + "-" + str(r["run_attempt"])
         if key in rows:
@@ -109,7 +134,8 @@ def inspect(state, now):
         if b"<html" not in site("index.html?nocount=1").lower():
             issues.add("홈 응답 오류")
         menu = json.loads(site("data/kaist-menu/latest.json"))
-        if now.hour >= 3 and menu["date"] != now.date().isoformat():
+        # In the break the first menu run starts at 09:07, and GitHub can start it hours late.
+        if now.hour >= (12 if break_slots(now) else 3) and menu["date"] != now.date().isoformat():
             issues.add("오늘 학식 미갱신")
         if not isinstance(json.loads(site("data/ggongbab/latest.json"))["events"], list):
             issues.add("꽁밥 목록 형식 오류")
