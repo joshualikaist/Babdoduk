@@ -1,4 +1,7 @@
 import datetime as dt
+import importlib.util
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -6,6 +9,18 @@ import pytest
 from ggongbab.run_budget import Budget
 import ops_watch as watch
 from ops_guard import check_sql
+
+
+@pytest.fixture(autouse=True)
+def shared_modules_of_this_checkout(monkeypatch):
+    """ops_watch imports the break slots from ~/Babdoduk-ops. The tests read this checkout instead and
+    leave sys.path as they found it. ggongbab/dispatch.py is a lab-only file: where it is absent (main),
+    its two constants are supplied here with the owner's hours."""
+    monkeypatch.setattr(watch, "ROOT", Path(__file__).resolve().parents[2])
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    if importlib.util.find_spec("ggongbab.dispatch") is None:
+        monkeypatch.setitem(sys.modules, "ggongbab.dispatch",
+                            types.SimpleNamespace(BREAK_MONTHS=(1, 2), BREAK_SLOT_HOURS=(9, 12, 18)))
 
 
 def test_refresh_and_sync_are_bounded():
@@ -98,3 +113,46 @@ def test_poll_uses_only_numeric_annotations(monkeypatch):
     assert not watch.collect(state, now)
     assert state["rows"] == {"123-1": [80, 210000, 0, 0]}
     assert calls.count("check-runs/56/annotations?per_page=100") == 1
+
+
+def test_break_schedule_does_not_raise_the_three_hour_alarm():
+    """January and February refresh at 09, 12 and 18 o'clock (owner 2026-12-21): the hours between
+    two slots are not a failure, a slot that never succeeded is."""
+    def at(month, day, hour, minute=0):
+        return dt.datetime(2027, month, day, hour, minute, tzinfo=watch.KST)
+
+    def late(now, *successes):
+        return watch.refresh_overdue(now, [t.timestamp() for t in successes])
+    on_time = [at(1, 6, 9, 12), at(1, 6, 12, 12), at(1, 6, 18, 12)]
+    for hour in range(24):
+        for minute in (0, 30, 59):
+            now = at(1, 6, hour, minute)
+            assert not late(now, at(1, 5, 18, 12), *[t for t in on_time if t <= now]), (hour, minute)
+    yesterday = at(1, 5, 18, 12)
+    assert not late(at(1, 6, 10, 29), yesterday) and late(at(1, 6, 10, 30), yesterday)
+    assert not late(at(1, 6, 13, 29), on_time[0]) and late(at(1, 6, 13, 30), on_time[0])
+    assert late(at(2, 28, 19, 30), at(2, 28, 12, 12)) and not late(at(2, 28, 22, 0), at(2, 28, 12, 12))
+    assert late(at(1, 6, 10, 30)) == "방학 정해진 시각 갱신 성공 기록 없음"
+
+
+def test_term_time_alarm_is_unchanged():
+    def late(month, day, hour, ago):
+        now = dt.datetime(2027, month, day, hour, tzinfo=watch.KST)
+        return watch.refresh_overdue(now, [now.timestamp() - ago])
+    assert late(3, 2, 11, 10800) == late(3, 2, 21, 10800) == "최근 3시간 갱신 성공 기록 없음"
+    assert not late(3, 2, 11, 10799) and not late(3, 2, 10, 99999) and not late(3, 2, 22, 99999)
+
+
+@pytest.mark.parametrize("when, warned", [
+    ((2027, 1, 6, 9), False), ((2027, 1, 6, 11), False), ((2027, 1, 6, 12), True),
+    ((2027, 3, 2, 2), False), ((2027, 3, 2, 3), True)])
+def test_a_missing_menu_is_judged_after_the_first_run_of_the_day(monkeypatch, when, warned):
+    import json
+    now = dt.datetime(*when, tzinfo=watch.KST)
+    pages = {"index.html?nocount=1": b"<html>", "data/ggongbab/latest.json": b'{"events": []}',
+             "data/kaist-menu/latest.json": json.dumps({"date": "2026-12-31"}).encode()}
+    monkeypatch.setattr(watch, "site", pages.__getitem__)
+    monkeypatch.setattr(watch, "collect", lambda state, now: set())
+    monkeypatch.setattr(watch, "security", set)
+    _, issues = watch.inspect({}, now)
+    assert ("오늘 학식 미갱신" in issues) is warned
