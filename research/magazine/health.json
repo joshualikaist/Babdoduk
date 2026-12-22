@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:04:47+09:00",
+  "generatedAt": "2026-12-22T16:27:49+09:00",
   "adapters": {
     "blog-irisblossomlife": {
       "type": "rss",
@@ -7,7 +7,7 @@
       "code": null,
       "items": 50,
       "status": "STALE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
       "newestItemAt": "2024-10-07T08:00:48+09:00"
@@ -18,7 +18,7 @@
       "code": null,
       "items": 10,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
       "newestItemAt": "2026-11-09T14:16:00+09:00"
@@ -29,7 +29,7 @@
       "code": null,
       "items": 25,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
       "newestItemAt": "2026-12-19T19:00:33+09:00"
@@ -40,7 +40,7 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
       "newestItemAt": "2026-12-15T18:25:00+09:00"
@@ -51,7 +51,7 @@
       "code": null,
       "items": 25,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
       "newestItemAt": "2026-09-10T16:04:04+09:00"
@@ -62,10 +62,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-18T23:30:00+09:00"
+      "newestItemAt": "2026-12-21T23:30:00+09:00"
     },
     "blog-justonecookbook": {
       "type": "rss",
@@ -73,10 +73,10 @@
       "code": null,
       "items": 40,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-14T22:00:00+09:00"
+      "newestItemAt": "2026-12-21T22:00:00+09:00"
     },
     "blog-cultureagora": {
       "type": "rss",
@@ -84,10 +84,10 @@
       "code": null,
       "items": 10,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T07:00:00+09:00"
+      "newestItemAt": "2026-12-22T13:00:25+09:00"
     },
     "blog-twins0807": {
       "type": "rss",
@@ -95,7 +95,7 @@
       "code": null,
       "items": 10,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-12-20T22:13:19+09:00"
@@ -106,10 +106,10 @@
       "code": null,
       "items": 5,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T00:00:07+09:00"
+      "newestItemAt": "2026-12-22T00:00:04+09:00"
     },
     "blog-dalsoonlife": {
       "type": "rss",
@@ -117,7 +117,7 @@
       "code": null,
       "items": 15,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-11-02T15:33:33+09:00"
@@ -128,10 +128,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-12-13T23:20:02+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T00:00:02+09:00"
+      "newestItemAt": "2026-12-22T00:00:27+09:00"
     },
     "news-thinkfood": {
       "type": "rss",
@@ -139,10 +139,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T10:30:21+09:00"
+      "newestItemAt": "2026-12-22T10:19:38+09:00"
     },
     "news-foodnews": {
       "type": "rss",
@@ -150,10 +150,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-22T00:32:46+09:00"
+      "newestItemAt": "2026-12-22T23:40:34+09:00"
     },
     "news-foodbank": {
       "type": "rss",
@@ -161,10 +161,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T22:13:31+09:00"
+      "newestItemAt": "2026-12-22T19:43:24+09:00"
     },
     "news-fsnews": {
       "type": "rss",
@@ -172,10 +172,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-19T11:07:23+09:00"
+      "newestItemAt": "2026-12-22T08:28:24+09:00"
     },
     "news-yna-industry": {
       "type": "rss",
@@ -205,21 +205,21 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T16:01:00+09:00"
+      "newestItemAt": "2026-12-22T16:05:00+09:00"
     },
     "news-newsis-health": {
       "type": "rss",
       "adapter": "OK",
       "code": null,
-      "items": 90,
+      "items": 157,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T16:04:05+09:00"
+      "newestItemAt": "2026-12-22T16:22:29+09:00"
     },
     "news-donga-health": {
       "type": "rss",
@@ -249,10 +249,10 @@
       "code": null,
       "items": 20,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-20T20:00:00+09:00"
+      "newestItemAt": "2026-12-22T20:00:00+09:00"
     },
     "news-ikunkang-life": {
       "type": "rss",
@@ -260,10 +260,10 @@
       "code": null,
       "items": 20,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-08T17:00:00+09:00"
+      "newestItemAt": "2026-12-22T17:10:00+09:00"
     },
     "news-healthchosun": {
       "type": "rss",
@@ -271,10 +271,10 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T16:00:00+09:00"
+      "newestItemAt": "2026-12-22T16:11:59+09:00"
     },
     "news-ladykhan-living": {
       "type": "rss",
@@ -304,29 +304,29 @@
       "code": null,
       "items": 50,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": null,
       "failureCount": 0,
-      "newestItemAt": "2026-12-22T00:13:00+09:00"
+      "newestItemAt": "2026-12-23T00:58:03+09:00"
     },
     "web-exa-trend": {
       "type": "web_search",
       "adapter": "FETCH_FAILED",
       "code": "TOOL_ERROR",
-      "items": 13,
+      "items": 0,
       "status": "DEGRADED",
       "lastSuccessAt": "2026-12-20T15:02:44+09:00",
-      "lastFailureAt": "2026-12-21T16:04:47+09:00",
-      "failureCount": 1,
+      "lastFailureAt": "2026-12-22T16:27:49+09:00",
+      "failureCount": 2,
       "newestItemAt": "2026-12-20T09:00:00+09:00"
     },
     "web-exa-habit": {
       "type": "web_search",
       "adapter": "OK",
       "code": null,
-      "items": 47,
+      "items": 44,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-11-17T17:59:30+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-12-14T08:15:09+09:00"
@@ -359,10 +359,10 @@
       "code": null,
       "items": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-21T16:00:37+09:00"
+      "newestItemAt": "2026-12-21T15:59:38+09:00"
     },
     "yt-cookingtree": {
       "type": "youtube_channel",
@@ -370,10 +370,10 @@
       "code": null,
       "items": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-20T20:00:11+09:00"
+      "newestItemAt": "2026-12-22T10:00:03+09:00"
     },
     "yt-haruhankki": {
       "type": "youtube_channel",
@@ -381,7 +381,7 @@
       "code": null,
       "items": 6,
       "status": "STALE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-03-03T22:58:09+09:00"
@@ -392,7 +392,7 @@
       "code": null,
       "items": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-21T16:04:47+09:00",
+      "lastSuccessAt": "2026-12-22T16:27:49+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-12-05T23:00:29+09:00"
@@ -468,13 +468,13 @@
         "yt-search"
       ]
     },
-    "duplicates": 7,
-    "rejected": 2093,
-    "new": 211,
-    "candidates": 3829,
-    "page_lookups": 3,
-    "validated": 8,
-    "pruned": 196,
+    "duplicates": 9,
+    "rejected": 2146,
+    "new": 281,
+    "candidates": 3914,
+    "page_lookups": 2,
+    "validated": 6,
+    "pruned": 295,
     "selected": 21,
     "fabricated": 0,
     "staleSources": [
@@ -491,46 +491,45 @@
   },
   "lanes": {
     "trend": {
-      "qualifying": 685,
-      "discoveredForLane": 68,
+      "qualifying": 703,
+      "discoveredForLane": 62,
       "notQualifying": {
         "AD_OR_SPONSORED": 2,
-        "ASSIGNED_HABIT": 3,
+        "ASSIGNED_HABIT": 2,
         "NOT_FOOD": 3,
-        "NO_QUALIFYING_LANE": 8,
+        "NO_QUALIFYING_LANE": 9,
         "NO_TREND_EVIDENCE": 2,
         "OFF_TOPIC_RESTAURANT_TRAVEL": 1,
-        "PRODUCT_ANNOUNCEMENT_ONLY": 8,
+        "PRODUCT_ANNOUNCEMENT_ONLY": 6,
         "PROMOTION": 1,
-        "TOO_OLD_FOR_TREND": 5
+        "TOO_OLD_FOR_TREND": 4
       }
     },
     "tips": {
-      "qualifying": 418,
+      "qualifying": 422,
       "discoveredForLane": 0,
       "notQualifying": {}
     },
     "health": {
-      "qualifying": 484,
+      "qualifying": 487,
       "discoveredForLane": 0,
       "notQualifying": {}
     },
     "habit": {
-      "qualifying": 142,
-      "discoveredForLane": 54,
+      "qualifying": 147,
+      "discoveredForLane": 55,
       "notQualifying": {
         "ASSIGNED_HEALTH": 1,
         "ASSIGNED_TREND": 3,
         "BUSINESS_NEWS": 1,
         "DUPLICATE": 1,
         "NOTICE_OR_EVENT": 1,
-        "NOT_BEHAVIOR_SOURCE": 9,
+        "NOT_BEHAVIOR_SOURCE": 11,
         "NOT_FOOD": 1,
-        "NOT_HABIT_TOPIC": 1,
         "NO_DATE": 3,
-        "NO_QUALIFYING_LANE": 7,
+        "NO_QUALIFYING_LANE": 4,
         "NO_TITLE": 1,
-        "TOO_OLD": 10
+        "TOO_OLD": 12
       }
     }
   },
