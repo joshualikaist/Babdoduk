@@ -87,6 +87,9 @@ class Settings:
     dooray_base: str = field(default_factory=lambda: os.environ.get("DOORAY_API_BASE", "https://api.gov-dooray.com"))
     dooray_page_size: int = field(default_factory=lambda: _int("DOORAY_PAGE_SIZE", 100))
     dooray_max_pages: int = field(default_factory=lambda: _int("DOORAY_MAX_PAGES", 5))
+    # True downloads every listed post again, as the collector did before it skipped stored
+    # ones. Set DOORAY_REFETCH_ALL=1 after changing how a post body is read (its hash moves).
+    dooray_refetch_all: bool = field(default_factory=lambda: _bool("DOORAY_REFETCH_ALL", False))
 
     # Supabase (backend only; never exposed to the browser)
     supabase_url: str = field(default_factory=lambda: os.environ.get("SUPABASE_URL", "").rstrip("/"))

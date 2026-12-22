@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import re
 import uuid
 from copy import deepcopy
 from datetime import datetime, timedelta
@@ -27,11 +28,25 @@ def _now() -> str:
     return datetime.now(KST).isoformat(timespec="seconds")
 
 
+# A post id goes into a PostgREST in.(...) list; anything unusual is never looked up.
+_SAFE_EXTERNAL_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+
+
+def _row_settled(row: dict[str, Any]) -> bool:
+    """The stored row already has its final outcome for the current prompt version."""
+    runs = row.get("ai_parse_runs")
+    if not runs or runs[0].get("content_hash") != row.get("content_hash"):
+        return False
+    event = runs[0].get("is_event")
+    return event is False or (event is True and bool(row.get("event_sources")))
+
+
 class Repository(Protocol):
     def source_id(self, source_type: str) -> str: ...
     def find_raw_item(self, source_type: str, external_id: str) -> Optional[dict[str, Any]]: ...
     def upsert_raw_item(self, item: RawItem) -> dict[str, Any]: ...
     def touch_raw_item(self, raw_item_id: str) -> None: ...
+    def settled_posts(self, source_type: str, external_ids: list[str]) -> dict[str, Optional[str]]: ...
     def touch_cached_batch(self, items: list[RawItem]) -> bool: ...
     def upsert_attachments(self, raw_item_id: str, attachments: list[RawAttachment]) -> None: ...
     def cached_parse(self, raw_item_id: str, content_hash: str, prompt_version: str = ...) -> Optional[dict[str, Any]]: ...
@@ -139,6 +154,47 @@ class SupabaseRepository:
                 return False
         return self.client.touch_cached_rows(source_id, [row["id"] for row in rows],
                                              [row["content_hash"] for row in rows], _now())
+
+    def settled_posts(self, source_type: str, external_ids: list[str]) -> dict[str, Optional[str]]:
+        """Which of these posts need no new download: external id -> the updatedAt stored with it.
+
+        A post qualifies when it is stored, its stored text was parsed under the current prompt
+        and its outcome is accounted for (not an event, or linked to an event): the same test as
+        touch_cached_batch, so a run that downloaded it would only have skipped it again. The
+        rows found are acknowledged (last_seen_at) like a cached batch. Any doubt, such as an
+        unusual id, a schema cache that cannot embed, or rows that moved between the read and
+        the write, leaves the post out and the caller downloads it as before.
+        """
+        ids = [i for i in dict.fromkeys(external_ids) if _SAFE_EXTERNAL_ID.match(i)]
+        source_id = self.source_id(source_type)
+        settled: dict[str, Optional[str]] = {}
+        for start in range(0, len(ids), CACHE_BATCH_SIZE):
+            chunk = ids[start:start + CACHE_BATCH_SIZE]
+            params = {
+                "source_id": f"eq.{source_id}", "external_id": f"in.({','.join(chunk)})",
+                "select": ("id,external_id,content_hash,stored_updated:metadata->>dooray_updated_at,"
+                           "ai_parse_runs(content_hash,is_event:parsed_json->is_event),event_sources(event_id)"),
+                "ai_parse_runs.prompt_version": f"eq.{PROMPT_VERSION}",
+                "ai_parse_runs.role": "eq.primary", "ai_parse_runs.status": "eq.ok",
+                "ai_parse_runs.order": "created_at.desc", "ai_parse_runs.limit": 1,
+                "event_sources.limit": 1, "limit": len(chunk),
+            }
+            try:
+                rows = self.client.select("raw_items", params)
+            except SupabaseError:
+                continue
+            good = [row for row in rows if _row_settled(row)]
+            if not good:
+                continue
+            try:
+                touched = self.client.touch_cached_rows(source_id, [row["id"] for row in good],
+                                                        [row["content_hash"] for row in good], _now())
+            except SupabaseError:
+                continue
+            if touched:
+                for row in good:
+                    settled[row["external_id"]] = row.get("stored_updated")
+        return settled
 
     def upsert_attachments(self, raw_item_id: str, attachments: list[RawAttachment]) -> None:
         if not attachments:
@@ -352,6 +408,22 @@ class MemoryRepository:
 
     def touch_cached_batch(self, items: list[RawItem]) -> bool:
         return False  # No network round trips in the memory implementation.
+
+    def settled_posts(self, source_type: str, external_ids: list[str]) -> dict[str, Optional[str]]:
+        settled: dict[str, Optional[str]] = {}
+        for external_id in dict.fromkeys(external_ids):
+            row = self.find_raw_item(source_type, external_id)
+            if not row:
+                continue
+            cached = self.cached_parse(row["id"], row["content_hash"])
+            if cached is None:
+                continue
+            is_event = (cached.get("parsed_json") or {}).get("is_event", True)
+            if is_event and not self.events_linked_to(row["id"]):
+                continue
+            self.touch_raw_item(row["id"])
+            settled[external_id] = (row.get("metadata") or {}).get("dooray_updated_at")
+        return settled
 
     def touch_raw_item(self, raw_item_id: str) -> None:
         if raw_item_id in self.raw_items:

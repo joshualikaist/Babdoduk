@@ -14,14 +14,16 @@ recorded on the attachment; it never fails the collector.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import ssl
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 
 from ..config import KST, Settings
 from ..ingest_marker import parse_ingest_marker, parse_timing, strip_ingest_marker, strip_timing
@@ -59,10 +61,14 @@ class AttachmentError(Exception):
 class DoorayClient:
     """Thin urllib client. Token only ever goes into the Authorization header."""
 
+    # Seconds to wait before each retry of a dropped connection: two retries, three tries in all.
+    retry_waits = (2.0, 5.0)
+
     def __init__(self, base: str, token: str, timeout: int = 25):
         self.base = base.rstrip("/")
         self.token = token
         self.timeout = timeout
+        self._sleep = time.sleep
         self._ctx = ssl.create_default_context()
         # Trust anchor for redirects, derived from the configured base rather than
         # hard-coded: api.gov-dooray.com -> gov-dooray.com, so file-api.gov-dooray.com
@@ -88,13 +94,23 @@ class DoorayClient:
         if params:
             url += "?" + urllib.parse.urlencode(params)
         req = urllib.request.Request(url, headers=self._headers())
-        try:
-            with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
-                payload = json.loads(res.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            raise CollectorError(f"dooray {path}: HTTP {exc.code}") from exc
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-            raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+        # The API sometimes closes a connection without answering (RemoteDisconnected; it failed
+        # six refreshes between 2026-12-16 and 12-20): urllib lets that one escape raw, so the
+        # whole refresh used to crash. A dropped connection is retried a bounded number of times;
+        # an answer that arrived (an HTTP status, malformed JSON) never is.
+        for attempt in range(len(self.retry_waits) + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as res:
+                    payload = json.loads(res.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                raise CollectorError(f"dooray {path}: HTTP {exc.code}") from exc
+            except json.JSONDecodeError as exc:
+                raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+            except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException) as exc:
+                if attempt >= len(self.retry_waits):
+                    raise CollectorError(f"dooray {path}: {exc.__class__.__name__}") from exc
+                self._sleep(self.retry_waits[attempt])
         header = payload.get("header") or {}
         if header and header.get("isSuccessful") is False:
             raise CollectorError(f"dooray {path}: {header.get('resultMessage', 'not successful')}")
@@ -196,10 +212,14 @@ class DoorayCollector(Collector):
     name = "Dooray"
 
     def __init__(self, settings: Settings, client: Optional[DoorayClient] = None,
-                 fetch_attachments: bool = True):
+                 fetch_attachments: bool = True, known: Optional[Callable[[str, list[str]], dict[str, Optional[str]]]] = None):
         self.settings = settings
         self.client = client or DoorayClient(settings.dooray_base, settings.dooray_token)
         self.fetch_attachments = fetch_attachments
+        # repo.settled_posts: which listed posts are already stored and finished, so their
+        # detail request (one per post, sequential) can be skipped. None downloads every post.
+        self.known = known
+        self.skipped_known = 0      # posts left out of the last collect(); the pipeline counts them as seen
 
     def enabled(self) -> bool:
         return self.settings.has_dooray
@@ -209,31 +229,68 @@ class DoorayCollector(Collector):
         if not self.enabled():
             return []
         project_id = self.settings.dooray_project_id
-        items: list[RawItem] = []
+        listed: list[dict[str, Any]] = []
         for page in range(self.settings.dooray_max_pages):
             posts = self.client.list_posts(project_id, page=page, size=self.settings.dooray_page_size)
             if not posts:
                 break
-            for summary in posts:
-                post_id = str(summary.get("id") or "")
-                if not post_id:
-                    continue
-                try:
-                    detail = self.client.get_post(project_id, post_id)
-                except CollectorError as exc:
-                    print(f"[warn] dooray post {post_id}: {exc}")
-                    continue
-                item = self.normalize_post(detail or summary)
-                if item is None:
-                    continue
-                if self.fetch_attachments and item.attachments:
-                    # Deferred: the pipeline calls load_attachments() only when it is
-                    # actually going to parse the item, so cached posts cost no traffic.
-                    item.attachment_loader = _loader(self, post_id, item)
-                items.append(item)
+            listed.extend(posts)
             if len(posts) < self.settings.dooray_page_size:
                 break
+        skip = self._unchanged_known(listed)
+        items: list[RawItem] = []
+        self.skipped_known = 0
+        for summary in listed:
+            post_id = str(summary.get("id") or "")
+            if not post_id:
+                continue
+            if post_id in skip:
+                self.skipped_known += 1
+                continue
+            try:
+                detail = self.client.get_post(project_id, post_id)
+            except CollectorError as exc:
+                print(f"[warn] dooray post {post_id}: {exc}")
+                continue
+            item = self.normalize_post(detail or summary)
+            if item is None:
+                continue
+            if self.fetch_attachments and item.attachments:
+                # Deferred: the pipeline calls load_attachments() only when it is
+                # actually going to parse the item, so cached posts cost no traffic.
+                item.attachment_loader = _loader(self, post_id, item)
+            items.append(item)
+        if self.skipped_known:
+            # Counts only: these logs are public and a post id traces back to one person's mail.
+            print(f"[info] dooray: {self.skipped_known} of {len(listed)} listed posts were already stored "
+                  f"and unchanged, not downloaded")
         return items
+
+    def _unchanged_known(self, listed: list[dict[str, Any]]) -> set[str]:
+        """Ids of listed posts that are stored, finished and, when the list says, not edited since.
+
+        The list's own updatedAt is compared with the one stored at the last download. A post
+        whose list entry has no updatedAt counts as unchanged, because the stored copy is all
+        there is to compare. Any failure of the lookup means: download everything, as before.
+        """
+        if self.known is None or self.settings.dooray_refetch_all:
+            return set()
+        ids = [str(p.get("id") or "") for p in listed]
+        try:
+            settled = self.known(self.source_type, [i for i in ids if i])
+        except Exception as exc:  # noqa: BLE001 - an optimisation must never stop the collection
+            print(f"[warn] dooray known-post lookup failed ({exc.__class__.__name__}); downloading every post")
+            return set()
+        skip: set[str] = set()
+        for summary in listed:
+            post_id = str(summary.get("id") or "")
+            if post_id not in settled:
+                continue
+            listed_at = _parse_ts(summary.get("updatedAt"))
+            if listed_at is not None and listed_at != _parse_ts(settled[post_id]):
+                continue        # edited since the stored copy, or the stored copy has no stamp
+            skip.add(post_id)
+        return skip
 
     # ------------------------------------------------------------------
     def normalize_post(self, post: dict[str, Any]) -> Optional[RawItem]:
