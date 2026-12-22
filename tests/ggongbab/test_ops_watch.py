@@ -1,4 +1,7 @@
 import datetime as dt
+import importlib.util
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -6,6 +9,18 @@ import pytest
 from ggongbab.run_budget import Budget
 import ops_watch as watch
 from ops_guard import check_sql
+
+
+@pytest.fixture(autouse=True)
+def shared_modules_of_this_checkout(monkeypatch):
+    """ops_watch imports the break slots from ~/Babdoduk-ops. The tests read this checkout instead and
+    leave sys.path as they found it. ggongbab/dispatch.py is a lab-only file: where it is absent (main),
+    its two constants are supplied here with the owner's hours."""
+    monkeypatch.setattr(watch, "ROOT", Path(__file__).resolve().parents[2])
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    if importlib.util.find_spec("ggongbab.dispatch") is None:
+        monkeypatch.setitem(sys.modules, "ggongbab.dispatch",
+                            types.SimpleNamespace(BREAK_MONTHS=(1, 2), BREAK_SLOT_HOURS=(9, 12, 18)))
 
 
 def test_refresh_and_sync_are_bounded():
