@@ -142,6 +142,7 @@
 .gg-state { margin-top:28px; padding:28px 20px; border:1px dashed #d2d2d7; border-radius:18px; font-size:13px; line-height:20px; color:#6e6e73; text-align:center; overflow-wrap:anywhere; }
 .gg-state strong { display:block; font-size:15px; font-weight:700; line-height:22px; color:#1d1d1f; margin-bottom:6px; }
 .gg-state button { margin-top:12px; font:inherit; padding:8px 14px; border:1px solid #d2d2d7; border-radius:10px; background:#fff; cursor:pointer; }
+.gg-state button.km-cta:not(.is-ghost) { min-height:44px; background:#1d1d1f; border-color:#1d1d1f; color:#fff; }
 .gg-state code { display:block; margin-top:12px; font-size:11px; text-align:left; }
 /* While the hub is still loading (its skeletons are showing) it takes the first screen, so the footer
    starts below it and does not jump when the list lands (owner 2026-10-16, layout shift). */
