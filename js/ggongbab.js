@@ -156,9 +156,6 @@
       return String(a.startAt || '').localeCompare(String(b.startAt || ''));
     });
   }
-  function futurePublic(now) {
-    return F.futurePublic(publicList(), now);
-  }
   function foodTypeLabel(type) {
     return t('gg.food.' + type, '');
   }
@@ -454,9 +451,6 @@
     html += '<strong>' + esc(t('gg.emptyTodayTitle', '🌵 오늘은 꽁밥 가뭄이에요')) + '</strong>';
     html += '<span class="gg-empty-menu">' + emptyMenuHtml() + '</span>';
     html += '<button type="button" class="km-cta" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기')) + '</button></div>';
-    if (!futurePublic(now).length) {
-      html += '<div class="gg-state"><strong>' + esc(t('gg.emptyTitle', '맞는 꽁밥이 없어요')) + '</strong>' + '</div>';
-    }
     return html;
   }
   function stateHtml(kind) {
