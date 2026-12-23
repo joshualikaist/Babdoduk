@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "[전망] 미국 외식업계",
-    "summary": "미국외식협회(National Restaurant Association)가 발표한 ‘2027년 외식업계 트렌드 전망(2027 What’s Hot Culinary Forecast)’에 따르면, 소비자들은 익숙하고…",
     "source": "식품저널",
-    "sourceId": "news-foodnews",
-    "candidateId": "c_3b5e65c8d4ef15d4",
     "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121536",
     "medium": "news",
-    "discoveredAt": "2026-12-22T16:27:49+09:00",
-    "publishedAt": "2026-12-22T22:57:35+09:00",
     "image": "http://www.foodnews.co.kr/image/logo/snslogo_20210201050118.jpg",
+    "category": "trend",
+    "publishedAt": "2026-12-22T22:57:35+09:00",
+    "discoveredAt": "2026-12-22T16:27:49+09:00",
+    "sourceId": "news-foodnews",
+    "candidateId": "c_3b5e65c8d4ef15d4",
     "imageSource": "source_page_og",
+    "summary": "미국외식협회(National Restaurant Association)가 발표한 ‘2027년 외식업계 트렌드 전망(2027 What’s Hot Culinary Forecast)’에 따르면, 소비자들은 익숙하고…",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "corroborated"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,16 +28,16 @@
       "items": [
         {
           "title": "한고은 서양식 짜장면 레시피｜원팬으로 비프 스트로가노프 에그누들 만들기",
-          "summary": "최근 SNS에서 화제가 된 한고은의 서양식 짜장면을 소개합니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_10eb3e177367cf95",
           "url": "https://cultureagora.tistory.com/539",
           "medium": "blog",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T07:00:24+09:00",
           "image": "https://blog.kakaocdn.net/dn/rOSCM/dJMcabUmaKQ/BrZJzk0C8vRojRrDilrQxK/img.png",
+          "publishedAt": "2026-12-22T07:00:24+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_10eb3e177367cf95",
           "imageSource": "feed_html",
+          "summary": "최근 SNS에서 화제가 된 한고은의 서양식 짜장면을 소개합니다.",
           "trendEvidence": [
             "explicit_source_claim",
             "corroborated"
@@ -45,56 +45,56 @@
         },
         {
           "title": "‘K-푸드’ 유럽·중동 관문 튀르키예 MZ 사로잡아",
-          "summary": "컵떡볶이, 스낵, 라면 등 K-푸드가 튀르키예 MZ세대 마음을 사로잡으며 수출에도 청신호가 밝혀져 주목을 끌고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_615a325b60cfadee",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201957",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
           "publishedAt": "2026-12-22T10:06:15+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_615a325b60cfadee",
+          "summary": "컵떡볶이, 스낵, 라면 등 K-푸드가 튀르키예 MZ세대 마음을 사로잡으며 수출에도 청신호가 밝혀져 주목을 끌고 있다.",
           "trendEvidence": [
             "explicit_source_claim"
           ]
         },
         {
           "title": "“음료 마시면 안압 낮아진다”… AI, ‘근거 없는’ 정보 제공",
-          "summary": "녹내장처럼 두려운 질환일수록 의료기관에 방문하기 전에 인공지능 챗봇에 이것저것 물어보게 된다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_02801b1dc297c795",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/22/2026122202181.html",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
           "publishedAt": "2026-12-22T15:17:38+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_02801b1dc297c795",
+          "summary": "녹내장처럼 두려운 질환일수록 의료기관에 방문하기 전에 인공지능 챗봇에 이것저것 물어보게 된다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "매일유업 “독거 어르신 안부 묻는 ‘우유안부’에 함께 해주세요”",
-          "summary": "매일유업은 내년 1월 15일까지 독거 어르신들의 안부를 확인하고 개인 후원 참여를 독려하는 ‘우유안부’ 캠페인을 전개한다.올해 캠페인 주제는 ‘그랜드 레터(grand letter), 어르신의 안부가 도착했어요’다.",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_f2fd6a947e790cc3",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121526",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
           "publishedAt": "2026-12-22T19:52:59+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_f2fd6a947e790cc3",
+          "summary": "매일유업은 내년 1월 15일까지 독거 어르신들의 안부를 확인하고 개인 후원 참여를 독려하는 ‘우유안부’ 캠페인을 전개한다.올해 캠페인 주제는 ‘그랜드 레터(grand letter), 어르신의 안부가 도착했어요’다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "‘보호자 없는’ 암 환자… 진단 때부터 시작되는 ‘돌봄 공백’ 채우려면",
-          "summary": "암 진단은 환자 혼자 감당하기 어려운 일입니다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_19430258d6b937c4",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/21/2026122101821.html",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
           "publishedAt": "2026-12-22T09:00:00+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_19430258d6b937c4",
+          "summary": "암 진단은 환자 혼자 감당하기 어려운 일입니다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -106,58 +106,58 @@
       "items": [
         {
           "title": "동지 팥죽 끓이는 법｜새알심 넣어 만드는 전통 팥죽 레시피",
-          "summary": "동짓날이면 따뜻하고 고소한 팥죽이 생각나는데요.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_302f988a4fc49c1c",
           "url": "https://cultureagora.tistory.com/540",
           "medium": "blog",
+          "publishedAt": "2026-12-22T13:00:25+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T13:00:25+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_302f988a4fc49c1c",
+          "summary": "동짓날이면 따뜻하고 고소한 팥죽이 생각나는데요."
         },
         {
           "title": "신상출시 편스토랑 전인화 폭탄달걀찜 만드는 법",
-          "summary": "350회 신상출시 편스토랑에서 배우 전인화는 집밥 레시피로 맛집에서 배워온 부드럽고 폭신한 폭탄달걀찜 만드는 법을 공개했는데요.",
           "source": "알고 보면 (방송 레시피)",
-          "sourceId": "blog-seon1982",
-          "candidateId": "c_785a8b0f99f1ebfa",
           "url": "https://seon1982.tistory.com/4189",
           "medium": "blog",
+          "publishedAt": "2026-12-22T00:00:04+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T00:00:04+09:00"
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_785a8b0f99f1ebfa",
+          "summary": "350회 신상출시 편스토랑에서 배우 전인화는 집밥 레시피로 맛집에서 배워온 부드럽고 폭신한 폭탄달걀찜 만드는 법을 공개했는데요."
         },
         {
           "title": "편스토랑 차승원 깍두기 담그는 법｜사이다와 요구르트를 넣는 깍두기 황금레시피",
-          "summary": "KBS 에서 차승원이 공개한 아삭하고 시원한 깍두기 담그는 비법을 소개합니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_cd64f7cc2e5393f2",
           "url": "https://cultureagora.tistory.com/522",
           "medium": "blog",
+          "publishedAt": "2026-12-21T17:00:17+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-21T17:00:17+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_cd64f7cc2e5393f2",
+          "summary": "KBS 에서 차승원이 공개한 아삭하고 시원한 깍두기 담그는 비법을 소개합니다."
         },
         {
           "title": "계란말이 팬으로 사과 롤케이크를? 오븐 없이 만드는 사과 간식 Apple Roll Cake in a Frying Pan? No Oven Needed",
-          "summary": "계란말이 팬으로 사과 롤케이크를 만들 수 있다니, 재미있는 조합이죠?",
           "source": "쿠킹트리 Cooking tree",
-          "sourceId": "yt-cookingtree",
-          "candidateId": "c_40eb8500b499bcfc",
           "url": "https://www.youtube.com/watch?v=bZnUTBPG4XY",
           "medium": "youtube",
+          "publishedAt": "2026-12-22T10:00:03+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T10:00:03+09:00"
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_40eb8500b499bcfc",
+          "summary": "계란말이 팬으로 사과 롤케이크를 만들 수 있다니, 재미있는 조합이죠?"
         },
         {
           "title": "동짓날을 앞두고, 통영 사계사 새알 빚기 봉사활동",
-          "summary": "동짓날을 앞두고, 통영 사계사 새알 빚기 봉사활동 언니를 따라 통영 사계사에 다녀왔습니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_a8f5f87d9bad3114",
           "url": "https://heysukim114.tistory.com/entry/%EB%8F%99%EC%A7%93%EB%82%A0%EC%9D%84-%EC%95%9E%EB%91%90%EA%B3%A0-%ED%86%B5%EC%98%81-%EC%82%AC%EA%B3%84%EC%82%AC-%EC%83%88%EC%95%8C-%EB%B9%9A%EA%B8%B0-%EB%B4%89%EC%82%AC%ED%99%9C%EB%8F%99",
           "medium": "blog",
+          "publishedAt": "2026-12-22T00:00:27+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T00:00:27+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_a8f5f87d9bad3114",
+          "summary": "동짓날을 앞두고, 통영 사계사 새알 빚기 봉사활동 언니를 따라 통영 사계사에 다녀왔습니다."
         }
       ]
     },
@@ -166,62 +166,62 @@
       "items": [
         {
           "title": "동지 팥죽, 혈압 낮추고 부기 쏙 빼주는데…조심해야 하는 사람도 있다고?",
-          "summary": "팥에는 식물성 단백질과 식이섬유, 칼륨, 비타민 B군, 항산화 성분이 풍부하다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_f8180395309927ed",
           "url": "https://kormedi.com/2928763/",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T01:05:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/unnamed-file-2-1024x576.jpeg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-22T01:05:00+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f8180395309927ed",
+          "imageSource": "feed_media",
+          "summary": "팥에는 식물성 단백질과 식이섬유, 칼륨, 비타민 B군, 항산화 성분이 풍부하다."
         },
         {
           "title": "“당뇨병 환자 당화혈색소 낮췄다”… 연구로 밝혀진 ‘귀리’ 효과",
-          "summary": "혈당과 콜레스테롤 수치를 조절해야 한다면 밥부터 바꿔 보자.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_7530276322c7b4ff",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/22/2026122201733.html",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T14:00:00+09:00",
           "image": "https://health.chosun.com/site/data/img_dir/2026/12/22/2026122201731_0.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-22T14:00:00+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_7530276322c7b4ff",
+          "imageSource": "source_page_og",
+          "summary": "혈당과 콜레스테롤 수치를 조절해야 한다면 밥부터 바꿔 보자."
         },
         {
           "title": "“빨리 뺄수록 근육 더 빠진다” 초저열량 다이어트 주의",
-          "summary": "체중을 급격하게 줄이면 지방뿐 아니라 근육과 장기 등에 필요한 단백질도 더 많이 잃을 수 있다는 연구 결과가 나왔다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_707a69837ce51b9a",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/21/2026122102217.html",
           "medium": "news",
+          "publishedAt": "2026-12-21T23:00:00+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-21T23:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_707a69837ce51b9a",
+          "summary": "체중을 급격하게 줄이면 지방뿐 아니라 근육과 장기 등에 필요한 단백질도 더 많이 잃을 수 있다는 연구 결과가 나왔다."
         },
         {
           "title": "“눈 뜨자마자 ‘이것’ 드세요”…쾌변 돕고 장 건강 지키는 아침 습관 7가지 / “이러다 남자들이 더 오래 살 것 같아”… 남녀 수명 격차 갈수록 줄어드는 이유가? / 사람도 '짝짓기 철'이 있다? 계절 따라 오르내리는 성호르몬",
-          "summary": "“눈 뜨자마자 ‘이것’ 드세요”…쾌변 돕고 장 건강 지키는 아침 습관 7가지 장은 음식물을 소화하고 영양소를 흡수하는 기관일 뿐 아니라 면역 기능과 대사 건강에도 관여한다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_5b88a09a419bf12f",
           "url": "https://kormedi.com/2922818/",
           "medium": "news",
+          "publishedAt": "2026-12-11T06:00:00+09:00",
           "discoveredAt": "2026-12-12T01:16:29+09:00",
-          "publishedAt": "2026-12-11T06:00:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5b88a09a419bf12f",
+          "summary": "“눈 뜨자마자 ‘이것’ 드세요”…쾌변 돕고 장 건강 지키는 아침 습관 7가지 장은 음식물을 소화하고 영양소를 흡수하는 기관일 뿐 아니라 면역 기능과 대사 건강에도 관여한다."
         },
         {
           "title": "국산 콩, 반려견 사료 단백질원으로 주목…필수아미노산 소화율 최대 89.9%",
-          "summary": "국산 콩이 반려견 사료의 식물성 단백질 공급원으로 활용될 가능성이 확인됐다.단백질과 필수아미노산 소화율이 모두 80% 이상으로 나타나 반려동물 사료산업의 단백질 공급원 다변화와 국산 콩의 새로운 수요 창출에 기여할…",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_d4357ede8e554fb6",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36749",
           "medium": "news",
+          "publishedAt": "2026-12-15T20:00:00+09:00",
           "discoveredAt": "2026-12-15T12:42:52+09:00",
-          "publishedAt": "2026-12-15T20:00:00+09:00"
+          "sourceId": "news-foodicon",
+          "candidateId": "c_d4357ede8e554fb6",
+          "summary": "국산 콩이 반려견 사료의 식물성 단백질 공급원으로 활용될 가능성이 확인됐다.단백질과 필수아미노산 소화율이 모두 80% 이상으로 나타나 반려동물 사료산업의 단백질 공급원 다변화와 국산 콩의 새로운 수요 창출에 기여할…"
         }
       ]
     },
@@ -230,62 +230,62 @@
       "items": [
         {
           "title": "“이렇게 하면 빠진다”… 구성환, 영화 촬영 중 바꾼 아침 식단 보니?",
-          "summary": "배우 구성환이 영화 촬영 기간 중에 요거트, 바나나, 사과 등으로 가볍게 아침 식단을 챙기는 모습을 보였다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_2bcf546d0c94e518",
           "url": "https://kormedi.com/2928382/",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T08:05:00+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/vlog-3-2-1024x576.png",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-22T08:05:00+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_2bcf546d0c94e518",
+          "imageSource": "feed_media",
+          "summary": "배우 구성환이 영화 촬영 기간 중에 요거트, 바나나, 사과 등으로 가볍게 아침 식단을 챙기는 모습을 보였다."
         },
         {
           "title": "햄버거보다 열량 높은 치킨⋯2028년부터 영양성분 표시해야",
-          "summary": "치킨은 평균 열량 및 나트륨 함량이 치킨이나 햄버거보다 높은 기호식품이다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_65b030b1c3a2c486",
           "url": "https://kormedi.com/2929013/",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T10:20:31+09:00",
           "image": "https://kormedi.com/wp-content/uploads/2026/12/tica1010011080-1024x683.jpg",
-          "imageSource": "feed_media"
+          "publishedAt": "2026-12-22T10:20:31+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_65b030b1c3a2c486",
+          "imageSource": "feed_media",
+          "summary": "치킨은 평균 열량 및 나트륨 함량이 치킨이나 햄버거보다 높은 기호식품이다."
         },
         {
           "title": "“식비 줄이고 영양은 챙기는 방법” 채소·콩류 먹어라",
-          "summary": "건강한 식사를 위해 식단 전체를 바꿀 필요는 없다는 연구 결과가 나왔다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_5e3ca230077bdc79",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/22/2026122201389.html",
           "medium": "news",
+          "publishedAt": "2026-12-22T13:00:00+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T13:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_5e3ca230077bdc79",
+          "summary": "건강한 식사를 위해 식단 전체를 바꿀 필요는 없다는 연구 결과가 나왔다."
         },
         {
           "title": "전 세계 단 1%만 실천 중… ‘심혈관질환 막는’ 과일 섭취",
-          "summary": "과일 섭취는 심혈관 건강을 지키는 데 도움이 된다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_9a824abcb67dca0f",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/22/2026122201759.html",
           "medium": "news",
+          "publishedAt": "2026-12-22T14:30:00+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T14:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_9a824abcb67dca0f",
+          "summary": "과일 섭취는 심혈관 건강을 지키는 데 도움이 된다."
         },
         {
           "title": "“연말연시 선물 고민이라면?”… 영양 풍부한 건강 먹거리 3가지",
-          "summary": "한 해를 마무리하고 새해를 맞는 연말연시는 가족과 지인에게 감사의 마음을 전할 선물을 고민하는 사람이 많다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_a08db57f664f6942",
           "url": "https://kormedi.com/2929409/",
           "medium": "news",
+          "publishedAt": "2026-12-22T15:00:53+09:00",
           "discoveredAt": "2026-12-22T16:27:49+09:00",
-          "publishedAt": "2026-12-22T15:00:53+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a08db57f664f6942",
+          "summary": "한 해를 마무리하고 새해를 맞는 연말연시는 가족과 지인에게 감사의 마음을 전할 선물을 고민하는 사람이 많다."
         }
       ]
     }
