@@ -48,6 +48,7 @@ class FakeSdkError(Exception):
     ("BadRequestError", ai_errors.BAD_REQUEST),
     ("AuthenticationError", ai_errors.AUTH),
     ("PermissionDeniedError", ai_errors.AUTH),
+    ("NotFoundError", ai_errors.MODEL_UNAVAILABLE),
     ("SomethingElseError", ai_errors.UNKNOWN),
 ])
 def test_exception_classes_map_to_categories(name, expected):
@@ -57,6 +58,7 @@ def test_exception_classes_map_to_categories(name, expected):
 @pytest.mark.parametrize("status,expected", [
     (408, ai_errors.TIMEOUT), (429, ai_errors.RATE_LIMIT), (401, ai_errors.AUTH),
     (503, ai_errors.SERVER_ERROR), (422, ai_errors.BAD_REQUEST),
+    (404, ai_errors.MODEL_UNAVAILABLE),
 ])
 def test_status_codes_map_to_categories(status, expected):
     assert ai_errors.classify_exception(FakeSdkError("HttpError", status)) == expected
@@ -67,10 +69,19 @@ def test_status_codes_map_to_categories(status, expected):
     ("no parsed output", ai_errors.NO_PARSED_OUTPUT),
     ("refusal: I cannot help", ai_errors.REFUSAL),
     ("ValidationError: bad schema", ai_errors.SCHEMA),
+    ("NotFoundError: gone", ai_errors.MODEL_UNAVAILABLE),
     ("", ai_errors.UNKNOWN),
 ])
 def test_message_classification(message, expected):
     assert ai_errors.classify_message(message) == expected
+
+
+def test_a_model_this_project_may_not_use_is_unavailable_not_an_auth_failure():
+    """OpenAI answers 403 with code model_not_found when only the model is off limits."""
+    denied = FakeSdkError("PermissionDeniedError", 403)
+    denied.code = "model_not_found"
+    assert ai_errors.classify_exception(denied) == ai_errors.MODEL_UNAVAILABLE
+    assert ai_errors.is_fatal(ai_errors.MODEL_UNAVAILABLE) and not ai_errors.is_retryable(ai_errors.MODEL_UNAVAILABLE)
 
 
 def test_classification_never_reads_the_message_body():

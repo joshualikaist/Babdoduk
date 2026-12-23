@@ -15,7 +15,7 @@ Gov-Dooray has no mail REST API, so the archive is what the mail client exports:
         --mail-from 2026-09-01 --mail-to 2026-09-19 --event-until 2026-09-30 --dry-run
 
 Exit codes: 0 ok · 2 nothing safe to publish (export or campus-news validation failed; previous
-JSON kept) · 20 every collector failed · 21 Supabase unreachable · 22 AI auth/quota fatal
+JSON kept) · 20 every collector failed · 21 Supabase unreachable · 22 AI auth/quota/model fatal
 · 23 publication write failed. Every non-zero exit, 2 included, fails the GitHub Actions job.
 Nothing private (mail text, addresses, tokens) is printed.
 """
@@ -91,9 +91,20 @@ def run_notice(stats) -> list[str]:
         lines.append(f"reason: {stats.fatal_category}")
     elif stats.ai_errors:
         lines.append(f"partial: ai_errors={stats.ai_errors}")
+    if stats.backup_model:
+        lines.append(f"ai_backup_model: {stats.backup_model}")
     if stats.collector_errors:
         lines.append(f"partial: collectors_failed={len(stats.collector_errors)}")
     return lines
+
+
+def announce_model(stats) -> None:
+    """Leave one Actions annotation when the AI model is gone. scripts/ops_watch.py on the operations
+    computer reads it and tells the owner on Telegram. No content, only the state word."""
+    state = stats.model_state()
+    if state and os.environ.get("GITHUB_ACTIONS") == "true":
+        level = "error" if state == "none" else "warning"
+        print(f"::{level} title=Refresh model::BBMODEL1 {state}", flush=True)
 
 
 def publish_job_summary(lines: list[str]) -> None:
@@ -250,7 +261,7 @@ def check(settings: Settings) -> int:
         except SupabaseError as exc:
             ok = False
             print(f"          FAILED: {exc}")
-    print(f"OpenAI:   {'configured' if settings.has_openai else 'missing OPENAI_API_KEY'} (model={settings.ai_model}, fallback={settings.ai_fallback_model})")
+    print(f"OpenAI:   {'configured' if settings.has_openai else 'missing OPENAI_API_KEY'} (model={settings.ai_model}, backup={settings.ai_backup_model or 'off'}, fallback={settings.ai_fallback_model})")
     return 0 if ok else 1
 
 
@@ -358,6 +369,8 @@ def main() -> int:
             print("[error] supabase failed during ingest")
             publish_job_summary(["exit_class: supabase"])
             return classify_refresh_exit(supabase_error=True)
+        finally:
+            announce_model(pipeline.stats)   # also when the call limit (run_budget) ends the run
         print(stats.summary())
         for line in stats.stop_lines():
             print(line)

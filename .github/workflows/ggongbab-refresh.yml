@@ -132,6 +132,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GGONGBAB_AI_MODEL: ${{ vars.GGONGBAB_AI_MODEL || 'gpt-5.6-luna' }}
+          # Used only when the model above no longer exists (owner 2026-12-23).
+          GGONGBAB_AI_BACKUP_MODEL: ${{ vars.GGONGBAB_AI_BACKUP_MODEL || 'gpt-6-luna' }}
           # Empty unless an operator sets the variable: the cron runs on the
           # primary model alone. An ambiguous mail becomes needs_review rather
           # than a guess from a model that costs ~10x per token.

@@ -19,7 +19,7 @@ from .db.repository import CACHE_BATCH_SIZE, SOURCE_PRIORITY, Repository
 from .db.supabase_client import SupabaseError
 from .dedup import find_match, keep_published_version, merge_into
 from .models import EventCandidate, EventExtraction, ParseOutcome, RawItem
-from .parsers.ai_errors import is_fatal
+from .parsers.ai_errors import MODEL_UNAVAILABLE, is_fatal
 from .parsers.ai_parser import AIResult, Extractor, build_user_text
 from .parsers.rule_parser import analyze
 from .parsers.sanitizer import sanitize_for_ai
@@ -48,6 +48,8 @@ class RunStats:
     model_usage: dict[str, dict[str, int]] = field(default_factory=dict)
     # Set when an account-level failure stopped the run (see ai_errors.FATAL).
     fatal_category: str = ""
+    # The backup model's name once the primary model turned out to be gone; "" otherwise.
+    backup_model: str = ""
     # Only meaningful when a fallback model is configured, which production does
     # not do. Kept so that turning it on later produces evidence for or against
     # it, instead of another round of opinion.
@@ -69,11 +71,20 @@ class RunStats:
                  f"AI skipped cached: {self.ai_skipped}",
                  f"fallback calls: {self.ai_fallback}",
                  f"AI errors: {self.ai_errors}"]
+        if self.backup_model:
+            parts.append(f"backup model in use: {self.backup_model}")
         if self.ai_skipped_quota:
             parts.append(f"AI skipped ({self.fatal_category or 'halted'}): {self.ai_skipped_quota}")
         parts += [f"events created: {self.events_created}", f"updated: {self.events_updated}",
                   f"review: {self.events_review}", f"not events: {self.not_events}"]
         return " | ".join(parts)
+
+    def model_state(self) -> str:
+        """"" while the primary model answers, "backup" while the backup replaces it, "none" when
+        neither exists and the run stopped."""
+        if self.fatal_category == MODEL_UNAVAILABLE:
+            return "none"
+        return "backup" if self.backup_model else ""
 
     def stop_lines(self) -> list[str]:
         """Why the run stopped early, in counts only. Empty when it did not."""
@@ -254,7 +265,12 @@ class Pipeline:
             sent_at=reference.isoformat(timespec="minutes"), source_label=item.source_type, attachments_note=note)
 
         self.stats.ai_attempted += 1
-        primary = self._call(self.extractor, user_text, images, self.settings.ai_model, raw_item_id, content_hash, "primary")
+        primary = self._call(self.extractor, user_text, images, self._model(), raw_item_id, content_hash, "primary")
+        calls = 1
+        if primary.category == MODEL_UNAVAILABLE and self._switch_to_backup():
+            # The same item again, still as the primary result, so it is cached and published as usual.
+            primary = self._call(self.extractor, user_text, images, self._model(), raw_item_id, content_hash, "primary")
+            calls += 1
         if primary.extraction is None:
             self.stats.ai_errors += 1
             category = primary.category or "unknown"
@@ -263,14 +279,13 @@ class Pipeline:
                 # Spent quota or a bad key: the next candidate would fail the
                 # same way. Record it once and let the caller stop the run.
                 self.stats.fatal_category = category
-            return ParseOutcome(candidate=None, ai_calls=1, error=primary.error,
+            return ParseOutcome(candidate=None, ai_calls=calls, error=primary.error,
                                 error_category=category)
         cand = validate(primary.extraction, facts, clean_text, source_type=item.source_type,
                         source_priority=source_priority, reference=reference, images=len(images))
-        calls = 1
         used_fallback = False
         reasons = fallback_reasons(primary.extraction, facts, clean_text, self.settings.ai_confidence_threshold)
-        if reasons and self.settings.ai_fallback_model and self.settings.ai_fallback_model != self.settings.ai_model:
+        if reasons and self.settings.ai_fallback_model and self.settings.ai_fallback_model != self._model():
             fb = self._call(self.extractor, user_text, images, self.settings.ai_fallback_model, raw_item_id, content_hash, "fallback")
             calls += 1
             used_fallback = True
@@ -293,6 +308,18 @@ class Pipeline:
                 if cand.is_event and cand.needs_review and "fallback 결과와 비교됨" not in cand.review_reasons:
                     cand.review_reasons.append(f"fallback 사유: {', '.join(reasons)}")
         return ParseOutcome(candidate=cand, ai_calls=calls, fallback_used=used_fallback)
+
+    def _model(self) -> str:
+        return self.stats.backup_model or self.settings.ai_model
+
+    def _switch_to_backup(self) -> bool:
+        """Use the backup model for the rest of this run. False when there is none left to try. The
+        next run asks the primary model first again, so nothing has to be switched back."""
+        backup = self.settings.ai_backup_model
+        if self.stats.backup_model or not backup or backup == self.settings.ai_model:
+            return False
+        self.stats.backup_model = backup
+        return True
 
     def _call(self, extractor: Extractor, text: str, images: list[tuple[str, bytes]], model: str,
               raw_item_id: str, content_hash: str, role: str) -> AIResult:

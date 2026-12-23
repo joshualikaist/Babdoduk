@@ -136,7 +136,8 @@ DB 접근은 `db/supabase_client.py` 가 PostgREST(`/rest/v1`) 로 직접 한다
 | 역할 | env | 기본값 |
 |------|-----|--------|
 | Primary | `GGONGBAB_AI_MODEL` | `gpt-5.6-luna` |
-| Fallback | `GGONGBAB_AI_FALLBACK_MODEL` | `gpt-5.6-terra` |
+| Backup | `GGONGBAB_AI_BACKUP_MODEL` | `gpt-6-luna` (Primary 가 사라졌을 때만, 2026-12-23. `docs/GUIDE.md` AI 모델 정책) |
+| Fallback | `GGONGBAB_AI_FALLBACK_MODEL` | 비어 있음 = 꺼짐 (비교용으로 `gpt-5.6-terra`) |
 
 * Fallback(Terra) 은 **모든 메일에 호출하지 않는다.** `validator.fallback_reasons()` 가 다음 중 하나를 감지할 때만 한 번 더 호출한다.
   `low_confidence`(threshold `GGONGBAB_AI_CONFIDENCE_THRESHOLD`, 기본 0.75) · `date_conflict` · `food_ambiguous` · `rule_conflict` ·
