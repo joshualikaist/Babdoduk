@@ -44,6 +44,11 @@ Authentication/redirect failure exits 10; schema failure exits 20. The poller
 does not automatically open/reload Chrome or retry authentication. Complete
 manual setup if prompted, then explicitly restart the same poll command. The
 restart acquires a fresh in-memory session without resetting the detection state.
+A LIST request that the Portal drops without an answer (connection error, connect or
+read timeout, broken response body) is repeated after 1 and 3 seconds before it counts
+as a failure (owner, 2026-12-23: about one request in five was dropped, and 73% of the
+failures were gone at the next request). Only the same pinned LIST GET is repeated.
+Answers are never repeated: 429/5xx, 401/403, redirects, TLS and contract failures.
 Transport failures during polling back off; `--once` exits 1 instead. An initial
 session-verification transport failure exits 1 and requires a later restart.
 Ctrl+C closes the HTTP
@@ -112,8 +117,9 @@ scan (including an empty result), and last_publish_at is never advanced by this
 mode. Existing RPC semantics preserve prior success/publish times on errors.
 
 Remote heartbeat is required by default; missing configuration fails before
-session handoff. `--local-only` explicitly disables it. A heartbeat write failure
-stops the poller with a fixed, value-free local message. No remote operations are
+session handoff. `--local-only` explicitly disables it. A heartbeat write
+is tried again after 2 and 5 seconds; if that fails too, the poller stops with a
+fixed, value-free local message. No remote operations are
 performed merely by importing modules or running the synthetic tests.
 
 An external monitor should alert immediately on auth_required/ui_changed/error,

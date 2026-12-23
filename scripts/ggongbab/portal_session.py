@@ -37,6 +37,15 @@ SAFE_REASON_CODES = frozenset({
     "PORTAL_LIST_SCAN_INCOMPLETE",
 })
 
+# A LIST request the Portal dropped without an answer is asked again at once, up to twice (owner
+# 2026-12-23). An answer is never repeated: 429/5xx (Retry-After), 401/403, redirects, TLS and
+# contract failures keep their own handling.
+DROPPED_REASONS = frozenset({
+    "PORTAL_LIST_CONNECTION_ERROR", "PORTAL_LIST_CONNECT_TIMEOUT",
+    "PORTAL_LIST_READ_TIMEOUT", "PORTAL_LIST_CHUNK_READ_ERROR",
+})
+DROPPED_RETRY_DELAYS = (1, 3)
+
 
 def safe_reason_code(error):
     value = str(error)
@@ -98,16 +107,26 @@ class _ListSession(requests.Session):
 
 
 class PortalListClient:
-    def __init__(self, cookie, *, session_factory=_ListSession, monotonic=time.monotonic):
+    def __init__(self, cookie, *, session_factory=_ListSession, monotonic=time.monotonic, sleep=time.sleep):
         _eligible_cookie([cookie], time.time())
         self._session = session_factory()
-        self._monotonic = monotonic
+        self._monotonic, self._sleep = monotonic, sleep
         self._closed = False
         self._session.cookies.set("JSESSIONID", cookie["value"], domain=cookie["domain"],
                                   path=cookie["path"], secure=True,
                                   expires=None if cookie.get("expires", -1) < 0 else int(cookie["expires"]))
 
     def fetch_list_page(self, page_index):
+        """One validated LIST page; a dropped request is repeated after DROPPED_RETRY_DELAYS."""
+        for delay in (*DROPPED_RETRY_DELAYS, None):
+            try:
+                return self._fetch_once(page_index)
+            except ListTransportError as exc:
+                if delay is None or exc.reason not in DROPPED_REASONS:
+                    raise
+            self._sleep(delay)
+
+    def _fetch_once(self, page_index):
         if self._closed:
             raise AuthRequired("PORTAL_LIST_SESSION_UNAVAILABLE")
         url = LIST_URL + "?" + urlencode(list_query(page_index))

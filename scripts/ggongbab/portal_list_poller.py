@@ -19,6 +19,9 @@ from .web.exit_codes import AuthRequired, UiContractError
 REBUILD_AFTER_FAILURES = 2
 MAX_REBUILDS_PER_SERIES = 3
 REBUILD_DELAY_SECONDS = 30
+# A heartbeat write that fails is tried twice more before the worker stops (owner 2026-12-23): one
+# lost write used to end the worker until the watchdog started it again.
+HEARTBEAT_RETRY_DELAYS = (2, 5)
 
 
 class ScanIncomplete(ListTransportError):
@@ -103,17 +106,20 @@ def run_poller(provider, state, *, emit_heartbeat, log=print, interval=60,
     scanned = None
     successful = None
 
-    def beat(status, exit_class):
+    def beat(status, exit_class, *, retry_delays=HEARTBEAT_RETRY_DELAYS):
         row = build_heartbeat(agent_id="portal-list-poller", version="portal-list-v1",
                               status=status, exit_class=exit_class,
                               auth_required=status == "auth_required",
                               ui_contract_changed=status == "ui_changed",
                               last_scan_at=scanned, last_success_at=successful)
-        try:
-            emit_heartbeat(row)
-        except Exception:
-            log("PORTAL_HEARTBEAT_WRITE_FAILED")
-            raise ListStateError("PORTAL_HEARTBEAT_WRITE_FAILED") from None
+        for wait in (*retry_delays, None):
+            try:
+                return emit_heartbeat(row)
+            except Exception:
+                if wait is None:
+                    log("PORTAL_HEARTBEAT_WRITE_FAILED")
+                    raise ListStateError("PORTAL_HEARTBEAT_WRITE_FAILED") from None
+            sleep(wait)
 
     try:
         if stop_requested and stop_requested():
@@ -199,7 +205,9 @@ def run_poller(provider, state, *, emit_heartbeat, log=print, interval=60,
     except (ListTransportError, ListStateError) as exc:
         reason = safe_reason_code(exc)
         try:
-            beat("collector_error", reason)
+            # After a heartbeat that failed every try, one last attempt is enough.
+            beat("collector_error", reason,
+                 retry_delays=() if reason == "PORTAL_HEARTBEAT_WRITE_FAILED" else HEARTBEAT_RETRY_DELAYS)
         except ListStateError:
             pass
         log(reason)

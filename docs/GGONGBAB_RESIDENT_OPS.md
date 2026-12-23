@@ -294,7 +294,7 @@ two minutes after it: on 10-12 the latch came two minutes after the wake, while 
 still settling, and the same login worked on a plain start 16 hours later. That retry is spent
 until a scan succeeds, so a broken session cannot resume itself in a loop.
 
-Network/transport problems back off. A LIST connection that went stale during sleep or a
+Network/transport problems back off, after a dropped LIST request was repeated twice (1 and 3 s). A LIST connection that went stale during sleep or a
 network change is not retried as is. After two consecutive transport failures, or on the first
 failure after a wall-clock gap (resume from sleep), the worker closes its HTTP session. It then
 takes a fresh one from the dedicated browser's existing login, after 30 s or a longer Retry-After
@@ -335,7 +335,7 @@ or older Dooray tasks; review those separately in Task Scheduler.
 |---|---|
 | WORKER_EXITED | Bounded watchdog restart with backoff |
 | PORTAL_LIST_CONNECT_TIMEOUT / READ_TIMEOUT / CONNECTION_ERROR / TLS_ERROR / CHUNK_READ_ERROR / TRANSPORT_UNAVAILABLE | Bounded worker retries, then bounded watchdog restarts; TLS checks stay enabled |
-| PORTAL_HEARTBEAT_WRITE_FAILED | Separate heartbeat failure; bounded restart, no false healthy confirmation |
+| PORTAL_HEARTBEAT_WRITE_FAILED | Separate heartbeat failure after three tries; bounded restart, no false healthy confirmation |
 | PORTAL_CDP_ATTACH_TIMEOUT | One bounded retry with verified dedicated-browser recovery, then manual |
 | PORTAL_RESIDENT_OWNER_UNVERIFIED | Inspect absence vs stale vs ambiguous ownership; no automatic kill of an unverified process. Before it latches, the worker re-reads the process snapshot and the owner check 3 times, 5 s apart: one unreadable read right after a resume (a Chrome process mid-exit, a slow query) latched the worker from 2026-10-01 to 10-12 |
 | PORTAL_LIST_AUTH_REQUIRED / REDIRECT_REQUIRES_MANUAL_REVIEW | Approve the Easy Login code sent to Telegram, or tap 🔑 로그인 요청 (or send "로그인") for a new one (`docs/PORTAL_EASY_LOGIN_ASSIST.md`); or log in by hand in the Ops Chrome's Portal tab. The watchdog resumes after the SSO page closes. Nothing approves a login automatically |

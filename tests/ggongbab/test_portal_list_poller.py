@@ -197,8 +197,8 @@ def test_timeout_and_rate_limit_are_not_auth_expiry(wire):
      "PORTAL_LIST_TRANSPORT_UNAVAILABLE"),
 ])
 def test_transport_failures_map_to_fixed_reasons_without_leaking(wire, failure, reason):
-    wire.replies.append(failure)
-    client = PortalListClient(cookie())
+    wire.replies.extend([failure] * 3)
+    client = PortalListClient(cookie(), sleep=lambda _: None)
     with pytest.raises(ListTransportError) as error:
         client.fetch_list_page(1)
     text = str(error.value)
@@ -456,12 +456,88 @@ def test_backoff_retry_after_and_cadence_with_fake_clock(tmp_path, interval):
 
 def test_heartbeat_failure_stops_and_does_not_publish(tmp_path):
     client = Pages([page([])])
-    logs = []
+    logs, sleeps = [], []
+    emit = Mock(side_effect=RuntimeError(SECRET))
     assert run_poller(SimpleNamespace(acquire=lambda: client), PortalListState(tmp_path / "state"),
-                      emit_heartbeat=Mock(side_effect=RuntimeError(SECRET)), log=logs.append) == 1
+                      emit_heartbeat=emit, log=logs.append, sleep=sleeps.append) == 1
     assert client.closed and len(client.calls) == 1
     assert "PORTAL_HEARTBEAT_WRITE_FAILED" in "".join(logs)
     assert SECRET not in "".join(logs)
+    # The healthy row three times, then the error row once: a worker that stops does not linger.
+    assert [c.args[0]["status"] for c in emit.call_args_list] == ["healthy"] * 3 + ["collector_error"]
+    assert sleeps == [2, 5]
+
+
+def test_a_heartbeat_that_recovers_on_a_retry_keeps_the_worker_running(tmp_path):
+    client, logs, sleeps, beats = Flaky(), [], [], []
+    failures = iter([RuntimeError(SECRET), RuntimeError(SECRET), None, RuntimeError(SECRET), None])
+
+    def emit(row):
+        error = next(failures)
+        if error:
+            raise error
+        beats.append(row["status"])
+    assert run_poller(SimpleNamespace(acquire=lambda: client), PortalListState(tmp_path / "state"),
+                      emit_heartbeat=emit, log=logs.append, sleep=sleeps.append, monotonic=lambda: 0,
+                      interval=30, max_cycles=2) == 0
+    assert beats == ["healthy", "healthy"] and client.calls == 2     # the scan itself is not repeated
+    assert sleeps == [2, 5, 30, 2] and "PORTAL_HEARTBEAT_WRITE_FAILED" not in logs
+
+
+DROPPED = [requests.exceptions.ConnectionError(SECRET), requests.exceptions.ReadTimeout(SECRET),
+           requests.exceptions.ConnectTimeout(SECRET), requests.exceptions.ChunkedEncodingError(SECRET)]
+
+
+@pytest.mark.parametrize("failure", DROPPED, ids=lambda e: type(e).__name__)
+@pytest.mark.parametrize("drops", [1, 2])
+def test_a_dropped_list_request_is_asked_again_at_once(wire, failure, drops):
+    wire.replies.extend([failure] * drops)
+    wire.reply()
+    sleeps = []
+    client = PortalListClient(cookie(), sleep=sleeps.append)
+    assert client.fetch_list_page(1)["page"]["pageIndex"] == 1
+    assert len(wire.calls) == drops + 1 and sleeps == [1, 3][:drops]
+    # Every attempt is the same pinned GET, checked by the same guard, with the same one cookie.
+    assert len({(r.method, r.url, r.headers["Cookie"]) for r, _ in wire.calls}) == 1
+    assert all(kw["verify"] is True for _, kw in wire.calls)
+    client.close()
+
+
+def test_a_request_dropped_three_times_is_one_failure(wire):
+    wire.replies.extend([DROPPED[0]] * 3)
+    client = PortalListClient(cookie(), sleep=lambda _: None)
+    with pytest.raises(ListTransportError) as error:
+        client.fetch_list_page(1)
+    assert error.value.reason == "PORTAL_LIST_CONNECTION_ERROR" and len(wire.calls) == 3
+    assert client._session.cookies      # the session is kept; only the poller decides to rebuild it
+    client.close()
+
+
+@pytest.mark.parametrize("status,error", [(429, ListTransportError), (503, ListTransportError), (401, AuthRequired),
+                                          (403, AuthRequired), (302, AuthRequired), (404, UiContractError)])
+def test_an_answer_is_never_asked_again(wire, status, error):
+    wire.reply(status=status, headers={"Retry-After": "120"})
+    client = PortalListClient(cookie(), sleep=lambda _: pytest.fail("an answer must not be retried"))
+    with pytest.raises(error):
+        client.fetch_list_page(1)
+    assert len(wire.calls) == 1
+
+
+def test_a_tls_failure_is_never_asked_again(wire):
+    wire.replies.append(requests.exceptions.SSLError(SECRET))
+    client = PortalListClient(cookie(), sleep=lambda _: pytest.fail("a TLS failure must not be retried"))
+    with pytest.raises(ListTransportError):
+        client.fetch_list_page(1)
+    assert len(wire.calls) == 1
+
+
+def test_an_answer_after_a_drop_ends_the_retries(wire):
+    wire.replies.append(DROPPED[0])
+    wire.reply(status=401)
+    client = PortalListClient(cookie(), sleep=lambda _: None)
+    with pytest.raises(AuthRequired):
+        client.fetch_list_page(1)
+    assert len(wire.calls) == 2 and not client._session.cookies
 
 
 def test_cli_list_mode_never_enters_legacy_detail_or_writer(monkeypatch, tmp_path):
