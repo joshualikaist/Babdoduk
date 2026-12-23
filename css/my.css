@@ -105,45 +105,34 @@
 }
 
 
-.my-login { display: grid; gap: 14px; margin-top: var(--space-4); }
+.my-login { display: grid; gap: 10px; margin-top: var(--space-4); }
 
 .my-login-btn {
-  --login-edge: rgba(0, 0, 0, 0.18);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   width: 100%;
   min-height: 52px;
-  padding: 0 16px;
-  border-radius: var(--radius-md);
+  padding: 0 52px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   font: inherit;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 3px 0 var(--login-edge), 0 8px 18px rgba(20, 20, 20, 0.14);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: background-color 0.12s ease;
 }
-.my-login-icon { width: 22px; height: 22px; flex: none; }
+.my-login-icon { position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; }
 
-.my-login-btn.is-kakao {
-  --login-edge: #c4ad00;
-  border: 1px solid #e6cf00;
-  background: linear-gradient(180deg, #fff069 0%, #fee500 48%, #f4d800 100%);
-  color: #191600;
-}
-.my-login-btn.is-google {
-  --login-edge: #c3c7ce;
-  border: 1px solid #d5d8dd;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f5f7 100%);
-  color: #1f1f1f;
-}
-.my-login-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--login-edge), 0 12px 22px rgba(20, 20, 20, 0.16); }
-.my-login-btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--login-edge), 0 2px 6px rgba(20, 20, 20, 0.14); }
+.my-login-btn.is-kakao { background: #fee500; color: rgba(0, 0, 0, 0.85); }
+.my-login-btn.is-google { border-color: #747775; background: #fff; color: #1f1f1f; }
+.my-login-btn.is-kakao:hover { background: #f7de00; }
+.my-login-btn.is-google:hover { background: #f7f7f7; }
+.my-login-btn.is-kakao:active { background: #efd700; }
+.my-login-btn.is-google:active { background: #eee; }
 @media (prefers-reduced-motion: reduce) {
   .my-login-btn { transition: none; }
-  .my-login-btn:hover { transform: none; }
 }
 
 .my-login-btn:focus-visible,
