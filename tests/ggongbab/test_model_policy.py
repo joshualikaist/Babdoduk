@@ -243,6 +243,9 @@ def test_the_refresh_leaves_one_annotation_for_the_alarm(monkeypatch, capsys, st
     assert capsys.readouterr().out == line
 
 
+# ---------------------------------------------------------------------------
+# 8-11: fail fast on account-level failures, retry only transient ones
+# ---------------------------------------------------------------------------
 def test_quota_and_auth_are_fatal_and_never_retryable():
     for category in (ai_errors.QUOTA, ai_errors.AUTH):
         assert ai_errors.is_fatal(category)
