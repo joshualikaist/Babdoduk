@@ -13,6 +13,7 @@ Categories:
   server_error         the API answered 5xx
   bad_request          the API rejected the request (4xx that is not auth/rate)
   auth                 the key was missing, wrong or not permitted
+  model_unavailable    the model does not exist (any more) for this account
   refusal              the model declined to answer
   no_parsed_output     a reply arrived but carried no parsed object
   schema_or_validation the reply did not satisfy the schema
@@ -29,13 +30,14 @@ CONNECTION = "connection"
 SERVER_ERROR = "server_error"
 BAD_REQUEST = "bad_request"
 AUTH = "auth"
+MODEL_UNAVAILABLE = "model_unavailable"
 REFUSAL = "refusal"
 NO_PARSED_OUTPUT = "no_parsed_output"
 SCHEMA = "schema_or_validation"
 UNKNOWN = "unknown"
 
 CATEGORIES = (TIMEOUT, RATE_LIMIT, QUOTA, CONNECTION, SERVER_ERROR, BAD_REQUEST, AUTH,
-              REFUSAL, NO_PARSED_OUTPUT, SCHEMA, UNKNOWN)
+              MODEL_UNAVAILABLE, REFUSAL, NO_PARSED_OUTPUT, SCHEMA, UNKNOWN)
 
 # Transient failures are the ones a second attempt can plausibly fix. A rejected
 # request or a refusal will fail again the same way, so retrying wastes calls.
@@ -43,8 +45,9 @@ RETRYABLE = frozenset({TIMEOUT, RATE_LIMIT, CONNECTION, SERVER_ERROR, NO_PARSED_
 
 # These do not fail one item, they fail the account. Sending the remaining
 # candidates would produce the same rejection every time, so the run stops at
-# the first one instead of turning a spent quota into 39 identical errors.
-FATAL = frozenset({QUOTA, AUTH})
+# the first one instead of turning a spent quota into 39 identical errors. A
+# missing model is fatal only once the backup model is missing too (pipeline.parse_item).
+FATAL = frozenset({QUOTA, AUTH, MODEL_UNAVAILABLE})
 
 # Matched against the EXCEPTION CLASS NAME only, never the message.
 _BY_CLASS = (
@@ -55,7 +58,8 @@ _BY_CLASS = (
     ("InternalServerError", SERVER_ERROR),
     ("AuthenticationError", AUTH),
     ("PermissionDeniedError", AUTH),
-    ("NotFoundError", BAD_REQUEST),
+    # A create call names nothing but the model, so 404 can only mean the model is gone.
+    ("NotFoundError", MODEL_UNAVAILABLE),
     ("UnprocessableEntityError", SCHEMA),
     ("ValidationError", SCHEMA),
     ("BadRequestError", BAD_REQUEST),
@@ -110,6 +114,8 @@ def classify_exception(exc: BaseException) -> str:
     code = str(getattr(exc, "code", "") or "")
     if code == "insufficient_quota":
         return QUOTA
+    if code == "model_not_found":
+        return MODEL_UNAVAILABLE     # a 404, or a 403 for a model this project may not use
     if code == "rate_limit_exceeded":
         # A daily or monthly allowance runs out with this same code. The headers
         # tell the two apart: a per-minute window resets in seconds, a spent
@@ -129,6 +135,8 @@ def classify_exception(exc: BaseException) -> str:
             return QUOTA if _exhausted_for_a_long_time(exc) else RATE_LIMIT
         if status in (401, 403):
             return AUTH
+        if status == 404:
+            return MODEL_UNAVAILABLE
         if 500 <= status < 600:
             return SERVER_ERROR
         if 400 <= status < 500:
@@ -161,6 +169,8 @@ def classify_message(message: str) -> str:
             return RATE_LIMIT
         if code in (401, 403):
             return AUTH
+        if code == 404:
+            return MODEL_UNAVAILABLE
         if 500 <= code < 600:
             return SERVER_ERROR
         return BAD_REQUEST

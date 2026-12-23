@@ -104,6 +104,11 @@ class Settings:
     # An ambiguous source should end up in needs_review, not be guessed at by a
     # model that costs about ten times as much per token.
     ai_fallback_model: str = field(default_factory=lambda: os.environ.get("GGONGBAB_AI_FALLBACK_MODEL", "").strip())
+    # Used only while ai_model does not exist (any more): the run switches to it at the first
+    # "model not found" and carries on (owner 2026-12-23). Unlike the fallback above it never gives
+    # a second opinion, so it costs nothing until then. Another model generation on purpose, so
+    # both do not retire together. Empty switches it off.
+    ai_backup_model: str = field(default_factory=lambda: os.environ.get("GGONGBAB_AI_BACKUP_MODEL", "gpt-6-luna").strip())
     ai_confidence_threshold: float = field(default_factory=lambda: _float("GGONGBAB_AI_CONFIDENCE_THRESHOLD", 0.75))
     ai_max_images: int = field(default_factory=lambda: _int("GGONGBAB_AI_MAX_IMAGES", 2))
     ai_max_image_bytes: int = field(default_factory=lambda: _int("GGONGBAB_AI_MAX_IMAGE_BYTES", 6 * 1024 * 1024))

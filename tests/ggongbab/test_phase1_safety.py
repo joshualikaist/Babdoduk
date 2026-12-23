@@ -252,6 +252,7 @@ def test_partial_run_is_visible_in_the_job_summary(tmp_path, monkeypatch):
 
     class Stats:
         fatal_category = ""
+        backup_model = ""
         ai_errors = 2
         collector_errors = {}
 

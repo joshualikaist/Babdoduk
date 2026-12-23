@@ -14,6 +14,9 @@ ROOT = Path.home() / "Babdoduk-ops"
 STATE = ROOT / ".local" / "ops-watch.json"
 KST = ZoneInfo("Asia/Seoul")
 BREAK_ALARM_SECONDS = 5400
+# What the refresh leaves when its AI model is gone (refresh_ggongbab.announce_model). Told at once.
+MODEL_ISSUES = {"backup": "인공지능 모델이 사라져 예비 모델로 처리 중",
+                "none": "쓸 수 있는 인공지능 모델 없음, 새 꽁밥 글 처리 멈춤"}
 
 
 def github(path):
@@ -38,6 +41,12 @@ def totals(notes):
     if not seen:
         return None
     return [sum(col) for col in zip(*seen.values())]
+
+
+def model_state(notes):
+    """"backup", "none" or "" from one run's annotations."""
+    found = {m[1] for m in (re.fullmatch(r"BBMODEL1 (backup|none)", n["message"].strip()) for n in notes) if m}
+    return "none" if "none" in found else "backup" if found else ""
 
 
 def break_slots(now):
@@ -66,7 +75,7 @@ def refresh_overdue(now, successes):
 
 
 def collect(state, now):
-    rows = state.setdefault("rows", {})
+    rows, models = state.setdefault("rows", {}), state.setdefault("models", {})
     runs = github("actions/workflows/ggongbab-refresh.yml/runs?branch=main&per_page=50")["workflow_runs"]
     recent = [r for r in runs if now.timestamp() - dt.datetime.fromisoformat(
         r["created_at"].replace("Z", "+00:00")).timestamp() < 86400]
@@ -74,6 +83,7 @@ def collect(state, now):
     for key in list(rows):
         if key not in keys:
             del rows[key]
+            models.pop(key, None)
     issues = set()
     complete = [r for r in recent if r["status"] == "completed" and r["conclusion"] != "cancelled"]
     if not complete or complete[0]["conclusion"] != "success":
@@ -96,7 +106,10 @@ def collect(state, now):
             if job["name"] == "refresh":
                 notes = github(f'check-runs/{job["id"]}/annotations?per_page=100')
                 rows[key] = totals(notes)
+                if model_state(notes):
+                    models[key] = model_state(notes)
                 break
+    issues.update(MODEL_ISSUES[found] for found in models.values())
     if sum(row is None for row in rows.values()) >= 2:
         issues.add("갱신 사용량 계측 누락")
     return issues
@@ -158,7 +171,7 @@ def message(state, now, issues, summary):
     counts = {k: old.get(k, 0) + 1 for k in issues}
     state["counts"] = counts
     active = sorted(k for k, v in counts.items() if v >= 2 or k in (
-        "비밀키 경고", "갱신 안전 한도 도달", "의존성 보안 경고"))
+        "비밀키 경고", "갱신 안전 한도 도달", "의존성 보안 경고", *MODEL_ISSUES.values()))
     week = now.date().isoformat()
     weekly = now.weekday() == 6 and now.hour >= 19 and state.get("weekly") != week
     if not weekly and not set(active).difference(state.get("sent", [])):
