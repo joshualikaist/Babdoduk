@@ -1,5 +1,5 @@
 {
-  "approval": "Owner approved by delegation 2026-12-10 (owner: '이 부분 수정해줘 허락할게' about the repeated ui-guardian failure mails; review done by Claude from the diff images): ui-guardian run 48101782136 on lab 59286822, only mukbang ko/en footer and footer-context images differ (7 files): the cafeteria summary was removed from the magazine page in 7bb4a544, so the cards above the footer moved up; the footer itself is unchanged; other 53 images kept",
+  "approval": "Owner approved 2026-12-24 in the Claude session ('3나', chosen from a before/after picture of the lab footer): footer links are 44 px tall on every width (4fc4407e). 40 footer and footer-context images from ui-guardian run 51393600337; the 20 nav images did not differ and are kept",
   "platform": "linux-chromium",
   "source": "adopted from ci-renders",
   "images": 60,
