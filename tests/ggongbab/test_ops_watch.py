@@ -115,6 +115,31 @@ def test_poll_uses_only_numeric_annotations(monkeypatch):
     assert calls.count("check-runs/56/annotations?per_page=100") == 1
 
 
+@pytest.mark.parametrize("marks, state", [
+    ([], ""), (["BBMODEL1 backup"], "backup"), (["BBMODEL1 none"], "none"),
+    (["BBMODEL1 backup", "BBMODEL1 none"], "none"), (["BBMODEL1 other"], "")])
+def test_a_missing_ai_model_is_told_at_once_and_only_once(monkeypatch, marks, state):
+    now = dt.datetime(2026, 12, 14, 19, tzinfo=watch.KST)
+    notes = [{"message": m} for m in marks + ["BBOPS1 refresh 80 210000 1 0"]]
+    run = {"status": "completed", "id": 7, "run_attempt": 1, "conclusion": "success",
+           "created_at": "2026-12-14T09:00:00Z", "updated_at": "2026-12-14T09:10:00Z"}
+    monkeypatch.setattr(watch, "github", lambda path: notes if "annotations" in path else
+                        {"jobs": [{"name": "refresh", "id": 5}]} if "jobs" in path else {"workflow_runs": [run]})
+    kept = {"start": "2026-12-14T08:00:00Z", "rows": {}}       # a state file from before this check
+    issues = watch.collect(kept, now)
+    assert issues == ({watch.MODEL_ISSUES[state]} if state else set())
+    assert kept["rows"] == {"7-1": [80, 210000, 1, 0]}
+    if state:
+        text, kept["sent"], _ = watch.message(kept, now, issues, "")
+        assert watch.MODEL_ISSUES[state] in text                # the first check already sends
+        assert watch.message(kept, now, watch.collect(kept, now), "") is None
+    # A day later the run has left the window and so has its warning.
+    run["created_at"] = run["updated_at"] = "2026-12-16T09:00:00Z"
+    run["id"] = 8
+    notes[:] = [{"message": "BBOPS1 refresh 80 210000 0 0"}]
+    assert not watch.collect(kept, now + dt.timedelta(days=2)) and not kept["models"]
+
+
 def test_break_schedule_does_not_raise_the_three_hour_alarm():
     """January and February refresh at 09, 12 and 18 o'clock (owner 2026-12-21): the hours between
     two slots are not a failure, a slot that never succeeded is."""

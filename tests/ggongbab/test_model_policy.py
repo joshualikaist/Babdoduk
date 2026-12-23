@@ -53,6 +53,16 @@ def test_blank_fallback_is_treated_as_unset(monkeypatch, raw):
     assert Settings().ai_fallback_model == ""
 
 
+def test_the_backup_model_is_another_generation_and_can_be_switched_off(monkeypatch):
+    monkeypatch.delenv("GGONGBAB_AI_BACKUP_MODEL", raising=False)
+    assert Settings().ai_backup_model == "gpt-6-luna"
+    assert pricing.is_priced("gpt-6-luna")
+    monkeypatch.setenv("GGONGBAB_AI_BACKUP_MODEL", "  ")
+    assert Settings().ai_backup_model == ""
+    text = (ROOT / ".github" / "workflows" / "ggongbab-refresh.yml").read_text(encoding="utf-8")
+    assert "GGONGBAB_AI_BACKUP_MODEL: ${{ vars.GGONGBAB_AI_BACKUP_MODEL || 'gpt-6-luna' }}" in text
+
+
 def test_env_example_ships_an_empty_fallback():
     text = (ROOT / ".env.example").read_text(encoding="utf-8")
     assert re.search(r"^GGONGBAB_AI_MODEL=gpt-5\.6-luna$", text, re.M)
@@ -166,6 +176,83 @@ def test_fallback_equal_to_primary_is_not_called_twice(settings):
     pipeline.process_item(_item())
 
     assert extractor.models == ["gpt-5.6-luna"]
+
+
+def _gone(model):
+    return _fail(model, ai_errors.MODEL_UNAVAILABLE)
+
+
+def test_a_missing_model_switches_the_run_to_the_backup(settings):
+    """The same item is parsed by the backup, the rest go to it directly, and results count as primary."""
+    settings.ai_backup_model = "gpt-6-luna"
+    extractor = RecordingExtractor([_gone, _ok, _ok, _ok])
+    pipeline = _pipeline(settings, extractor)
+    items = raw_items(3)
+    outcomes = [pipeline.process_item(item) for item in items]
+
+    assert extractor.models == ["gpt-5.6-luna", "gpt-6-luna", "gpt-6-luna", "gpt-6-luna"]
+    assert all(o.candidate is not None and not o.halted for o in outcomes)
+    stats = pipeline.stats
+    assert (stats.ai_errors, stats.fatal_category, stats.ai_attempted) == (0, "", 3)
+    assert stats.model_state() == "backup" and "backup model in use: gpt-6-luna" in stats.summary()
+    # Cached like any primary result: a second pass asks no model at all.
+    again = [pipeline.process_item(item) for item in items]
+    assert len(extractor.models) == 4 and all(o.skipped_cached for o in again)
+    assert {r["model"] for r in pipeline.repo.ai_runs if r["status"] == "ok"} == {"gpt-6-luna"}
+
+
+def test_without_any_model_the_run_stops_at_once(settings):
+    settings.ai_backup_model = "gpt-6-luna"
+    extractor = RecordingExtractor([_gone, _gone])
+    pipeline = _pipeline(settings, extractor)
+    outcomes = [pipeline.process_item(item) for item in raw_items(4)]
+
+    assert extractor.models == ["gpt-5.6-luna", "gpt-6-luna"]
+    assert pipeline.stats.fatal_category == ai_errors.MODEL_UNAVAILABLE and pipeline.stats.model_state() == "none"
+    assert pipeline.stats.ai_skipped_quota == 3 and all(o.halted for o in outcomes[1:])
+    from refresh_ggongbab import EXIT_AI_FATAL, classify_refresh_exit
+    assert classify_refresh_exit(fatal=pipeline.stats.fatal_category) == EXIT_AI_FATAL
+
+
+@pytest.mark.parametrize("backup", ["", "gpt-5.6-luna"])
+def test_no_usable_backup_stops_after_one_call(settings, backup):
+    settings.ai_backup_model = backup
+    extractor = RecordingExtractor([_gone])
+    pipeline = _pipeline(settings, extractor)
+    for item in raw_items(3):
+        pipeline.process_item(item)
+    assert extractor.models == ["gpt-5.6-luna"] and pipeline.stats.model_state() == "none"
+
+
+@pytest.mark.parametrize("category", [c for c in ai_errors.CATEGORIES if c != ai_errors.MODEL_UNAVAILABLE])
+def test_only_a_missing_model_calls_the_backup(settings, category):
+    settings.ai_backup_model = "gpt-6-luna"
+    extractor = RecordingExtractor([lambda m: _fail(m, category)])
+    pipeline = _pipeline(settings, extractor)
+    pipeline.process_item(_item())
+    assert extractor.models == ["gpt-5.6-luna"] and pipeline.stats.model_state() == ""
+
+
+def test_an_ambiguous_answer_never_reaches_the_backup(settings):
+    settings.ai_fallback_model, settings.ai_backup_model = "", "gpt-6-luna"
+    extractor = RecordingExtractor([lambda m: _ok(m, confidence=0.2, needs_review=True)])
+    _pipeline(settings, extractor).process_item(_item())
+    assert extractor.models == ["gpt-5.6-luna"]
+
+
+@pytest.mark.parametrize("state, line", [
+    ("backup", "::warning title=Refresh model::BBMODEL1 backup\n"),
+    ("none", "::error title=Refresh model::BBMODEL1 none\n"), ("", "")])
+def test_the_refresh_leaves_one_annotation_for_the_alarm(monkeypatch, capsys, state, line):
+    from refresh_ggongbab import announce_model
+    stats = RunStats(backup_model="gpt-6-luna" if state else "",
+                     fatal_category=ai_errors.MODEL_UNAVAILABLE if state == "none" else "")
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    announce_model(stats)
+    assert capsys.readouterr().out == ""       # only inside Actions
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    announce_model(stats)
+    assert capsys.readouterr().out == line
 
 
 # ---------------------------------------------------------------------------

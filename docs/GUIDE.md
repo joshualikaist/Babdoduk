@@ -212,6 +212,13 @@ deterministic validator   ← 진실을 정하는 곳
 
 **production 기본은 `gpt-5.6-luna` 하나입니다.** 자동 fallback은 꺼져 있습니다.
 
+**모델이 사라졌을 때 (2026-12-23 소유자 허락).** OpenAI가 "그런 모델이 없다"(`model_unavailable`)고 답할
+때만 예비 모델 `GGONGBAB_AI_BACKUP_MODEL`(기본 `gpt-6-luna`)로 바꿔 같은 글부터 이어서 처리합니다. 아래의
+fallback과 달리 두 번째 의견을 묻지 않으므로 평소 비용은 **0** 입니다. 다음 실행은 다시 기본 모델부터 시도해서,
+모델이 돌아오면 저절로 되돌아갑니다. 예비 모델도 없으면 그 자리에서 멈추고(exit 22) 아무것도 게시하지 않습니다.
+두 경우 모두 Actions 주석(`BBMODEL1 backup|none`)을 남기고, 운영 PC의 `ops_watch.py`가 텔레그램으로 바로
+알립니다. 새 모델은 GitHub variable만 바꾸면 적용됩니다. 예비 모델은 세대가 다른 것을 고릅니다.
+
 이 시스템에서 모델이 하는 일은 추론이나 창작이 아니라 **문자 그대로의 구조화 추출**입니다.
 날짜·장소·음식 근거·신청 정보를 본문에 적힌 대로 꺼내 오는 것이고, `food`·`date`·`location`·
 `registration` 의 최종 판정은 결정적 validator가 합니다. 그래서:
@@ -719,8 +726,9 @@ DB·AI·파일 쓰기 없음), `review-report`(리뷰 대기 건수만 로그에
 필요한 secret: `DOORAY_API_TOKEN`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `OPENAI_API_KEY`.
 `SUPABASE_SERVICE_ROLE_KEY` 는 `SUPABASE_SECRET_KEY` 가 비었을 때만 읽는 legacy 이름입니다.
 
-변수(secret 아님): `GGONGBAB_AI_MODEL`(기본 `gpt-5.6-luna`), `GGONGBAB_AI_FALLBACK_MODEL`.
-후자는 **기본이 비어 있어** cron은 Luna 단독으로 돕니다. 운영자가 GitHub variable을 직접
+변수(secret 아님): `GGONGBAB_AI_MODEL`(기본 `gpt-5.6-luna`), `GGONGBAB_AI_BACKUP_MODEL`(기본 `gpt-6-luna`,
+기본 모델이 사라졌을 때만), `GGONGBAB_AI_FALLBACK_MODEL`.
+마지막 것은 **기본이 비어 있어** cron은 Luna 단독으로 돕니다. 운영자가 GitHub variable을 직접
 설정했을 때만 fallback이 켜집니다 (§3).
 
 ---

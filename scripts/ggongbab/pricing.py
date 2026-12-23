@@ -17,6 +17,7 @@ from __future__ import annotations
 MODEL_PRICING_USD_PER_MTOK = {
     "gpt-5.6-luna": {"input": 0.20, "output": 1.20},
     "gpt-5.6-terra": {"input": 2.00, "output": 12.00},
+    "gpt-6-luna": {"input": 0.10, "output": 0.50},  # the backup model; same figures as instagram/analyze.py
 }
 PRICING_AS_OF = "2026-09-20"
 
