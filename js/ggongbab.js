@@ -322,12 +322,12 @@
     var changed = savedChanges(ev);
     if (changed.length) html += '<span class="gg-changed-label">' + esc(t('gg.live.changed', '변경됨')) + '</span>';
     html += '</p><p class="gg-sub"><span class="gg-title" id="' + titleId + '" role="heading" aria-level="3">' + esc(ev.title) + '</span>' +
-      '<span class="gg-where' + (where ? '' : ' is-unknown') + '"> · ' + esc(where || t('gg.placeTbd', '장소 미정')) + '</span></p></div>';
-    // The row's link says when signing up is required ("사전 신청"), so no second badge is needed.
+      '<span class="gg-where' + (where ? '' : ' is-unknown') + '">' + esc(where || t('gg.placeTbd', '장소 미정')) + '</span></p></div>';
+    // The row's link says 신청하기; without a link the badge says 신청 필요.
     if (regUrl) html += '<a class="gg-row-reg" href="' + esc(regUrl) + '" target="_blank" rel="noopener">' +
-      esc(sign.required === 'true' ? t('gg.registerRequiredShort', '사전 신청') : t('gg.registerShort', '신청')) +
+      esc(sign.required === 'true' ? t('gg.registerRequiredShort', '신청하기') : t('gg.registerShort', '신청하기')) +
       '<span class="gg-sr"> ' + esc(ev.title) + ' ' + esc(t('gg.newTab', '(새 창)')) + '</span></a>';
-    else if (sign.required === 'true') html += '<span class="gg-reg-badge">' + esc(t('gg.regRequired','사전 신청')) + '</span>';
+    else if (sign.required === 'true') html += '<span class="gg-reg-badge">' + esc(t('gg.regRequired','신청 필요')) + '</span>';
     html += saveButtonHtml(ev);
     html += '</div>';
     html += '<div class="gg-detail" id="' + detailId + '"' + (open ? '' : ' hidden') + '>';
@@ -458,8 +458,7 @@
       var place = (next.location || {}).building || shortPlace(next);
       html += '<button type="button" class="gg-radar-cta" data-gg-scroll="' + esc(next.id) + '">' +
         '<span class="gg-radar-next">' + esc(t('gg.radar.next', '다음 꽁밥')) + '</span> ' +
-        esc((s ? hm(s) : t('gg.timeTbd', '시간 미정')) + ' ' + F.dishLabel(next, t) + (place ? ' · ' + place : '')) +
-        ' <span aria-hidden="true">→</span></button>';
+        esc((s ? hm(s) : t('gg.timeTbd', '시간 미정')) + ' ' + F.dishLabel(next, t) + (place ? ' · ' + place : '')) + '</button>';
     }
     return html + '</section>';
   }
@@ -478,20 +477,24 @@
     return '<p class="gg-counts">' + esc(freePart + ' · ' + menuPart) + '</p>';
   }
   function tabsHtml() {
-    var todayN = todayUpcoming(nowKst()).length;
+    var todayN = state.free.status === 'ready' ? '  ' + todayUpcoming(nowKst()).length : '';
     var html = '<div class="food-hub-tabs" role="tablist" aria-label="' + esc(t('gg.tabsAria', '꽁밥과 학식')) + '">';
     var free = state.activeSection === 'free';
-    html += '<button type="button" class="food-hub-tab" role="tab" id="foodHubTabFree" data-hub-tab="free" aria-controls="foodHubFree" aria-selected="' + free + '" tabindex="' + (free ? 0 : -1) + '">🍱 ' + esc(t('gg.tab.free', '꽁밥')) + '  ' + todayN + '</button>';
+    html += '<button type="button" class="food-hub-tab" role="tab" id="foodHubTabFree" data-hub-tab="free" aria-controls="foodHubFree" aria-selected="' + free + '" tabindex="' + (free ? 0 : -1) + '">🍱 ' + esc(t('gg.tab.free', '꽁밥')) + todayN + '</button>';
     html += '<button type="button" class="food-hub-tab" role="tab" id="foodHubTabMenu" data-hub-tab="menu" aria-controls="foodHubMenu" aria-selected="' + !free + '" tabindex="' + (free ? -1 : 0) + '">🍚 ' + esc(t('gg.tab.menu', '학식')) + '</button>';
     return html + '</div>';
   }
-  function emptyFreeHtml(now) {
-    var menuSnap = menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { restaurantCount: 0, stale: true };
+  function emptyMenuHtml(snap) {
+    var menuSnap = snap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, restaurantCount: 0, stale: true });
+    if (menuSnap.status === 'loading' || state.menu.status === 'loading') return '';
     var menuN = menuSnap.stale ? 0 : (menuSnap.restaurantCount || 0);
+    return esc(t('gg.emptyTodayBody', '오늘 학식 {n}곳').replace('{n}', String(menuN))) + '<br>';
+  }
+  function emptyFreeHtml(now) {
     var html = '<div class="gg-state">';
     html += '<strong>' + esc(t('gg.emptyTodayTitle', '🌵 오늘은 꽁밥 가뭄이에요')) + '</strong>';
-    html += esc(t('gg.emptyTodayBody', '오늘 학식 {n}곳').replace('{n}', String(menuN)));
-    html += '<br><button type="button" class="km-cta" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기 →')) + '</button></div>';
+    html += '<span class="gg-empty-menu">' + emptyMenuHtml() + '</span>';
+    html += '<button type="button" class="km-cta" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기')) + '</button></div>';
     return html;
   }
   function stateHtml(kind) {
@@ -501,7 +504,7 @@
     if (kind === 'error') {
       var html = '<div class="gg-state"><strong>' + esc(t('gg.errorTitle', '행사 목록을 불러오지 못했어요.')) + '</strong>' + esc(t('gg.errorBody', '잠시 후 다시 시도해 주세요.'));
       html += '<br><button type="button" data-gg-retry>' + esc(t('gg.retry', '다시 시도')) + '</button>';
-      html += '<button type="button" class="km-cta is-ghost" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기 →')) + '</button></div>';
+      html += '<button type="button" class="km-cta is-ghost" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기')) + '</button></div>';
       return html;
     }
     return '<div class="gg-state"><strong>' + esc(t('gg.emptyTitle', '맞는 꽁밥이 없어요')) + '</strong>' + '</div>';
@@ -556,7 +559,7 @@
   }
   // Each saved listing against the newest data: upcoming (with changes), ended (from the feed, the
   // archive, or, once both have loaded, the visitor's own copy), missing (no longer published and not
-  // over), or still being checked. A missing listing is never shown: its star comes off (dropMissing).
+  // over), or still being checked. A missing listing is not shown here; its star is kept (owner 2026-11-25).
   function savedGroups(now) {
     var out = { upcoming: [], ended: [], missing: [], checking: [], gone: [] };
     savedStore.list().forEach(function (item) {
@@ -600,16 +603,6 @@
     html += '<button type="button" class="gg-unsave" data-gg-unsave="' + esc(row.item.id) + '" aria-label="' +
       esc(t('gg.live.unsaveAria', '{title} 저장 지우기').replace('{title}', title)) + '"><span aria-hidden="true">×</span></button>';
     return html + '</li>';
-  }
-  // A saved listing that left the published list before it was over (owner 2026-11-24: "빠진거는 알아서 별표에서도
-  // 빠져야지") loses its star by itself, like a tap on ×: signed in, that also takes it out of the subscribed
-  // calendar. Once per listing and page load, so a failed account write is not retried on every render.
-  var droppedIds = {};
-  function dropMissing(now) {
-    if (!savedStore) return;
-    var gone = savedGroups(now).missing.filter(function (row) { return !droppedIds[row.item.id]; });
-    gone.forEach(function (row) { droppedIds[row.item.id] = true; savedStore.remove(row.item.id); });
-    if (gone.length) pushChanged();
   }
   function savedHtml(now) {
     if (!savedStore) return '';
@@ -750,7 +743,7 @@
     html += '<p class="gg-past-note">' + esc(record + (via ? ' · ' + via : '')) + '</p>';
     if (source) {
       html += '<a class="gg-past-link" href="' + esc(source) + '" target="_blank" rel="noopener">' +
-        esc(t('gg.archive.source', '공지 보기')) + ' <span aria-hidden="true">↗</span>' +
+        esc(t('gg.archive.source', '공지 보기')) +
         '<span class="gg-sr">' + esc(t('gg.newTab', '(새 창)')) + '</span></a>';
     }
     return html + '</li>';
@@ -868,7 +861,6 @@
     var now = nowKst();
     cardSeq = 0;
     processEntry(now);
-    dropMissing(now);
     var focus = focusSelector();
     var html = '<header class="gg-hero"><h1>' + esc(t('ggongbab.title', '오늘의 꽁밥')) + '</h1>';
     html += metricHtml(now);
@@ -880,7 +872,7 @@
     html += '</div>';
     html += '<div id="foodHubMenu" class="food-hub-menu" role="tabpanel" aria-labelledby="foodHubTabMenu"' + (state.activeSection === 'menu' ? '' : ' hidden') + '></div>';
     html += '<aside class="gg-choose" aria-labelledby="ggChooseTitle"><p class="gg-choose-title" id="ggChooseTitle">' + esc(t('gg.choose.title', '뭘 먹을지 아직 못 정했다면')) + '</p>';
-    html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '메뉴 고르기 →')) + '</a></aside>';
+    html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
     if (focus) {
       var again = root.querySelector(focus);
@@ -918,7 +910,7 @@
     var host = document.getElementById('foodHubMenu');
     if (!host || !window.BabdodukKaistMenu) return;
     var freeN = todayUpcoming(now).length;
-    var freeText = t('gg.menu.freeHint', '꽁밥은 {n}개 있어요.').replace('{n}', String(freeN));
+    var freeText = state.free.status === 'ready' ? t('gg.menu.freeHint', '꽁밥은 {n}개 있어요.').replace('{n}', String(freeN)) : '';
     if (menuCtl) {
       menuCtl.setFreeCountText(freeText);
       menuCtl.mount(host);
@@ -929,6 +921,8 @@
         state.menu.status = snap.status;
         var metric = document.querySelector('.gg-counts');
         if (metric) metric.outerHTML = metricHtml(nowKst(), snap);
+        var emptyMenu = document.querySelector('.gg-empty-menu');
+        if (emptyMenu) emptyMenu.innerHTML = emptyMenuHtml(snap);
       },
       freeCountText: freeText
     };

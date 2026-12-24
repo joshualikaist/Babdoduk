@@ -1777,6 +1777,21 @@ html[data-wc-phase="soon"] .home-wc-photo {
   }
 }
 
+@media (max-width: 520px) {
+  .hc-nav {
+    width: 44px;
+    height: 44px;
+    margin-block: -4px;
+  }
+
+  .home-cal-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+  }
+}
+
 /* 메뉴 고르기(룰렛) is longer (owner 2026-11-04): on 360px phones both buttons still share one row in
    the fallback font too, so the month stays in the first screen; 320px stacks them as before. */
 @media (min-width: 340px) and (max-width: 380px) {

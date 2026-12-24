@@ -207,7 +207,7 @@ def open_ended_hand_out(browser, base, report):
         open_past(page)
         assert page.locator('.gg-past[data-past-id="open-over"]').count() == 1
         assert page.locator('.gg-past[data-past-id="open-running"]').count() == 0
-        assert "사전 신청" not in page.locator(".gg-card").first.inner_text()
+        assert "신청 필요" not in page.locator(".gg-card").first.inner_text()
         page.locator('.gg-chip[data-group="food"][data-value="refreshment"]').click()
         assert live_ids() == ["open-running"], live_ids()
         page.locator('.gg-chip[data-group="food"][data-value="meal"]').click()
@@ -1070,8 +1070,7 @@ def past_listings(browser, base, report):
             assert archive.locator(".gg-past-badge").all_inner_texts() == ["종료"] * len(visible_past)
             links = archive.locator("a").evaluate_all(
                 "els => els.map(a => [a.closest('.gg-past').dataset.pastId, a.getAttribute('href'), a.target, a.rel, a.textContent])")
-            # copy cleanup, owner 2026-11-12: shorter link and record labels.
-            assert links == [["past-notice", "https://example.org/notice", "_blank", "noopener", "공지 보기 ↗(새 창)"]], links
+            assert links == [["past-notice", "https://example.org/notice", "_blank", "noopener", "공지 보기(새 창)"]], links
             assert all("지난 꽁밥 안내" in text for text in archive.locator(".gg-past-note").all_inner_texts())
             # Secondary: below the live list, flat, and out of reach of the sticky live filters.
             archive.scroll_into_view_if_needed()
@@ -1282,7 +1281,7 @@ def meeting_links(browser, base, report):
                 page.add_init_script("localStorage.setItem('babdoduk-lang', 'en')")
             page.goto(base + "/ggongbab.html")
             page.locator(".gg-card").first.wait_for()
-            join, register, required = ("Join online", "Register", "Sign-up needed") if lang == "en" else ("온라인 참여", "신청하기", "사전 신청")
+            join, register, required = ("Join online", "Register", "Sign-up needed") if lang == "en" else ("온라인 참여", "신청하기", "신청 필요")
             only = page.locator('[data-id="zoom-only"]')
             assert only.locator(".gg-btn", has_text=join).get_attribute("href") == zoom
             assert only.locator(".gg-btn", has_text=register).count() == 0 and only.locator(".gg-reg-badge").count() == 0
@@ -1294,8 +1293,8 @@ def meeting_links(browser, base, report):
             # The row's own link (2026-11-05) says the sign-up is required; no second badge.
             row_link = form.locator(".gg-row-reg")
             assert row_link.get_attribute("href") == "https://forms.gle/example" and form.locator(".gg-reg-badge").count() == 0
-            assert row_link.inner_text().startswith("Sign up" if lang == "en" else "사전 신청"), row_link.inner_text()
-            assert only.locator(".gg-row-reg").count() == 0                  # a meeting link is not a sign-up
+            assert row_link.inner_text().startswith("Sign up" if lang == "en" else "신청하기"), row_link.inner_text()
+            assert only.locator(".gg-row-reg").count() == 0
             assert not errors, errors
             report["checks"] += 9
         finally:
@@ -1465,7 +1464,7 @@ def run_checks(preview=False):
             assert page.locator(".gg-sub").first.evaluate("el => getComputedStyle(el).overflow") == "hidden"
             assert page.locator(".gg-detail").first.is_hidden()
             row = page.locator(".gg-card:not(.is-featured)").first.bounding_box()
-            assert row["height"] <= 112, row
+            assert row["height"] <= 131, row  # 112 + a second title line (panel fix 2026-11-28)
             report["checks"] += 3
             page.screenshot(path=str(OUT / f"ggongbab-{width}x{height}.png"))
             report["fixture"][f"{width}x{height}"] = r
@@ -1479,8 +1478,9 @@ def run_checks(preview=False):
             assert page.locator(".gg-card").count() == 10
             # The muted line (title · place) stops at two lines.
             assert page.locator('[data-id="fixture-7"] .gg-sub').evaluate(
-                "el => el.scrollHeight > el.clientHeight && el.clientHeight <= 40")
-            # Opened, a listing reads whole: the title unclamped, the summary in full.
+                "el => { const title = el.querySelector('.gg-title'), where = el.querySelector('.gg-where');"
+                " return title.getBoundingClientRect().height <= 40 && el.clientHeight <= 60"
+                " && where.scrollWidth <= where.clientWidth && where.getBoundingClientRect().top >= title.getBoundingClientRect().bottom; }")
             toggle = page.locator('[data-id="fixture-8"] .gg-card-toggle')
             toggle.click()
             assert toggle.get_attribute("aria-expanded") == "true" and page.locator('[data-id="fixture-8"] .gg-detail').is_visible()
