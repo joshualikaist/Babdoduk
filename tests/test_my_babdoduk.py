@@ -334,6 +334,10 @@ def test_signed_out_offers_both_providers_with_a_full_page_redirect(browser):
     for button in page.locator(".my-login-btn").all():
         box = button.bounding_box()
         assert box["height"] >= 44
+        mark, label = button.locator("svg").bounding_box(), button.locator("span").bounding_box()
+        assert mark["x"] + mark["width"] + 8 <= label["x"], "the provider's mark must not touch the label"
+        flat = button.evaluate("b => [getComputedStyle(b).backgroundImage, getComputedStyle(b).boxShadow]")
+        assert flat == ["none", "none"]
     assert errors == []
     context.close()
 

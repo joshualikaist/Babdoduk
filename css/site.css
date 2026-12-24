@@ -822,7 +822,8 @@ body::after {
 .footer-a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
+  min-width: 44px;
   color: var(--color-ink-muted);
   font-size: 0.8125rem;
   text-decoration: none;
@@ -884,10 +885,6 @@ body::after {
   .footer-map {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6) var(--space-4);
-  }
-
-  .footer-a {
-    min-height: 36px;
   }
 }
 
