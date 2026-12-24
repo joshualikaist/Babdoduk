@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T16:17:13+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "뱅쇼 만들기｜레드와인과 과일로 만드는 크리스마스 뱅쇼 황금레시피",
+    "summary": "뱅쇼는 레드와인에 과일과 향신료를 넣고 따뜻하게 끓여 마시는 유럽의 겨울 음료입니다.",
+    "source": "기록하는 인간 (요리)",
+    "sourceId": "blog-cultureagora",
+    "candidateId": "c_fd195e1f1e65f7a2",
+    "url": "https://cultureagora.tistory.com/481",
+    "medium": "blog",
+    "discoveredAt": "2026-12-24T16:17:13+09:00",
+    "publishedAt": "2026-12-23T20:00:11+09:00",
+    "image": "https://blog.kakaocdn.net/dn/NIWvH/dJMcafhSCqR/DgBR9ZKCFkZQWqOYW4g7m1/tfile.png",
+    "imageSource": "feed_html",
+    "category": "tips",
+    "heroKind": "pick"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "아워홈 뷔페 ‘테이크’, 오픈 7개월 25만 명 방문…동대문에 4호점 개점",
+          "summary": "아워홈의 뷔페 브랜드 ‘테이크(TAKE)’가 지난 5월 1호점 개점 이후 7개월 만에 누적 방문객 25만 명을 기록한 데 이어, 서울 동대문 상권에 네 번째 매장을 연다.신규 매장은 서울 중구 현대아울렛 동대문점…",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_2d37b10c08029a55",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121567",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T18:57:34+09:00",
+          "trendEvidence": [
+            "sales_data",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "‘입맛’을 바꿔야 다이어트 성공한다… 그런데 어떻게 바꿔?",
+          "summary": "운동이 열량을 소비하는 데 그치지 않고 건강한 음식을 선택하게 하는 데도 도움이 될 수 있다는 연구 결과가 나왔다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_27006a2a77cb6fa4",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/24/2026122401168.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T10:46:07+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "보건의료연구원·생명존중희망재단 등 14곳 강원으로⋯의약품안전관리원·식품안전정보원은 청주",
+          "summary": "정부가 제2차 공공기관 지방이전 계획을 확정했다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d9cf7c730c8ee2ae",
+          "url": "https://kormedi.com/2929922/",
+          "medium": "news",
+          "discoveredAt": "2026-12-23T16:02:23+09:00",
+          "publishedAt": "2026-12-23T10:50:20+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“점점 불어나는 뱃살, ‘이 채소’ 챙기세요”…칼로리 낮고 포만감까지?",
+          "summary": "생팽이버섯은 100g에 약 37kcal다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f8c9abdd720c9391",
+          "url": "https://kormedi.com/2929223/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T12:06:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "일동제약, 소화성궤양치료제 '큐라잔' 허가 신청",
+          "summary": "일동제약이 위식도역류질환 치료제 국내 출시를 위한 허가 절차에 들어갔다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_d1bd431c47ebdc1a",
+          "url": "https://www.newsis.com/view/NISX20261224_0003922644",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T10:29:03+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "편스토랑 전인화 가지찜무침 레시피｜새콤달콤한 고수 가지무침 만드는 법",
+          "summary": "KBS 에서 배우 전인화가 시어머니에게 전수받은 가지찜무침 레시피를 공개했습니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_8fb8d33de9d323cb",
+          "url": "https://cultureagora.tistory.com/543",
+          "medium": "blog",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T12:10:13+09:00",
+          "image": "https://blog.kakaocdn.net/dn/echCEF/dJMcaie4u87/DaKaTPN9SUDt9oPSIgwKJ0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "크리스마스 리스 샐러드 만들기｜귤 딸기 모짜렐라 치즈로 만드는 연말 홈파티 요리",
+          "summary": "크리스마스 홈파티에 간단하면서도 분위기를 낼 수 있는 요리를 찾는다면 크리스마스 리스 샐러드를 추천합니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_28e8da8d772af893",
+          "url": "https://cultureagora.tistory.com/474",
+          "medium": "blog",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T07:00:03+09:00"
+        },
+        {
+          "title": "시원하고 부드러운 국물요리 겨울 제철음식,매생이굴국",
+          "summary": "시원하고 부드러운 국물요리 겨울 제철음식,매생이굴국 손녀를 돌보며 지내다가 사돈이 오시는 바람에 오랜만에 집으로 돌아왔습니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_7d94c6a1bf97bea2",
+          "url": "https://heysukim114.tistory.com/entry/%EC%A0%9C%EC%B2%A0%EC%9D%8C%EC%8B%9D-%EB%A7%A4%EC%83%9D%EC%9D%B4%EA%B5%B4%EA%B5%AD-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T00:00:28+09:00"
+        },
+        {
+          "title": "크래커는 리츠다! 리츠 크래커 오리지널 대용량 18팩 내돈내산 리뷰",
+          "summary": "제가 제일 좋아하는 과자 리츠 크래커를 구매했습니다.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_8322427cad234f1a",
+          "url": "https://seon1982.tistory.com/4187",
+          "medium": "blog",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T00:00:34+09:00"
+        },
+        {
+          "title": "와 이거 찾으신 분 진짜 상 받으세요.",
+          "summary": "냉면 육수 김치찜을 만들어 보자 [재료] 김치, 통삼겹살, 냉면 육수, 쌈장 [만드는 법] 1. 냄비에 김치 1/4포기와 통삼겹살 500g을 올린다.",
+          "source": "자취요리신",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_400571b34e47760a",
+          "url": "https://www.youtube.com/watch?v=sSKgfXdtB0w",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-23T16:02:23+09:00",
+          "publishedAt": "2026-12-22T20:25:51+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "공복에 먹는 ‘이 음식’ 때문인가… 체중 줄이고 염증에도 변화가?",
+          "summary": "오이는 열량이 매우 낮고 포만감이 커서 다이어트에 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5a7303f03b2511a1",
+          "url": "https://kormedi.com/2930738/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T14:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2024/11/gettyimages-a12376322.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "추우면 자꾸 찌는 살…겨울철 다이어트 돕는 식품 6가지",
+          "summary": "제철을 맞은 꼬막은 칼로리는 낮고 불포화 지방산 등 영양소가 풍부해 겨울철 다이어트에 좋은 식품으로 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d247c917d83fa1f9",
+          "url": "https://kormedi.com/2930678/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T10:05:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/tip2500008460-l-1024x683.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "“혈관 딱딱해진다” 한 개만 먹어도 부담되는 음식… 뭐야?",
+          "summary": "심혈관 건강은 식습관의 영향을 많이 받는다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_627cf5121ab6ef83",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122302501.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T04:30:00+09:00"
+        },
+        {
+          "title": "“혈당 관리 때 먹는 빵”… 20kg 감량 제이제이, 뭐 먹나 봤더니?",
+          "summary": "다이어트를 한다고 무조건 음식을 제한하기보다 건강한 식품을 골라 적정량 섭취하는 습관을 들이는 게 중요하다.지난 22일 운동 유튜버 제이제이가 자신의 인스타그램 스토리에 “남편의 사워도우, 점점 발전 중”이라며…",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_6a37530ff5be2ac6",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122301819.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-23T18:00:00+09:00"
+        },
+        {
+          "title": "건기식 구매자 65.4% 선물용 구입 경험…부모님은 홍삼, 배우자·자녀는 복합비타민 선호",
+          "summary": "건강기능식품 구매 경험자 10명 중 6명 이상이 선물용으로 건강기능식품을 구입한 경험이 있으며, 선물 대상은 부모님이 가장 많은 것으로 나타났다.",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_b007dd4b02b05c00",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36884",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T18:11:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "“여드름 때문에 기름진 것만 끊었다?”… 조심해야 할 먹거리 3가지",
+          "summary": "흰빵처럼 혈당을 빠르게 올리는 음식은 여드름 악화와 연관성이 보고돼 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_999a2872869ae4dc",
+          "url": "https://kormedi.com/2922749/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T10:05:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/4329432894-1024x576.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "[2026 식품·외식 10대 뉴스] 국내외 변수·악재 점철된 격동의 한 해",
+          "summary": "올해 식품산업은 ‘내수 부진·비용 충격·규제 강화’라는 복합적인 악재 속에서도 ‘K-푸드 수출 성장과 AI·푸드테크 도입’으로 돌파구를 모색한 한 해로 요약된다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_501c74bd7fa81974",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201923",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T07:56:00+09:00",
+          "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201923_202697_3718.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "치매 위험 낮추려면…무엇을 먹고, 무엇을 줄여야 할까?",
+          "summary": "치매 발병 위험을 낮추려면 어떻게 하면 좋을까?",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a4a5e25143583b9a",
+          "url": "https://kormedi.com/2930286/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T16:00:00+09:00"
+        },
+        {
+          "title": "연말 잦은 술자리, 수분·영양 보충 중요…우유의 영양학적 가치 주목",
+          "summary": "크리스마스와 연말연시를 맞아 술자리가 늘어나는 가운데 수분과 양질의 단백질, 칼슘 등 다양한 영양소를 함께 보충할 수 있는 우유의 영양학적 가치가 주목받고 있다.우유자조금관리위원회(위원장 이승호)는 알코올 대사 및…",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_55d8e82ba04e3108",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36879",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T03:06:00+09:00"
+        },
+        {
+          "title": "아침이 혈압 관리의 골든타임…오전 9시 전에 해야 할 일",
+          "summary": "아침에 잠자리에서 일어나서 천천히 호흡하기 같은 간단한 습관이 혈압을 정상 범위로 유지하는 데 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_7347e9daa637d279",
+          "url": "https://kormedi.com/2930661/",
+          "medium": "news",
+          "discoveredAt": "2026-12-24T16:17:13+09:00",
+          "publishedAt": "2026-12-24T08:17:00+09:00"
+        }
+      ]
+    }
+  }
+}
