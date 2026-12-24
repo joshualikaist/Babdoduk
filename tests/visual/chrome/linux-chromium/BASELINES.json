@@ -1,7 +1,7 @@
 {
-  "approval": "Owner approved 2026-12-24 (\"1가 2나 3나\", 3나 = the wider footer spacing, after the comparison pictures): the footer links are 44 px tall. On production 9 of the 60 renders come from ui-guardian run 51476421680 (release/login-look 00eafc2b), because the page content above the footer differs from lab there (mukbang ko/en, index ko/en at 390 px); their footer is the approved one. The other 31 footer renders and the 20 nav images are lab's approved set (f27eb131).",
+  "approval": "Owner approved 2026-12-24 (\"1가 2나 3나\", 3나 = the wider footer spacing): index ko/en 390 footer-context are lab's approved renders (f27eb131), which ui-guardian run 51487842122 on release/ten-fixes 013249f0 matches, because production's home now carries lab's link text above the footer. The other 58 images are production's set of 8db597f2.",
   "platform": "linux-chromium",
-  "source": "adopted from adopt",
+  "source": "adopted from adopt2",
   "images": 60,
   "fixed_now": "2026-09-28T10:00:00+09:00",
   "sizes": [
