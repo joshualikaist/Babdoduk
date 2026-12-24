@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "weekStart": "2026-12-21",
   "weekEnd": "2026-12-27",
-  "generatedAt": "2026-12-23T23:53:58+09:00",
+  "generatedAt": "2026-12-24T09:52:09+09:00",
   "timezone": "Asia/Seoul",
   "days": [
     {
@@ -30,29 +30,29 @@
       "date": "2026-12-24",
       "available": true,
       "restaurantCount": 8,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-23T19:33:00+09:00"
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-24T09:52:09+09:00"
     },
     {
       "date": "2026-12-25",
       "available": true,
       "restaurantCount": 5,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-23T19:33:00+09:00"
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-24T09:52:09+09:00"
     },
     {
       "date": "2026-12-26",
       "available": true,
       "restaurantCount": 5,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-23T19:33:00+09:00"
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-24T09:52:09+09:00"
     },
     {
       "date": "2026-12-27",
       "available": true,
       "restaurantCount": 4,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-23T19:33:00+09:00"
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-24T09:52:09+09:00"
     }
   ]
 }
