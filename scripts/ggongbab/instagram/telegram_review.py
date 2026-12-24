@@ -6,7 +6,7 @@ and three buttons: ✅ 꽁밥 맞음 / ❌ 아님 / ✏️ 정보 수정. ✏️
 The same bot asks about reader tips (ggongbab/tips.py: tip:ok / tip:no / tip:edit). Anything else the owner
 writes or sends as a photo is kept for Claude to read (keep_note, owner 2026-10-31: "텔레그램에서 내가
 친 내용을 너가 다시 볼 수 있게") and, while the ops agent is on, answered by it (ggongbab/ops_agent.py),
-whose questions come back as agent:ok / agent:no. The 🔑 button under a login alert or code (login:go) and
+whose questions come back as agent:ok / agent:no / agent:see. The 🔑 button under a login alert or code (login:go) and
 a message that is only "로그인" ask for a new KAIST login (ggongbab/easy_login.py, owner 2026-10-31).
 Events the cloud pipeline holds for review come as held:ok / held:no (ggongbab/held.py), and a message
 that is only "갱신" asks for the cloud refresh now (owner 2026-11-03).
@@ -191,6 +191,13 @@ class Bot:
                                        {"text": "❌ 그대로 두기", "callback_data": f"agent:no:{ask_id}"}]]}
         return self._question(text, markup, None)
 
+    def ask_panel(self, text: str, item_id: str, image: Optional[tuple[str, bytes]] = None) -> int:
+        """A review-panel finding the owner decides (ops_panel.py); the tap comes back as an agent answer."""
+        markup = {"inline_keyboard": [[{"text": "✅ 제안대로", "callback_data": f"agent:ok:{item_id}"},
+                                       {"text": "❌ 그대로 두기", "callback_data": f"agent:no:{item_id}"}],
+                                      [{"text": "🖼️ 시안 먼저 보기", "callback_data": f"agent:see:{item_id}"}]]}
+        return self._question(text, markup, image)
+
     def _question(self, text: str, markup: dict, image: Optional[tuple[str, bytes]]) -> int:
         if image:
             mime, data = image
@@ -258,7 +265,7 @@ class Bot:
                 data = str(callback.get("data") or "")
                 match = re.fullmatch(r"ig:(ok|no|edit):([A-Za-z0-9_]{1,40})", data)
                 tip = re.fullmatch(rf"tip:(ok|no|edit):({TIP_ID})", data)
-                agent = re.fullmatch(rf"agent:(ok|no):({ASK_ID})", data)
+                agent = re.fullmatch(rf"agent:(ok|no|see):({ASK_ID})", data)
                 held = re.fullmatch(rf"held:(ok|no):({TIP_ID})", data)
                 if match:
                     out.append(("button", match.group(1), match.group(2), callback.get("id")))

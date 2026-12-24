@@ -17,7 +17,9 @@ this one-shot run on either (scripts/linux/ops.sh agent-install). It:
       restart       a worker the owner left switched on, at most once an hour per worker;
       recheck       the Dooray mail of the last 1-3 days read again, at most once every six hours;
       allow_unread  never on its own: a ✅/❌ question, and only ✅ clears the latch (it protects
-                    unread mail); the days the latch skipped are then read again.
+                    unread mail); the days the latch skipped are then read again;
+      panel_choices the review panel's findings that wait for the owner, asked again with buttons
+                    (ops_panel.py; a new review's are asked once by themselves). A tap records the choice.
     A login, a code or site fix, a deployment or a database change stays with the owner or the next
     Claude session, which reads .local/ops-agent/history.jsonl (`ops.sh agent-status`).
 """
@@ -37,6 +39,7 @@ from typing import Callable, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict
 
+from .ops_panel import CHOICES, Panel
 from .ops_storage import atomic_json, atomic_private, read_json
 
 HOME = "ops-agent"                      # .local/ops-agent/
@@ -57,11 +60,12 @@ LOGS = ("ops-portal.log", "ops-watchdog.log", "ops-radar.log", "ops-ig-radar.log
 STATE_FILES = ("ops-control.json", "ops-portal.json", "ops-watchdog.json", "ops-alerts.json", "radar-control.json",
                "ops-radar.json", "radar-unread-disabled.json", "ops-ig-radar.json", "easy-login-state.json")
 LATCH = "radar-unread-disabled.json"
+DECIDE = re.compile(r"결정|정해야|정할|정하면|골라야|고를|평가단")
 
 
 class Action(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    do: Literal["restart", "recheck", "allow_unread", "login"]
+    do: Literal["restart", "recheck", "allow_unread", "login", "panel_choices"]
     unit: Optional[Literal["portal-worker", "dooray-radar", "ig-radar"]]
     days: Optional[int]
     why: str
@@ -78,7 +82,15 @@ SYSTEM = """You are the operations assistant of Babdoduk, a KAIST free-food site
 The owner is Korean and not a developer. They wrote to you on Telegram, usually because something looks
 broken (an alert on their phone, a missing event, a screenshot). You get their message(s) and photos, your
 last answers, and a summary of the operations state: the services, the control files, the unread-mail
-latch, the alerts and the last lines of each worker log. The logs hold reason codes only.
+latch, the alerts and the last lines of each worker log (reason codes only), and the review panel's
+newest results.
+
+The review panel (평가단): AI reviewers look at the test site when the owner starts them. Small accepted
+findings are fixed automatically; the ones about layout, names or new features wait for the owner. "review
+panel" below says where each finding stands. When the owner asks what they have to decide or do, or about
+the panel, answer from it: name each finding that is WAITING FOR THE OWNER'S CHOICE in everyday words and
+propose panel_choices. Never say there is nothing to decide while one is waiting. Findings whose choice
+is made but not carried out are Claude's work, not the owner's.
 
 The workers: portal-worker (KAIST Portal notices, in the Ops Chrome; needs the owner's Portal login),
 dooray-radar (Dooray mail in the same Chrome; it skips unread mail while the unread latch is set),
@@ -113,6 +125,8 @@ Actions, run by the program with its own limits; propose one only when the state
     the Portal worker by itself (OPS_AUTO_RESUMED in its log); nothing else is needed. If the owner says
     they approved but the login wait is still there, the approval did not go through (easy-login-state.json
     "last_sent" is the last code's time; a code lasts about 3 minutes): suggest 🔑 or "로그인" for a new code.
+  panel_choices: findings of the review panel wait for the owner and this message asks what to decide or
+    about the panel. The program sends each one with buttons; you choose nothing for the owner.
 Nothing else can be done here. The approval itself (the owner's phone), a login by hand over remote desktop,
 a code or site fix, a deployment, a database change or a Meta/Instagram setting is for the owner or the
 next Claude session: say so, and put a short task description in for_next_session. That field is only
@@ -198,6 +212,7 @@ class Agent:
         self.home = self.local / HOME
         self.bot, self.ask, self.now, self.run, self.log = bot, ask, now, run, log
         self.asked_login = self.login_wanted = False   # handle(): the owner asked for a login
+        self.panel = Panel(self.root, run=run, now=now)
 
     # --- commands ---------------------------------------------------------------------------------
     def _run(self, argv: list[str], timeout: int) -> tuple[int, str]:
@@ -262,6 +277,8 @@ class Agent:
         from .instagram.telegram_review import INBOX
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         state = self.load()
+        if enabled(self.local):
+            self.ask_panel(new_only=True)
         for _ in range(5):
             answers = self.unseen(state, "answers", self.home / ANSWERS)
             notes = self.unseen(state, "notes", self.local / INBOX)
@@ -284,6 +301,30 @@ class Agent:
         except RuntimeError:
             self.log("OPS_AGENT_TELEGRAM_FAILED")
 
+    def ask_panel(self, new_only: bool) -> int:
+        """The panel findings that wait for the owner, one message with buttons each; how many were sent."""
+        try:
+            self.panel.fetch()
+            new = self.panel.collect()
+            keys = new if new_only else self.panel.open()
+            items = self.panel.items()
+        except Exception:  # noqa: BLE001 - an unreadable review never stops the owner's own messages
+            self.log("OPS_AGENT_PANEL_FAILED")
+            return 0
+        sent = 0
+        for key in keys[-6:]:
+            text, shot = mask(Panel.question(items[key])), self.panel.shot(items[key]["shot"])
+            for image in ((shot, None) if shot else (None,)):      # a refused picture: the question alone
+                try:
+                    self.bot.ask_panel(text, key, image)
+                    sent += 1
+                    break
+                except RuntimeError:
+                    self.log("OPS_AGENT_TELEGRAM_FAILED")
+        if sent:
+            self.log("OPS_AGENT_PANEL_ASKED")
+        return sent
+
     def handle(self, state: dict, notes: list[dict]) -> None:
         if not enabled(self.local):
             return
@@ -293,17 +334,17 @@ class Agent:
             day = time.strftime("%Y-%m-%d", time.localtime(now))
             if state.get("limit_day") != day:
                 state["limit_day"] = day
-                self.say(f"🤖 오늘 자동 점검을 {DAILY_RUNS}번 다 했습니다. 이후 메시지는 저장만 하고, 다음 Claude 작업 때 확인합니다.")
+                self.say(f"🤖 오늘 자동 점검을 {DAILY_RUNS}번 다 했습니다. 이후 메시지는 저장만 하고, 다음 클로드 작업 때 확인합니다.")
             self.log("OPS_AGENT_LIMIT")
             return
         state["runs"] = runs + [now]
         self.asked_login = any(re.search(r"로그인|login", str(n.get("text") or ""), re.IGNORECASE) for n in notes)
-        self.login_wanted = False
+        self.login_wanted = self.panel_wanted = False
         try:
             answer = self.ask(self.content(state, notes))
         except Exception:  # noqa: BLE001 - the message stays in the inbox for the next Claude session
             self.log("OPS_AGENT_FAILED")
-            self.say("🤖 자동 점검이 실패했습니다. 메시지는 저장돼 있으니 다음 Claude 작업 때 확인합니다.")
+            self.say("🤖 자동 점검이 실패했습니다. 메시지는 저장돼 있으니 다음 클로드 작업 때 확인합니다.")
             return
         lines, questions = [], []
         for action in answer.actions[:3]:
@@ -315,13 +356,16 @@ class Agent:
         if any(lines):
             text += "\n\n" + "\n".join(l for l in lines if l)
         if answer.for_next_session.strip():
-            text += "\n\n🗒️ 다음 Claude 작업 때 처리할 일로 남겼습니다."
+            text += "\n\n🗒️ 다음 클로드 작업 때 처리할 일로 남겼습니다."
         self.say(text)
         for question, ask_id in questions:
             try:
                 self.bot.ask_agent(mask(question)[:REPLY_MAX], ask_id)
             except RuntimeError:
                 self.log("OPS_AGENT_TELEGRAM_FAILED")
+        # The owner asked what to decide: the buttons follow even when the model forgot to propose them.
+        if self.panel_wanted or any(DECIDE.search(str(n.get("text") or "")) for n in notes):
+            self.ask_panel(new_only=False)
         self.remember(notes, answer, lines)
         self.log("OPS_AGENT_ANSWERED")
         if self.login_wanted:
@@ -378,6 +422,10 @@ class Agent:
         _, head = self._run(["git", "-C", str(self.root), "log", "-1", "--format=%h %cd %s", "--date=format:%m-%d %H:%M"], 10)
         rows.append(f"ops checkout: {head or 'unknown'}")
         rows.append("unread latch: " + ("SET" if (self.local / LATCH).exists() else "not set"))
+        try:
+            rows.append("\n### review panel\n" + self.panel.summary())
+        except Exception:  # noqa: BLE001
+            rows.append("\n### review panel\n(unreadable)")
         for name in STATE_FILES:
             path = self.local / name
             if not path.exists():
@@ -425,6 +473,9 @@ class Agent:
                 return "🔑 간편 로그인 도우미가 꺼져 있어 로그인 요청을 보내지 않았습니다.", None
             self.login_wanted = True        # started after the reply (handle), so it comes first
             return "🔑 로그인 화면을 다시 열고 승인 번호를 곧 보냅니다.", None
+        if action.do == "panel_choices":
+            self.panel_wanted = bool(self.panel.open())
+            return ("👇 고르실 것을 단추와 함께 보냅니다." if self.panel_wanted else ""), None
         if action.do == "allow_unread":
             if not (self.local / LATCH).exists():
                 return "🔓 읽지 않은 메일 잠금은 이미 풀려 있습니다.", None
@@ -459,6 +510,9 @@ class Agent:
 
     def apply(self, state: dict, entry: dict) -> None:
         ask_id = str(entry.get("id") or "")
+        if ask_id in self.panel.items():
+            self.chosen(ask_id, str(entry.get("action") or ""))
+            return
         if ask_id.startswith("u"):
             from .notify import unread_button_id
             if entry.get("action") != "ok":
@@ -486,11 +540,27 @@ class Agent:
         except Exception:  # noqa: BLE001
             pass
         if self.workers("radar-allow-unread") != 0:
-            self.say("🤖 잠금을 풀지 못했습니다. 다음 Claude 작업 때 확인합니다.")
+            self.say("🤖 잠금을 풀지 못했습니다. 다음 클로드 작업 때 확인합니다.")
             return
         self.log("OPS_AGENT_UNREAD_ALLOWED")
         days = min(3, max(1, math.ceil((self.now() - since) / 86400))) if since else 1
         self.say("🔓 안 읽은 메일도 다시 수집합니다.\n" + self.recheck(state, days))
+
+
+    def chosen(self, key: str, action: str) -> None:
+        item = self.panel.choose(key, action)
+        if item is None:
+            return
+        name = f"「{item['title'][:80]}」"
+        if item.get("done"):
+            self.say(f"🤖 {name}은 이미 처리가 끝났어요. 다시 바꾸고 싶으면 클로드에게 말씀해 주세요.")
+            return
+        self.log("OPS_AGENT_PANEL_CHOSEN")
+        after = {"ok": "클로드가 다음 작업 때 시험 사이트에 반영해요.", "no": "아무것도 바꾸지 않아요.",
+                 "see": "클로드가 다음 작업 때 비교 사진을 만들어 보여 드려요."}[action]
+        left = len(self.panel.open())
+        self.say(f"📝 {name}\n→ {CHOICES[action]}. {after}\n\n"
+                 + (f"아직 고르실 것이 {left}개 남았어요." if left else "더 고르실 것은 없어요."))
 
 
 def ask_model(model: str) -> Callable[[list], Answer]:
@@ -537,10 +607,21 @@ def status(root: Path, limit: int = 5) -> int:
     runs = [t for t in state["runs"] if t > time.time() - 86400]
     print(f"Ops agent    : {'on' if enabled(local) else 'off'}, {len(runs)}/{DAILY_RUNS} model calls in 24 h,"
           f" {len(state['pending'])} question(s) waiting")
+    for key, item in agent.panel.items().items():
+        if not item.get("done") and item.get("choice") != "no":
+            print(f"  panel {key} ({item['run'][:10]}) {item['title']}: "
+                  + (CHOICES[item["choice"]] if item.get("choice") else "waiting for the owner"))
     for entry in agent.history(limit):
         print(f"\n{entry['at']}  {' / '.join(entry['notes'])}\n  답: {entry['reply'][:300]}")
         for line in entry.get("results") or []:
             print(f"  {line}")
         if entry.get("for_next_session"):
-            print(f"  다음 Claude 작업: {entry['for_next_session']}")
+            print(f"  다음 클로드 작업: {entry['for_next_session']}")
     return 0
+
+
+def panel_done(root: Path, item: str) -> int:
+    """`ops.sh agent-panel-done <item>`: a Claude session carried the owner's choice out."""
+    found = Agent(Path(root), bot=None, ask=None).panel.finish(item)
+    print("done" if found else "no such item (ops.sh agent-status lists them)")
+    return 0 if found else 1

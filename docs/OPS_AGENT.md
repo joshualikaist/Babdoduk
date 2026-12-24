@@ -44,13 +44,32 @@ second run waits on `.local/ops-agent/run.lock`.
 | `allow_unread` | Nothing at first: a Telegram question with ✅ 풀기 / ❌ 그대로 두기 | Only ✅ runs `radar-allow-unread`, then rereads the days the latch skipped (1-3). A question expires after a day. The 🔓 풀기 button of an unread-latch alert (`docs/GGONGBAB_ALERTS.md`) does the same, only while the latch it was sent for is still set |
 | `login` | After the reply: `ggongbab_workers.py easy-login --requested`, which reopens the KAIST login page and sends a new approval code (`docs/PORTAL_EASY_LOGIN_ASSIST.md`) | Only when the owner's message mentions a login (로그인 or login) and Easy Login is enabled; the request's own limits apply. A message that is only "로그인" never reaches the agent: the bot starts the request itself |
 
-Everything else is refused, because the model's answer can only name these four. That includes approving
+| `panel_choices` | Sends each review-panel finding that waits for the owner, with ✅ 제안대로 / ❌ 그대로 두기 / 🖼️ 시안 먼저 보기 | Only findings the automatic fixer left for the owner. A tap records the choice; it changes nothing on the site |
+
+Everything else is refused, because the model's answer can only name these five. That includes approving
 a login, a code or site fix, a deployment, a database change and a Meta setting. The reply says what the owner can
 do. Developer work goes in `for_next_session`; the next Claude session reads it with
 `ops.sh agent-status` or `.local/ops-agent/history.jsonl`.
 
 The ✅/❌ taps reach the agent through the radar, because one bot has one `getUpdates` reader. The radar
 writes them to `.local/ops-agent/answers.jsonl` (`record_answer`), which the path unit also watches.
+
+## The review panel's results and the owner's choices
+
+Owner, 2026-12-24: the agent had answered that there was nothing to decide while the panel had left two
+findings for the owner. Code: `scripts/ggongbab/ops_panel.py`; tests: `tests/ggongbab/test_ops_panel.py`.
+
+- The summary the model reads has a "review panel" part: the newest review (`data/panel/latest.json` on
+  `origin/lab`) and where each finding stands (fixed automatically, waiting for the owner, chosen, rejected).
+- When the automatic fixer (`scripts/panel/autofix.sh`) ends, the path unit sees its log and starts a run.
+  Each finding the fixer skipped for the owner is sent once, with its screenshot and three buttons. This
+  spends no model call.
+- When the owner's message is about deciding or the panel, the undecided ones are sent again, whether or not the
+  model proposed it.
+- A tap is recorded in `.local/ops-agent/panel.json` (the latest 60). The owner may tap another button until the
+  choice is carried out. The questions do not expire.
+- Nothing here edits the site or starts a review. The next Claude session reads the choices with
+  `ops.sh agent-status`, carries them out through lab and runs `ops.sh agent-panel-done <item>`.
 
 ## Limits and failures
 
@@ -59,7 +78,8 @@ writes them to `.local/ops-agent/answers.jsonl` (`record_answer`), which the pat
 - If the model call fails, the owner gets one "자동 점검이 실패했습니다" message. The message is not retried
   and stays in the inbox for the next Claude session.
 - Log codes go to `.local/ops-agent.log`: `OPS_AGENT_ANSWERED`, `OPS_AGENT_FAILED`, `OPS_AGENT_LIMIT`,
-  `OPS_AGENT_RESTART`, `OPS_AGENT_RECHECK`, `OPS_AGENT_UNREAD_ALLOWED` and `OPS_AGENT_TELEGRAM_FAILED`.
+  `OPS_AGENT_RESTART`, `OPS_AGENT_RECHECK`, `OPS_AGENT_UNREAD_ALLOWED`, `OPS_AGENT_PANEL_ASKED`,
+  `OPS_AGENT_PANEL_CHOSEN`, `OPS_AGENT_PANEL_FAILED` and `OPS_AGENT_TELEGRAM_FAILED`.
 - Data leaves the PC only to OpenAI, through the same API key the Instagram radar's judge uses: each
   message, its photo and the masked summary. Telegram receives the replies, which are masked as well.
 - A message that arrives in the instant between a run's last check and its exit waits for the next
@@ -72,4 +92,5 @@ writes them to `.local/ops-agent/answers.jsonl` (`record_answer`), which the pat
 | `agent-install` | Writes both units, switches the agent on (messages already kept are not answered) and enables the path unit |
 | `agent-off` / `agent-on` | Pauses or resumes answering. While it is off, messages are only kept, as before |
 | `agent-status` | Shows the trigger, the calls in the last 24 hours, waiting questions and the latest exchanges with what was left for Claude |
+| `agent-panel-done <item>` | Marks a review-panel choice as carried out |
 | `agent-remove` | Switches the agent off and removes both units; the history is kept |

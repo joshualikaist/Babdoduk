@@ -317,7 +317,7 @@ def test_a_failed_model_call_is_reported_once_and_the_message_is_not_retried(ops
     agent.cycle()
     agent.cycle()
     assert len(seen) == 1 and logs == ["OPS_AGENT_FAILED"]
-    assert bot.said == ["🤖 자동 점검이 실패했습니다. 메시지는 저장돼 있으니 다음 Claude 작업 때 확인합니다."]
+    assert bot.said == ["🤖 자동 점검이 실패했습니다. 메시지는 저장돼 있으니 다음 클로드 작업 때 확인합니다."]
 
 
 def test_the_daily_limit_keeps_messages_without_calling_the_model(ops, monkeypatch):
@@ -339,7 +339,7 @@ def test_the_reply_is_masked_and_what_is_left_for_claude_is_kept(ops):
     agent, bot, _, _, _ = build([answer("키는 sk-proj-abcdefghijklmnopqrstuvwxyz 입니다", later="포털 UI 보정 필요")])
     note(root, "포털 오류")
     agent.cycle()
-    assert "sk-proj" not in bot.said[0] and "[가림]" in bot.said[0] and "다음 Claude 작업 때 처리할 일" in bot.said[0]
+    assert "sk-proj" not in bot.said[0] and "[가림]" in bot.said[0] and "다음 클로드 작업 때 처리할 일" in bot.said[0]
     assert agent.history(1)[0]["for_next_session"] == "포털 UI 보정 필요"
 
 
@@ -447,6 +447,7 @@ def test_the_agent_units_watch_the_inbox_and_run_once_per_message():
                                        "_", kind, "/py"], capture_output=True, text=True, check=True).stdout
     service, path = out("service"), out("path")
     assert "Type=oneshot\n" in service and "ExecStart=/py /r/w.py ops-agent\n" in service and "Restart" not in service
+    assert "PathChanged=/r/.local/panel-auto/autofix.log\n" in path
     assert "PathChanged=/r/.local/telegram-inbox.jsonl\n" in path and "PathChanged=/r/.local/ops-agent/answers.jsonl\n" in path
     assert "Unit=a.service\n" in path
 

@@ -65,7 +65,8 @@ REASONS = SAFE_REASON_CODES | TRANSIENT | HUMAN | frozenset({
     "HELD_EVENTS_ASKED", "HELD_EVENT_PUBLISHED", "HELD_EVENT_REJECTED", "HELD_CHECK_FAILED",
     # The owner's Telegram messages answered on the ops PC (scripts/ggongbab/ops_agent.py, docs/OPS_AGENT.md)
     "OPS_AGENT_ANSWERED", "OPS_AGENT_FAILED", "OPS_AGENT_LIMIT", "OPS_AGENT_RESTART", "OPS_AGENT_RECHECK",
-    "OPS_AGENT_UNREAD_ALLOWED", "OPS_AGENT_TELEGRAM_FAILED",
+    "OPS_AGENT_UNREAD_ALLOWED", "OPS_AGENT_TELEGRAM_FAILED", "OPS_AGENT_PANEL_ASKED",
+    "OPS_AGENT_PANEL_CHOSEN", "OPS_AGENT_PANEL_FAILED",
 })
 # The latches a person clears by logging in again in the dedicated browser. The watchdog resumes
 # on its own once it sees that login finish (resident_ops.Watchdog.login_completed); the others

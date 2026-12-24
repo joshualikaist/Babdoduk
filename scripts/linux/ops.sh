@@ -98,6 +98,7 @@ Description=Babdoduk ops agent trigger: a new Telegram message or answer ($ROOT)
 [Path]
 PathChanged=$ROOT/.local/telegram-inbox.jsonl
 PathChanged=$ROOT/.local/ops-agent/answers.jsonl
+PathChanged=$ROOT/.local/panel-auto/autofix.log
 Unit=$AGENT_UNIT
 
 [Install]
@@ -245,6 +246,7 @@ case "$action" in
     agent-status)
         echo "Trigger      : $(systemctl --user is-active "$AGENT_PATH" 2>/dev/null || true)"
         runner ops-agent-status ;;
+    agent-panel-done) runner ops-agent-panel-done --item "${1:?usage: ops.sh agent-panel-done <item>}" ;;
     agent-remove)
         runner ops-agent-disable || true
         systemctl --user disable --now "$AGENT_PATH" >/dev/null 2>&1 || true
