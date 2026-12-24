@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T18:58:09+09:00",
+  "generatedAt": "2026-12-24T20:36:17+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 37,
+  "count": 36,
   "events": [
     {
       "id": "8ab10c8e-1bcc-44ce-9e9d-16689fcf993c",
@@ -1250,46 +1250,6 @@
       "giveaway": {
         "provided": "true",
         "description": "ChatGPT Plus 1개월 이용권(선착순)"
-      }
-    },
-    {
-      "id": "4c958c32-9932-4b7d-a041-67e37018bc7b",
-      "title": "2026 화학과 학과설명회",
-      "summary": "화학과 학과설명회에서 학과 정보를 안내하며 참석자에게 식사를 제공합니다.",
-      "startAt": "2026-11-24T18:30:00+09:00",
-      "endAt": "2026-11-24T20:30:00+09:00",
-      "dateText": "2026년 11월 24일(화)",
-      "timeText": "18:30~20:30",
-      "location": {
-        "name": "E6 공동강의실",
-        "building": "E6",
-        "room": "공동강의실"
-      },
-      "food": {
-        "provided": "true",
-        "type": "meal",
-        "description": "식사",
-        "source": "text"
-      },
-      "organizer": "화학과",
-      "eligibility": "새내기과정학부 학생",
-      "sources": [
-        {
-          "type": "manual",
-          "name": "Manual"
-        },
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "giveaway": {
-        "provided": "true",
-        "description": "경품"
-      },
-      "audience": {
-        "text": "새내기 학생",
-        "basis": "stated"
       }
     }
   ]
