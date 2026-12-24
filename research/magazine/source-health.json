@@ -2,9 +2,9 @@
   "version": 1,
   "sources": {
     "blog-irisblossomlife": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2024-10-07T08:00:48+09:00",
@@ -12,95 +12,95 @@
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "blog-koreanbapsang": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 10,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-11-09T14:16:00+09:00",
       "status": "ACTIVE"
     },
     "blog-mykoreankitchen": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 25,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-12-19T19:00:33+09:00",
       "status": "ACTIVE"
     },
     "blog-beyondkimchee": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-12-15T18:25:00+09:00",
       "status": "ACTIVE"
     },
     "blog-seonkyounglongest": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 25,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-09-10T16:04:04+09:00",
       "status": "ACTIVE"
     },
     "blog-budgetbytes": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-21T23:30:00+09:00",
+      "newestItemAt": "2026-12-23T23:30:00+09:00",
       "status": "ACTIVE"
     },
     "blog-justonecookbook": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 40,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-12-21T22:00:00+09:00",
       "status": "ACTIVE"
     },
     "yt-jachwiyorisin": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastFailureCode": null,
       "lastItemCount": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-22T20:25:51+09:00",
+      "newestItemAt": "2026-12-23T16:25:21+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00"
     },
     "yt-cookingtree": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastFailureCode": null,
       "lastItemCount": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
-      "newestItemAt": "2026-12-22T20:00:26+09:00",
+      "newestItemAt": "2026-12-23T20:00:32+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00"
     },
     "yt-haruhankki": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastFailureCode": null,
       "lastItemCount": 6,
       "status": "STALE",
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-03-03T22:58:09+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00"
     },
     "yt-hamzy": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastFailureCode": null,
       "lastItemCount": 6,
       "status": "ACTIVE",
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "newestItemAt": "2026-12-22T23:50:50+09:00",
       "lastFailureAt": "2026-10-12T15:44:20+09:00"
@@ -125,39 +125,39 @@
       "status": "DISABLED"
     },
     "news-thinkfood": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T14:59:41+09:00",
+      "newestItemAt": "2026-12-24T15:48:35+09:00",
       "status": "ACTIVE"
     },
     "news-foodnews": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-24T00:28:00+09:00",
+      "newestItemAt": "2026-12-25T01:14:20+09:00",
       "status": "ACTIVE"
     },
     "news-foodbank": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-24T00:56:10+09:00",
+      "newestItemAt": "2026-12-25T00:54:04+09:00",
       "status": "ACTIVE"
     },
     "news-fsnews": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T11:07:04+09:00",
+      "newestItemAt": "2026-12-24T03:44:19+09:00",
       "status": "ACTIVE"
     },
     "news-yna-industry": {
@@ -179,29 +179,29 @@
       "status": "DISABLED"
     },
     "news-kormedi": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T16:02:00+09:00",
+      "newestItemAt": "2026-12-24T16:10:31+09:00",
       "status": "ACTIVE"
     },
     "web-exa-trend": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
-      "lastItemCount": 9,
-      "lastFailureAt": "2026-12-23T16:02:23+09:00",
-      "failureCount": 3,
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
+      "lastItemCount": 0,
+      "lastFailureAt": "2026-12-24T16:17:13+09:00",
+      "failureCount": 4,
       "lastFailureCode": "TOOL_ERROR",
       "newestItemAt": "2026-12-23T08:00:11+09:00",
       "status": "DEGRADED",
       "lastSuccessAt": "2026-12-20T15:02:44+09:00"
     },
     "web-exa-habit": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
-      "lastItemCount": 16,
-      "lastFailureAt": "2026-12-23T16:02:23+09:00",
-      "failureCount": 1,
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
+      "lastItemCount": 32,
+      "lastFailureAt": "2026-12-24T16:17:13+09:00",
+      "failureCount": 2,
       "lastFailureCode": "TOOL_ERROR",
       "status": "DEGRADED",
       "lastSuccessAt": "2026-12-22T16:27:49+09:00",
@@ -218,12 +218,12 @@
       "newestItemAt": "2026-10-04T15:50:10+09:00"
     },
     "news-newsis-health": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
-      "lastItemCount": 162,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
+      "lastItemCount": 146,
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T16:00:00+09:00",
+      "newestItemAt": "2026-12-24T16:16:23+09:00",
       "status": "ACTIVE"
     },
     "news-donga-health": {
@@ -245,19 +245,19 @@
       "status": "DISABLED"
     },
     "blog-cultureagora": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 10,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T14:30:58+09:00",
+      "newestItemAt": "2026-12-24T12:10:13+09:00",
       "status": "ACTIVE",
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "blog-twins0807": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 10,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-12-20T22:13:19+09:00",
@@ -265,19 +265,19 @@
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "blog-seon1982": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 5,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T00:00:12+09:00",
+      "newestItemAt": "2026-12-24T00:00:34+09:00",
       "status": "ACTIVE",
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "blog-dalsoonlife": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 15,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
       "newestItemAt": "2026-11-02T15:33:33+09:00",
@@ -285,40 +285,40 @@
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "blog-heysukim114": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T00:00:18+09:00",
+      "newestItemAt": "2026-12-24T00:00:28+09:00",
       "status": "ACTIVE",
       "lastFailureAt": "2026-12-13T23:20:02+09:00"
     },
     "news-hidoc-healthylife": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 20,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T16:00:00+09:00",
+      "newestItemAt": "2026-12-24T15:00:00+09:00",
       "status": "ACTIVE"
     },
     "news-ikunkang-life": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 20,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-22T17:10:00+09:00",
+      "newestItemAt": "2026-12-24T17:10:00+09:00",
       "status": "ACTIVE"
     },
     "news-healthchosun": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T15:45:00+09:00",
+      "newestItemAt": "2026-12-24T16:00:00+09:00",
       "status": "ACTIVE"
     },
     "news-ladykhan-living": {
@@ -340,12 +340,12 @@
       "status": "DISABLED"
     },
     "news-foodicon": {
-      "lastAttemptAt": "2026-12-23T16:02:23+09:00",
+      "lastAttemptAt": "2026-12-24T16:17:13+09:00",
       "lastItemCount": 50,
-      "lastSuccessAt": "2026-12-23T16:02:23+09:00",
+      "lastSuccessAt": "2026-12-24T16:17:13+09:00",
       "failureCount": 0,
       "lastFailureCode": null,
-      "newestItemAt": "2026-12-23T20:00:00+09:00",
+      "newestItemAt": "2026-12-24T23:23:49+09:00",
       "status": "ACTIVE"
     }
   }
