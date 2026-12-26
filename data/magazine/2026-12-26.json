@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T16:08:29+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "원룸·오피스텔 거주자 절반, '배달비 무료' 이용…\"돈 내면 덜 먹을 것\"",
+    "summary": "원룸·오피스텔 거주자 절반 이상이 배달 음식 주문 시 무료 배달을 이용해 끼니를 해결한다는 조사 결과가 나왔습니다.오늘(26일) 서울소비자공익네트워크가 공개한 '음식 배달비 인식·이용 행태 조사'에 따르면 최근…",
+    "source": "SBS",
+    "sourceId": "web-exa-habit",
+    "candidateId": "c_df2f4835b3b24b61",
+    "url": "https://biz.sbs.co.kr/article/20000355078",
+    "medium": "news",
+    "discoveredAt": "2026-12-26T16:08:29+09:00",
+    "publishedAt": "2026-12-26T13:43:00+09:00",
+    "image": "https://img.biz.sbs.co.kr/upload/2026/11/30/1eI1796027348995-850.jpg",
+    "imageSource": "source_page_og",
+    "category": "habit",
+    "heroKind": "pick"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "“10개월 만에 54kg 감량” 30대 남성, 살 쏙 뺀 의외의 비결… 뭘까?",
+          "summary": "몸무게가 152kg에 달했던 37세 남성이 축구를 시작한 뒤 약 10개월 만에 54kg을 감량한 사연이 공개됐다.최근 영국 매체 ‘LADbible’에 따르면, 영국에 거주하는 페르난도 피게레이도(37)는 한때…",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_6decde897c8c8466",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122302966.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T01:00:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "“탄수화물 줄이고 혈당도 잡고”…포만감까지 챙기는 ‘이 음식’, 뭐길래?",
+          "summary": "쌀이나 밀가루 사용량을 줄이고 콩비지, 양배추, 병아리콩 등을 활용하면 단백질과 식이섬유를 보충하면서 포만감을 챙길 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d35a2ac20f803c00",
+          "url": "https://kormedi.com/2930133/",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T13:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "\"오메가3 먹었더니 콜레스테롤 수치 올랐다?\"…약사가 짚은 오해와 주의사항",
+          "summary": "전민영 인턴 기자 = 오메가3는 혈관 건강과 중성지방 관리 등을 위해 찾는 대표적인 건강기능식품이지만 복용 후 오히려 저밀도 지단백질(LDL) 콜레스테롤 수치가 상승했다는 사례에 대해 전문가가 직접 답했다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_a36d5f582ea4f225",
+          "url": "https://www.newsis.com/view/NISX20261226_0003924237",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T12:34:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "\"주말에 굴 먹고 화장실 들락날락\"…'이것' 의심을[몸의 경고]",
+          "summary": "생굴을 먹은 뒤 구토와 설사, 복통 등의 증상을 겪게 됐다면 노로바이러스 감염을 의심할 필요가 있다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_805a6bd941da5248",
+          "url": "https://www.newsis.com/view/NISX20261224_0003923606",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T01:01:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim"
+          ]
+        },
+        {
+          "title": "음주 잦은 때, 유방암 예방 돕는 콩·브로콜리·토마토⋯어떻게 먹을까?",
+          "summary": "익힌 브로콜리와 토마토 등 유방암 예방에 도움이 되는 식재료로 만든 식사를 하는 여성의 모습.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_c72fea166a1e6844",
+          "url": "https://kormedi.com/2931705/",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-25T18:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "신상출시 편스토랑 차승원 초간단 김치볶음밥 만드는 법",
+          "summary": "351회 신상출시 편스토랑에서 차승원은 초간단 김치볶음밥 만드는 법을 공개했는데요.",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_0e22c635baf36357",
+          "url": "https://seon1982.tistory.com/4197",
+          "medium": "blog",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T00:00:49+09:00",
+          "image": "https://blog.kakaocdn.net/dn/wrtpd/dJMcabGKaxx/j5kKYKNyfafmvU1Kt7m7n0/img.png",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "강민경 굴파스타 만들기｜제철 굴 듬뿍 넣은 굴 오일파스타 레시피",
+          "summary": "다비치 강민경이 유튜브 채널 '걍밍경'에서 소개한 굴파스타입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_0d44f1f97482ef0f",
+          "url": "https://cultureagora.tistory.com/533",
+          "medium": "blog",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T07:00:45+09:00"
+        },
+        {
+          "title": "️해피 크리스마스 꾸덕촉촉 퍼지 초콜릿 브라우니 만들기 | 딸기 캔들&말차 트리 | Happy Holidays! Christmas Fudgy Chocolate Brownies",
+          "summary": "하나의 반죽으로 만드는 진하고 꾸덕한 초콜릿 브라우니 2종, 생딸기 촛불과 말차 크림 트리로 특별한 크리스마스와 연말 디저트를 완성했어요.",
+          "source": "쿠킹트리 Cooking tree",
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_49ef163c464d23d1",
+          "url": "https://www.youtube.com/watch?v=CzgSBPMHCMg",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-25T20:00:30+09:00"
+        },
+        {
+          "title": "차승원 제육볶음 레시피｜고추장 없는 기사식당 제육볶음 만들기",
+          "summary": "차승원 제육볶음은 tvN 에서 공개된 기사식당 스타일의 제육볶음으로 KBS 에서 다시 한번 선보이며 화제가 되었습니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_4ab85974788e5e5a",
+          "url": "https://cultureagora.tistory.com/546",
+          "medium": "blog",
+          "discoveredAt": "2026-12-25T16:34:59+09:00",
+          "publishedAt": "2026-12-24T21:30:51+09:00"
+        },
+        {
+          "title": "연말 가족을 위한 요리, 색감도 예쁜 쇠고기배추말이 레시피",
+          "summary": "연말 가족을 위한 요리, 색감도 예쁜 쇠고기배추말이 레시피 연말과 새해를 맞아 가족들이 한자리에 모이는 날이면 평소보다 조금 특별한 요리를 준비하고 싶어집니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_42b8a1a9a2c6e4d4",
+          "url": "https://heysukim114.tistory.com/entry/%EC%97%B0%EB%A7%90-%EA%B0%80%EC%A1%B1%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%9A%94%EB%A6%AC-%EC%83%89%EA%B0%90%EB%8F%84-%EC%98%88%EC%81%9C-%EC%87%A0%EA%B3%A0%EA%B8%B0%EB%B0%B0%EC%B6%94%EB%A7%90%EC%9D%B4-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T00:00:11+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "라면에 달걀 2개, 파 듬뿍 넣어 먹었더니...혈당, 체중에 변화가?",
+          "summary": "라면에 단백질이 많은 달걀, 식이섬유가 풍부한 생채소 등을 곁들이는 게 좋다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_7c62292c4e79ccc5",
+          "url": "https://kormedi.com/2931830/",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T14:01:00+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2023/08/fk-rp.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "유자차 마시면 몸에 어떤 변화가?…겨울철 유자의 건강 효과",
+          "summary": "겨울이 제철인 유자에는 비타민C를 비롯해 영양소가 풍부해 건강에 여러 가지 이점이 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_0f9c2dbbe70ba358",
+          "url": "https://kormedi.com/2931816/",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T10:05:00+09:00"
+        },
+        {
+          "title": "술 마신 다음 날, 단 음식이 당기는 이유는? [1분 Q&A]",
+          "summary": "어제 회식에서 술을 좀 많이 마셨는데 아침부터 초콜릿이며 아이스크림이며 달달한 음식이 당기더라고요.",
+          "source": "하이닥 헬시라이프",
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_0491fab0ccc6920d",
+          "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71908",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T22:00:00+09:00"
+        },
+        {
+          "title": "흰쌀밥 포기 못할 때, 식후혈당 낮추는 법… 고소하고 끈적한 ‘이 반찬’ 곁들여라",
+          "summary": "씹을수록 단맛이 스며 나오는 흰쌀밥을 먹고 싶은데 혈당이 걱정된다면 반찬에 신경 써보자.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_0b3b1e8567e1bcd1",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/24/2026122402335.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T05:00:00+09:00"
+        },
+        {
+          "title": "건강 무너뜨리는 ‘최악의 습관’ 4가지… “연말에 특히 위험”",
+          "summary": "크리스마스가 다가오면 트리를 장식하고 선물을 준비하며 설레는 마음으로 연말을 기다린다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_0c9ae37ee1ed2735",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/24/2026122402649.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T00:30:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "위가 약해졌다면 챙겨 먹어야…위 건강에 좋은 식품 8가지",
+          "summary": "속 쓰림이나 소화 불량 등 위장 기능이 약해진 증상이 나타날 때 먹으면 도움이 되는 식품이 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_2342f6c275ed3bc1",
+          "url": "https://kormedi.com/2929791/",
+          "medium": "news",
+          "discoveredAt": "2026-12-23T16:02:23+09:00",
+          "publishedAt": "2026-12-23T09:05:00+09:00"
+        },
+        {
+          "title": "유산균만 챙겨 먹으면 될까?…겨울철 장 건강 지키는 4가지 습관",
+          "summary": "날씨가 추워지면 외출을 줄이고 따뜻한 실내에서 보내는 시간이 많아진다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_620c8a2eecbba719",
+          "url": "https://kormedi.com/2928428/",
+          "medium": "news",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "publishedAt": "2026-12-22T13:05:00+09:00"
+        },
+        {
+          "title": "아침식사 결식률 추이, 2014–2023년",
+          "summary": "",
+          "source": "pmc.ncbi.nlm.nih.gov",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_6e0551c648038bd0",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12272780/",
+          "medium": "research",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2025-01-09T09:00:00+09:00"
+        },
+        {
+          "title": "“몸에 좋다길래 챙겼는데”… 신장에 오히려 부담되는 뜻밖의 습관",
+          "summary": "건강을 챙기려고 시작한 습관도 콩팥 상태에 따라 부담이 될 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_191e6c169cad375d",
+          "url": "https://kormedi.com/2925672/",
+          "medium": "news",
+          "discoveredAt": "2026-12-23T16:02:23+09:00",
+          "publishedAt": "2026-12-23T13:06:00+09:00"
+        },
+        {
+          "title": "“고기 대신 ‘이 버섯’ 먹었더니”⋯체중도 허리둘레도 줄었다고?",
+          "summary": "고기볶음을 할 때 고기 몇 점을 덜고 큼직하게 썬 양송이 한 줌을 넣어보자.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_de5daa53a78d05c4",
+          "url": "https://kormedi.com/2929182/",
+          "medium": "news",
+          "discoveredAt": "2026-12-23T16:02:23+09:00",
+          "publishedAt": "2026-12-23T12:05:00+09:00"
+        }
+      ]
+    }
+  }
+}
