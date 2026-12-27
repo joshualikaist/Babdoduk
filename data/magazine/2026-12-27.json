@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T15:59:51+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "윤주모 돼지불백 레시피｜성북동 기사식당 스타일 돼지고기 간장불고기 만들기",
+    "summary": "최근 SNS에서 화제가 된 흑백요리사 술 빚는 윤주모의 돼지불백 레시피를 소개합니다.",
+    "source": "기록하는 인간 (요리)",
+    "sourceId": "blog-cultureagora",
+    "candidateId": "c_de059eb4b7fd9a43",
+    "url": "https://cultureagora.tistory.com/548",
+    "medium": "blog",
+    "discoveredAt": "2026-12-27T15:59:51+09:00",
+    "publishedAt": "2026-12-27T06:30:31+09:00",
+    "image": "https://blog.kakaocdn.net/dn/njRUL/dJMcaclqPtZ/99snKUh0JcO1c85wdVRsiK/img.png",
+    "imageSource": "feed_html",
+    "trendEvidence": [
+      "explicit_source_claim",
+      "corroborated"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "\"감기약 먹고 진통제 또?\"…편의점 약 '이것' 주의",
+          "summary": "정부가 편의점에서 판매하는 안전상비의약품을 확대하기로 했다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_8ed616ccc6ae0e5d",
+          "url": "https://www.newsis.com/view/NISX20261224_0003923709",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T18:01:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim"
+          ]
+        },
+        {
+          "title": "30대 남성 ‘신장’ 망가진 결정적 이유… “혈압약 안 먹었다”",
+          "summary": "혈압이 높다면 적극적으로 치료를 받아야 한다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_7db8d64de41b2666",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122302659.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T00:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "키 170cm에 90kg인데⋯美선 먹는 비만약 처방 대상, 日선 안 될 수도",
+          "summary": "일라이 릴리의 먹는 비만 치료제 파운데요(성분명 오르포글리프론)의 미국 판매용 약병과 알약 확대 이미지.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d9fc0ee9637c0f1c",
+          "url": "https://kormedi.com/2932002/",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T12:33:06+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "\"방사능 음료에 납 화장품까지\"…건강에 좋다고 믿었던 최악의 물질들",
+          "summary": "강주연 인턴 기자 = 과거 인류가 건강과 아름다움을 유지하기 위해 방사성 물질을 마시고 얼굴에 납과 수은을 발랐던 사례가 소개됐다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_6c8ed69989795662",
+          "url": "https://www.newsis.com/view/NISX20261223_0003921358",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T00:00:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "위고비·마운자로, 식욕 너무 떨어지면 위험⋯일본, 부작용 경고 강화",
+          "summary": "일본 후생노동성이 위고비·마운자로 등 GLP-1 계열 치료제의 심한 식욕감퇴를 중대한 부작용으로 추가하고 영양장애·케톤산증 위험을 경고했다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_5ae9576c635a6bc8",
+          "url": "https://kormedi.com/2931561/",
+          "medium": "news",
+          "discoveredAt": "2026-12-25T16:34:59+09:00",
+          "publishedAt": "2026-12-25T09:09:29+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "새우 자숙 문어 감바스 파스타 만들기 요리 레시피",
+          "summary": "올해 시할머니 제사가 크리마스 이브였습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_c01cde05b5ff93fc",
+          "url": "https://twins0807.tistory.com/entry/%EC%83%88%EC%9A%B0-%EC%9E%90%EC%88%99-%EB%AC%B8%EC%96%B4-%EA%B0%90%EB%B0%94%EC%8A%A4-%ED%8C%8C%EC%8A%A4%ED%83%80-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T19:32:05+09:00",
+          "image": "https://blog.kakaocdn.net/dn/cbv90A/dJMcadR9Gxo/2PwAIIvKu2410lrzPWiNr0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "차승원 김치볶음밥 레시피｜스팸 굴소스 김치볶음밥 맛있게 만드는 법",
+          "summary": "KBS 에서 차승원이 초간단 김치볶음밥 레시피를 공개했는데요.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_b16a5f621ad4f30c",
+          "url": "https://cultureagora.tistory.com/560",
+          "medium": "blog",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T09:40:15+09:00",
+          "image": "https://blog.kakaocdn.net/dn/9c7Ol/dJMcahG5bVH/2Kf3kHOUHAkJeVfzUjykB1/img.png",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "편스토랑 차승원 육개장 레시피｜소고기 양지로 간단하게 끓이는 얼큰한 대파 육개장 만드는 법",
+          "summary": "날이 추워지니 뜨끈한 한 그릇이 생각나지 않나요?",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_a96b7202df077775",
+          "url": "https://cultureagora.tistory.com/556",
+          "medium": "blog",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T14:30:38+09:00"
+        },
+        {
+          "title": "이건 만드는 게 진짜 많이 쌉니다.",
+          "summary": "초간단 새우찜을 만들어 보자 [재료] 찜용 콩나물, 냉동 새우, 대파, 전분 [만드는 법] 1. 팬에 찜용 콩나물 300g을 깔고 큼지막하게 썬 대파 1대와 냉동 새우 두 줌을 올린다.",
+          "source": "자취요리신",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_d607863b131ff9b0",
+          "url": "https://www.youtube.com/watch?v=kjhHuukEUmg",
+          "medium": "youtube",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T19:53:27+09:00"
+        },
+        {
+          "title": "19 Easy and Budget-Friendly New Year’s Eve Recipes",
+          "summary": "December can be an expensive month, and I’d much rather put a little money toward the year ahead than spend it all on…",
+          "source": "Budget Bytes",
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_511711aec6a89390",
+          "url": "https://www.budgetbytes.com/new-years-eve-recipes/",
+          "medium": "blog",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T23:30:00+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "과일 갈아먹고플 때, 혈당 덜 올리는 비결… ‘이것’ 넣어라",
+          "summary": "과일은 갈아 마시면 혈당이 빠르게 오른다고 알려졌다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_e60099199d20745c",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/24/2026122402359.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T07:00:00+09:00"
+        },
+        {
+          "title": "“고구마에 ‘이것’ 더하니 찰떡궁합”…혈당 덜 오르고 영양까지 챙긴다고?",
+          "summary": "고구마의 퍽퍽함을 덜고 싶다면 동치미, 단백질을 보태고 싶다면 삶은 달걀, 그리고 주황빛 호박고구마의 영양을 살리려면 견과류가 잘 어울린다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_3df213103cbd3313",
+          "url": "https://kormedi.com/2930292/",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T08:05:00+09:00"
+        },
+        {
+          "title": "고지혈증 관리에 좋은 채소 3가지, 아스파라거스·셀러리·브로콜리 효능",
+          "summary": "고지혈증 관리에 좋은 채소 3가지, 아스파라거스·셀러리·브로콜리 효능 혈관 건강을 지키려면 기름진 음식을 줄이는 것만큼 채소를 충분히 섭취하는 식습관도 중요합니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_f7ee0ceb5f24e1c3",
+          "url": "https://heysukim114.tistory.com/entry/%EA%B3%A0%EC%A7%80%ED%98%88%EC%A6%9D-%EA%B4%80%EB%A6%AC%EC%97%90-%EC%A2%8B%EC%9D%80-%EC%B1%84%EC%86%8C-3%EA%B0%80%EC%A7%80-%EC%95%84%EC%8A%A4%ED%8C%8C%EB%9D%BC%EA%B1%B0%EC%8A%A4%C2%B7%EC%85%80%EB%9F%AC%EB%A6%AC%C2%B7%EB%B8%8C%EB%A1%9C%EC%BD%9C%EB%A6%AC-%ED%9A%A8%EB%8A%A5",
+          "medium": "blog",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T00:00:12+09:00"
+        },
+        {
+          "title": "겨울 간식 3총사 ‘호떡·붕어빵·호빵’의 유혹…뱃살·혈당 관리 어떻게?",
+          "summary": "겨울 대표 간식 붕어빵, 호떡, 호빵을 무심코 집어 먹다가는 살이 훅 찔 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_64d83a4cf6094581",
+          "url": "https://kormedi.com/2930909/",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T16:05:00+09:00"
+        },
+        {
+          "title": "먹고 마실 일 많은 연말, 당뇨병 환자가 지킬 4가지 수칙",
+          "summary": "크리스마스와 연말을 맞아 각종 모임과 외식이 늘어나는 시기다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_e0faac88bc774363",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/24/2026122402452.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T15:00:00+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "지방간 걱정에 야식 끊었는데⋯밥 빨리 먹는 게 더 문제?",
+          "summary": "점심시간에 노트북으로 일하면서 라면을 허겁지겁 먹는 직장인.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f4faba8428c00109",
+          "url": "https://kormedi.com/2931971/",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T10:01:11+09:00",
+          "image": "https://kormedi.com/wp-content/uploads/2026/12/unnamed-file-392-edited.jpg",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "무엇을, 어떻게, 얼마나 먹을까… ‘맞춤형 건강 식단’ 21종 나왔다",
+          "summary": "농촌진흥청(청장 이승돈) 국립식량과학원은 농림축산식품부, 서울대학교와 일상에서 쉽게 따라 할 수 있는 건강 식단을 개발하고 ‘쉽게, 맛있게, 건강하게-건강 식단 안내서(가이드북)’를 발간했다.최근 1인 가구 증가와…",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_e38bd51eec68889f",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36893",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-27T20:00:00+09:00"
+        },
+        {
+          "title": "“체중 관리할 때 굶지 마세요”⋯살 뺄 때 도움되는 식품 3가지",
+          "summary": "고추의 캡사이신이 장에서 지방이 흡수되는 양을 줄일 수 있다는 연구가 나왔다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_16027291ada09858",
+          "url": "https://kormedi.com/2930809/",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T22:05:00+09:00"
+        },
+        {
+          "title": "“뜨끈한 국밥 당기는데”⋯뚝배기 나오자마자, 나트륨 더하는 ‘이 습관’은?",
+          "summary": "뜨거운 국밥이 나오면 새우젓을 넣기 전에 먼저 한 숟가락 떠서 잠깐 식혀 맛보자.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_14b9790f610a95f1",
+          "url": "https://kormedi.com/2930799/",
+          "medium": "news",
+          "discoveredAt": "2026-12-27T15:59:51+09:00",
+          "publishedAt": "2026-12-26T17:01:00+09:00"
+        },
+        {
+          "title": "“열량 걱정에 멀리했는데”⋯당뇨 위험 낮추고 장까지 지키는 ‘이 간식’은?",
+          "summary": "장은 음식물을 소화, 흡수하는 데 그치지 않고 몸을 지키는 면역 기능에도 깊이 관여한다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_1d32258691eeb7d3",
+          "url": "https://kormedi.com/2928653/",
+          "medium": "news",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "publishedAt": "2026-12-22T07:01:00+09:00"
+        }
+      ]
+    }
+  }
+}
