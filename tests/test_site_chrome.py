@@ -17,6 +17,7 @@ def test_every_page_carries_the_shared_nav_and_footer():
 
 def copy_stamped_files(tmp_path):
     """What the sync reads besides the pages: the scripts and stylesheets it stamps."""
+    shutil.copy(ROOT / "vercel.json", tmp_path / "vercel.json")
     for folder in ("js", "css"):
         shutil.copytree(ROOT / folder, tmp_path / folder, dirs_exist_ok=True, ignore=shutil.ignore_patterns("vendor"))
 

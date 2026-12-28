@@ -1,5 +1,7 @@
 (function (global) {
   'use strict';
+  // No personal features on other campuses or the school selection screen.
+  if (global.babdodukSchool === 'cnu' || global.babdodukSchool === null) return;
 
   var SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js';
   var SDK_INTEGRITY = 'sha384-iLddHTLokph6Omwoyid4XKxHaWa6w41BnoEj0q5oOrzmYPpHIKt1wyjReA7s//pP';

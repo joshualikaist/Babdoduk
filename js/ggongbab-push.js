@@ -1,5 +1,7 @@
 (function (global) {
   'use strict';
+  // No personal features on other campuses or the school selection screen.
+  if (global.babdodukSchool === 'cnu' || global.babdodukSchool === null) return;
 
   var VAPID_PUBLIC_KEY = 'BEfX71XgdO8TANAExCRNO-a4XUUTlSnN3TwuOOvUxepyCwajiYW-1JUoobGNies2RRsRBjUTvNj1H4IoDEtQc38';
   var HOSTS = ['babdoduk-lab.vercel.app', 'www.babdodukms.com', 'babdodukms.com'];

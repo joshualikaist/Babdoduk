@@ -2,7 +2,410 @@
   var MEALS = ['breakfast', 'lunch', 'dinner'];
   var cnu = global.babdodukSchool === 'cnu';
   var local = cnu && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
+  // Refreshed by scripts/stage_cnu_meals.py. Only dated menu rows are eligible.
+  var labWeek = {
+    "checked": "2026-12-29 03:24 KST",
+    "days": [
+      {
+        "date": "2026-12-28",
+        "rows": [
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "소고기국밥(beef included)",
+              "메추리알장조림",
+              "풋고추된장무침",
+              "쑥앙금절편",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "차조밥",
+              "감자다시마국",
+              "짬뽕불고기(pork included)",
+              "만두탕수(pork included)",
+              "목이버섯겨자채",
+              "천사채샐러드",
+              "백김치"
+            ]
+          },
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4500)",
+            "items": [
+              "제육야채덮밥(pork included)",
+              "맑은우동국물",
+              "만두튀김/초간장(pork included)",
+              "요쿠르트",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4000)",
+            "items": [
+              "치즈닭갈비덮밥(chicken included)",
+              "왕새우튀김"
+            ]
+          },
+          {
+            "name": "제4학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "부대찌개(pork included)",
+              "돈불고기(pork included)",
+              "연두부&양념장",
+              "새송이들깨무침",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "생활과학대학",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "삼겹살김치볶음밥(pork included)",
+              "유부된장국",
+              "떡갈비(pork included)",
+              "햄겨자채(pork included)",
+              "단무지"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "석식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "꼬치어묵우동",
+              "고추마요치킨너겟(chicken included)",
+              "망고샐러드",
+              "단무지"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-29",
+        "rows": [
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "닭볶음탕백반(chicken included)",
+              "맑은미역국",
+              "타코야끼",
+              "콩나물무침",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "흑미밥",
+              "어묵무국",
+              "돼지고기김치볶음(pork included)",
+              "온두부&양념장",
+              "비엔나브로콜리볶음(pork included)",
+              "미역줄기볶음",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(5500)",
+            "items": [
+              "고구마치즈돈까스(pork included)"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4000)",
+            "items": [
+              "고기국수(pork included)",
+              "명란마요주먹밥"
+            ]
+          },
+          {
+            "name": "제4학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "목살필라프&계란후라이(pork included)",
+              "맑은우동국물",
+              "치킨까스유린기(chicken included)",
+              "들기름막국수",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "생활과학대학",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "우삼겹갈비탕(beef included)",
+              "실곤약야채무침",
+              "온두부&양념장",
+              "비엔나어묵조림(pork included)",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "석식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "안동찜닭덮밥(chicken included)",
+              "두부된장국",
+              "미니돈까스강정(pork included)",
+              "숙주나물",
+              "배추김치"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-30",
+        "rows": [
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "미니샤브전골(beef included)",
+              "춘권튀김",
+              "단호박샐러드",
+              "깻잎지",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "매주 수요일은 현미 먹는 날",
+              "시금치된장국",
+              "닭볶음탕(chicken included)",
+              "뿌리채소맛탕",
+              "백김치도토리묵무침",
+              "오이실곤약냉채",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4500)",
+            "items": [
+              "손만두국(pork included)",
+              "비엔나케찹조림(pork included)",
+              "도시락김",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4000)",
+            "items": [
+              "일식커리&돈까스(pork included)",
+              "닭다리오븐구이(볼케이노소스)(chicken included)"
+            ]
+          },
+          {
+            "name": "제4학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "야채볶음밥",
+              "나가사키짬뽕국",
+              "짜장소스(pork included)",
+              "비빔만두(pork included)",
+              "요구르트",
+              "단무지"
+            ]
+          },
+          {
+            "name": "생활과학대학",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "고구마치즈돈까스(pork included)",
+              "맑은우동국물",
+              "토마토푸실리볶음",
+              "망고샐러드",
+              "배추김치"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "석식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "쌀밥",
+              "참치김치찌개",
+              "함박스테이크(pork included)",
+              "어묵잡채말이튀김",
+              "매콤콩나물무침",
+              "깍두기"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2026-12-31",
+        "rows": [
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "순두부육개장(beef included)",
+              "찹쌀탕수육(pork included)",
+              "청포묵김가루무침",
+              "백목이겨자무침",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "직원",
+            "label": "정식(6000)",
+            "items": [
+              "쌀밥",
+              "닭다리백숙(chicken included)",
+              "백순대볶음",
+              "치커리무침",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제2학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4500)",
+            "items": [
+              "목살필라프&계란후라이(pork included)",
+              "맑은우동국물",
+              "쥬스",
+              "깍두기"
+            ]
+          },
+          {
+            "name": "제3학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(4000)",
+            "items": [
+              "만두전골(pork included)",
+              "어니언치킨(chicken included)"
+            ]
+          },
+          {
+            "name": "제4학생회관",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "치즈닭갈비덮밥(chicken included)",
+              "유부된장국",
+              "우동볶이",
+              "타코야끼",
+              "단무지"
+            ]
+          },
+          {
+            "name": "생활과학대학",
+            "meal": "중식",
+            "audience": "학생",
+            "label": "정식(6000)",
+            "items": [
+              "목살필라프&계란후라이(pork included)",
+              "유부된장국",
+              "피쉬앤칩스",
+              "곤약우동샐러드",
+              "배추김치"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-01-01",
+        "rows": []
+      },
+      {
+        "date": "2027-01-02",
+        "rows": []
+      }
+    ]
+  };
   var cnuData = local ? JSON.parse(local.textContent) : null;
+  var KST_OFFSET = 9 * 60;
+  const liveCnu = !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
+  const refreshed = new Map();
+  if (liveCnu) {
+    const week = weekDates(ymd(toKst()));
+    cnuData = { days: labWeek.days.filter(day => week.includes(day.date)) };
+  }
+
+  function refreshCnu(date) {
+    if (!liveCnu) return Promise.resolve();
+    const prior = refreshed.get(date);
+    if (prior && Date.now() < prior.expires) return prior.request;
+    const entry = { expires: Date.now() + 3600000 };
+    entry.request = fetch('/api/cnu-menu?date=' + date, {
+      credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(7800)
+    }).then(res => {
+      if (!res.ok) throw new Error('unavailable');
+      return res.json();
+    }).then(day => {
+      if (day.date !== date || !Array.isArray(day.rows) || typeof day.checked !== 'string' ||
+          !day.rows.every(row => places.some(place => place[2] === row.name) &&
+            ['직원','학생'].includes(row.audience) && ['조식','중식','석식'].includes(row.meal) &&
+            typeof row.label === 'string' && Array.isArray(row.items) &&
+            row.items.every(item => typeof item === 'string'))) throw new Error('invalid menu');
+      cnuData.days = cnuData.days.filter(old => old.date !== date).concat(day);
+    }).catch(() => { entry.expires = Date.now() + 60000; });
+    refreshed.set(date, entry);
+    return entry.request;
+  }
   const places = [
     ['W8-2', 'hall1', '제1학생회관', 37, 71],
     ['E5', 'hall2', '제2학생회관', 80, 68],
@@ -45,7 +448,6 @@
     FAVORITES_KEY += '-cnu';
     MEAL_KEY += '-cnu';
   }
-  var KST_OFFSET = 9 * 60;
 
   function t(key, fallback) {
     var lang = global.babdodukGetLang ? global.babdodukGetLang() : 'ko';
@@ -130,7 +532,7 @@
   function loadTodayMenu(getJson, now, urls) {
     urls = urls || {};
     var todayIso = ymd(now || toKst());
-    if (cnu) return Promise.resolve(cnuMenu(todayIso, '학생'));
+    if (cnu) return refreshCnu(todayIso).then(() => cnuMenu(todayIso, '학생'));
     var latestUrl = urls.latest || 'data/kaist-menu/latest.json';
     var weekUrl = urls.week || 'data/kaist-menu/week.json';
     var dayBase = urls.dayBase || 'data/kaist-menu/';
@@ -407,6 +809,11 @@
       var html = '<div class="km-head"><h2>' + esc(t('km.title', '이번 주 학식')) + '</h2></div>' + daysHtml();
       html += selectedToday() ? todayHtml() : otherDayHtml();
       if (cnu) {
+        var checked = document.getElementById('cnuChecked');
+        var selected = cnuData && cnuData.days.find(day => day.date === state.selected);
+        if (checked && cnuData) checked.textContent = selected
+          ? t('cnu.checked') + ' · ' + (selected.checked || cnuData.checked || labWeek.checked)
+          : t('cnu.unavailable');
         var source = document.getElementById('cnuSource');
         if (source) source.href = 'https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=' + state.selected.replaceAll('-', '.');
         if (!cnuData) html = '<div class="gg-state">' + esc(t('cnu.unavailable')) + '</div>';
@@ -535,9 +942,25 @@
         render();
       });
     }
+    function updateCnuDay(date) {
+      if (!liveCnu) return;
+      const prior = refreshed.get(date);
+      if (prior && Date.now() < prior.expires) return;
+      refreshCnu(date).then(() => {
+        delete state.days[date];
+        if (date === state.today) {
+          state.data = options.getData();
+          emit();
+        }
+        if (state.selected !== date) return;
+        if (date === state.today) render();
+        else loadDay(date);
+      });
+    }
     function selectDate(date) {
       if (state.week.indexOf(date) < 0) return;
       state.selected = date;
+      updateCnuDay(date);
       var entry = state.days[date];
       if (!isToday(date, state.today) && (!entry || entry.status === 'failed' || entry.status === 'none')) {
         loadDay(date);
@@ -616,6 +1039,7 @@
       render();
     }
     load();
+    updateCnuDay(today);
     return {
       mount: mount,
       snapshot: snapshot,

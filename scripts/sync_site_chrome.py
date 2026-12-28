@@ -34,6 +34,7 @@ A stale stamp is drift, like a stale nav (docs/DEPLOYMENT_AND_BRANCHES.md).
 from __future__ import annotations
 
 import argparse
+import base64
 import difflib
 import hashlib
 import json
@@ -364,11 +365,36 @@ def rendered_scripts() -> dict[str, str]:
     raise SystemExit(f"the module imports do not settle (an import cycle?): {modules}")
 
 
+def with_script_hashes(pages: dict[str, str]) -> str:
+    """Authorize the exact inline scripts, including import maps, after stamping."""
+    hashes = set()
+    for name in PAGES:
+        for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script\s*>", pages[name], re.I | re.S):
+            if re.search(r"\bsrc\s*=", attrs, re.I):
+                continue
+            digest = hashlib.sha256(body.encode("utf-8")).digest()
+            hashes.add("'sha256-" + base64.b64encode(digest).decode("ascii") + "'")
+    if not hashes:
+        raise ValueError("No page scripts found")
+    # Preserve unrelated routes and the external SDK allowlist verbatim.
+    config = (ROOT / "vercel.json").read_text(encoding="utf-8")
+    def update(match):
+        sources = [s for s in match[1].split() if not s.startswith("'sha256-")]
+        if "'unsafe-inline'" in sources or "'unsafe-eval'" in sources:
+            raise ValueError("Unsafe script source")
+        return "script-src " + " ".join(sources + sorted(hashes)) + ";"
+    config, count = re.subn(r"script-src ([^;]+);", update, config)
+    if count != 1:
+        raise ValueError("Expected one HTML script policy")
+    return config
+
+
 def rendered_files() -> dict[str, str]:
     """Every file the sync writes, as it should be: the scripts first (their stamps go into the pages), then
     the pages."""
     out = rendered_scripts()
     out.update({page: stamp_page(page, synced(page), out) for page in PAGES})
+    out["vercel.json"] = with_script_hashes(out)
     return out
 
 

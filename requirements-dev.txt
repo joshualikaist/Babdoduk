@@ -7,3 +7,15 @@ jsonschema==4.26.0
 # Parallel test workers for scripts/check_all.py (owner 2026-11-12: checks took too long). Optional: without
 # it the same tests run one after another.
 pytest-xdist==3.6.1
+
+# Pin the direct dependencies inherited from the collector for development and CI.
+# Production collector environments install requirements-ggongbab.txt independently.
+openai==3.33.0
+pydantic==2.14.1
+pytest==9.1.1
+requests==2.34.2
+playwright==1.64.0
+pypdfium2==5.14.0
+olefile==0.47
+pillow==13.0.0
+zxing-cpp==3.1.1

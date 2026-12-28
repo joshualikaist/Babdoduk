@@ -37,12 +37,14 @@
   };
   var school = new URLSearchParams(location.search).get('school');
   var isHome = !!document.getElementById('schoolEntry');
+  const validGuide = name => name === 'hanbat' || name === 'hannam';
   if (isHome && location.pathname.endsWith('/') && school === null) {
     try { school = localStorage.getItem('babdoduk-school'); } catch (e) {}
-  } else if (isHome && (school === 'kaist' || school === 'cnu')) {
+  } else if (isHome && (school === 'kaist' || school === 'cnu' || validGuide(school))) {
     try { localStorage.setItem('babdoduk-school', school); } catch (e) {}
   } else if (school === null) school = 'kaist';
   var sharedPage = /\/(?:index|choose|ggongbab|event|history|mukbang|privacy)\.html$/.test(location.pathname);
+  window.babdodukGuide = isHome && validGuide(school) ? school : null;
   var cnu = school === 'cnu' && (isHome || sharedPage);
   window.babdodukSchool = cnu ? 'cnu' : school === 'kaist' || !isHome ? 'kaist' : null;
   if (cnu) {
@@ -82,7 +84,7 @@
     });
   }
   var insta = document.getElementById('navInstagram');
-  if (!cnu && insta && !document.getElementById('navMy')) {
+  if (window.babdodukSchool === 'kaist' && insta && !document.getElementById('navMy')) {
     var signedIn = false;
     try {
       for (var i = 0; i < localStorage.length; i++) {

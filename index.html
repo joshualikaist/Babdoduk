@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap&text=%20%21%2C%2F0123456789ACDFJLMNOPSWabcdegilnoprstuvwy%C2%B7%EA%B8%88%EA%B8%B0%EA%B9%8C%EB%8F%84%EB%91%91%EB%93%9C%EB%A8%B9%EB%B0%A5%EB%B0%A9%EB%B3%B4%EC%84%B8%EC%98%A4%EC%9B%94%EC%9E%90%EC%A4%91%EC%A7%80%EC%A7%84%EC%BB%B5%ED%94%88%ED%95%98%ED%96%89%ED%9E%88" rel="stylesheet" />
   <!-- @end content -->
   <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
-  <link rel="stylesheet" href="css/index.css?v=680ae55700" />
+  <link rel="stylesheet" href="css/index.css?v=401ae0af71" />
 </head>
 <body class="page-home">
   <img src="images/og-babdoduk.png" alt="" width="1200" height="1200" loading="lazy" decoding="async" hidden />
@@ -71,7 +71,25 @@
         <h1 data-i18n="home.school.choose">학교를 선택하세요</h1>
         <a href="/?school=kaist"><strong>KAIST</strong><span data-i18n="home.school.kaistInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
         <a href="/?school=cnu"><strong data-i18n="home.school.cnu">충남대학교</strong><span data-i18n="home.school.cnuInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
+        <a href="/?school=hanbat"><strong data-i18n="home.school.hanbat">국립한밭대학교</strong><span data-i18n="home.school.preview">공식 식단과 공지 바로가기</span></a>
+        <a href="/?school=hannam"><strong data-i18n="home.school.hannam">한남대학교</strong><span data-i18n="home.school.preview">공식 식단과 공지 바로가기</span></a>
       </div>
+      <section class="school-guide" id="guide-hanbat" hidden>
+        <a class="school-change" href="/?school=choose" data-i18n="home.school.back">학교 목록으로</a>
+        <h1 data-i18n="home.school.hanbat">국립한밭대학교</h1>
+        <p data-i18n="home.school.guide">학교에서 공개한 정보로 연결됩니다.</p>
+        <a class="school-link" href="https://www.hanbat.ac.kr/kor/sub06_030302.do" rel="noreferrer" data-i18n="home.school.menu">학생식당 메뉴</a>
+        <a class="school-link" href="https://www.hanbat.ac.kr/prog/carteGuidance/kor/sub06_030301/C1/calendar.do" rel="noreferrer" data-i18n="home.school.staff">교직원식당 메뉴</a>
+        <a class="school-link" href="https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01" rel="noreferrer" data-i18n="home.school.news">학교 공지사항</a>
+      </section>
+      <section class="school-guide" id="guide-hannam" hidden>
+        <a class="school-change" href="/?school=choose" data-i18n="home.school.back">학교 목록으로</a>
+        <h1 data-i18n="home.school.hannam">한남대학교</h1>
+        <p data-i18n="home.school.guide">학교에서 공개한 정보로 연결됩니다.</p>
+        <a class="school-link" href="https://www.hannam.ac.kr/kor/community/community_03_1.html" rel="noreferrer" data-i18n="home.school.menu">학생식당 메뉴</a>
+        <a class="school-link" href="https://www.hannam.ac.kr/kor/life/life_05_4.html" rel="noreferrer" data-i18n="home.school.facilities">교내 식당 안내</a>
+        <a class="school-link" href="https://www.hannam.ac.kr/kor/community/community_01_1.html" rel="noreferrer" data-i18n="home.school.news">학교 공지사항</a>
+      </section>
     </div>
   </template>
 
@@ -227,11 +245,15 @@
         'cnu.allHalls': '모든 식당',
         'cnu.audience': '이용 대상',
         'cnu.board': '꽁밥 후보 검토',
+        'cnu.checkTerms': '신청 기간과 참여 대상을 원문에서 확인하세요.',
         'cnu.checked': '자료 확인',
         'cnu.clear': '초기화',
+        'cnu.cs': '컴퓨터인공지능학부 공지',
         'cnu.draw': '메뉴 뽑기',
         'cnu.error': '불러오지 못했어요. 다시 시도해 주세요.',
         'cnu.event': '행사일',
+        'cnu.example': '지난 행사 · 2026년 11월 5일 기업 탐방은 HUSS 참여학과 재학생 중 신청자에게 점심과 간식을 제공한다고 안내했어요.',
+        'cnu.explore': '식사 제공 안내 사례',
         'cnu.free': '무료 후보',
         'cnu.hall': '식당',
         'cnu.hall1': '제1학생회관',
@@ -240,12 +262,14 @@
         'cnu.hall4': '제4학생회관',
         'cnu.hallImage': '제1학생회관 메뉴판 · 적용일 미표기',
         'cnu.humanities': '인문대학',
+        'cnu.huss': '인문사회 HUSS 프로그램',
         'cnu.industry': '산학연교육연구관',
         'cnu.library': '도서관',
         'cnu.life': '생활과학대학',
         'cnu.map': '지도에서 보기',
         'cnu.mapSource': '공식 안내도 PDF',
         'cnu.more': '더 보기',
+        'cnu.moreSources': '행사와 프로그램 찾아보기',
         'cnu.news': '충남대 새소식',
         'cnu.noConfirmed': '확정된 꽁밥 일정이 없어요',
         'cnu.noEvents': '오늘 이후 무료 후보가 없어요.',
@@ -406,11 +430,20 @@
         'home.menu.stale': '오늘 메뉴는 아직 올라오지 않았어요',
         'home.menu.today': '오늘 {n}곳',
         'home.menu.weekend': '주말엔 학식이 없어요',
+        'home.school.back': '학교 목록으로',
         'home.school.change': '학교 변경',
         'home.school.choose': '학교를 선택하세요',
         'home.school.cnu': '충남대학교',
         'home.school.cnuInfo': '꽁밥 일정과 지도, 오늘의 학식',
+        'home.school.facilities': '교내 식당 안내',
+        'home.school.guide': '학교에서 공개한 정보로 연결됩니다.',
+        'home.school.hanbat': '국립한밭대학교',
+        'home.school.hannam': '한남대학교',
         'home.school.kaistInfo': '꽁밥 일정과 지도, 오늘의 학식',
+        'home.school.menu': '학생식당 메뉴',
+        'home.school.news': '학교 공지사항',
+        'home.school.preview': '공식 식단과 공지 바로가기',
+        'home.school.staff': '교직원식당 메뉴',
         'home.title': 'KAIST에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
         'home.wc.cta.live': '지금 하기',
         'home.wc.cta.soon': '자세히 보기',
@@ -474,11 +507,15 @@
         'cnu.allHalls': 'All cafeterias',
         'cnu.audience': 'Diners',
         'cnu.board': 'Review possible giveaways',
+        'cnu.checkTerms': 'Check eligibility and deadlines on the official pages.',
         'cnu.checked': 'Last checked',
         'cnu.clear': 'Reset',
+        'cnu.cs': 'Computer Science and AI notices',
         'cnu.draw': 'Pick a dish',
         'cnu.error': 'Could not load. Please try again.',
         'cnu.event': 'Event date',
+        'cnu.example': 'Past event · The Nov 5, 2026 company tour offered lunch and snacks to registered students in participating HUSS departments.',
+        'cnu.explore': 'Example of a meal benefit',
         'cnu.free': 'Possible giveaways',
         'cnu.hall': 'Cafeteria',
         'cnu.hall1': 'Student Hall 1',
@@ -487,12 +524,14 @@
         'cnu.hall4': 'Student Hall 4',
         'cnu.hallImage': 'Hall 1 menu board · undated',
         'cnu.humanities': 'Humanities',
+        'cnu.huss': 'Humanities and Social Sciences programs',
         'cnu.industry': 'Industry–University Research',
         'cnu.library': 'Library',
         'cnu.life': 'Human Ecology',
         'cnu.map': 'Show on map',
         'cnu.mapSource': 'Official map PDF',
         'cnu.more': 'Show more',
+        'cnu.moreSources': 'Explore campus programs',
         'cnu.news': 'Campus news',
         'cnu.noConfirmed': 'No confirmed giveaways',
         'cnu.noEvents': 'No potential giveaways from today onward.',
@@ -653,11 +692,20 @@
         'home.menu.stale': 'Today’s menu is not posted yet',
         'home.menu.today': '{n} cafeterias today',
         'home.menu.weekend': 'No cafeteria meals on weekends',
+        'home.school.back': 'All schools',
         'home.school.change': 'Change school',
         'home.school.choose': 'Choose your school',
         'home.school.cnu': 'Chungnam National University',
         'home.school.cnuInfo': 'Free food calendar, map and daily menus',
+        'home.school.facilities': 'Campus dining guide',
+        'home.school.guide': 'These links open the university’s official pages.',
+        'home.school.hanbat': 'Hanbat National University',
+        'home.school.hannam': 'Hannam University',
         'home.school.kaistInfo': 'Free food calendar, map and daily menus',
+        'home.school.menu': 'Student cafeteria menu',
+        'home.school.news': 'University notices',
+        'home.school.preview': 'Official menus and notices',
+        'home.school.staff': 'Staff cafeteria menu',
         'home.title': 'What should we eat<br /><span class="home-title-mark">at KAIST today?</span>',
         'home.wc.cta.live': 'Play now',
         'home.wc.cta.soon': 'Preview',
@@ -716,13 +764,19 @@
       }
     };
   </script>
-  <script src="js/site.js?v=3a01335b47"></script>
+  <script src="js/site.js?v=5c1fdc85bc"></script>
   <!-- @end i18n -->
   <script>
     (function () {
       const template = document.getElementById('schoolEntry');
       if (!window.babdodukSchool) {
         document.body.classList.add('school-view');
+        const guide = window.babdodukGuide;
+        if (guide) {
+          template.content.getElementById('schoolPicker').remove();
+          template.content.getElementById('guide-' + guide).hidden = false;
+        }
+        template.content.querySelectorAll('.school-guide[hidden]').forEach(el => el.remove());
         document.getElementById('main').replaceChildren(template.content);
         window.babdodukApplyLang(window.babdodukGetLang());
       } else if (window.babdodukSchool === 'cnu') {
@@ -738,11 +792,11 @@
     })();
   </script>
   <script src="js/worldcup-gate.js?v=529b6a27b2"></script>
-  <script src="js/kaist-menu.js?v=2f32f10c59"></script>
+  <script src="js/kaist-menu.js?v=f89c21dafd"></script>
   <script src="js/ggongbab-select.js?v=7c434addcd"></script>
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
-  <script src="js/ggongbab-push.js?v=3f85a17e6f"></script>
+  <script src="js/ggongbab-push.js?v=0b657adf9b"></script>
   <script src="js/home-calendar.js?v=e0a9884878"></script>
   <script src="js/home.js?v=0eb53232d5"></script>
   <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>

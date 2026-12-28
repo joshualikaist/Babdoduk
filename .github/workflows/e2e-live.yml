@@ -67,8 +67,8 @@ jobs:
           done
           echo "::error::Timed out after 15 minutes waiting for $VERCEL_CONTEXT to succeed for ${{ github.sha }} (last state: $state)."
           exit 1
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - name: Install Playwright and its Chromium
@@ -110,7 +110,7 @@ jobs:
         run: python scripts/e2e_quality.py --base https://babdoduk-lab.vercel.app --out .local/e2e-live
       - name: Upload reports and failure screenshots
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-live-${{ github.run_id }}
           path: .local/e2e-live/
