@@ -1,58 +1,58 @@
 {
   "schemaVersion": 1,
-  "weekStart": "2026-12-21",
-  "weekEnd": "2026-12-27",
-  "generatedAt": "2026-12-27T16:17:03+09:00",
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "generatedAt": "2026-12-28T09:18:31+09:00",
   "timezone": "Asia/Seoul",
   "days": [
     {
-      "date": "2026-12-21",
+      "date": "2026-12-28",
       "available": true,
       "restaurantCount": 8,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-21T19:47:06+09:00"
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-29",
       "available": true,
       "restaurantCount": 8,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-22T16:47:12+09:00"
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
     },
     {
-      "date": "2026-12-23",
-      "available": true,
-      "restaurantCount": 8,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-23T19:33:00+09:00"
-    },
-    {
-      "date": "2026-12-24",
+      "date": "2026-12-30",
       "available": true,
       "restaurantCount": 8,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-24T16:35:37+09:00"
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
     },
     {
-      "date": "2026-12-25",
+      "date": "2026-12-31",
       "available": true,
-      "restaurantCount": 5,
-      "status": "STALE_SAVED_DATA",
-      "fetchedAt": "2026-12-25T16:48:23+09:00"
-    },
-    {
-      "date": "2026-12-26",
-      "available": true,
-      "restaurantCount": 5,
+      "restaurantCount": 8,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-26T16:22:32+09:00"
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
     },
     {
-      "date": "2026-12-27",
+      "date": "2027-01-01",
       "available": true,
       "restaurantCount": 4,
       "status": "AVAILABLE",
-      "fetchedAt": "2026-12-27T16:17:03+09:00"
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
+    },
+    {
+      "date": "2027-01-02",
+      "available": true,
+      "restaurantCount": 4,
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
+    },
+    {
+      "date": "2027-01-03",
+      "available": true,
+      "restaurantCount": 4,
+      "status": "AVAILABLE",
+      "fetchedAt": "2026-12-28T09:18:31+09:00"
     }
   ]
 }
