@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2027-01-02",
   "dateLabel": "1월 2일",
-  "fetchedAt": "2026-12-28T09:18:31+09:00",
+  "fetchedAt": "2026-12-28T17:10:32+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -95,7 +95,7 @@
       "dinner": {
         "hours": "",
         "items": [
-          "마파두부덮밥5,10,6",
+          "돈불고기볶음밥10,5,6,2,13",
           "맑은팽이국5,6",
           "패스츄리핫도그15,10,16,5,6,2,1,12",
           "짜사이무침",

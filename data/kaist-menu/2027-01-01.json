@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2027-01-01",
   "dateLabel": "1월 1일",
-  "fetchedAt": "2026-12-28T09:18:31+09:00",
+  "fetchedAt": "2026-12-28T17:10:32+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -96,7 +96,7 @@
         "hours": "",
         "items": [
           "김치볶음밥9,5,6",
-          "미역장국5,6",
+          "미역국5,6",
           "계란후라이1,5",
           "함박스테이크*소스5,6,12,10,15,2,16",
           "단무지13",
