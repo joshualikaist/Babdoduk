@@ -35,6 +35,34 @@
   window.babdodukGetLang = function () {
     return document.documentElement.lang === 'en' ? 'en' : 'ko';
   };
+  var school = new URLSearchParams(location.search).get('school');
+  var isHome = !!document.getElementById('schoolEntry');
+  if (isHome && location.pathname.endsWith('/') && school === null) {
+    try { school = localStorage.getItem('babdoduk-school'); } catch (e) {}
+  } else if (isHome && (school === 'kaist' || school === 'cnu')) {
+    try { localStorage.setItem('babdoduk-school', school); } catch (e) {}
+  } else if (school === null) school = 'kaist';
+  var sharedPage = /\/(?:index|choose|ggongbab|event|history|mukbang|privacy)\.html$/.test(location.pathname);
+  var cnu = school === 'cnu' && (isHome || sharedPage);
+  window.babdodukSchool = cnu ? 'cnu' : school === 'kaist' || !isHome ? 'kaist' : null;
+  if (cnu) {
+    document.body.classList.add('school-cnu');
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (/^(index|choose|ggongbab|event|history|mukbang|privacy)\.html(#|$)/.test(href)) {
+        link.setAttribute('href', href.replace('.html', '.html?school=cnu'));
+      } else if (/^(my|tip)\.html$/.test(href)) {
+        (link.closest('li') || link).remove();
+      } else if (href === 'https://naver.me/5NeqUPzI') {
+        link.href = 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
+        (link.querySelector('[data-i18n]') || link).dataset.i18n = 'nav.cnuMap';
+      }
+    });
+    ['sources', 'tagline', 'unofficial'].forEach(function (key, i) {
+      var item = document.querySelector('[data-i18n="footer.' + key + '"]');
+      if (item) item.dataset.i18n = ['footer.cnuSources', 'footer.cnuTagline', 'footer.cnuDisclaimer'][i];
+    });
+  }
   var LAB_HOST = 'babdoduk-lab.vercel.app';
   var LAB_LINKS = [
     ['monthly.html', 'nav.labMonthly', '이달의 꽁밥왕'],
@@ -42,7 +70,7 @@
     ['panel.html', 'nav.labPanel', '가상 평가단']
   ];
   var morePanel = document.getElementById('navMorePanel');
-  if (location.hostname === LAB_HOST && morePanel) {
+  if (!cnu && location.hostname === LAB_HOST && morePanel) {
     LAB_LINKS.forEach(function (link) {
       if (morePanel.querySelector('a[href="' + link[0] + '"]')) return;
       var a = document.createElement('a');
@@ -54,7 +82,7 @@
     });
   }
   var insta = document.getElementById('navInstagram');
-  if (insta && !document.getElementById('navMy')) {
+  if (!cnu && insta && !document.getElementById('navMy')) {
     var signedIn = false;
     try {
       for (var i = 0; i < localStorage.length; i++) {

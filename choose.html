@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
-  <link rel="stylesheet" href="css/pick.css?v=d4a4f45427" />
+  <link rel="stylesheet" href="css/pick.css?v=24931b7d01" />
 </head>
 <body class="pick-body">
   <header class="site-nav" role="banner">
@@ -61,6 +61,19 @@
       <div class="pick-result" id="pickResult" hidden></div>
       <p class="pick-sr" id="pickStatus" aria-live="polite"></p>
     </section>
+    <div id="cnuTools" hidden>
+      <details id="schoolTools">
+        <summary data-i18n="cnu.tools">메뉴 뽑기와 정산</summary>
+        <button type="button" id="dishDraw" class="btn btn-secondary" data-i18n="cnu.draw">메뉴 뽑기</button>
+        <output id="dishResult" aria-live="polite"></output>
+        <form id="schoolSplit">
+          <label><span data-i18n="cnu.total">총액 (원)</span><input name="total" type="number" min="1" max="100000000" required /></label>
+          <label><span data-i18n="cnu.people">인원</span><input name="people" type="number" min="1" max="30" value="2" required /></label>
+          <button class="btn btn-primary" data-i18n="cnu.split">나눠 내기</button>
+          <output aria-live="polite"></output>
+        </form>
+      </details>
+    </div>
   </main>
 
   <footer class="site-footer" role="contentinfo">
@@ -117,6 +130,7 @@
     </div>
   </footer>
 
+  <!-- cnu-local-snapshot -->
   <!-- @i18n:strings -->
   <script>
     // Written by scripts/sync_site_chrome.py from i18n/ and data/content/; edit those, not this table.
@@ -124,6 +138,58 @@
       ko: {
         docTitle: '오늘 뭐 먹지 · 밥도둑 Babdoduk',
         'a11y.scrollProgress': '페이지 스크롤 진행',
+        'cnu.all': '모든 공지',
+        'cnu.allHalls': '모든 식당',
+        'cnu.audience': '이용 대상',
+        'cnu.board': '꽁밥 후보 검토',
+        'cnu.checked': '자료 확인',
+        'cnu.clear': '초기화',
+        'cnu.draw': '메뉴 뽑기',
+        'cnu.error': '불러오지 못했어요. 다시 시도해 주세요.',
+        'cnu.event': '행사일',
+        'cnu.free': '무료 후보',
+        'cnu.hall': '식당',
+        'cnu.hall1': '제1학생회관',
+        'cnu.hall2': '제2학생회관',
+        'cnu.hall3': '제3학생회관',
+        'cnu.hall4': '제4학생회관',
+        'cnu.hallImage': '제1학생회관 메뉴판 · 적용일 미표기',
+        'cnu.humanities': '인문대학',
+        'cnu.industry': '산학연교육연구관',
+        'cnu.library': '도서관',
+        'cnu.life': '생활과학대학',
+        'cnu.map': '지도에서 보기',
+        'cnu.mapSource': '공식 안내도 PDF',
+        'cnu.more': '더 보기',
+        'cnu.news': '충남대 새소식',
+        'cnu.noConfirmed': '확정된 꽁밥 일정이 없어요',
+        'cnu.noEvents': '오늘 이후 무료 후보가 없어요.',
+        'cnu.noResults': '조건에 맞는 공지가 없어요.',
+        'cnu.not_food': '배식 아님',
+        'cnu.notice': '공지 원문',
+        'cnu.noticeFilter': '판정',
+        'cnu.paid': '유료·구매 조건',
+        'cnu.past': '지난 무료 후보',
+        'cnu.people': '인원',
+        'cnu.pick': '학식 뽑기',
+        'cnu.posted': '게시일',
+        'cnu.preview': '로컬 검토용 · 확정된 일정이 아닙니다.',
+        'cnu.query': '제목·장소 검색',
+        'cnu.save': '저장',
+        'cnu.saved': '저장한 공지만',
+        'cnu.source': '공식 식단',
+        'cnu.split': '나눠 내기',
+        'cnu.staff': '직원',
+        'cnu.student': '학생',
+        'cnu.tools': '메뉴 뽑기와 정산',
+        'cnu.total': '총액 (원)',
+        'cnu.unavailable': '충남대 공식 식단에서 확인하세요',
+        'cnu.unclear': '확인 필요',
+        'cnu.upcoming': '오늘 이후 무료 후보',
+        'cnu.useHall': '이 식당 메뉴 보기',
+        'footer.cnuDisclaimer': '밥도둑은 개인이 운영하는 비공식 사이트로, 충남대학교나 학과의 공식 안내가 아니에요.',
+        'footer.cnuSources': '충남대학교 공식 공지와 식단을 확인하세요.',
+        'footer.cnuTagline': '충남대 꽁밥과 학식을 한곳에서',
         'footer.contact': '문의',
         'footer.copyright': '© 2026 밥도둑',
         'footer.fix': '정보 수정·삭제 요청',
@@ -141,6 +207,7 @@
         'footer.tagline': 'KAIST 꽁밥과 학식을 한곳에서',
         'footer.unofficial': '밥도둑은 개인이 운영하는 비공식 사이트로, KAIST나 학과의 공식 안내가 아니에요.',
         'nav.choose': '오늘 뭐 먹지',
+        'nav.cnuMap': '캠퍼스 안내도',
         'nav.event': '소식·이벤트',
         'nav.eventShort': '소식',
         'nav.history': '역사',
@@ -215,6 +282,58 @@
       en: {
         docTitle: 'What to eat · Babdoduk',
         'a11y.scrollProgress': 'Page scroll progress',
+        'cnu.all': 'All notices',
+        'cnu.allHalls': 'All cafeterias',
+        'cnu.audience': 'Diners',
+        'cnu.board': 'Review possible giveaways',
+        'cnu.checked': 'Last checked',
+        'cnu.clear': 'Reset',
+        'cnu.draw': 'Pick a dish',
+        'cnu.error': 'Could not load. Please try again.',
+        'cnu.event': 'Event date',
+        'cnu.free': 'Possible giveaways',
+        'cnu.hall': 'Cafeteria',
+        'cnu.hall1': 'Student Hall 1',
+        'cnu.hall2': 'Student Hall 2',
+        'cnu.hall3': 'Student Hall 3',
+        'cnu.hall4': 'Student Hall 4',
+        'cnu.hallImage': 'Hall 1 menu board · undated',
+        'cnu.humanities': 'Humanities',
+        'cnu.industry': 'Industry–University Research',
+        'cnu.library': 'Library',
+        'cnu.life': 'Human Ecology',
+        'cnu.map': 'Show on map',
+        'cnu.mapSource': 'Official map PDF',
+        'cnu.more': 'Show more',
+        'cnu.news': 'Campus news',
+        'cnu.noConfirmed': 'No confirmed giveaways',
+        'cnu.noEvents': 'No potential giveaways from today onward.',
+        'cnu.noResults': 'No matching notices.',
+        'cnu.not_food': 'Other notices',
+        'cnu.notice': 'Original notice',
+        'cnu.noticeFilter': 'Classification',
+        'cnu.paid': 'Payment required',
+        'cnu.past': 'Past candidates',
+        'cnu.people': 'People',
+        'cnu.pick': 'Pick a meal',
+        'cnu.posted': 'Posted',
+        'cnu.preview': 'Local review only. These events are unconfirmed.',
+        'cnu.query': 'Search title or venue',
+        'cnu.save': 'Save',
+        'cnu.saved': 'Saved notices only',
+        'cnu.source': 'Official menu',
+        'cnu.split': 'Split bill',
+        'cnu.staff': 'Staff',
+        'cnu.student': 'Students',
+        'cnu.tools': 'Pick a dish and split the bill',
+        'cnu.total': 'Total (KRW)',
+        'cnu.unavailable': 'Check the official CNU menu',
+        'cnu.unclear': 'Unclear',
+        'cnu.upcoming': 'From today',
+        'cnu.useHall': 'View this cafeteria',
+        'footer.cnuDisclaimer': 'Babdoduk is an unofficial site, independent of CNU and its departments.',
+        'footer.cnuSources': 'Check CNU’s official notices and cafeteria menus.',
+        'footer.cnuTagline': 'CNU free food and cafeteria menus in one place',
         'footer.contact': 'Contact',
         'footer.copyright': '© 2026 Babdoduk',
         'footer.fix': 'Ask for a fix or removal',
@@ -232,6 +351,7 @@
         'footer.tagline': 'KAIST free food and cafeteria menus in one place',
         'footer.unofficial': 'Babdoduk is an unofficial site run by an individual, not an official KAIST or department notice.',
         'nav.choose': 'What to eat',
+        'nav.cnuMap': 'Campus map',
         'nav.event': 'News & events',
         'nav.eventShort': 'News',
         'nav.history': 'History',
@@ -305,13 +425,14 @@
       }
     };
   </script>
-  <script src="js/site.js?v=2f4bd81142"></script>
+  <script src="js/site.js?v=3a01335b47"></script>
   <!-- @end i18n -->
+  <script src="js/bob-settle.js?v=e71dde8ccd"></script>
   <script src="js/food-engine.js?v=92374bcb37"></script>
-  <script src="js/kaist-menu.js?v=4b3c74f741"></script>
+  <script src="js/kaist-menu.js?v=2f32f10c59"></script>
   <script src="js/pick-photos.js?v=bf5314dc2e"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
-  <script src="js/pick.js?v=002b6b67df"></script>
+  <script src="js/pick.js?v=7361c6035c"></script>
   <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>
   <script type="module" src="js/pick-machine.js?v=0db64090ca"></script>
 </body>

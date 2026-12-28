@@ -20,7 +20,15 @@
     'bodyAttempted','bodyFetched','aiAttempted','aiCalls','fallbackCalls','aiErrors','aiSkippedDueToQuota',
     'likelyEvents','explicitFood','needsReview','notEvent','publicCount',
     'sourceDoorayCandidates','sourcePortalCandidates','sourcePublicCandidates'];
-  var TAB_KEY = 'babdoduk-foodhub-tab';
+  var cnu = window.babdodukSchool === 'cnu';
+  var TAB_KEY = cnu ? 'babdoduk-cnu-tab' : 'babdoduk-foodhub-tab';
+  var FILTER_KEY = cnu ? 'babdoduk-cnu-filter' : 'babdoduk-ggongbab-filter';
+  function showExtras() {
+    if (!cnu) return;
+    document.getElementById('cnuExtras').hidden = false;
+    document.getElementById('cnuFreeExtras').hidden = state.activeSection !== 'free';
+    document.getElementById('cnuMenuExtras').hidden = state.activeSection !== 'menu';
+  }
   var ARCHIVE_URL = 'data/ggongbab/archive/index.json';
   var ARCHIVE_WINDOW_DAYS = 30;
   var state = {
@@ -37,7 +45,7 @@
     copy: null,
     entry: { id: '', week: '', done: false, notice: null }
   };
-  var L = window.BabdodukLive;
+  var L = cnu ? null : window.BabdodukLive;
   var savedStore = L ? L.createStore() : null;
   var accountMode = '';
   if (L && window.BabdodukAccount) {
@@ -448,7 +456,7 @@
   }
   function emptyFreeHtml(now) {
     var html = '<div class="gg-state">';
-    html += '<strong>' + esc(t('gg.emptyTodayTitle', '🌵 오늘은 꽁밥 가뭄이에요')) + '</strong>';
+    html += '<strong>' + esc(t(cnu ? 'cnu.noConfirmed' : 'gg.emptyTodayTitle', '🌵 오늘은 꽁밥 가뭄이에요')) + '</strong>';
     html += '<span class="gg-empty-menu">' + emptyMenuHtml() + '</span>';
     html += '<button type="button" class="km-cta" data-hub-tab="menu">' + esc(t('gg.toMenu', '오늘 학식 보러가기')) + '</button></div>';
     return html;
@@ -707,6 +715,7 @@
     return html + '</section>';
   }
   function freePaneHtml(now) {
+    if (cnu) return '<div class="gg-live"><div class="gg-feed">' + emptyFreeHtml(now) + '</div></div>';
     var html = entryNoticeHtml() + savedHtml(now);
     if (state.free.status === 'ready') html += radarHtml(now);
     else if (state.free.status === 'loading') html += '<div class="gg-skeleton gg-radar-skeleton"></div>';
@@ -794,7 +803,7 @@
     var focus = focusSelector();
     var html = '<header class="gg-hero"><h1>' + esc(t('ggongbab.title', '오늘의 꽁밥')) + '</h1>';
     html += metricHtml(now);
-    html += newNoticeHtml();
+    if (!cnu) html += newNoticeHtml();
     html += '</header>';
     html += tabsHtml();
     html += '<div id="foodHubFree" class="food-hub-free" role="tabpanel" aria-labelledby="foodHubTabFree"' + (state.activeSection === 'free' ? '' : ' hidden') + '>';
@@ -804,6 +813,8 @@
     html += '<aside class="gg-choose" aria-labelledby="ggChooseTitle"><p class="gg-choose-title" id="ggChooseTitle">' + esc(t('gg.choose.title', '뭘 먹을지 아직 못 정했다면')) + '</p>';
     html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
+    if (cnu) root.querySelector('.gg-choose-link').search = '?school=cnu';
+    showExtras();
     if (focus) {
       var again = root.querySelector(focus);
       if (again) again.focus({ preventScroll: true });
@@ -953,6 +964,7 @@
     });
     if (freePane) freePane.hidden = tab !== 'free';
     if (menuPane) menuPane.hidden = tab !== 'menu';
+    showExtras();
   }
   function renderDiagnostics() {
     var old = document.getElementById('ggDiagnostics');
@@ -1117,7 +1129,7 @@
     if (e.target.closest('[data-gg-reset]')) {
       state.food = 'all'; state.day = 'all'; state.who = 'all'; state.area = 'all';
       if (state.entry.notice && state.entry.notice.kind === 'week') state.entry.notice = null;
-      try { localStorage.setItem('babdoduk-ggongbab-filter', JSON.stringify({ when: 'all', food: 'all' })); } catch (err) {}
+      try { localStorage.setItem(FILTER_KEY, JSON.stringify({ when: 'all', food: 'all' })); } catch (err) {}
       render();
       var first = root.querySelector('.gg-chip[data-group="food"][data-value="all"]');
       if (first) first.focus({ preventScroll: true });
@@ -1161,7 +1173,7 @@
         return;
       }
       if (group === 'food') state.food = value;
-      try { localStorage.setItem('babdoduk-ggongbab-filter', JSON.stringify({ when: 'all', food: state.food })); } catch (err) {}
+      try { localStorage.setItem(FILTER_KEY, JSON.stringify({ when: 'all', food: state.food })); } catch (err) {}
       render();
       return;
     }
@@ -1185,7 +1197,7 @@
       focusCard(scrollBtn.getAttribute('data-gg-scroll'));
       return;
     }
-    if (e.target.closest('[data-gg-retry]')) loadFree();
+    if (!cnu && e.target.closest('[data-gg-retry]')) loadFree();
   });
   root.addEventListener('keydown', function (e) {
     var tab = e.target.closest && e.target.closest('.food-hub-tab');
@@ -1205,6 +1217,7 @@
   document.addEventListener('babdoduk-lang', pushChanged);
   var expiryTimer;
   function resumeFeed() {
+    if (cnu) return;
     if (document.hidden) return;
     if (feedCtl) feedCtl.start();
     clearInterval(expiryTimer);
@@ -1222,7 +1235,7 @@
   window.addEventListener('pageshow', resumeFeed);
 
   try {
-    var saved = JSON.parse(localStorage.getItem('babdoduk-ggongbab-filter') || 'null');
+    var saved = JSON.parse(localStorage.getItem(FILTER_KEY) || 'null');
     if (saved && FOOD_FILTERS.indexOf(saved.food) >= 0) state.food = saved.food;
   } catch (err) {}
   try {
@@ -1249,6 +1262,12 @@
     if (location.hash === '#past') { openPast(); render(); }
   });
   function start() {
+    if (cnu) {
+      // Pending reviews are never published as free-food events or archived listings.
+      state.archive.status = state.news.status = 'off';
+      acceptFree({ events: [] });
+      return;
+    }
     pushRefresh();
     loadFree();
     loadArchive();
@@ -1269,4 +1288,113 @@
   } else {
     start();
   }
+})();
+
+(function () {
+  const data = window.BabdodukKaistMenu && window.BabdodukKaistMenu.cnuData;
+  if (!data || !data.notices) return;
+  const places = window.BabdodukKaistMenu.cnuPlaces;
+  const el = id => document.getElementById('cnu' + id);
+  const t = key => window.BABDODUK_STR[window.babdodukGetLang()]['cnu.' + key];
+  el('Review').hidden = false;
+  el('Checked').textContent = data.checked;
+  if (data.hasImage) {
+    const panel = el('BoardImage');
+    panel.hidden = false;
+    if (new URLSearchParams(location.search).get('building') === 'W8-2') panel.open = true;
+  }
+  function node(tag, text, className) {
+    const item = document.createElement(tag);
+    item.textContent = text;
+    if (className) item.className = className;
+    return item;
+  }
+  function options(select, entries) {
+    const current = select.value;
+    select.replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
+    if (entries.some(([value]) => value === current)) select.value = current;
+  }
+
+  function placeButton(parent, place) {
+    if (!place) return;
+    const a = node('a', t('map') + ' · ' + place[0], 'cnu-text');
+    a.href = '/?school=cnu&building=' + place[0];
+    parent.append(a);
+  }
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const group = el('Group');
+  const search = el('Search');
+  const only = el('Only');
+  const notices = el('Notices');
+  const key = 'babdoduk-cnu-saved';
+  const saved = new Set();
+  try {
+    const ids = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(ids)) ids.forEach(id => saved.add(id));
+  } catch {}
+  const rows = data.notices.slice().sort((a, b) =>
+    (b.event_date || b.posted || '').localeCompare(a.event_date || a.posted || ''));
+  function category(r) {
+    if (r.status !== 'free') return r.status;
+    return r.event_date >= today ? 'upcoming' : 'past';
+  }
+  let limit = 8;
+  function board() {
+    const q = search.value.trim().toLowerCase();
+    const matches = rows.filter(r => (group.value === 'all' || category(r) === group.value) &&
+      (!only.checked || saved.has(r.notice_no)) &&
+      [r.title, r.venue, r.campus].join(' ').toLowerCase().includes(q));
+    if (group.value === 'upcoming') matches.reverse();
+    notices.replaceChildren();
+    if (!matches.length) notices.append(node('p', t(group.value === 'upcoming' && !only.checked && !q ? 'noEvents' : 'noResults')));
+    for (const row of matches.slice(0, limit)) {
+      const card = node('article', '');
+      const when = row.event_date ? t('event') + ' ' + row.event_date : row.posted && t('posted') + ' ' + row.posted;
+      card.append(node('small', [t(row.status), when, row.campus, row.venue].filter(Boolean).join(' · ')),
+        node('h3', row.title), node('p', row.reasons[window.babdodukGetLang() === 'en' ? 1 : 0]));
+      const link = node('a', t('notice'), 'cnu-text');
+      link.href = row.source_url;
+      const save = node('button', t('save'), 'cnu-text');
+      save.setAttribute('aria-pressed', String(saved.has(row.notice_no)));
+      save.onclick = () => {
+        if (saved.has(row.notice_no)) saved.delete(row.notice_no);
+        else saved.add(row.notice_no);
+        try { localStorage.setItem(key, JSON.stringify([...saved])); } catch {}
+        save.setAttribute('aria-pressed', String(saved.has(row.notice_no)));
+        if (only.checked) {
+          board();
+          only.focus();
+        }
+      };
+      card.append(link, save);
+      if (row.campus === '대덕캠퍼스' && row.venue) {
+        const venue = row.venue.replace(/(^|\s)1학생회관/, ' 제1학생회관');
+        placeButton(card, places.find(p => venue.includes(p[2])));
+      }
+      notices.append(card);
+    }
+    el('More').hidden = matches.length <= limit;
+  }
+  function resetPage() { limit = 8; board(); }
+  group.onchange = only.onchange = search.oninput = resetPage;
+  el('More').onclick = () => {
+    const offset = limit;
+    limit += 8;
+    board();
+    notices.children[offset].querySelector('a').focus();
+  };
+  el('Clear').onclick = () => {
+    group.value = 'upcoming';
+    only.checked = false;
+    search.value = '';
+    resetPage();
+  };
+  function renderCnu() {
+    options(group, ['upcoming', 'past', 'paid', 'unclear', 'not_food', 'all'].map(k =>
+      [k, t(k) + ' (' + rows.filter(r => k === 'all' || category(r) === k).length + ')']));
+
+    board();
+  }
+  renderCnu();
+  document.addEventListener('babdoduk-lang', renderCnu);
 })();

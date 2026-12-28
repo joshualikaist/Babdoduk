@@ -417,3 +417,22 @@
     border: 1px solid CanvasText;
   }
 }
+
+#cnuTools { width: min(100%, 520px); margin: 20px auto; }
+#cnuTools details {
+  text-align: left;
+  border-top: 1px solid var(--color-divider);
+  padding: 8px 0;
+}
+#cnuTools summary { cursor: pointer; padding: 12px 4px; font-weight: 700; }
+#cnuTools output { display: block; padding: 8px 0; font-weight: 700; }
+#cnuTools form { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+#cnuTools label { min-width: 0; }
+#cnuTools form input {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: 8px;
+}
+#cnuTools form :is(button, output) { grid-column: 1 / -1; }

@@ -196,13 +196,14 @@
   // ---- data ------------------------------------------------------------------------------------------
   var menuReady = (Menu && Menu.loadTodayMenu ? Menu.loadTodayMenu(getJson) : getJson('data/kaist-menu/latest.json'))
     .then(function (data) { state.cafeteria = data; }, function () {});
-  var campusReady = getJson('data/foods/campus-kiosk.json').then(function (data) {
+  var isCnu = window.babdodukSchool === 'cnu';
+  var campusReady = isCnu ? Promise.resolve() : getJson('data/foods/campus-kiosk.json').then(function (data) {
     state.campus = data && Array.isArray(data.items) ? data.items.filter(function (item) {
       return item && item.drawable === true && typeof item.store === 'string' && item.store &&
         typeof item.name === 'string' && item.name;
     }) : [];
   }, function () { state.campus = []; });
-  var nearbyReady = getJson('data/foods/nearby-menus.json').then(function (data) {
+  var nearbyReady = isCnu ? Promise.resolve() : getJson('data/foods/nearby-menus.json').then(function (data) {
     if (!data || data.schemaVersion !== 1 || !data.source ||
         data.source.url !== 'https://www.data.go.kr/data/3045247/fileData.do' ||
         !/^\d{4}-\d{2}-\d{2}$/.test(data.source.asOf) || !Array.isArray(data.restaurants)) return;
@@ -231,7 +232,7 @@
   }, function () { state.dishes = []; });
 
   // ---- everyone's taste: read the counts, send one signal at a time ----------------------------------
-  var statsApi = (function () {
+  var statsApi = isCnu ? null : (function () {
     var c = window.BABDODUK_PUBLIC_FEED_CONFIG;
     try {
       var url = new URL(c.SUPABASE_URL), key = c.SUPABASE_PUBLISHABLE_KEY;
@@ -392,7 +393,7 @@
         '<h2 class="pick-result-title" tabindex="-1">' + esc(name) + '</h2>' +
         '<ul class="pick-menu">' + cleanItems(info.items).slice(0, 8).map(function (item) { return '<li>' + esc(item) + '</li>'; }).join('') + '</ul>' +
         (rows.length ? '<ul class="pick-facts">' + rows.join('') + '</ul>' : '') +
-        '<div class="pick-actions"><a class="pick-btn" href="ggongbab.html#menu">' + esc(t('pick.toMenu', '학식 전체 보기')) + '</a></div>';
+        '<div class="pick-actions"><a class="pick-btn" href="ggongbab.html' + (isCnu ? '?school=cnu' : '') + '#menu">' + esc(t('pick.toMenu', '학식 전체 보기')) + '</a></div>';
     } else if (pick.campus) {
       var campus = pick.campus;
       name = campus.name;
@@ -513,4 +514,44 @@
   });
   labelGo();
   paintSound();
+})();
+
+(function () {
+  const draw = document.getElementById('dishDraw');
+  if (!draw || window.babdodukSchool !== 'cnu') return;
+  document.getElementById('cnuTools').hidden = false;
+  const dish = document.getElementById('dishResult');
+  let selected;
+  function renderDish() {
+    const lang = document.documentElement.lang;
+    dish.textContent = selected ? (lang === 'en' ? selected.nameEn : selected.nameKo)
+      : window.BABDODUK_STR[lang]['cnu.error'];
+  }
+  draw.addEventListener('click', async function () {
+    draw.disabled = true;
+    try {
+      const foods = await window.BabdodukFoods.load();
+      selected = foods[Math.floor(Math.random() * foods.length)];
+    } catch {
+      selected = null;
+    } finally {
+      draw.disabled = false;
+      renderDish();
+    }
+  });
+  document.addEventListener('babdoduk-lang', function () {
+    if (dish.textContent) renderDish();
+  });
+
+  const form = document.getElementById('schoolSplit');
+  const result = form.querySelector('output');
+  form.addEventListener('input', function () { result.textContent = ''; });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const bill = window.BabdodukSettle.settle({
+      total: form.elements.total.valueAsNumber,
+      people: Array.from({length: form.elements.people.valueAsNumber}, () => ({}))
+    });
+    result.textContent = bill.shares.map(share => '₩' + share.amount.toLocaleString('en-US')).join(' + ');
+  });
 })();

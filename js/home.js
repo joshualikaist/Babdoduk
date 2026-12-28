@@ -39,6 +39,7 @@
     var s = state.menu;
     if (s.status === 'loading') return setStatus(menuEl, 'loading', t('home.menu.loading', '학식 메뉴 확인 중'), '');
     if (s.status === 'error') return setStatus(menuEl, 'error', t('home.menu.error', '학식 메뉴를 불러오지 못했어요'), '');
+    if (window.babdodukSchool === 'cnu' && !M.cnuData) return setStatus(menuEl, 'empty', t('cnu.unavailable'), '');
     var now = F.nowKst();
     var date = isoDateLabel(s.data.date);
     if (M.isStale(s.data, now)) {
@@ -47,7 +48,7 @@
         s.data.date ? t('home.menu.last', '{date} 메뉴').replace('{date}', date) : '');
     }
     var n = M.restaurantsWithMenus(s.data).length;
-    var source = t('home.menu.source', '{date} · KAIST 공식 식단').replace('{date}', date);
+    var source = t(window.babdodukSchool === 'cnu' ? 'home.cnuSource' : 'home.menu.source', '{date} · KAIST 공식 식단').replace('{date}', date);
     if (!n) return setStatus(menuEl, 'empty', t('home.menu.none', '오늘 메뉴가 아직 없어요'), source);
     setStatus(menuEl, 'ready', t('home.menu.today', '오늘 {n}곳').replace('{n}', String(n)), source);
   }

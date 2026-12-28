@@ -346,7 +346,8 @@
     if (cell) cell.focus();
   }
 
-  var L = window.BabdodukLive;
+  var cnu = window.babdodukSchool === 'cnu';
+  var L = cnu ? null : window.BabdodukLive;
   var savedStore = L ? L.createStore() : null;
   var P = L && window.BabdodukPush && !window.BabdodukPush.signedIn() ? window.BabdodukPush : null;
   var pushOn = false;
@@ -622,14 +623,14 @@
     else {
       var a = answerFor(state.days, state.todayIso);
       kind = a.kind === 'today' ? 'ready' : 'empty';
-      text = fill(t('home.cal.answer.' + a.kind, ''), { n: a.n, time: a.time, date: a.date ? dateLabel(a.date) : '' });
+      text = fill(t(cnu ? 'home.cnuNone' : 'home.cal.answer.' + a.kind, ''), { n: a.n, time: a.time, date: a.date ? dateLabel(a.date) : '' });
     }
     root.setAttribute('data-state', kind);
     els.answer.removeAttribute('data-i18n');
     els.answer.textContent = text;
     els.all.removeAttribute('data-i18n');
     els.all.textContent = state.status === 'error' ? t('home.cal.hub', '꽁밥 페이지') : t('home.cal.all', '전체 일정 보기');
-    var published = state.status === 'ready' && F.toKst(state.live.generatedAt);
+    var published = !cnu && state.status === 'ready' && F.toKst(state.live.generatedAt);
     els.published.textContent = published
       ? fill(t('home.free.asOf', '마지막 변경 {time}'), { time: dateLabel(F.ymd(published)) + ' ' + hm(published) }) : '';
   }
@@ -832,6 +833,7 @@
   window.BabdodukHomeCalendar = api();
 
   function getJson(url, allowMissing) {
+    if (cnu) return Promise.resolve({ events: [] }); // No approved CNU listings yet.
     return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (allowMissing && res.status === 404) return { events: [] };
       if (!res.ok) throw new Error('unavailable');

@@ -1807,3 +1807,73 @@ html[data-wc-phase="soon"] .home-wc-photo {
 .hc-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .hc-toast { transition: none; } }
 @media (forced-colors: active) { .hc-toast { border: 1px solid CanvasText; } }
+
+/* The shared language switch and wordmark also serve the school entrance. */
+.school-view :is(#siteNavLinks, #navDrawerToggle, #navMy, .site-footer) { display: none; }
+.school-view .site-nav-inner { grid-template-columns: 1fr auto; }
+.school-entry {
+  width: min(100%, 480px);
+  margin: clamp(32px, 10vh, 120px) auto;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.school-entry img { border-radius: 50%; }
+.school-entry h1 {
+  margin: 12px 0 24px;
+  font-size: clamp(26px, 5vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+.school-entry p { color: var(--color-ink-muted); margin: 0 0 24px; }
+.school-entry #schoolPicker a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 12px 0;
+  padding: 20px 24px;
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg);
+  color: inherit;
+  text-decoration: none;
+}
+.school-entry strong { font-size: 21px; line-height: 1.3; }
+#schoolPicker span { grid-column: 1; color: var(--color-ink-muted); font-size: 15px; }
+.school-entry #schoolPicker a::after {
+  content: '→';
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  font-size: 24px;
+  color: var(--color-accent);
+}
+.school-entry a:hover { border-color: var(--color-accent); }
+.school-change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 700;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home-kicker { flex-wrap: wrap; }
+.home-kicker .school-change { margin-block: -6px; font-size: 13px; }
+.school-entry a:focus-visible, .school-change:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.school-view #langToggle { grid-column: 2; }
+
+.school-cnu .home-map-note select {
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.school-cnu canvas.home-map-poster { height: 100%; }
+.school-cnu .home-map-note select:focus-visible { outline: 2px solid var(--color-focus); }

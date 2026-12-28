@@ -1,7 +1,50 @@
 (function (global) {
   var MEALS = ['breakfast', 'lunch', 'dinner'];
+  var cnu = global.babdodukSchool === 'cnu';
+  var local = cnu && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
+  var cnuData = local ? JSON.parse(local.textContent) : null;
+  const places = [
+    ['W8-2', 'hall1', '제1학생회관', 37, 71],
+    ['E5', 'hall2', '제2학생회관', 80, 68],
+    ['N7', 'hall3', '제3학생회관', 32, 30],
+    ['E9', 'hall4', '제4학생회관', 84, 22],
+    ['N14', 'life', '생활과학대학', 12, 14],
+    ['N1', 'library', '도서관', 51, 32],
+    ['W7', 'humanities', '인문대학', 18, 62],
+    ['W1', 'industry', '산학연교육연구관', 58, 84]
+  ];
+
+  // Translate the local CNU dining rows to the same restaurant/meal shape as KAIST.
+  function cnuMenu(date, audience) {
+    var day = cnuData && cnuData.days.find(d => d.date === date);
+    var restaurants = [];
+    for (const row of day ? day.rows : []) {
+      if (row.audience !== audience) continue;
+      const place = places.find(p => p[2] === row.name);
+      const meal = { '조식': 'breakfast', '중식': 'lunch', '석식': 'dinner' }[row.meal];
+      const id = 'cnu-' + (place ? place[0] : row.name);
+      let restaurant = restaurants.find(r => r.id === id);
+      if (!restaurant) {
+        restaurant = { id, building: place ? place[0] : '', name: row.name };
+        if (place) Object.defineProperty(restaurant, 'name', { enumerable: true, get: () => t('cnu.' + place[1], row.name) });
+        restaurants.push(restaurant);
+      }
+      const block = restaurant[meal] || (restaurant[meal] = { items: [] });
+      if (row.label) {
+        const price = row.label.match(/^(.+)\(([0-9,]+)\)$/);
+        if (price && !block.price) block.price = price[1] + ' · ₩' + Number(price[2].replaceAll(',', '')).toLocaleString('en-US');
+        else block.items.push(row.label);
+      }
+      block.items.push(...row.items);
+    }
+    return { date, restaurants };
+  }
   var FAVORITES_KEY = 'babdoduk-menu-favorites';
   var MEAL_KEY = 'babdoduk-menu-meal';
+  if (cnu) {
+    FAVORITES_KEY += '-cnu';
+    MEAL_KEY += '-cnu';
+  }
   var KST_OFFSET = 9 * 60;
 
   function t(key, fallback) {
@@ -87,6 +130,7 @@
   function loadTodayMenu(getJson, now, urls) {
     urls = urls || {};
     var todayIso = ymd(now || toKst());
+    if (cnu) return Promise.resolve(cnuMenu(todayIso, '학생'));
     var latestUrl = urls.latest || 'data/kaist-menu/latest.json';
     var weekUrl = urls.week || 'data/kaist-menu/week.json';
     var dayBase = urls.dayBase || 'data/kaist-menu/';
@@ -190,11 +234,19 @@
   function attach(host, options) {
     options = options || {};
     var today = ymd(toKst());
+    var audience = '학생';
+    var hall = '';
+    if (cnu) {
+      var selectedBuilding = new URLSearchParams(location.search).get('building');
+      if (places.slice(1, 5).some(p => p[0] === selectedBuilding)) hall = selectedBuilding;
+      options.getData = () => cnuMenu(today, audience);
+      options.getDay = date => cnuMenu(date, audience);
+    }
     var state = {
       status: 'loading',
       data: null,
       error: '',
-      meal: readSavedMeal() || defaultMeal(toKst()),
+      meal: readSavedMeal() || (cnu ? 'lunch' : defaultMeal(toKst())),
       favorites: readFavorites(),
       expanded: {},
       showStale: false,
@@ -231,7 +283,7 @@
     }
     function visibleRestaurants(data) {
       var list = (data && data.restaurants) || [];
-      var withMeal = list.filter(function (row) { return mealItems(row, state.meal).length > 0; });
+      var withMeal = list.filter(function (row) { return (!hall || row.building === hall) && mealItems(row, state.meal).length > 0; });
       return sortRestaurants(withMeal, state.favorites);
     }
     function cardHtml(resto) {
@@ -257,6 +309,8 @@
         if (meal.kcal) html += '<span class="km-kcal">' + esc(meal.kcal) + '</span>';
         html += '</div>';
       }
+      if (cnu && resto.building) html += '<a class="km-expand cnu-map-link" href="/?school=cnu&amp;building=' +
+        esc(resto.building) + '">' + esc(t('cnu.map')) + '</a>';
       return html + '</article>';
     }
     function emptyHtml(data, todayStale) {
@@ -352,7 +406,40 @@
       var focus = focusSelector(state.host);
       var html = '<div class="km-head"><h2>' + esc(t('km.title', '이번 주 학식')) + '</h2></div>' + daysHtml();
       html += selectedToday() ? todayHtml() : otherDayHtml();
+      if (cnu) {
+        var source = document.getElementById('cnuSource');
+        if (source) source.href = 'https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=' + state.selected.replaceAll('-', '.');
+        if (!cnuData) html = '<div class="gg-state">' + esc(t('cnu.unavailable')) + '</div>';
+        else html += '<div class="cnu-options"><select id="cnuAudience" aria-label="' + esc(t('cnu.audience')) +
+          '"></select><select id="cnuHall" aria-label="' + esc(t('cnu.hall')) +
+          '"></select><button class="km-cta" id="cnuPick">' + esc(t('cnu.pick')) + '</button><output id="cnuPicked"></output></div>';
+      }
       state.host.innerHTML = html;
+      if (cnuData) {
+        var audienceSelect = state.host.querySelector('#cnuAudience');
+        var hallSelect = state.host.querySelector('#cnuHall');
+        audienceSelect.add(new Option(t('cnu.student'), '학생'));
+        audienceSelect.add(new Option(t('cnu.staff'), '직원'));
+        audienceSelect.value = audience;
+        hallSelect.add(new Option(t('cnu.allHalls'), ''));
+        places.slice(1, 5).forEach(p => hallSelect.add(new Option(t('cnu.' + p[1]), p[0])));
+        hallSelect.value = hall;
+        audienceSelect.onchange = function () {
+          audience = this.value;
+          state.days = {};
+          state.data = options.getData();
+          selectDate(state.selected);
+          emit();
+        };
+        hallSelect.onchange = function () { hall = this.value; render(); };
+        var pick = state.host.querySelector('#cnuPick');
+        var choices = visibleRestaurants(options.getDay(state.selected));
+        pick.disabled = choices.length === 0;
+        pick.onclick = function () {
+          var r = choices[Math.floor(Math.random() * choices.length)];
+          state.host.querySelector('#cnuPicked').textContent = r.name + ' · ' + r[state.meal].items.slice(0, 2).join(' · ');
+        };
+      }
       restoreFocus(state.host, focus);
     }
     function load() {
@@ -537,6 +624,7 @@
   }
 
   global.BabdodukKaistMenu = {
+    cnuData: cnuData, cnuPlaces: places,
     attach: attach,
     defaultMeal: defaultMeal,
     isStale: isStale,

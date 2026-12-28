@@ -88,6 +88,138 @@ vec4 diffuseColor = vec4( base, opacity );`);
   return mat;
 }
 
+// Relative positions from CNU's Daedeok guide. Massing and landscaping are illustrative.
+function daedeok(places) {
+  const buildings = places.map(([code, key, name, x, y]) => ({
+    code, name, nameEn: window.BABDODUK_STR.en['cnu.' + key],
+    at: [(x - 50) * 11, (50 - y) * 7.8], top: 38
+  }));
+  const model = {
+    camera: { position: [390, 1250, 1420], target: [0, 0, 0], sensor: 36, lens: 53 },
+    sun: { color: [1, .96, .88], direction: [-.5, 1, .45] }
+  };
+  const ground = document.createElement('canvas');
+  ground.width = 1200;
+  ground.height = 900;
+  const ctx = ground.getContext('2d');
+  ctx.translate(600, 450);
+  const edge = [[-542,-330],[-316,-379],[-188,-319],[35,-345],[202,-254],[395,-369],
+    [529,-292],[465,-46],[527,217],[329,310],[248,379],[8,342],[-205,301],[-420,325],[-518,145],[-479,-35]];
+  const outline = new Path2D();
+  edge.forEach(([x,z]) => outline.lineTo(x,z));
+  outline.closePath();
+  ctx.fillStyle = '#b1ca87';
+  ctx.fill(outline);
+  ctx.clip(outline);
+  function oval(x, z, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, z, w, h, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  oval(-406,-83,65,41,'#e4d8ac');
+  oval(-406,-83,58,36,'#77b6ce');
+  oval(211,259,82,53,'#d69c82');
+  oval(211,259,69,41,'#8cb377');
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#f7ecde';
+  ctx.strokeRect(161,230,100,58);
+  const roads = [
+    [[327,360],[138,89],[47,-22],[-123,-50],[-325,-12],[-510,62]],
+    [[47,-22],[218,-45],[314,-138],[465,-210]],
+    [[-123,-50],[-251,-166],[-273,-370]],
+    [[-325,-12],[-314,-201],[-349,-335]],
+    [[-308,-12],[-262,188],[-20,213],[138,89],[479,37]],
+    [[-38,210],[62,358]], [[218,-45],[293,74],[358,300]],
+    [[-194,-35],[-65,74],[138,89]], [[-62,75],[-203,148],[-422,211]],
+    [[45,-22],[134,-201],[53,-317]], [[-252,-166],[-135,-227],[134,-201]],
+    [[-136,-227],[-103,-51]], [[-248,188],[-207,315]],
+    [[314,-138],[453,-33],[502,196]], [[-422,211],[-435,35]]
+  ];
+  ctx.lineJoin = 'round';
+  roads.forEach((points, i) => {
+    ctx.beginPath();
+    points.forEach(([x,z]) => ctx.lineTo(x,z));
+    ctx.lineWidth = i < 6 ? 24 : 13;
+    ctx.strokeStyle = '#faf3df';
+    ctx.stroke();
+    ctx.lineWidth -= 8;
+    ctx.strokeStyle = '#d9d2bc';
+    ctx.stroke();
+  });
+  const blocks = [], trees = [];
+  let seed = 702;
+  function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function block(x,z,w,d,h) {
+    blocks.push([x,z,w,d,h]);
+    ctx.shadowColor = '#54443170';
+    ctx.shadowBlur = 11;
+    ctx.shadowOffsetX = 6;
+    ctx.shadowOffsetY = -7;
+    ctx.fillStyle = '#dfcfb5';
+    ctx.fillRect(x-w/2-7,z-d/2-7,w+14,d+14);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#fffaed';
+    ctx.fillRect(x-w/2,z-d/2,w,d);
+  }
+  buildings.forEach(({at:[x,y]},i) => {
+    block(x,-y,72,32,32);
+    block(x-27,-y+26,18,38,24);
+    if (i%2) block(x+26,-y+20,20,30,39);
+  });
+  const courts = [[-443,-234],[-393,260],[-174,249],[-172,60],[8,146],[111,-108],[387,85],
+    [307,-284],[385,191],[205,7],[-203,-273],[-38,-261],[-59,-112],[-318,231],[-269,-274],
+    [156,154],[-144,111],[35,30],[434,-76],[-414,94],[34,-183],[-112,-272],[-257,67]];
+  for (const [x,z] of courts) {
+    const h = 12 + Math.floor(rand()*6)*4;
+    block(x,z,55+rand()*25,19,h);
+    block(x+25,z+21,16,39,h+4);
+    block(x-9,z+43,64,15,h-4);
+  }
+  const greens = ['#649652','#78a855','#508453','#8cba66'];
+  const surface = ctx.getImageData(0,0,1200,900).data;
+  for (let i=0; i<1750; i++) {
+    const x = Math.floor(rand()*1080)-540, z = Math.floor(rand()*764)-382;
+    if (surface[((z+450)*1200+x+600)*4] !== 177) continue;
+    const r = 3 + rand()*5, color = greens[i%greens.length];
+    trees.push([x,z,r,color]);
+    oval(x+3,z-3,r+1,r+1,'#47662e36');
+    oval(x,z,r,r,color);
+  }
+  function build(scene) {
+    const shape = new THREE.Shape(edge.map(([x,z]) => new THREE.Vector2(x,-z)));
+    const base = new THREE.ExtrudeGeometry(shape, { depth: 24, bevelEnabled: false });
+    base.rotateX(-Math.PI/2);
+    base.translate(0,-25,0);
+    scene.add(new THREE.Mesh(base,new THREE.MeshLambertMaterial({ color: 0xb59571 })));
+    const tex = new THREE.CanvasTexture(ground);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(1200,900),
+      new THREE.MeshBasicMaterial({ map: tex, alphaTest: .4 }));
+    plane.rotation.x = -Math.PI/2;
+    scene.add(plane);
+    const cubes = [];
+    for (const [x,z,w,d,h] of blocks) {
+      cubes.push([x,h/2,z,w,h,d,0xf2e5cd],[x,h,z,w+2,2,d+2,0xd3c2a8],
+        [x+w*.22,h+2,z,9,4,8,0xede2ce]);
+      for (let y=6; y<h-1; y+=5) cubes.push([x,y,z,w+.3,2.1,d+.3,0x99a69e]);
+    }
+    function instances(geometry, parts) {
+      const inst = new THREE.InstancedMesh(geometry, new THREE.MeshLambertMaterial(), parts.length);
+      const matrix = new THREE.Matrix4();
+      parts.forEach(([x,y,z,w,h,d,color],i) => {
+        inst.setMatrixAt(i,matrix.makeScale(w,h,d).setPosition(x,y,z));
+        inst.setColorAt(i,new THREE.Color(color));
+      });
+      scene.add(inst);
+    }
+    instances(new THREE.BoxGeometry(), cubes);
+    instances(new THREE.IcosahedronGeometry(1,1),trees.map(([x,z,r,c]) => [x,r,z,r,r*1.45,r,c]));
+  }
+  return { buildings, model, ground, build };
+}
+
 export function mount(stage, options) {
   const opts = Object.assign({ lang: () => 'ko', t: (k, f) => f, onOpen: () => {}, onFull: null, base: 'data/campus/' }, options || {});
   const BASE = opts.base;
@@ -98,13 +230,23 @@ export function mount(stage, options) {
   let renderer = null, scene = null, camera = null, controls = null, buildings = null, buildingMat = null, frame = 0, visible = true;
   let destroyed = false;
 
-  const tables = Promise.all([
+  const guide = window.babdodukSchool === 'cnu' ? daedeok(window.BabdodukKaistMenu.cnuPlaces) : null;
+  let destination = '';
+  const tables = (guide ? Promise.resolve([guide, guide.model]) : Promise.all([
     fetch(BASE + 'buildings.json').then((r) => r.json()),
     fetch(BASE + 'model.json').then((r) => r.json()),
-  ]).then(([table, model]) => {
+  ])).then(([table, model]) => {
     state.table = table;
     state.model = model;
     state.ready = true;
+    if (guide) {
+      guide.ground.className = 'home-map-poster';
+      guide.ground.setAttribute('aria-hidden', 'true');
+      stage.prepend(guide.ground);
+      const code = new URLSearchParams(location.search).get('building');
+      if (row(code)) destination = code;
+      state.day = state.day || 'guide';
+    }
     layoutPins();
   });
 
@@ -164,6 +306,13 @@ export function mount(stage, options) {
     }, { capture: true });
     tools();
 
+    if (guide) {
+      guide.build(scene);
+      resize();
+      renderer.render(scene, camera);
+      stage.setAttribute('data-state', 'live');
+      return;
+    }
     const draco = new DRACOLoader().setDecoderPath(new URL('./vendor/three-0.186.1/addons/libs/draco/', import.meta.url).href);
     const loader = new GLTFLoader().setDRACOLoader(draco);
     const light = new THREE.TextureLoader().loadAsync(BASE + 'ground-light.webp');
@@ -371,6 +520,10 @@ export function mount(stage, options) {
     return key.split(',').map((code) => state.groups.find((g) => g.code === code)).filter(Boolean);
   }
   function pinLabel(members) {
+    if (guide) {
+      const code = members[0].code;
+      return { time: code, count: 1, text: code + ' · ' + buildingName(code) };
+    }
     const items = members.flatMap((g) => g.items);
     const first = items[0];
     const time = hm(first.ev.startAt);
@@ -380,10 +533,27 @@ export function mount(stage, options) {
   }
   function renderPins() {
     if (!state.ready || !state.day) return;
-    const { groups } = group(state.items);
+    const groups = guide ? (destination ? [{code: destination, items: []}] : []) : group(state.items).groups;
     state.groups = groups;
     state.sig = '';
-    if (note) note.textContent = opts.t('home.map.attribution', '지도 데이터: OpenStreetMap');
+    if (guide && note) {
+      let picker = note.querySelector('select');
+      if (!picker) {
+        picker = document.createElement('select');
+        note.append(picker);
+        picker.onchange = () => {
+          destination = picker.value;
+          closeCard();
+          if (controls) home();
+          renderPins();
+        };
+      }
+      const label = opts.t('home.cnuAttribution');
+      picker.setAttribute('aria-label', label);
+      picker.replaceChildren(new Option(label, ''), ...guide.buildings.map(({code}) =>
+        new Option(code + ' · ' + buildingName(code), code)));
+      picker.value = destination;
+    } else if (note) note.textContent = opts.t('home.map.attribution', '지도 데이터: OpenStreetMap');
     if (!groups.length) pinsLayer.innerHTML = '';
     highlight();
     layoutPins();
@@ -394,6 +564,9 @@ export function mount(stage, options) {
     const w = stage.clientWidth, h = stage.clientHeight, v = new THREE.Vector3();
     const spots = state.groups.map((g) => {
       const r = row(g.code);
+      if (guide && !camera) {
+        return { g, x: w/2+r.at[0]*w/1200, y: h/2-r.at[1]*h/900, front: true };
+      }
       v.set(r.at[0], r.top + PIN_LIFT, -r.at[1]).project(cam);
       return { g, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, front: v.z < 1 };
     });
@@ -411,7 +584,7 @@ export function mount(stage, options) {
       pinsLayer.innerHTML = clusters.map((c) => {
         const key = c.members.map((g) => g.code).join(',');
         const l = pinLabel(c.members);
-        const live = c.members.some((g) => g.items.some((it) => it.active));
+        const live = guide || c.members.some((g) => g.items.some((it) => it.active));
         return '<button type="button" class="home-map-pin' + (live ? '' : ' is-past') + '" data-codes="' + esc(key) +
           '" aria-label="' + esc(l.text) + '" aria-expanded="' + (key === state.selected) + '" aria-controls="homeMapCard">' +
           '<span class="home-map-pin-time">' + esc(l.time) + '</span>' +
@@ -464,6 +637,15 @@ export function mount(stage, options) {
   }
   function cardHtml(members) {
     const close = '<button type="button" class="home-map-card-close" aria-label="' + esc(opts.t('home.map.close', '닫기')) + '">×</button>';
+    if (guide) {
+      const code = members[0].code;
+      const meal = idOf(code) <= 5;
+      const href = meal ? 'ggongbab.html?school=cnu&amp;building=' + code + '#menu' :
+        'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
+      return '<div class="home-map-card-head">' + placeHtml(members[0]) + close + '</div>' +
+        '<div class="home-map-card-body"><a class="home-map-card-link" href="' + href + '">' +
+        esc(opts.t(meal ? 'cnu.useHall' : 'cnu.mapSource')) + '</a></div>';
+    }
     return '<div class="home-map-card-head">' + placeHtml(members[0]) + close + '</div>' +
       '<div class="home-map-card-body">' +
       members.map((g, i) => '<div class="home-map-card-group">' + (i ? placeHtml(g) : '') +

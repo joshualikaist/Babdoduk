@@ -1,0 +1,212 @@
+"""The root offers two schools. Existing KAIST links still resolve directly."""
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://campus.invalid/"
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as pw:
+        chrome = pw.chromium.launch(channel="chrome")
+        yield chrome
+        chrome.close()
+
+
+@pytest.mark.parametrize("width", [360, 768, 1440])
+def test_school_entry(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 844})
+    page.set_default_timeout(4000)
+    errors, feeds = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if url.hostname != "campus.invalid":
+            return route.abort()
+        if url.path.startswith(("/data/kaist-menu/", "/data/ggongbab/", "/data/campus/",
+                                "/data/foods/campus-kiosk", "/data/foods/nearby-menus")):
+            feeds.append(url.path)
+            return route.fulfill(status=503, body="")
+        path = (ROOT / (url.path.lstrip("/") or "index.html")).resolve()
+        if ROOT in path.parents and path.is_file():
+            return route.fulfill(path=str(path))
+        return route.abort()
+
+    page.route("**/*", serve)
+    page.clock.set_fixed_time("2026-12-29T12:00:00+09:00")
+    page.goto(BASE)
+    assert page.inner_text("h1") == "학교를 선택하세요"
+    page.click("#langToggle")
+    assert page.inner_text("h1") == "Choose your school"
+    page.focus('#schoolPicker a[href="/?school=cnu"]')
+    page.keyboard.press("Enter")
+    page.wait_for_selector(".school-cnu #homeTitle")
+    page.goto(BASE)
+    assert "CNU" in page.inner_text("h1")
+    assert page.locator("#cnuLocal").count() == 0
+    for selector in ("#homeCalGrid td", ".home-hero", ".home-actions", "#homeMenuStatus", ".site-footer"):
+        assert page.locator(selector).first.is_visible()
+    assert not page.locator("#navMy").count()
+    assert page.is_visible("#navDrawerToggle" if width == 360 else "#siteNavLinks")
+    if width == 360:
+        page.click("#homeMapOpen")
+    page.wait_for_selector(".home-map-note select")
+    assert page.locator(".home-map-note option").count() == 9
+    page.select_option(".home-map-note select", "E9")
+    page.locator(".home-map-pin").click()
+    assert "Student Hall 4" in page.inner_text("#homeMapCard")
+    page.click("#homeMapCard a")
+    page.wait_for_selector("#foodHubMenu")
+    assert "school=cnu" in page.url
+    assert page.is_visible("#cnuSource") and not page.is_visible("#cnuReview")
+    assert page.get_attribute("#cnuSource", "href").startswith("https://mobileadmin.cnu.ac.kr/")
+    page.click("#foodHubTabFree")
+    assert page.is_visible("#cnuFreeExtras")
+    assert page.locator("#cnuFreeExtras a[href^='https://plus.cnu.ac.kr/']").count() == 1
+    page.click(".gg-choose-link")
+    page.wait_for_selector("#pickApp")
+    page.click("#schoolTools summary")
+    page.click("#dishDraw")
+    page.wait_for_selector("#dishDraw:enabled")
+    assert page.inner_text("#dishResult") and "Could not" not in page.inner_text("#dishResult")
+    page.fill("#schoolSplit input[name=total]", "10001")
+    page.click("#schoolSplit button")
+    assert page.inner_text("#schoolSplit output") == "₩5,001 + ₩5,000"
+    page.locator(".site-footer a[href='mukbang.html?school=cnu']").click()
+    page.wait_for_url("**/mukbang.html?school=cnu")
+    page.click("#navHome")
+    page.wait_for_selector(".school-cnu #homeCal")
+    assert not feeds
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click(".school-change")
+    page.click('#schoolPicker a[href="/?school=kaist"]')
+    page.wait_for_selector("#homeTitle")
+    page.goto(BASE)
+    assert page.is_visible("#homeCal")
+    page.click(".school-change")
+    page.wait_for_selector("#schoolPicker")
+    page.goto(BASE + "?school=unknown")
+    assert page.is_visible("#schoolPicker")
+    page.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw Error('blocked'); } });")
+    page.goto(BASE)
+    assert page.is_visible("#schoolPicker")
+    page.click('#schoolPicker a[href="/?school=cnu"]')
+    page.wait_for_selector(".school-cnu #homeTitle")
+    assert not errors
+    page.close()
+
+
+# Exercise scripts/cnu_preview.py without a live site or the operator's prototype.
+@pytest.fixture
+def generation(tmp_path):
+    import json
+    import cnu_preview as preview
+
+    week = {"school": "cnu", "checkedAt": "2026-12-28T18:00:00+09:00", "days": [
+        {"date": "2026-12-29", "url": preview.MEALS + "2026.12.29", "rows": [
+            {"name": "제4학생회관", "label": "정식", "meal": "중식", "audience": "학생",
+             "items": ["비빔밥", "김치"], "extra": "local-field"}]},
+        {"date": "2026-12-30", "url": preview.MEALS + "2026.12.30", "rows": []}]}
+    events, sources = [], {}
+    for i in range(11):
+        no = str(i + 1)
+        title = "점심 행사 " + no + "</script><script>window.injected=true</script>"
+        sources[no] = {"title": title, "body": "간식 제공. local-body"}
+        events.append(dict(notice_no=no, title=title, school="충남대학교", event_date="2026-12-29" if i else
+                           "2026-12-28", venue="도서관 강당", campus="대덕캠퍼스", posted="2026-12-15",
+                           reasons=["검토 필요", "Review required"], source_url=preview.BOARD + no,
+                           quote_field="body", quote="간식 제공", needs_review=True, status="free"))
+    for name, value in [("cnu-week", week), ("sources", sources), ("cnu-review", events)]:
+        (tmp_path / (name + ".json")).write_text(json.dumps(value), encoding="utf-8")
+    return tmp_path
+
+
+@pytest.mark.parametrize("key,value", [
+    ("source_url", "https://invalid.example/"), ("needs_review", False), ("school", "KAIST"),
+    ("event_date", None), ("quote", "없는 문구"), ("notice_no", "2"), ("status", "approved")
+])
+def test_reject_invalid_cnu_review(generation, key, value):
+    import json
+    import cnu_preview as preview
+
+    path = generation / "cnu-review.json"
+    rows = preview.read(path)
+    rows[0][key] = value
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    with pytest.raises(ValueError):
+        preview.render(generation)
+
+
+def test_local_cnu_flow(browser, generation):
+    import cnu_preview as preview
+
+    html = preview.render(generation, "ggongbab.html")
+    assert "local-field" not in html and "local-body" not in html
+    page = browser.new_page(viewport={"width": 360, "height": 800}, timezone_id="America/New_York")
+    page.set_default_timeout(4000)
+    page.clock.set_fixed_time("2026-12-28T15:05:00Z")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if url.hostname != "127.0.0.1":
+            return route.abort()
+        if url.path in ("/", "/ggongbab.html"):
+            view = html if url.path != "/" else preview.render(generation)
+            return route.fulfill(body=view, content_type="text/html; charset=utf-8")
+        path = (ROOT / url.path.lstrip("/")).resolve()
+        if ROOT in path.parents and path.is_file():
+            return route.fulfill(path=str(path))
+        return route.abort()
+
+    page.route("**/*", serve)
+    page.goto("http://127.0.0.1:8129/?school=cnu")
+    assert page.inner_text("#homeMenuStatus [data-home-headline]") == "오늘 1곳"
+    assert "점심 행사" not in page.content()
+    page.click("#homeMenuStatus")
+    page.wait_for_selector("#foodHubMenu .km-card")
+    assert not page.evaluate("!!window.injected")
+    assert page.get_attribute(".km-day[aria-pressed=true]", "data-km-date") == "2026-12-29"
+    page.click("#cnuPick")
+    assert "비빔밥" in page.inner_text("#cnuPicked")
+    page.click(".km-fav")
+    assert page.evaluate("localStorage.getItem('babdoduk-menu-favorites')") is None
+    assert "cnu-E9" in page.evaluate("localStorage.getItem('babdoduk-menu-favorites-cnu')")
+    page.click(".cnu-map-link")
+    page.wait_for_selector("#homeMapDialog[open] .home-map-pin")
+    assert page.input_value(".home-map-note select") == "E9"
+    page.click(".home-map-pin")
+    page.click("#homeMapCard a")
+    page.wait_for_selector("#cnuHall")
+    assert page.input_value("#cnuHall") == "E9"
+    page.click("[data-km-date='2026-12-30']")
+    assert page.is_disabled("#cnuPick") and not page.inner_text("#cnuPicked")
+    page.click("#foodHubTabFree")
+    page.click("#cnuReview summary")
+    assert page.locator("#cnuNotices article").count() == 8
+    page.click("#cnuMore")
+    assert page.locator("#cnuNotices article").count() == 10
+    page.select_option("#cnuGroup", "past")
+    assert page.locator("#cnuNotices article").count() == 1
+    page.click("#cnuNotices button[aria-pressed]")
+    page.click("#langToggle")
+    assert "Review required" in page.inner_text("#cnuNotices")
+    assert page.get_attribute(".km-day[aria-pressed=true]", "data-km-date") == "2026-12-30"
+    page.reload()
+    page.click("#foodHubTabFree")
+    page.click("#cnuReview summary")
+    page.select_option("#cnuGroup", "all")
+    page.check("#cnuOnly")
+    assert page.locator("#cnuNotices article").count() == 1
+    assert "building=N1" in page.get_attribute("#cnuNotices a:last-child", "href")
+    page.fill("#cnuSearch", "missing")
+    assert page.locator("#cnuNotices article").count() == 0
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not errors
+    page.close()

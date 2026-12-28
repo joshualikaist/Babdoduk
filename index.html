@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap&text=%20%21%2C%2F0123456789ACDFJLMNOPSWabcdegilnoprstuvwy%C2%B7%EA%B8%88%EA%B8%B0%EA%B9%8C%EB%8F%84%EB%91%91%EB%93%9C%EB%A8%B9%EB%B0%A5%EB%B0%A9%EB%B3%B4%EC%84%B8%EC%98%A4%EC%9B%94%EC%9E%90%EC%A4%91%EC%A7%80%EC%A7%84%EC%BB%B5%ED%94%88%ED%95%98%ED%96%89%ED%9E%88" rel="stylesheet" />
   <!-- @end content -->
   <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
-  <link rel="stylesheet" href="css/index.css?v=3874256aa6" />
+  <link rel="stylesheet" href="css/index.css?v=680ae55700" />
 </head>
 <body class="page-home">
   <img src="images/og-babdoduk.png" alt="" width="1200" height="1200" loading="lazy" decoding="async" hidden />
@@ -64,6 +64,17 @@
     </div>
   </header>
 
+  <template id="schoolEntry">
+    <div class="school-entry">
+      <img src="images/avatar-babdoduk.png" width="80" height="80" alt="" />
+      <div id="schoolPicker">
+        <h1 data-i18n="home.school.choose">학교를 선택하세요</h1>
+        <a href="/?school=kaist"><strong>KAIST</strong><span data-i18n="home.school.kaistInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
+        <a href="/?school=cnu"><strong data-i18n="home.school.cnu">충남대학교</strong><span data-i18n="home.school.cnuInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
+      </div>
+    </div>
+  </template>
+
   <main class="page-fill home" id="main">
     <div class="home-top">
       <section class="home-wc" aria-labelledby="homeWcTitle" data-wc-show="soon live" hidden>
@@ -84,7 +95,8 @@
         <div class="home-hero-copy">
           <p class="home-kicker">
             <img src="images/avatar-babdoduk.png" alt="" width="32" height="32" decoding="async" />
-            <span data-i18n="home.kicker">BABDODUK · KAIST FOOD</span>
+            <span data-i18n="home.kicker">KAIST</span>
+            <a class="school-change" href="/?school=choose" data-i18n="home.school.change">학교 변경</a>
           </p>
           <div class="home-title-row">
             <h1 class="home-title" id="homeTitle" data-i18n-html="home.title">KAIST에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span></h1>
@@ -130,7 +142,7 @@
         <h2 class="home-sr-only" id="homeMapTitle" data-i18n="home.map.title">꽁밥 지도</h2>
         <div class="home-map-frame" id="homeMapFrame">
           <div class="home-map-stage" data-state="poster">
-            <img class="home-map-poster" src="data/campus/poster.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" />
+            <template id="kaistPoster"><img class="home-map-poster" src="data/campus/poster.webp" alt="" width="1200" height="750" loading="lazy" decoding="async" /></template>
             <canvas class="home-map-canvas" aria-hidden="true"></canvas>
             <div class="home-map-pins"></div>
             <div class="home-map-card" id="homeMapCard" hidden></div>
@@ -203,6 +215,7 @@
     </div>
   </footer>
 
+  <!-- cnu-local-snapshot -->
   <!-- @i18n:strings -->
   <script>
     // Written by scripts/sync_site_chrome.py from i18n/ and data/content/; edit those, not this table.
@@ -210,6 +223,55 @@
       ko: {
         docTitle: '밥도둑 Babdoduk',
         'a11y.scrollProgress': '페이지 스크롤 진행',
+        'cnu.all': '모든 공지',
+        'cnu.allHalls': '모든 식당',
+        'cnu.audience': '이용 대상',
+        'cnu.board': '꽁밥 후보 검토',
+        'cnu.checked': '자료 확인',
+        'cnu.clear': '초기화',
+        'cnu.draw': '메뉴 뽑기',
+        'cnu.error': '불러오지 못했어요. 다시 시도해 주세요.',
+        'cnu.event': '행사일',
+        'cnu.free': '무료 후보',
+        'cnu.hall': '식당',
+        'cnu.hall1': '제1학생회관',
+        'cnu.hall2': '제2학생회관',
+        'cnu.hall3': '제3학생회관',
+        'cnu.hall4': '제4학생회관',
+        'cnu.hallImage': '제1학생회관 메뉴판 · 적용일 미표기',
+        'cnu.humanities': '인문대학',
+        'cnu.industry': '산학연교육연구관',
+        'cnu.library': '도서관',
+        'cnu.life': '생활과학대학',
+        'cnu.map': '지도에서 보기',
+        'cnu.mapSource': '공식 안내도 PDF',
+        'cnu.more': '더 보기',
+        'cnu.news': '충남대 새소식',
+        'cnu.noConfirmed': '확정된 꽁밥 일정이 없어요',
+        'cnu.noEvents': '오늘 이후 무료 후보가 없어요.',
+        'cnu.noResults': '조건에 맞는 공지가 없어요.',
+        'cnu.not_food': '배식 아님',
+        'cnu.notice': '공지 원문',
+        'cnu.noticeFilter': '판정',
+        'cnu.paid': '유료·구매 조건',
+        'cnu.past': '지난 무료 후보',
+        'cnu.people': '인원',
+        'cnu.pick': '학식 뽑기',
+        'cnu.posted': '게시일',
+        'cnu.preview': '로컬 검토용 · 확정된 일정이 아닙니다.',
+        'cnu.query': '제목·장소 검색',
+        'cnu.save': '저장',
+        'cnu.saved': '저장한 공지만',
+        'cnu.source': '공식 식단',
+        'cnu.split': '나눠 내기',
+        'cnu.staff': '직원',
+        'cnu.student': '학생',
+        'cnu.tools': '메뉴 뽑기와 정산',
+        'cnu.total': '총액 (원)',
+        'cnu.unavailable': '충남대 공식 식단에서 확인하세요',
+        'cnu.unclear': '확인 필요',
+        'cnu.upcoming': '오늘 이후 무료 후보',
+        'cnu.useHall': '이 식당 메뉴 보기',
         'dish.bbq': '바비큐',
         'dish.bread': '빵',
         'dish.burger': '버거',
@@ -230,6 +292,9 @@
         'dish.sandwich': '샌드위치',
         'dish.snack': '간식',
         'dish.sushi': '초밥',
+        'footer.cnuDisclaimer': '밥도둑은 개인이 운영하는 비공식 사이트로, 충남대학교나 학과의 공식 안내가 아니에요.',
+        'footer.cnuSources': '충남대학교 공식 공지와 식단을 확인하세요.',
+        'footer.cnuTagline': '충남대 꽁밥과 학식을 한곳에서',
         'footer.contact': '문의',
         'footer.copyright': '© 2026 밥도둑',
         'footer.fix': '정보 수정·삭제 요청',
@@ -301,6 +366,11 @@
         'home.cal.title': '오늘의 꽁밥',
         'home.cal.todayBtn': '오늘',
         'home.cal.upcoming': '다가오는 꽁밥',
+        'home.cnuAttribution': '충남대 대덕캠퍼스 · 건물 배치 약도',
+        'home.cnuKicker': '충남대학교',
+        'home.cnuNone': '확정된 꽁밥 일정이 없어요',
+        'home.cnuSource': '{date} · 충남대 공식 식단',
+        'home.cnuTitle': '충남대에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
         'home.ctaChoose': '오늘 뭐 먹지',
         'home.ctaToday': '오늘의 꽁밥 보기',
         'home.desk.habit': '식습관',
@@ -310,7 +380,7 @@
         'home.free.asOf': '마지막 변경 {time}',
         'home.free.error': '꽁밥 일정을 불러오지 못했어요',
         'home.free.loading': '꽁밥 일정 확인 중',
-        'home.kicker': 'BABDODUK · KAIST FOOD',
+        'home.kicker': 'KAIST',
         'home.map.attribution': '지도 데이터: OpenStreetMap',
         'home.map.close': '닫기',
         'home.map.dragHint': '끌어서 이동 · 오른쪽 끌기로 회전 · Ctrl + 스크롤로 확대',
@@ -336,6 +406,11 @@
         'home.menu.stale': '오늘 메뉴는 아직 올라오지 않았어요',
         'home.menu.today': '오늘 {n}곳',
         'home.menu.weekend': '주말엔 학식이 없어요',
+        'home.school.change': '학교 변경',
+        'home.school.choose': '학교를 선택하세요',
+        'home.school.cnu': '충남대학교',
+        'home.school.cnuInfo': '꽁밥 일정과 지도, 오늘의 학식',
+        'home.school.kaistInfo': '꽁밥 일정과 지도, 오늘의 학식',
         'home.title': 'KAIST에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
         'home.wc.cta.live': '지금 하기',
         'home.wc.cta.soon': '자세히 보기',
@@ -343,6 +418,7 @@
         'home.wc.soon': '{date} 오픈!',
         'home.wc.title': '밥도둑 먹방 월드컵',
         'nav.choose': '오늘 뭐 먹지',
+        'nav.cnuMap': '캠퍼스 안내도',
         'nav.event': '소식·이벤트',
         'nav.eventShort': '소식',
         'nav.history': '역사',
@@ -394,6 +470,55 @@
       en: {
         docTitle: 'Babdoduk',
         'a11y.scrollProgress': 'Page scroll progress',
+        'cnu.all': 'All notices',
+        'cnu.allHalls': 'All cafeterias',
+        'cnu.audience': 'Diners',
+        'cnu.board': 'Review possible giveaways',
+        'cnu.checked': 'Last checked',
+        'cnu.clear': 'Reset',
+        'cnu.draw': 'Pick a dish',
+        'cnu.error': 'Could not load. Please try again.',
+        'cnu.event': 'Event date',
+        'cnu.free': 'Possible giveaways',
+        'cnu.hall': 'Cafeteria',
+        'cnu.hall1': 'Student Hall 1',
+        'cnu.hall2': 'Student Hall 2',
+        'cnu.hall3': 'Student Hall 3',
+        'cnu.hall4': 'Student Hall 4',
+        'cnu.hallImage': 'Hall 1 menu board · undated',
+        'cnu.humanities': 'Humanities',
+        'cnu.industry': 'Industry–University Research',
+        'cnu.library': 'Library',
+        'cnu.life': 'Human Ecology',
+        'cnu.map': 'Show on map',
+        'cnu.mapSource': 'Official map PDF',
+        'cnu.more': 'Show more',
+        'cnu.news': 'Campus news',
+        'cnu.noConfirmed': 'No confirmed giveaways',
+        'cnu.noEvents': 'No potential giveaways from today onward.',
+        'cnu.noResults': 'No matching notices.',
+        'cnu.not_food': 'Other notices',
+        'cnu.notice': 'Original notice',
+        'cnu.noticeFilter': 'Classification',
+        'cnu.paid': 'Payment required',
+        'cnu.past': 'Past candidates',
+        'cnu.people': 'People',
+        'cnu.pick': 'Pick a meal',
+        'cnu.posted': 'Posted',
+        'cnu.preview': 'Local review only. These events are unconfirmed.',
+        'cnu.query': 'Search title or venue',
+        'cnu.save': 'Save',
+        'cnu.saved': 'Saved notices only',
+        'cnu.source': 'Official menu',
+        'cnu.split': 'Split bill',
+        'cnu.staff': 'Staff',
+        'cnu.student': 'Students',
+        'cnu.tools': 'Pick a dish and split the bill',
+        'cnu.total': 'Total (KRW)',
+        'cnu.unavailable': 'Check the official CNU menu',
+        'cnu.unclear': 'Unclear',
+        'cnu.upcoming': 'From today',
+        'cnu.useHall': 'View this cafeteria',
         'dish.bbq': 'BBQ',
         'dish.bread': 'Bread',
         'dish.burger': 'Burgers',
@@ -414,6 +539,9 @@
         'dish.sandwich': 'Sandwiches',
         'dish.snack': 'Snacks',
         'dish.sushi': 'Sushi',
+        'footer.cnuDisclaimer': 'Babdoduk is an unofficial site, independent of CNU and its departments.',
+        'footer.cnuSources': 'Check CNU’s official notices and cafeteria menus.',
+        'footer.cnuTagline': 'CNU free food and cafeteria menus in one place',
         'footer.contact': 'Contact',
         'footer.copyright': '© 2026 Babdoduk',
         'footer.fix': 'Ask for a fix or removal',
@@ -485,6 +613,11 @@
         'home.cal.title': 'Free food today',
         'home.cal.todayBtn': 'Today',
         'home.cal.upcoming': 'Coming up',
+        'home.cnuAttribution': 'CNU Daedeok · schematic map',
+        'home.cnuKicker': 'CNU',
+        'home.cnuNone': 'No confirmed giveaways',
+        'home.cnuSource': '{date} · CNU official menu',
+        'home.cnuTitle': 'What should we eat<br /><span class="home-title-mark">at CNU today?</span>',
         'home.ctaChoose': 'What to eat',
         'home.ctaToday': 'See today\'s free food',
         'home.desk.habit': 'How we eat',
@@ -494,7 +627,7 @@
         'home.free.asOf': 'Last changed {time}',
         'home.free.error': 'Could not load free-food events',
         'home.free.loading': 'Checking free food',
-        'home.kicker': 'BABDODUK · KAIST FOOD',
+        'home.kicker': 'KAIST',
         'home.map.attribution': 'Map data: OpenStreetMap',
         'home.map.close': 'Close',
         'home.map.dragHint': 'Drag to move · right-drag to turn · Ctrl + scroll to zoom',
@@ -520,6 +653,11 @@
         'home.menu.stale': 'Today’s menu is not posted yet',
         'home.menu.today': '{n} cafeterias today',
         'home.menu.weekend': 'No cafeteria meals on weekends',
+        'home.school.change': 'Change school',
+        'home.school.choose': 'Choose your school',
+        'home.school.cnu': 'Chungnam National University',
+        'home.school.cnuInfo': 'Free food calendar, map and daily menus',
+        'home.school.kaistInfo': 'Free food calendar, map and daily menus',
         'home.title': 'What should we eat<br /><span class="home-title-mark">at KAIST today?</span>',
         'home.wc.cta.live': 'Play now',
         'home.wc.cta.soon': 'Preview',
@@ -527,6 +665,7 @@
         'home.wc.soon': 'Opens {date}!',
         'home.wc.title': 'Food World Cup',
         'nav.choose': 'What to eat',
+        'nav.cnuMap': 'Campus map',
         'nav.event': 'News & events',
         'nav.eventShort': 'News',
         'nav.history': 'History',
@@ -577,17 +716,36 @@
       }
     };
   </script>
-  <script src="js/site.js?v=2f4bd81142"></script>
+  <script src="js/site.js?v=3a01335b47"></script>
   <!-- @end i18n -->
+  <script>
+    (function () {
+      const template = document.getElementById('schoolEntry');
+      if (!window.babdodukSchool) {
+        document.body.classList.add('school-view');
+        document.getElementById('main').replaceChildren(template.content);
+        window.babdodukApplyLang(window.babdodukGetLang());
+      } else if (window.babdodukSchool === 'cnu') {
+        document.getElementById('kaistPoster').remove();
+        document.querySelector('[data-i18n-html="home.title"]').dataset.i18nHtml = 'home.cnuTitle';
+        document.querySelector('[data-i18n="home.kicker"]').dataset.i18n = 'home.cnuKicker';
+        window.babdodukApplyLang(window.babdodukGetLang());
+      } else {
+        const poster = document.getElementById('kaistPoster');
+        poster.replaceWith(poster.content);
+      }
+      template.remove();
+    })();
+  </script>
   <script src="js/worldcup-gate.js?v=529b6a27b2"></script>
-  <script src="js/kaist-menu.js?v=4b3c74f741"></script>
+  <script src="js/kaist-menu.js?v=2f32f10c59"></script>
   <script src="js/ggongbab-select.js?v=7c434addcd"></script>
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/ggongbab-push.js?v=3f85a17e6f"></script>
-  <script src="js/home-calendar.js?v=64caf4ad9f"></script>
-  <script src="js/home.js?v=620df5fb40"></script>
+  <script src="js/home-calendar.js?v=e0a9884878"></script>
+  <script src="js/home.js?v=0eb53232d5"></script>
   <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>
-  <script type="module" src="js/home-map.js?v=adcf480282"></script>
+  <script type="module" src="js/home-map.js?v=0e2aca790d"></script>
 </body>
 </html>

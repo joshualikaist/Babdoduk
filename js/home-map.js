@@ -20,7 +20,7 @@ function openDialog() {
 }
 function ensure() {
   if (map || loading || !stage) return;
-  loading = import('./campus-map.js?v=fbebb9c687').then(({ mount }) => {
+  loading = import('./campus-map.js?v=a0f1819049').then(({ mount }) => {
     map = mount(stage, {
       lang, t,
       onOpen(id) {
@@ -47,6 +47,8 @@ if (stage) {
 
   if (openButton && dialog && typeof dialog.showModal === 'function') {
     openButton.hidden = false;
+    if (phone.matches && window.babdodukSchool === 'cnu' &&
+        new URLSearchParams(location.search).has('building')) openDialog();
     openButton.addEventListener('click', openDialog);
     dialog.addEventListener('close', () => {
       section.appendChild(frame);
