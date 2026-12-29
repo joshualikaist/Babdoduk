@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2026-12-31",
   "dateLabel": "12월 31일",
-  "fetchedAt": "2026-12-29T02:50:38+09:00",
+  "fetchedAt": "2026-12-29T12:14:50+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -35,7 +35,7 @@
         "items": [
           "자율배식(5,500원)",
           "쌀밥/현미밥",
-          "숙주쌀국수(5,6,16)",
+          "얼갈이된장국(5,6)",
           "제육두루치기(5,6,10)",
           "부추야채전*양념장(5,6)",
           "무생채",
