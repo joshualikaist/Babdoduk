@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T17:03:58+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "국산 농축산물의 기능성, 식품기업 성장동력으로…개별인정원료 44건·건기식 180여 건 개발",
+    "summary": "국산 농축산물의 기능성을 과학적으로 입증하고 고부가가치 식품 소재로 산업화하는 사업이 식품기업의 매출 성장과 수출 확대는 물론 농가의 안정적인 판로 확보로 이어지고 있다.삼백초의 기능성을 인정받은 기업의 매출이…",
+    "source": "푸드아이콘",
+    "sourceId": "news-foodicon",
+    "candidateId": "c_fbd65a1574661855",
+    "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36934",
+    "medium": "news",
+    "discoveredAt": "2026-12-29T17:03:58+09:00",
+    "publishedAt": "2026-12-29T20:00:00+09:00",
+    "image": "http://www.foodicon.co.kr/news/photo/202612/36934_56170_3357.png",
+    "imageSource": "source_page_og",
+    "trendEvidence": [
+      "sales_data",
+      "corroborated"
+    ],
+    "category": "trend",
+    "heroKind": "trend"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "내년 외식 트렌드...“고물가 속 외식 횟수는 유지...맛과 품질, 검증된 음식점 찾는다”",
+          "summary": "내년 외식산업은 고물가 속에서도 외식 횟수는 유지하고, 유행을 좇기보다 맛과 품질이 검증된 음식점을 찾는 소비 경향이 두드러질 전망됐다.",
+          "source": "식품저널",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_1a08297a43e881b5",
+          "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121606",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T22:58:25+09:00",
+          "image": "https://cdn.foodnews.co.kr/news/thumbnail/202612/121606_88285_5711_v150.jpg",
+          "imageSource": "source_page_og",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "셰프 협업 제품 매출 520억원 돌파…CJ제일제당, ‘흑백요리사3’도 함께한다",
+          "summary": "CJ제일제당이 글로벌 인기 요리 예능 ‘흑백요리사’와의 협업을 통해 K-푸드의 글로벌 인지도 확대와 신제품 시장 창출에 속도를 낸다.올해 초 시즌 1·2 출연 셰프들과 협업해 출시한 제품의 매출이 520억원을…",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_ec9bfdb397e492a3",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36899",
+          "medium": "news",
+          "discoveredAt": "2026-12-28T16:56:32+09:00",
+          "publishedAt": "2026-12-28T17:49:00+09:00",
+          "trendEvidence": [
+            "sales_data",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "올릭스 \"황반변성 신약, 미국임상 2a상 IND 승인\"",
+          "summary": "올릭스가 황반변성 치료제 후보물질에 대해 미국에서 임상 2a상 시험계획(IND) 승인을 받았다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_2dfd6f8331073918",
+          "url": "https://www.newsis.com/view/NISX20261229_0003928094",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T16:39:58+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "동아ST \"당뇨 치료 복합제, 국내 품목허가 획득\"",
+          "summary": "동아에스티가 당뇨병 치료 복합제에 대해 국내에서 품목허가를 받았다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_f31ecc4790a7f266",
+          "url": "https://www.newsis.com/view/NISX20261229_0003927997",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T15:58:49+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        },
+        {
+          "title": "오뚜기, 전화번호 등 고객 정보 1621건 유출",
+          "summary": "오뚜기는 콜센터 솔루션 운영 업체 매트릭스클라우드에서 서버에 외부의 불법 접근이 발생해 고객 개인정보 1621건이 유출됐다고 밝혔다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_ec8defb201bdda4b",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=202003",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T12:04:15+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "이찬원 스팸짜글이 레시피｜간단하고 맛있는 스팸찌개 만들기",
+          "summary": "KBS 에서 이찬원이 선보인 스팸짜글이를 소개합니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_23ec0895933ebfb5",
+          "url": "https://cultureagora.tistory.com/563",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-28T21:00:21+09:00",
+          "image": "https://blog.kakaocdn.net/dn/yaTiw/dJMcaf3pYh3/UkeeCOKQ4yCkXBrOJcGSQ0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "엔다이브 크림치즈 샐러드 만들기｜겨울 감귤류와 견과류로 만드는 홈파티 요리",
+          "summary": "엔다이브 크림치즈 샐러드는 아삭하고 쌉싸름한 엔다이브 잎에 부드러운 크림치즈와 상큼한 과일, 고소한 견과류를 올려 먹는 간단한 요리입니다.",
+          "source": "기록하는 인간 (요리)",
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_a852412bfd6be01f",
+          "url": "https://cultureagora.tistory.com/493",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T07:00:42+09:00",
+          "image": "https://blog.kakaocdn.net/dn/baNDkU/dJMcabmn7jW/DEfjPhkuLpfFo44cod3jW1/tfile.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "돼지 앞다리살 수육 꼬들한 보쌈 무김치 무생채 만들기 요리 레시피",
+          "summary": "돼지 앞다리살 수육을 하면서 함께 먹을 보쌈 무김치 무생채를 했습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_37c8a3d469d05ca4",
+          "url": "https://twins0807.tistory.com/entry/%EB%8F%BC%EC%A7%80-%EC%95%9E%EB%8B%A4%EB%A6%AC%EC%82%B4-%EC%88%98%EC%9C%A1-%EA%BC%AC%EB%93%A4%ED%95%9C-%EB%B3%B4%EC%8C%88-%EB%AC%B4%EA%B9%80%EC%B9%98-%EB%AC%B4%EC%83%9D%EC%B1%84-%EB%A7%8C%EB%93%A4%EA%B8%B0-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-28T22:34:56+09:00",
+          "image": "https://blog.kakaocdn.net/dn/elkSt9/dJMcaiMJH5v/cw0pXdccUKuXjN92aH1Ci0/img.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "혼자 남은 남편을 위한 밑반찬 5가지, 굴미역국부터 나물무침까지",
+          "summary": "혼자 남은 남편을 위한 밑반찬 5가지, 굴미역국부터 나물무침까지 7개월 된 손녀를 돌보러 아들 집으로 떠나면서 마음에 걸리는 사람이 있습니다.",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_d69dbc029ef09d46",
+          "url": "https://heysukim114.tistory.com/entry/%ED%98%BC%EC%9E%90-%EB%82%A8%EC%9D%80-%EB%82%A8%ED%8E%B8%EC%9D%84-%EC%9C%84%ED%95%9C-%EB%B0%91%EB%B0%98%EC%B0%AC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T00:00:39+09:00"
+        },
+        {
+          "title": "왕만두 넣고 끓이는 소고기 떡국 끓이는 법 요리 레시피",
+          "summary": "아들 점심으로 떡국을 끓일까 하는데 그러고 보니 이 녀석이 떡을 별로라 해서 저 좋아하는 왕만두 넣고 끓였습니다.",
+          "source": "배고픈맘의 행복레시피",
+          "sourceId": "blog-twins0807",
+          "candidateId": "c_cb96385b0627f91a",
+          "url": "https://twins0807.tistory.com/entry/%EC%99%95%EB%A7%8C%EB%91%90-%EB%84%A3%EA%B3%A0-%EB%81%93%EC%9D%B4%EB%8A%94-%EC%86%8C%EA%B3%A0%EA%B8%B0-%EB%96%A1%EA%B5%AD-%EB%81%93%EC%9D%B4%EB%8A%94-%EB%B2%95-%EC%9A%94%EB%A6%AC-%EB%A0%88%EC%8B%9C%ED%94%BC",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T16:55:25+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "식물성 단백질 강화식품, 가격 대비 단백질 함량 따져보니…일반 제품보다 비싸",
+          "summary": "건강관리와 영양 보충에 대한 관심이 높아지면서 단백질 강화식품 시장이 확대되고 있는 가운데, 식물성 단백질 강화식품이 일반 단백질 강화식품보다 단백질 함량 대비 가격이 상대적으로 높은 것으로 조사됐다.식물성 단백질…",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_3f2ea7e0d93152fd",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36922",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T17:52:00+09:00",
+          "image": "http://www.foodicon.co.kr/news/photo/202612/36922_56160_4655.png",
+          "imageSource": "source_page_og"
+        },
+        {
+          "title": "복부 팽만감 줄고, 배변 쑥쑥⋯‘이런 운동’ 했더니 위와 장이 튼튼해져 [코메디닷컴 X 종근당건강] / 정경미, 학원 원장으로 성공한 근황… “47세인데 ‘이 수치’ 높아 걱정?” / 병원 머무는 아이들과 함께한 특별한 성탄절 [메디:핫픽]",
+          "summary": "탄수화물은 살찌는 주범?…잘못 알고 있는 탄수화물 상식 5가지 건강한 식습관을 실천한다고 해서 탄수화물을 무조건 피하는 것은 바람직하지 않다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_e382c4256897d2ef",
+          "url": "https://kormedi.com/2932795/",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T06:00:00+09:00",
+          "image": "https://cdn.kormedi.com/wp-content/uploads/2023/06/thumb-kakaonewsletter04.png",
+          "imageSource": "feed_media"
+        },
+        {
+          "title": "두유 데우면 생기는 ‘얇은 막’… “단백질 풍부한 별미”",
+          "summary": "두유를 따뜻하게 데워 마시다 보면 표면에 얇은 막이 생기곤 한다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_64c3e072b8c116ff",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/29/2026122901151.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T10:37:04+09:00"
+        },
+        {
+          "title": "공복 혈당은 정상인데 당화혈색소 높다면⋯당뇨 걱정해야 할까?",
+          "summary": "당뇨병 검사 결과 공복 혈당은 정상이더라도 당화혈색소 수치가 당뇨병 전단계라면 생활 습관을 점검해야 하는 신호일 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_b95daf8d3a8aecab",
+          "url": "https://kormedi.com/2933383/",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T16:33:35+09:00"
+        },
+        {
+          "title": "단백질 꼬박꼬박 챙겨 먹으니, 살쪘다… 몰랐던 ‘이유’",
+          "summary": "고단백 식단도 열량 과하면 체지방 증가.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_879f383e5908eade",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/28/2026122801634.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-28T16:56:32+09:00",
+          "publishedAt": "2026-12-28T14:54:43+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "내년 외식 트렌드는 ‘유행 아닌 맛·품질 검증’이 우선",
+          "summary": "내년에는 고물가 속에서도 외식 횟수는 유지하고, 유행보다는 맛과 품질이 검증된 음식점을 찾는 소비 경향이 두드러질 전망이다.",
+          "source": "식품음료신문",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_86abda2576d33559",
+          "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201994",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T10:09:12+09:00",
+          "image": "https://cdn.thinkfood.co.kr/news/photo/202612/201994_202793_98.jpg",
+          "imageSource": "feed_html"
+        },
+        {
+          "title": "가족과 한 달 실천, 식습관 바꿨다",
+          "summary": "가족이 함께 단 간식 줄이기와 채소 먹기 등을 한 달간 실천한 결과, 초등학생들의 간식 건전성과 식품 선택 조절, 식품 섭취 균형 등에서 긍정적인 변화가 나타났다.",
+          "source": "대한급식신문",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_84bef76718a8efd1",
+          "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=63050",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T06:28:51+09:00"
+        },
+        {
+          "title": "신장 건강의 숨은 조력자 칼륨…어떤 음식 먹어야 할까?",
+          "summary": "고구마 등 칼륨이 풍부한 식품은 신장 건강을 튼튼하게 유지하는데 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_4f4232480393aade",
+          "url": "https://kormedi.com/2932936/",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T09:05:00+09:00"
+        },
+        {
+          "title": "\"채소·과일 즐겨 먹어요\"…뇌졸중 위험 40% 낮아",
+          "summary": "식단 관리는 몸 상태를 건강하게 유지하기 위해 지켜야 할 기본 중의 기본 수칙이다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_2ec43f21d3f09a34",
+          "url": "https://www.newsis.com/view/NISX20261228_0003926456",
+          "medium": "news",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T08:01:00+09:00"
+        },
+        {
+          "title": "“아침마다 시금치 갈아 마셨는데”…요로결석 겪었다면 살펴볼 식습관 3가지",
+          "summary": "아침마다 시금치를 갈아 마시고 출출할 때는 견과류를 챙겨 먹는 사람이 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_67ea007dd041d1a2",
+          "url": "https://kormedi.com/2924443/",
+          "medium": "news",
+          "discoveredAt": "2026-12-28T16:56:32+09:00",
+          "publishedAt": "2026-12-28T07:05:00+09:00"
+        }
+      ]
+    }
+  }
+}
