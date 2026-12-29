@@ -267,8 +267,8 @@
 .km-expand + .cnu-map-link { margin-left: 10px; }
 .cnu-options .km-cta { min-height: 44px; margin: 0; }
 
-#hanbatDining { margin: 16px 0; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-#hanbatDining ul { margin: 12px 0; padding: 0; }
-#hanbatDining li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
-#hanbatDining b { text-align: right; }
-#hbResult { margin-inline-start: 8px; font-weight: 700; }
+:is(#hanbatDining, #hannamDining) { margin: 16px 0; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+:is(#hanbatDining, #hannamDining) ul { margin: 12px 0; padding: 0; }
+:is(#hanbatDining, #hannamDining) li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
+:is(#hanbatDining, #hannamDining) b { text-align: right; }
+#hbResult, #hnResult { margin-inline-start: 8px; font-weight: 700; }

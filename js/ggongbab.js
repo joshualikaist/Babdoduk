@@ -21,6 +21,7 @@
     'likelyEvents','explicitFood','needsReview','notEvent','publicCount',
     'sourceDoorayCandidates','sourcePortalCandidates','sourcePublicCandidates'];
   var cnu = window.babdodukPartner;
+  const extras = document.getElementById('cnuExtras');
   if (window.babdodukSchool === 'hanbat') {
     const dining = document.getElementById('hanbatDining');
     dining.hidden = false;
@@ -30,12 +31,26 @@
       dining.querySelector('output').textContent = dish.firstChild.textContent + ' · ' + dish.lastChild.textContent;
     };
   }
+  if (window.babdodukSchool === 'hannam') {
+    document.getElementById('cnuSource').remove();
+    const dining = document.getElementById('hannamDining');
+    dining.hidden = false;
+    const dishes = [...dining.querySelectorAll('li')];
+    const result = dining.querySelector('output');
+    let last;
+    dining.querySelector('button').onclick = () => {
+      const choices = dishes.filter(item => item !== last);
+      last = choices[Math.floor(Math.random() * choices.length)];
+      result.dataset.i18n = last.dataset.i18n;
+      result.textContent = last.textContent;
+    };
+  }
   var TAB_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-tab' : 'babdoduk-foodhub-tab';
   var FILTER_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-filter' : 'babdoduk-ggongbab-filter';
   function showExtras() {
     if (!cnu) return;
     document.getElementById('cnuExtras').hidden = false;
-    document.getElementById(window.babdodukSchool === 'hanbat' ? 'hanbatFreeExtras' : 'cnuFreeExtras').hidden = state.activeSection !== 'free';
+    document.getElementById(window.babdodukSchool + 'FreeExtras').hidden = state.activeSection !== 'free';
     document.getElementById('cnuMenuExtras').hidden = state.activeSection !== 'menu';
   }
   var ARCHIVE_URL = 'data/ggongbab/archive/index.json';
@@ -436,6 +451,7 @@
     return html + '</section>';
   }
   function metricHtml(now, menuSnap) {
+    if (window.babdodukSchool === 'hannam') return '<p class="gg-counts">' + esc(t('cnu.hnGuide')) + '</p>';
     var freeN = todayUpcoming(now).length;
     menuSnap = menuSnap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, stale: true, restaurantCount: 0 });
     var menuPart;
@@ -823,6 +839,7 @@
     html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
     if (cnu) root.querySelector('.gg-choose-link').search = '?school=' + window.babdodukSchool;
+    if (window.babdodukSchool === 'hannam') root.querySelector('.gg-choose').before(extras);
     showExtras();
     if (focus) {
       var again = root.querySelector(focus);

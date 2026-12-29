@@ -1,4 +1,4 @@
-"""The root offers two schools. Existing KAIST links still resolve directly."""
+"""The root offers a school picker. Existing KAIST links still resolve directly."""
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -212,7 +212,11 @@ def test_local_cnu_flow(browser, generation):
     page.close()
 
 
-def test_hanbat_navigation_and_isolation(browser):
+@pytest.mark.parametrize("school, title, code, prefix", [
+    ("hanbat", "한밭대", "S2", "hb"),
+    ("hannam", "한남대", "B1", "hn"),
+])
+def test_student_union_navigation_and_isolation(browser, school, title, code, prefix):
     page = browser.new_page(viewport={"width": 390, "height": 844})
     page.set_default_timeout(6000)
     page.clock.set_fixed_time("2026-12-29T12:00:00+09:00")
@@ -232,24 +236,34 @@ def test_hanbat_navigation_and_isolation(browser):
 
     page.route('**/*', serve)
     page.goto(BASE)
-    page.click('#schoolPicker a[href="/?school=hanbat"]')
+    page.click(f'#schoolPicker a[href="/?school={school}"]')
     page.wait_for_selector('#homeTitle')
     page.goto(BASE)
-    assert '한밭대' in page.inner_text('#homeTitle')
+    assert title in page.inner_text('#homeTitle')
     page.click('#homeMapOpen')
-    page.click('.home-map-pin[data-codes="S2"]')
+    page.click(f'.home-map-pin[data-codes="{code}"]')
     page.click('#homeMapCard a')
-    page.wait_for_selector('#hbDraw')
-    assert 'school=hanbat' in page.url
+    page.wait_for_selector(f'#{prefix}Draw')
+    assert f'school={school}' in page.url
     assert not page.evaluate('!!window.BabdodukAccount || !!window.BabdodukPush')
-    assert '소고기미역국' in page.inner_text('.km-card')
-    page.click('#hbDraw')
-    assert '원' in page.inner_text('#hbResult')
+    page.click(f'#{prefix}Draw')
+    if school == 'hanbat':
+        assert '소고기미역국' in page.inner_text('.km-card')
+        assert '원' in page.inner_text('#hbResult')
+    else:
+        assert page.locator('#hannamDining li').count() == 14
+        assert page.locator('#hannamDining a').first.get_attribute('href') == 'https://my.hnu.kr/'
+        first = page.inner_text('#hnResult')
+        page.click('#hnDraw')
+        assert first and first != page.inner_text('#hnResult')
+        page.click('#langToggle')
+        assert 'Mensa Christi' in page.inner_text('body')
+        assert page.inner_text('#hnResult').isascii()
     page.click('#foodHubTabFree')
-    assert page.is_visible('#hanbatFreeExtras')
+    assert page.is_visible(f'#{school}FreeExtras')
     assert not page.is_visible('#cnuFreeExtras')
     page.click('.gg-choose-link')
     page.wait_for_selector('#pickApp')
-    assert 'school=hanbat' in page.url
+    assert f'school={school}' in page.url
     assert not errors and not feeds
     page.close()

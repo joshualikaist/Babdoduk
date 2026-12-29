@@ -1,5 +1,6 @@
 (function (global) {
   var MEALS = ['breakfast', 'lunch', 'dinner'];
+  var hannam = global.babdodukSchool === 'hannam';
   var hanbat = global.babdodukSchool === 'hanbat';
   var cnu = global.babdodukPartner;
   const hbWeek = [
@@ -81,7 +82,7 @@
       ]
     }
   ];
-  var local = cnu && !hanbat && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
+  var local = cnu && !hannam && !hanbat && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
   // Refreshed by scripts/stage_cnu_meals.py. Only dated menu rows are eligible.
   var labWeek = {
     "checked": "2026-12-29 03:24 KST",
@@ -458,7 +459,7 @@
   };
   var cnuData = local ? JSON.parse(local.textContent) : null;
   var KST_OFFSET = 9 * 60;
-  const liveCnu = !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
+  const liveCnu = !hannam && !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
   const refreshed = new Map();
   if (liveCnu || hanbat) {
     const week = weekDates(ymd(toKst()));
@@ -488,7 +489,7 @@
     refreshed.set(date, entry);
     return entry.request;
   }
-  const places = hanbat ? [['S2', 'hbHall', '학생회관', 50, 50]] : [
+  const places = hannam ? [['B1', 'hnHall', '멘사크리스티', 50, 50]] : hanbat ? [['S2', 'hbHall', '학생회관', 50, 50]] : [
     ['W8-2', 'hall1', '제1학생회관', 37, 71],
     ['E5', 'hall2', '제2학생회관', 80, 68],
     ['N7', 'hall3', '제3학생회관', 32, 30],
@@ -887,6 +888,11 @@
     }
     function render() {
       if (!state.host) return;
+      if (hannam) {
+        state.host.innerHTML = '<div class="km-head"><h2>' + esc(t('cnu.hnHall')) + '</h2></div>' +
+          '<p>' + esc(t('cnu.hnPortal')) + '</p>';
+        return;
+      }
       var focus = focusSelector(state.host);
       var html = '<div class="km-head"><h2>' + esc(t('km.title', '이번 주 학식')) + '</h2></div>' + daysHtml();
       html += selectedToday() ? todayHtml() : otherDayHtml();

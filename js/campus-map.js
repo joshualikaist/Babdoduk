@@ -90,7 +90,7 @@ vec4 diffuseColor = vec4( base, opacity );`);
 
 // Relative positions from CNU's Daedeok guide. Massing and landscaping are illustrative.
 function campusGuide(places) {
-  const hall = window.babdodukSchool === 'hanbat';
+  const hall = ['hanbat', 'hannam'].includes(window.babdodukSchool);
   const buildings = places.map(([code, key, name, x, y]) => ({
     code, name, nameEn: window.BABDODUK_STR.en['cnu.' + key],
     at: [(x - 50) * 11, (50 - y) * 7.8], top: 38
@@ -241,7 +241,7 @@ export function mount(stage, options) {
   let destroyed = false;
 
   const guide = window.babdodukPartner ? campusGuide(window.BabdodukKaistMenu.cnuPlaces) : null;
-  let destination = window.babdodukSchool === 'hanbat' ? 'S2' : '';
+  let destination = guide && guide.buildings.length === 1 ? guide.buildings[0].code : '';
   const tables = (guide ? Promise.resolve([guide, guide.model]) : Promise.all([
     fetch(BASE + 'buildings.json').then((r) => r.json()),
     fetch(BASE + 'model.json').then((r) => r.json()),
