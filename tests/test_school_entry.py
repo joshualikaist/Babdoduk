@@ -261,6 +261,8 @@ def test_student_union_navigation_and_isolation(browser, school, title, code, pr
         assert page.inner_text('#hnResult').isascii()
     page.click('#foodHubTabFree')
     assert page.is_visible(f'#{school}FreeExtras')
+    if school == 'hannam':
+        assert 'Mensa Christi' in page.inner_text('.gg-empty-menu')
     assert not page.is_visible('#cnuFreeExtras')
     page.click('.gg-choose-link')
     page.wait_for_selector('#pickApp')

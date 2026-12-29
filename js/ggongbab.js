@@ -474,6 +474,7 @@
     return html + '</div>';
   }
   function emptyMenuHtml(snap) {
+    if (window.babdodukSchool === 'hannam') return esc(t('cnu.hnHall'));
     var menuSnap = snap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, restaurantCount: 0, stale: true });
     if (menuSnap.status === 'loading' || state.menu.status === 'loading') return '';
     var menuN = menuSnap.stale ? 0 : (menuSnap.restaurantCount || 0);
