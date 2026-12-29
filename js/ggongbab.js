@@ -459,6 +459,10 @@
     else if (menuSnap.status === 'error' || state.menu.status === 'error') menuPart = t('gg.metric.menuError', '학식 불러오기 실패');
     else if (menuSnap.stale) menuPart = menuSnap.weekend ? t('gg.metric.menuWeekend', '주말 학식 없음') : t('gg.metric.menuStale', '학식 업데이트 중');
     else menuPart = t('gg.metric.menu', '학식 {n}곳').replace('{n}', String(menuSnap.restaurantCount || 0));
+    if (cnu) {
+      if (menuSnap.status === 'ready' && !menuSnap.restaurantCount) menuPart = t('cnu.unverified');
+      return '<p class="gg-counts">' + esc(menuPart) + '</p>';
+    }
     var freePart = state.free.status === 'ready'
       ? t('gg.metric.free', '오늘 꽁밥 {n}개').replace('{n}', String(freeN))
       : state.free.status === 'loading' ? t('gg.metric.freeLoading', '오늘 꽁밥 확인 중')
@@ -466,7 +470,7 @@
     return '<p class="gg-counts">' + esc(freePart + ' · ' + menuPart) + '</p>';
   }
   function tabsHtml() {
-    var todayN = state.free.status === 'ready' ? '  ' + todayUpcoming(nowKst()).length : '';
+    var todayN = !cnu && state.free.status === 'ready' ? '  ' + todayUpcoming(nowKst()).length : '';
     var html = '<div class="food-hub-tabs" role="tablist" aria-label="' + esc(t('gg.tabsAria', '꽁밥과 학식')) + '">';
     var free = state.activeSection === 'free';
     html += '<button type="button" class="food-hub-tab" role="tab" id="foodHubTabFree" data-hub-tab="free" aria-controls="foodHubFree" aria-selected="' + free + '" tabindex="' + (free ? 0 : -1) + '">🍱 ' + esc(t('gg.tab.free', '꽁밥')) + todayN + '</button>';
@@ -477,6 +481,7 @@
     if (window.babdodukSchool === 'hannam') return esc(t('cnu.hnHall'));
     var menuSnap = snap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, restaurantCount: 0, stale: true });
     if (menuSnap.status === 'loading' || state.menu.status === 'loading') return '';
+    if (cnu && (menuSnap.stale || !menuSnap.restaurantCount)) return esc(t('cnu.unverified'));
     var menuN = menuSnap.stale ? 0 : (menuSnap.restaurantCount || 0);
     return esc(t('gg.emptyTodayBody', '오늘 학식 {n}곳').replace('{n}', String(menuN))) + '<br>';
   }
@@ -840,7 +845,7 @@
     html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
     if (cnu) root.querySelector('.gg-choose-link').search = '?school=' + window.babdodukSchool;
-    if (window.babdodukSchool === 'hannam') root.querySelector('.gg-choose').before(extras);
+    if (cnu) root.querySelector('.gg-choose').before(extras);
     showExtras();
     if (focus) {
       var again = root.querySelector(focus);

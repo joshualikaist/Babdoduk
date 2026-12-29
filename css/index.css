@@ -1184,6 +1184,8 @@ html[data-wc-phase="soon"] .home-wc-photo {
   color: var(--color-accent);
 }
 
+.hc-campus-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hc-campus-links .btn { font-size: 14px; padding-inline: 16px; min-height: 44px; }
 .hc-empty {
   margin: 6px 0 0;
   font-size: 14px;

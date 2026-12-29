@@ -24,7 +24,9 @@
 ## 학교 선택과 충남대 로컬 검토
 
 작업 브랜치에서 처음 `/`를 열면 학교를 선택한다. 재방문 시 이 브라우저의 `babdoduk-school` 값을 사용한다.
-학교 변경은 `/?school=choose`, 학교별 직접 진입은 `/?school=kaist`와 `/?school=cnu`다.
+학교 변경은 `/?school=choose`, 학교별 직접 진입은 `/?school=kaist`, `/?school=cnu`, `/?school=hanbat`, `/?school=hannam`이다.
+[충남대 대덕](https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120), [한밭대 덕명](https://www.hanbat.ac.kr/thumbnail/dataDetail/IPSI2_202609010902536280.pdf#page=74), [한남대 오정](https://ibsi.hannam.ac.kr/upload/BBS0004/20260529181230001.pdf#page=93) 약도는 학교 안내도에서 주요 지점의 상대 위치를 참고해 그렸다. 도로, 지형, 건물 형태와 높이는 설명용이며 실제 길찾기에는 학교 안내도를 이용한다.
+세 학교의 내부 공지는 연결 전이다. 달력에서 공식 공지와 식당 안내를 열 수 있고 충남대·한밭대는 이번 주에 한해 선택한 날짜를 식단 탭으로 전달한다.
 기존 `/index.html` 링크는 KAIST 홈으로 열리며 저장한 학교는 바꾸지 않는다.
 충남대도 같은 홈, 월간 달력, 학식 탭, 메뉴 뽑기와 매거진을 쓴다.
 `ggongbab.html?school=cnu#menu`에서 충남대 [공식 식단](https://mobileadmin.cnu.ac.kr/food/index.jsp)을,

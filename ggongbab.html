@@ -122,6 +122,7 @@
         <section id="hannamDining" hidden>
           <a class="gg-btn" href="https://my.hnu.kr/" rel="noreferrer" data-i18n="cnu.hnGo">한남대 포털 열기</a>
           <a class="gg-btn" href="https://www.hannam.ac.kr/kor/life/life_05_4.html" data-i18n="cnu.hnGuide">학교 식당 안내</a>
+          <a class="gg-btn" href="/?school=hannam&amp;building=B1" data-i18n="cnu.map">지도에서 보기</a>
           <p data-i18n="cnu.hnTerm"></p>
           <p data-i18n="cnu.hnBreak"></p>
           <button type="button" class="km-cta" id="hnDraw" data-i18n="cnu.hnDraw">학기 중 단품 뽑기</button>
@@ -148,6 +149,7 @@
           </details>
         </section>
         <section id="hanbatDining" hidden>
+          <a class="gg-btn" href="/?school=hanbat&amp;building=S2" data-i18n="cnu.map">지도에서 보기</a>
           <p data-i18n="cnu.hbInfo">S2 학생회관 1층 · 평일 백반 11:30~13:30, 단품 10:00~18:30. 공휴일 제외. 방학 중에는 2층 교직원식당을 운영하지 않아요.</p>
           <button type="button" class="km-cta" id="hbDraw" data-i18n="cnu.hbDraw">단품 뽑기</button>
           <output id="hbResult" aria-live="polite"></output>
@@ -311,7 +313,7 @@
         'cnu.hnDraw': '학기 중 단품 뽑기',
         'cnu.hnGo': '한남대 포털 열기',
         'cnu.hnGuide': '학교 식당 안내',
-        'cnu.hnHall': '멘사크리스티 · 학생회관 B1',
+        'cnu.hnHall': '멘사크리스티 · 학생회관 8번 건물 B1',
         'cnu.hnList': '학기 중 단품 14종',
         'cnu.hnNews': '한남대 공지사항',
         'cnu.hnPortal': '오늘의 백반은 한남대 포털에 로그인한 뒤 첫 화면에서 확인하세요.',
@@ -323,11 +325,11 @@
         'cnu.library': '도서관',
         'cnu.life': '생활과학대학',
         'cnu.map': '지도에서 보기',
-        'cnu.mapSource': '공식 안내도 PDF',
+        'cnu.mapSource': '학교 공식 안내도',
         'cnu.more': '더 보기',
         'cnu.moreSources': '행사와 프로그램 찾아보기',
         'cnu.news': '충남대 새소식',
-        'cnu.noConfirmed': '확정된 꽁밥 일정이 없어요',
+        'cnu.noConfirmed': '학교 내부 공지를 아직 연동하지 않았어요.',
         'cnu.noEvents': '오늘 이후 무료 후보가 없어요.',
         'cnu.noResults': '조건에 맞는 공지가 없어요.',
         'cnu.not_food': '배식 아님',
@@ -350,6 +352,7 @@
         'cnu.total': '총액 (원)',
         'cnu.unavailable': '충남대 공식 식단에서 확인하세요',
         'cnu.unclear': '확인 필요',
+        'cnu.unverified': '식단을 확인하지 못했어요. 학교 식단표를 확인해 주세요.',
         'cnu.upcoming': '오늘 이후 무료 후보',
         'cnu.useHall': '이 식당 메뉴 보기',
         'dish.bbq': '바비큐',
@@ -673,7 +676,7 @@
         'cnu.hnDraw': 'Pick a term-time dish',
         'cnu.hnGo': 'Open Hannam portal',
         'cnu.hnGuide': 'Dining guide',
-        'cnu.hnHall': 'Mensa Christi · Student Union B1',
+        'cnu.hnHall': 'Mensa Christi · Student Union 8, B1',
         'cnu.hnList': '14 term-time dishes',
         'cnu.hnNews': 'Hannam notices',
         'cnu.hnPortal': 'Sign in to Hannam’s portal to see today’s set menu on the first screen.',
@@ -685,11 +688,11 @@
         'cnu.library': 'Library',
         'cnu.life': 'Human Ecology',
         'cnu.map': 'Show on map',
-        'cnu.mapSource': 'Official map PDF',
+        'cnu.mapSource': 'Official campus map',
         'cnu.more': 'Show more',
         'cnu.moreSources': 'Explore campus programs',
         'cnu.news': 'Campus news',
-        'cnu.noConfirmed': 'No confirmed giveaways',
+        'cnu.noConfirmed': 'Internal campus notices aren’t connected yet.',
         'cnu.noEvents': 'No potential giveaways from today onward.',
         'cnu.noResults': 'No matching notices.',
         'cnu.not_food': 'Other notices',
@@ -712,6 +715,7 @@
         'cnu.total': 'Total (KRW)',
         'cnu.unavailable': 'Check the official CNU menu',
         'cnu.unclear': 'Unclear',
+        'cnu.unverified': 'No verified menu yet. Check the campus dining site.',
         'cnu.upcoming': 'From today',
         'cnu.useHall': 'View this cafeteria',
         'dish.bbq': 'BBQ',
@@ -986,10 +990,10 @@
       }
     };
   </script>
-  <script src="js/site.js?v=1065ff9d0b"></script>
+  <script src="js/site.js?v=32b942fa22"></script>
   <!-- @end i18n -->
 
-  <script src="js/kaist-menu.js?v=16542aa911"></script>
+  <script src="js/kaist-menu.js?v=c4998d53cc"></script>
   <script src="js/ggongbab-select.js?v=7c434addcd"></script>
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
@@ -997,6 +1001,6 @@
   <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
   <script src="js/babdoduk-account.js?v=b93d9d1b71"></script>
   <script src="js/ggongbab-push.js?v=933e9540d0"></script>
-  <script src="js/ggongbab.js?v=35072a2149"></script>
+  <script src="js/ggongbab.js?v=4156da4181"></script>
 </body>
 </html>

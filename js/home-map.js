@@ -20,7 +20,7 @@ function openDialog() {
 }
 function ensure() {
   if (map || loading || !stage) return;
-  loading = import('./campus-map.js?v=5de923a288').then(({ mount }) => {
+  loading = import('./campus-map.js?v=ff497e8db7').then(({ mount }) => {
     map = mount(stage, {
       lang, t,
       onOpen(id) {

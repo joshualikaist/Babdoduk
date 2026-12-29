@@ -62,6 +62,9 @@ def test_school_entry(browser, width):
         page.locator(f'.home-map-pin[data-codes="{code}"]').click()
         assert name in page.inner_text("#homeMapCard")
         assert "campusmap03.pdf" in page.get_attribute("#homeMapCard a", "href")
+    page.select_option(".home-map-note select", "W8-2")
+    page.click('.home-map-pin[data-codes="W8-2"]')
+    assert page.get_attribute("#homeMapCard a", "href") == "https://mobileadmin.cnu.ac.kr/food/index.jsp"
     page.select_option(".home-map-note select", "E9")
     page.locator(".home-map-pin").click()
     assert "Student Hall 4" in page.inner_text("#homeMapCard")
@@ -245,7 +248,20 @@ def test_student_union_navigation_and_isolation(browser, school, title, code, pr
     page.wait_for_selector('#homeTitle')
     page.goto(BASE)
     assert title in page.inner_text('#homeTitle')
+    page.click('[data-date="2026-12-30"]')
+    dining = page.locator('.hc-campus-links a').first
+    assert f'school={school}' in dining.get_attribute('href')
+    if school == 'hanbat':
+        dining.click()
+        page.wait_for_selector('[data-km-date="2026-12-30"][aria-pressed=true]')
+        page.goto(BASE)
     page.click('#homeMapOpen')
+    library = 'S1' if school == 'hanbat' else '10'
+    page.select_option('.home-map-note select', library)
+    page.click(f'.home-map-pin[data-codes="{library}"]')
+    assert '도서관' in page.inner_text('#homeMapCard')
+    assert school in page.get_attribute('#homeMapCard a', 'href')
+    page.select_option('.home-map-note select', code)
     page.click(f'.home-map-pin[data-codes="{code}"]')
     page.click('#homeMapCard a')
     page.wait_for_selector(f'#{prefix}Draw')

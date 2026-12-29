@@ -48,6 +48,22 @@
   window.babdodukPartner = partner;
   window.babdodukSchool = partner ? school : school === 'kaist' || !isHome ? 'kaist' : null;
   if (partner) {
+    window.babdodukCampusMap = {
+      hanbat: 'https://www.hanbat.ac.kr/cyber/tour/',
+      hannam: 'https://www.hannam.ac.kr/data/building.html',
+      cnu: 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1'
+    }[school];
+    window.babdodukNotices = {
+      hanbat: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01',
+      hannam: 'https://www.hannam.ac.kr/kor/community/community_01_1.html',
+      cnu: 'https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701'
+    }[school];
+    for (const pack of [STR.ko, STR.en]) {
+      if (pack['home.campusMap']) {
+        pack['home.map.title'] = pack['home.map.show'] = pack['home.campusMap'];
+        pack['home.cal.all'] = pack['home.campusPrograms'];
+      }
+    }
     if (school !== 'cnu') {
       const prefix = school === 'hanbat' ? 'hb' : 'hn';
       for (const pack of [STR.ko, STR.en]) {
@@ -66,13 +82,14 @@
     document.body.classList.add('school-cnu');
     document.querySelectorAll('a[href]').forEach(function (link) {
       var href = link.getAttribute('href');
-      if (/^(index|choose|ggongbab|event|history|mukbang|privacy)\.html(#|$)/.test(href)) {
+      if (href === 'ggongbab.html#past') {
+        link.closest('li')?.remove();
+      } else if (/^(index|choose|ggongbab|event|history|mukbang|privacy)\.html(#|$)/.test(href)) {
         link.setAttribute('href', href.replace('.html', '.html?school=' + school));
       } else if (/^(my|tip)\.html$/.test(href)) {
         (link.closest('li') || link).remove();
       } else if (href === 'https://naver.me/5NeqUPzI') {
-        link.href = school === 'hannam' ? 'https://www.hannam.ac.kr/images/content/life_0504_3.png'
-          : school === 'hanbat' ? 'https://www.hanbat.ac.kr/cyber/tour/' : 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
+        link.href = window.babdodukCampusMap;
         (link.querySelector('[data-i18n]') || link).dataset.i18n = 'nav.cnuMap';
       }
     });

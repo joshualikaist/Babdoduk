@@ -50,6 +50,7 @@
     }
     var n = M.restaurantsWithMenus(s.data).length;
     var source = t(window.babdodukPartner ? 'home.cnuSource' : 'home.menu.source', '{date} · KAIST 공식 식단').replace('{date}', date);
+    if (!n && window.babdodukPartner) return setStatus(menuEl, 'empty', t('cnu.unverified'), '');
     if (!n) return setStatus(menuEl, 'empty', t('home.menu.none', '오늘 메뉴가 아직 없어요'), source);
     setStatus(menuEl, 'ready', t('home.menu.today', '오늘 {n}곳').replace('{n}', String(n)), source);
   }

@@ -90,14 +90,98 @@ vec4 diffuseColor = vec4( base, opacity );`);
 
 // Relative positions from CNU's Daedeok guide. Massing and landscaping are illustrative.
 function campusGuide(places) {
-  const hall = ['hanbat', 'hannam'].includes(window.babdodukSchool);
-  // Local drawing units, ordered like the official Daedeok guide (not GPS).
-  // Keep map-only landmarks out of the dining API's venue allowlist.
+  const campus = window.babdodukSchool;
+  const hanbat = campus === 'hanbat', hannam = campus === 'hannam';
+  // Drawing units for each university's schematic, independent of the dining API.
+  // Hanbat 2027 admissions guide p.72, Hannam Ojeong p.93 and CNU campusmap03.
   const anchors = {
+    S2: [390, 447], B1: [232, 413],
     'W8-2': [556, 573], E5: [991, 582], N7: [483, 317], E9: [1210, 277],
     N14: [74, 147], N1: [666, 350], W7: [424, 575], W1: [861, 689]
   };
-  const landmarks = hall ? [] : [
+  const landmarks = hanbat ? [
+    ['N1', 337, 450],
+    ['N2', 314, 429],
+    ['N3', 358, 393],
+    ['N4', 332, 404],
+    ['N5', 338, 363],
+    ['N6', 309, 385],
+    ['N7', 311, 347],
+    ['N8', 274, 340],
+    ['N9', 295, 330],
+    ['N10', 284, 421],
+    ['N11', 280, 394],
+    ['N12', 215, 352],
+    ['N13', 178, 285],
+    ['S0', 390, 490],
+    ['S1', 388, 366],
+    ['S3', 463, 472],
+    ['S4', 437, 412],
+    ['S5', 496, 451],
+    ['S6', 455, 374],
+    ['S7', 543, 420],
+    ['S8', 497, 377],
+    ['S9', 633, 364],
+    ['S10', 545, 363],
+    ['S11', 633, 346],
+    ['D1', 705, 290],
+    ['D2', 691, 309],
+    ['D3', 695, 281],
+    ['D4', 723, 265],
+    ['D5', 741, 281],
+    ['D6', 754, 271],
+    ['D7', 664, 343],
+    ['D8', 658, 317],
+    ['Main', 346, 524],
+    ['North', 188, 332],
+    ['South', 583, 416],
+  ] : hannam ? [
+    ['1', 402, 390],
+    ['2', 542, 374],
+    ['3', 311, 422],
+    ['4', 585, 435],
+    ['5', 551, 496],
+    ['6', 490, 316],
+    ['6-1', 532, 333],
+    ['7', 436, 636],
+    ['9', 418, 303],
+    ['10', 465, 582],
+    ['11', 504, 438],
+    ['12', 355, 367],
+    ['13', 440, 344],
+    ['14', 483, 472],
+    ['15', 212, 485],
+    ['16', 280, 587],
+    ['17', 411, 498],
+    ['18', 385, 336],
+    ['19', 618, 352],
+    ['20', 644, 317],
+    ['21', 505, 493],
+    ['22', 526, 622],
+    ['23', 248, 383],
+    ['24', 335, 357],
+    ['25', 437, 598],
+    ['26', 519, 461],
+    ['28', 479, 696],
+    ['30', 318, 687],
+    ['33', 273, 358],
+    ['34', 716, 257],
+    ['38', 633, 564],
+    ['40', 693, 512],
+    ['41', 719, 535],
+    ['42', 641, 612],
+    ['43', 703, 607],
+    ['44', 422, 615],
+    ['45', 677, 577],
+    ['46', 720, 632],
+    ['47', 624, 640],
+    ['48', 737, 601],
+    ['50', 672, 643],
+    ['56', 364, 568],
+    ['61', 795, 558],
+    ['62', 773, 567],
+    ['65', 765, 586],
+  ] : [
     ['N2', 800, 307],
     ['N2-1', 769, 272],
     ['N3', 651, 220],
@@ -154,16 +238,20 @@ function campusGuide(places) {
     ['02', 104, 518],
     ['03', 1438, 309],
   ];
-  function point(x, y) { return [(x - 765) * .72, (y - 450) * .87]; }
+  function point(x, y) {
+    if (hanbat) return [(x - 456) * 1.73, (y - 370) * 2.28];
+    if (hannam) return [(x - 447) * 1.45, (y - 486) * 1.62];
+    return [(x - 765) * .72, (y - 450) * .87];
+  }
   function marker(code, name, nameEn, coords) {
     const [x, z] = point(...coords);
     return { code, name, nameEn, at: [x, -z], top: 38 };
   }
   const strings = window.BABDODUK_STR;
   const buildings = places.map(([code, key, name]) =>
-    marker(code, name, strings.en['cnu.' + key], hall ? [765, 450] : anchors[code]));
+    marker(code, name, strings.en['cnu.' + key], anchors[code]));
   for (const [code, x, y] of landmarks) {
-    const key = 'home.daedeok.' + code;
+    const key = 'home.' + (campus === 'cnu' ? 'daedeok' : campus) + '.' + code;
     buildings.push(marker(code, strings.ko[key], strings.en[key], [x, y]));
   }
   const model = {
@@ -175,11 +263,17 @@ function campusGuide(places) {
   ground.height = 900;
   const ctx = ground.getContext('2d');
   ctx.translate(600, 450);
-  const edge = hall ? [[-460,-225],[-350,-310],[410,-310],[470,210],[345,310],[-420,300]] : [
+  const boundary = hanbat ? [
+    [143,285],[190,255],[334,315],[510,341],[691,202],[775,267],[675,353],[350,538],[180,338]
+  ] : hannam ? [
+    [89,428],[321,244],[536,244],[664,320],[718,243],[740,258],[608,440],[767,438],
+    [810,564],[726,675],[581,644],[495,729],[246,703],[158,633],[281,600],[85,585]
+  ] : [
     [5, 12], [311, 5], [426, 96], [489, 5], [707, 44], [960, 198], [1140, 70],
     [1400, 31], [1512, 147], [1490, 327], [1300, 436], [1515, 716], [1484, 881],
     [1140, 891], [877, 790], [721, 895], [180, 871], [60, 525]
-  ].map(p => point(...p));
+  ];
+  const edge = boundary.map(p => point(...p));
   const outline = new Path2D();
   edge.forEach(([x,z]) => outline.lineTo(x,z));
   outline.closePath();
@@ -192,17 +286,35 @@ function campusGuide(places) {
     ctx.ellipse(x, z, w, h, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  if (!hall) {
-    for (const [u,v,w,h] of [[174,286,48,33],[1322,270,44,23],[956,780,48,28]]) {
-      const [x,z] = point(u,v);
-      oval(x,z,w,h,'#d69c82');
-      oval(x,z,w-8,h-7,'#8cb377');
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#fff9dc';
-      ctx.strokeRect(x-w*.6,z-h*.5,w*1.2,h);
-    }
+  const fields = hanbat ? [[235,350,31,50],[598,376,42,31],[687,248,31,20]]
+    : hannam ? [[200,488,102,70]] : [[174,286,48,33],[1322,270,44,23],[956,780,48,28]];
+  for (const [u,v,w,h] of fields) {
+    const [x,z] = point(u,v);
+    oval(x,z,w,h,'#d69c82');
+    oval(x,z,w-8,h-7,'#8cb377');
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#fff9dc';
+    ctx.strokeRect(x-w*.6,z-h*.5,w*1.2,h);
   }
-  const roads = hall ? [[[-500,202],[460,202]],[[0,200],[0,80]],[[-315,-310],[-315,300]],[[320,-330],[320,300]]] : [
+  if (hannam) {
+    const [x,z] = point(445,523);
+    oval(x,z,37,28,'#77b6ce');
+  }
+  const paths = hanbat ? [
+    [[343,529],[363,471],[571,391],[642,325],[751,260]],
+    [[363,471],[379,423],[291,405],[241,309],[185,269]],
+    [[363,467],[296,441],[291,405],[320,323],[510,352],[552,331],[580,413]],
+    [[365,377],[415,385],[459,432]],[[246,309],[183,334]],
+    [[485,419],[509,367]],[[664,306],[689,332]],[[551,342],[679,239]]
+  ] : hannam ? [
+    [[278,590],[432,420],[495,344],[515,346],[615,397],[717,248]],
+    [[260,445],[322,469],[385,484],[451,550],[589,625],[707,677]],
+    [[309,550],[416,592],[489,663],[477,703]],
+    [[501,339],[371,357],[173,423],[99,493]],
+    [[615,397],[547,461],[641,520],[709,565],[805,550]],
+    [[432,420],[296,387]],[[365,501],[547,542],[635,602]],
+    [[300,610],[480,703]],[[577,545],[603,502],[686,491]]
+  ] : [
     [[1167,894],[735,412],[517,412],[339,435],[80,518]],
     [[735,412],[835,311],[1136,339],[1183,221],[1346,225],[1460,323]],
     [[339,435],[277,338],[207,104],[206,11]],
@@ -219,7 +331,8 @@ function campusGuide(places) {
     [[150,498],[91,298],[168,203],[231,195]],
     [[639,518],[635,650]], [[850,537],[993,517],[1067,553]],
     [[809,347],[970,356],[1070,334]]
-  ].map(path => path.map(p => point(...p)));
+  ];
+  const roads = paths.map(path => path.map(p => point(...p)));
   ctx.lineJoin = 'round';
   roads.forEach((points, i) => {
     ctx.beginPath();
@@ -247,30 +360,26 @@ function campusGuide(places) {
     ctx.fillRect(x-w/2,z-d/2,w,d);
   }
   buildings.forEach(({at:[x,y]},i) => {
-    if (hall) {
-      block(0,-42,474,150,74);
-      block(-196,64,84,116,68);
-      block(196,64,84,116,68);
-      block(0,42,140,48,43);
-      return;
-    }
     const { code } = buildings[i];
-    if (code.startsWith('0')) {
+    if (hannam && code === '15') return;
+    if (code.startsWith('0') || ['Main','North','South','16','34'].includes(code)) {
       block(x-9,-y,6,6,13);
       block(x+9,-y,6,6,13);
       return;
     }
-    const large = ['N1','W2','W3','W7','E2','E6','N15','W11-1'].includes(code);
-    const wide = large || ['E10-1','E10-2','W10','W11-2','W12-1','N12'].includes(code);
+    const large = hanbat ? ['S1','S2','S7'].includes(code)
+      : hannam ? ['B1','7','9','10','11','56'].includes(code)
+      : ['N1','W2','W3','W7','E2','E6','N15','W11-1'].includes(code);
+    const wide = large || campus === 'cnu' && ['E10-1','E10-2','W10','W11-2','W12-1','N12'].includes(code);
     const w = large ? 85 : wide ? 68 : 27 + rand()*14;
     const h = large ? 32 : 14 + Math.floor(rand()*5)*4;
     block(x,-y,w,16,h);
     if (large || i%3 === 0) block(x-w/2+6,-y+14,12,22,h-4);
     if (wide) block(x+w/2-6,-y+14,12,22,h-4);
-    if (['W3','E2'].includes(code)) block(x,-y+28,w,12,h);
+    if (campus === 'cnu' && ['W3','E2'].includes(code)) block(x,-y+28,w,12,h);
     if (code === 'W14') oval(x,-y,29,18,'#ceb999');
   });
-  if (!hall) {
+  if (campus === 'cnu') {
     // Residence halls and annexes share the same campus codes.
     for (const [u,v] of [[557,108],[568,165],[649,135],[495,110],[604,158],
       [1133,622],[1205,525],[1256,616],[375,815],[1480,736],[316,641],[946,463]]) {
@@ -320,7 +429,9 @@ function campusGuide(places) {
     instances(new THREE.BoxGeometry(), cubes);
     instances(new THREE.IcosahedronGeometry(1,1),trees.map(([x,z,r,c]) => [x,r,z,r,r*1.45,r,c]));
   }
-  return { buildings, model, ground, build };
+  return { buildings, model, ground, build,
+    dining: new Set(places.slice(0, 5).map(place => place[0])),
+    initial: campus === 'cnu' ? '' : places[0][0] };
 }
 
 export function mount(stage, options) {
@@ -334,7 +445,7 @@ export function mount(stage, options) {
   let destroyed = false;
 
   const guide = window.babdodukPartner ? campusGuide(window.BabdodukKaistMenu.cnuPlaces) : null;
-  let destination = guide && guide.buildings.length === 1 ? guide.buildings[0].code : '';
+  let destination = guide ? guide.initial : '';
   const tables = (guide ? Promise.resolve([guide, guide.model]) : Promise.all([
     fetch(BASE + 'buildings.json').then((r) => r.json()),
     fetch(BASE + 'model.json').then((r) => r.json()),
@@ -647,7 +758,7 @@ export function mount(stage, options) {
         picker.onchange = () => {
           destination = picker.value;
           closeCard();
-          if (controls && destination && window.babdodukSchool === 'cnu') {
+          if (controls && destination) {
             const [x, y] = row(destination).at;
             const target = new THREE.Vector3(x, 0, -y);
             const offset = new THREE.Vector3().fromArray(state.model.camera.position).multiplyScalar(.46);
@@ -747,12 +858,15 @@ export function mount(stage, options) {
     const close = '<button type="button" class="home-map-card-close" aria-label="' + esc(opts.t('home.map.close', '닫기')) + '">×</button>';
     if (guide) {
       const code = members[0].code;
-      const meal = idOf(code) <= 5;
-      const href = meal ? 'ggongbab.html?school=' + window.babdodukSchool + '&amp;building=' + code + '#menu' :
-        'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
+      const meal = guide.dining.has(code);
+      // Hall 1 publishes an undated board, outside the daily menu filter.
+      const board = code === 'W8-2' && !document.getElementById('cnuLocal');
+      const href = board ? 'https://mobileadmin.cnu.ac.kr/food/index.jsp'
+        : meal ? 'ggongbab.html?school=' + window.babdodukSchool + '&amp;building=' + code + '#menu' :
+        esc(window.babdodukCampusMap);
       return '<div class="home-map-card-head">' + placeHtml(members[0]) + close + '</div>' +
         '<div class="home-map-card-body"><a class="home-map-card-link" href="' + href + '">' +
-        esc(opts.t(meal ? 'cnu.useHall' : 'cnu.mapSource')) + '</a></div>';
+        esc(opts.t(board ? 'cnu.source' : meal ? 'cnu.useHall' : 'cnu.mapSource')) + '</a></div>';
     }
     return '<div class="home-map-card-head">' + placeHtml(members[0]) + close + '</div>' +
       '<div class="home-map-card-body">' +

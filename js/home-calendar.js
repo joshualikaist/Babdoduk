@@ -515,7 +515,15 @@
       else if (state.archiveStatus === 'error') text = t('home.cal.archiveError', '지난 기록을 불러오지 못했어요');
       else if (state.archiveStatus === 'loading') text = '';
       else text = t('home.cal.noRecord', '기록 없음');
-      html += text ? '<p class="hc-empty">' + esc(text) + '</p>' : '';
+      if (cnu) {
+        const school = window.babdodukSchool;
+        const weekly = school !== 'hannam' && window.BabdodukKaistMenu.weekDates(state.todayIso).includes(iso);
+        const date = weekly ? '&amp;date=' + iso : '';
+        html += '<div class="hc-campus-links"><a class="btn btn-secondary" href="ggongbab.html?school=' +
+          school + date + '#menu">' + esc(t(weekly ? 'home.campusDining' : 'home.campusGuide')) + '</a>' +
+          '<a class="btn btn-secondary" rel="noreferrer" href="' + esc(window.babdodukNotices) + '">' +
+          esc(t('home.campusNotice')) + '</a></div>';
+      } else html += text ? '<p class="hc-empty">' + esc(text) + '</p>' : '';
     } else {
       html += (list.length >= SCROLL_FROM ? '<div class="hc-events-scroll">' : '') + '<ul class="hc-events">' + list.map(function (item, i) {
         var open = state.open === item.ev.id;
@@ -833,7 +841,7 @@
   window.BabdodukHomeCalendar = api();
 
   function getJson(url, allowMissing) {
-    if (cnu) return Promise.resolve({ events: [] }); // No approved CNU listings yet.
+    if (cnu) return Promise.resolve({ events: [] }); // No approved partner listings yet.
     return fetch(url, { cache: 'no-store' }).then(function (res) {
       if (allowMissing && res.status === 404) return { events: [] };
       if (!res.ok) throw new Error('unavailable');

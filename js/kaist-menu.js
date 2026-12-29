@@ -1132,6 +1132,10 @@
     }
     load();
     updateCnuDay(today);
+    if (cnu && !hannam) {
+      const date = new URLSearchParams(location.search).get('date');
+      if (date && date !== today) selectDate(date);
+    }
     return {
       mount: mount,
       snapshot: snapshot,
