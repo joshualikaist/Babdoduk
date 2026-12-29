@@ -207,3 +207,9 @@ def test_network_unstable_is_a_known_reason_with_text_in_every_channel():
     assert "check_network" in alerts.ACTIONS
     title, body = notify.format_toast([alerts.Alert.of("portal", "NETWORK_UNSTABLE", 1200, NOW)])
     assert "네트워크 불안정" in body and "Wi-Fi" in body and title == "밥도둑 운영: 확인이 필요합니다"
+
+
+def test_radar_latch_does_not_mask_authentication_outage():
+    alert = alerts.radar_alert({"last_success": NOW - 30, "reason": "DOORAY_AUTH_REQUIRED"},
+                               running=True, enabled=True, unread_disabled=True, now=NOW)
+    assert alert.reason == "AUTH_EXPIRED"

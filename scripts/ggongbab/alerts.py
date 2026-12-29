@@ -160,8 +160,6 @@ RADAR_HUMAN = {"DOORAY_AUTH_REQUIRED": "AUTH_EXPIRED", "DOORAY_CONTRACT_CHANGED"
 def radar_alert(runtime: dict, *, running: bool, enabled: bool, unread_disabled: bool, now: float) -> Alert:
     age = _age(runtime.get("last_success"), now)
     severity, code = staleness("dooray_radar", _age(_fresh_since(runtime, running), now))
-    if unread_disabled:
-        return Alert.of("dooray_radar", "UNREAD_RADAR_DISABLED", age, now)
     human = RADAR_HUMAN.get(runtime.get("reason") or "")
     if (human in {"AUTH_EXPIRED", "CONTRACT_CHANGED", "CONFIGURATION_REQUIRED", "BROWSER_UNVERIFIED"}
             or (human and severity != "healthy")):
@@ -172,6 +170,9 @@ def radar_alert(runtime: dict, *, running: bool, enabled: bool, unread_disabled:
         return Alert.of("dooray_radar", human, age, now, max(floor, severity, key=SEVERITIES.index))
     if enabled and not running and severity != "healthy":
         return Alert.of("dooray_radar", "WORKER_NOT_RUNNING", age, now)
+    # A mailbox safety latch must not hide an authentication or collection outage.
+    if unread_disabled and severity != "critical":
+        return Alert.of("dooray_radar", "UNREAD_RADAR_DISABLED", age, now)
     return Alert.of("dooray_radar", code, age, now, severity)
 
 

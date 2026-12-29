@@ -182,3 +182,9 @@ owner confirms receipt; no mailbox/Portal title, private URL or ID is permitted.
   * a failed refresh, pause and no configuration.
 * `tests/ggongbab/test_refresh_workflow.py`: the watch step's position, and that secrets are passed
   only as env.
+
+### 운영자가 확인한 메일 요청
+
+운영용 브라우저에서 직접 메일을 열면 수집 중 예상하지 않은 요청이 기록될 수 있다. 개인 메일은 별도의 개인 프로필에서 열고 운영용 탭은 그대로 둔다. 요청 감지 시각은 검사 시작 시각과 다를 수 있다.
+
+운영자가 해당 요청의 원인을 확인한 경우에만 운영 폴더의 `.local/unread-reviewed.json`에 해당 잠금의 숫자 `at` 값과 `reason` 값, `reviewed: true`를 저장한다. 요청 경로는 복사하지 않는다. 이 확인은 동일한 DOORAY_UNREAD_INVARIANT_BROKEN 사건의 재알림에만 적용한다. 첫 경보, 복구, 새 잠금, 인증·작업 중단은 유지한다. 잠금 자체와 읽지 않은 메일 처리 권한은 바뀌지 않는다.

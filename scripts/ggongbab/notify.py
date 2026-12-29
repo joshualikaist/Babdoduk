@@ -159,6 +159,19 @@ def _post(request, opener) -> str:
     return AUTH_FAILED if status in (401, 403, 404) else REJECTED
 
 
+def reviewed_unread(local: Path, now: float) -> bool:
+    """Acknowledge a single operator-reviewed incident without unlocking the mailbox."""
+    try:
+        latch = read_json(local / UNREAD_LATCH, {})
+        ack = read_json(local / "unread-reviewed.json", {})
+        at = latch.get("at")
+        return (latch.get("reason") == "DOORAY_UNREAD_INVARIANT_BROKEN"
+                and type(at) in (int, float) and 0 < at <= now and ack.get("at") == at
+                and ack.get("reason") == latch["reason"] and ack.get("reviewed") is True)
+    except (AttributeError, OSError, TypeError, ValueError):
+        return False
+
+
 class PushPolicy:
     """Which alerts deserve a push. Critical: at once, then a reminder every 6 hours while it
     lasts. Warning: only after it has persisted for 10 minutes, so a scan that is briefly late
@@ -184,6 +197,17 @@ class PushPolicy:
             sent_at = before.get("sent_at") if same else None
             eligible = now - first_seen >= (self.critical_after if a.severity == "critical" else self.warning_after)
             due = sent_at is None or (a.severity == "critical" and now - float(sent_at) >= self.remind)
+            # Keep the critical state, first delivery and recovery. Only repeat reminders
+            # for the exact acknowledged latch are redundant. A new latch needs its own send.
+            if a.reason == "UNREAD_RADAR_DISABLED" and sent_at is not None:
+                if reviewed_unread(self.path.parent, now):
+                    due = False
+                elif due is False:
+                    try:
+                        at = read_json(self.path.parent / UNREAD_LATCH, {}).get("at")
+                        due = type(at) in (int, float) and float(sent_at) < at <= now
+                    except (AttributeError, OSError, TypeError, ValueError):
+                        pass
             if eligible and due:
                 changes.append(a)
                 sent_at = now
@@ -270,12 +294,12 @@ PHONE_WHAT = {
     "SCAN_STALE": "한동안 새 글을 못 가져왔어요", "SCAN_DELAYED": "조금 늦어지고 있어요",
     "NO_SUCCESS_RECORDED": "제대로 가져온 기록이 없어요", "BROWSER_ABSENT": "운영 컴퓨터 크롬이 꺼졌어요",
     "BROWSER_UNVERIFIED": "운영 컴퓨터 크롬을 확인하지 못했어요", "RETRY_EXHAUSTED": "계속 실패하고 있어요",
-    "CONTRACT_CHANGED": "화면이 바뀌어 읽지 못해요", "UNREAD_RADAR_DISABLED": "메일이 열려서 안 읽은 메일은 잠시 멈췄어요",
+    "CONTRACT_CHANGED": "화면이 바뀌어 읽지 못해요", "UNREAD_RADAR_DISABLED": "수집 중 메일 요청이 감지돼 안 읽은 메일 처리를 멈췄어요",
     "CONFIGURATION_REQUIRED": "설정이 빠져 있어요", "DISPATCH_FAILED": "요청이 실패했어요",
     "DISPATCH_AUTH_FAILED": "요청이 거절됐어요", "CANDIDATE_WAITING": "사이트에 올라가길 기다려요",
     "REFRESH_FAILED": "실패했어요", "NETWORK_UNSTABLE": "인터넷이 불안정해요",
 }
-PHONE_SITE = {"UNREAD_RADAR_DISABLED": "읽은 메일은 계속 가져와요."}
+PHONE_SITE = {"UNREAD_RADAR_DISABLED": "읽은 메일은 계속 가져와요. 메일은 개인용 크롬 프로필에서 열어 주세요."}
 PHONE_SITE_DEFAULT = "새 꽁밥만 늦어지고, 사이트는 그대로예요."
 PHONE_TODO = {
     "login": "운영 컴퓨터에 원격 접속해 크롬에서 로그인",

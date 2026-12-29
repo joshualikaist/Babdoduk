@@ -452,3 +452,22 @@ def test_cloud_watch_tells_the_owners_telegram_in_plain_korean():
     text = json.loads(opener.requests[0]["body"])["text"]
     assert text.startswith("🔴 두레이 메일: 로그인이 풀렸어요")
     assert "AUTH_EXPIRED" not in text and text.endswith(" 클라우드 감시")
+
+
+def test_review_mutes_only_reminders_for_one_incident(tmp_path):
+    policy = notify.PushPolicy(tmp_path / 'state.json', remind_seconds=60)
+    incident = {"reason": "DOORAY_UNREAD_INVARIANT_BROKEN", "at": NOW - 1}
+    notify.atomic_json(tmp_path / notify.UNREAD_LATCH, incident)
+    notify.atomic_json(tmp_path / "unread-reviewed.json", dict(incident, reviewed=True))
+    alert = Alert.of("dooray_radar", "UNREAD_RADAR_DISABLED", 60, NOW)
+    new, _, state = policy.select([alert], NOW)
+    assert new == [alert]
+    policy.commit(state, notify.SENT, NOW)
+    assert not policy.select([alert], NOW + 61)[0]
+    assert policy.select([], NOW + 61)[1] == ["dooray_radar"]
+    auth = Alert.of("dooray_radar", "AUTH_EXPIRED", 60, NOW)
+    assert policy.select([auth], NOW + 1)[0] == [auth]
+    notify.atomic_json(tmp_path / notify.UNREAD_LATCH, dict(incident, at=NOW + 2))
+    assert policy.select([alert], NOW + 3)[0] == [alert]
+    notify.atomic_json(tmp_path / notify.UNREAD_LATCH, dict(incident, reason="DOORAY_UNREAD_RESTORE_FAILED"))
+    assert policy.select([alert], NOW + 61)[0] == [alert]
