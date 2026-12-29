@@ -489,15 +489,15 @@
     refreshed.set(date, entry);
     return entry.request;
   }
-  const places = hannam ? [['B1', 'hnHall', '멘사크리스티', 50, 50]] : hanbat ? [['S2', 'hbHall', '학생회관', 50, 50]] : [
-    ['W8-2', 'hall1', '제1학생회관', 37, 71],
-    ['E5', 'hall2', '제2학생회관', 80, 68],
-    ['N7', 'hall3', '제3학생회관', 32, 30],
-    ['E9', 'hall4', '제4학생회관', 84, 22],
-    ['N14', 'life', '생활과학대학', 12, 14],
-    ['N1', 'library', '도서관', 51, 32],
-    ['W7', 'humanities', '인문대학', 18, 62],
-    ['W1', 'industry', '산학연교육연구관', 58, 84]
+  const places = hannam ? [['B1', 'hnHall', '멘사크리스티']] : hanbat ? [['S2', 'hbHall', '학생회관']] : [
+    ['W8-2', 'hall1', '제1학생회관'],
+    ['E5', 'hall2', '제2학생회관'],
+    ['N7', 'hall3', '제3학생회관'],
+    ['E9', 'hall4', '제4학생회관'],
+    ['N14', 'life', '생활과학대학'],
+    ['N1', 'library', '도서관'],
+    ['W7', 'humanities', '인문대학'],
+    ['W1', 'industry', '산학연교육연구관']
   ];
 
   // Translate the local CNU dining rows to the same restaurant/meal shape as KAIST.

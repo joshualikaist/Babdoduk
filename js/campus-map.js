@@ -91,10 +91,81 @@ vec4 diffuseColor = vec4( base, opacity );`);
 // Relative positions from CNU's Daedeok guide. Massing and landscaping are illustrative.
 function campusGuide(places) {
   const hall = ['hanbat', 'hannam'].includes(window.babdodukSchool);
-  const buildings = places.map(([code, key, name, x, y]) => ({
-    code, name, nameEn: window.BABDODUK_STR.en['cnu.' + key],
-    at: [(x - 50) * 11, (50 - y) * 7.8], top: 38
-  }));
+  // Local drawing units, ordered like the official Daedeok guide (not GPS).
+  // Keep map-only landmarks out of the dining API's venue allowlist.
+  const anchors = {
+    'W8-2': [556, 573], E5: [991, 582], N7: [483, 317], E9: [1210, 277],
+    N14: [74, 147], N1: [666, 350], W7: [424, 575], W1: [861, 689]
+  };
+  const landmarks = hall ? [] : [
+    ['N2', 800, 307],
+    ['N2-1', 769, 272],
+    ['N3', 651, 220],
+    ['N4', 825, 192],
+    ['N5-1', 476, 244],
+    ['N5-2', 499, 60],
+    ['N8', 570, 340],
+    ['N9-1', 433, 371],
+    ['N9-2', 351, 344],
+    ['N10-1', 348, 225],
+    ['N10-2', 315, 182],
+    ['N10-3', 365, 272],
+    ['N11', 164, 140],
+    ['N12', 270, 62],
+    ['N13-1', 144, 94],
+    ['N13-2', 56, 82],
+    ['N13-3', 43, 35],
+    ['N15', 190, 400],
+    ['N15-4', 127, 431],
+    ['N15-6', 133, 353],
+    ['W2', 777, 602],
+    ['W3', 710, 536],
+    ['W4', 462, 438],
+    ['W5', 458, 474],
+    ['W6', 505, 500],
+    ['W8-1', 534, 620],
+    ['W9', 282, 575],
+    ['W10', 245, 650],
+    ['W11-1', 308, 794],
+    ['W11-2', 264, 735],
+    ['W12-1', 581, 707],
+    ['W12-2', 510, 681],
+    ['W13', 679, 863],
+    ['W14', 665, 811],
+    ['W15', 192, 585],
+    ['E1-1', 1421, 837],
+    ['E1-2', 1353, 771],
+    ['E1-3', 1223, 772],
+    ['E2', 1225, 682],
+    ['E3', 1100, 582],
+    ['E4', 1290, 563],
+    ['E5-1', 1046, 637],
+    ['E6', 956, 489],
+    ['E6-1', 955, 440],
+    ['E7', 886, 390],
+    ['E7-1', 979, 401],
+    ['E8', 1107, 366],
+    ['E10-1', 1300, 189],
+    ['E10-2', 1220, 144],
+    ['E11', 1384, 76],
+    ['E12', 1442, 198],
+    ['E13', 1260, 335],
+    ['01', 1167, 869],
+    ['02', 104, 518],
+    ['03', 1438, 309],
+  ];
+  function point(x, y) { return [(x - 765) * .72, (y - 450) * .87]; }
+  function marker(code, name, nameEn, coords) {
+    const [x, z] = point(...coords);
+    return { code, name, nameEn, at: [x, -z], top: 38 };
+  }
+  const strings = window.BABDODUK_STR;
+  const buildings = places.map(([code, key, name]) =>
+    marker(code, name, strings.en['cnu.' + key], hall ? [765, 450] : anchors[code]));
+  for (const [code, x, y] of landmarks) {
+    const key = 'home.daedeok.' + code;
+    buildings.push(marker(code, strings.ko[key], strings.en[key], [x, y]));
+  }
   const model = {
     camera: { position: [390, 1250, 1420], target: [0, 0, 0], sensor: 36, lens: 53 },
     sun: { color: [1, .96, .88], direction: [-.5, 1, .45] }
@@ -104,8 +175,11 @@ function campusGuide(places) {
   ground.height = 900;
   const ctx = ground.getContext('2d');
   ctx.translate(600, 450);
-  const edge = hall ? [[-460,-225],[-350,-310],[410,-310],[470,210],[345,310],[-420,300]] : [[-542,-330],[-316,-379],[-188,-319],[35,-345],[202,-254],[395,-369],
-    [529,-292],[465,-46],[527,217],[329,310],[248,379],[8,342],[-205,301],[-420,325],[-518,145],[-479,-35]];
+  const edge = hall ? [[-460,-225],[-350,-310],[410,-310],[470,210],[345,310],[-420,300]] : [
+    [5, 12], [311, 5], [426, 96], [489, 5], [707, 44], [960, 198], [1140, 70],
+    [1400, 31], [1512, 147], [1490, 327], [1300, 436], [1515, 716], [1484, 881],
+    [1140, 891], [877, 790], [721, 895], [180, 871], [60, 525]
+  ].map(p => point(...p));
   const outline = new Path2D();
   edge.forEach(([x,z]) => outline.lineTo(x,z));
   outline.closePath();
@@ -119,26 +193,33 @@ function campusGuide(places) {
     ctx.fill();
   }
   if (!hall) {
-    oval(-406,-83,65,41,'#e4d8ac');
-    oval(-406,-83,58,36,'#77b6ce');
-    oval(211,259,82,53,'#d69c82');
-    oval(211,259,69,41,'#8cb377');
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#f7ecde';
-    ctx.strokeRect(161,230,100,58);
+    for (const [u,v,w,h] of [[174,286,48,33],[1322,270,44,23],[956,780,48,28]]) {
+      const [x,z] = point(u,v);
+      oval(x,z,w,h,'#d69c82');
+      oval(x,z,w-8,h-7,'#8cb377');
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#fff9dc';
+      ctx.strokeRect(x-w*.6,z-h*.5,w*1.2,h);
+    }
   }
   const roads = hall ? [[[-500,202],[460,202]],[[0,200],[0,80]],[[-315,-310],[-315,300]],[[320,-330],[320,300]]] : [
-    [[327,360],[138,89],[47,-22],[-123,-50],[-325,-12],[-510,62]],
-    [[47,-22],[218,-45],[314,-138],[465,-210]],
-    [[-123,-50],[-251,-166],[-273,-370]],
-    [[-325,-12],[-314,-201],[-349,-335]],
-    [[-308,-12],[-262,188],[-20,213],[138,89],[479,37]],
-    [[-38,210],[62,358]], [[218,-45],[293,74],[358,300]],
-    [[-194,-35],[-65,74],[138,89]], [[-62,75],[-203,148],[-422,211]],
-    [[45,-22],[134,-201],[53,-317]], [[-252,-166],[-135,-227],[134,-201]],
-    [[-136,-227],[-103,-51]], [[-248,188],[-207,315]],
-    [[314,-138],[453,-33],[502,196]], [[-422,211],[-435,35]]
-  ];
+    [[1167,894],[735,412],[517,412],[339,435],[80,518]],
+    [[735,412],[835,311],[1136,339],[1183,221],[1346,225],[1460,323]],
+    [[339,435],[277,338],[207,104],[206,11]],
+    [[519,412],[542,308],[510,209],[446,146],[449,7]],
+    [[510,209],[684,265],[785,363]],
+    [[231,471],[394,531],[607,520],[747,468],[864,401]],
+    [[315,503],[396,651],[635,650],[819,653],[922,625]],
+    [[147,508],[156,691],[203,850],[445,840],[396,651]],
+    [[638,650],[662,728],[609,819]],
+    [[527,399],[705,391],[748,359]],
+    [[953,649],[1164,558],[1358,616],[1480,712]],
+    [[1091,791],[1227,734],[1441,731]],
+    [[1178,222],[1143,109],[1361,104],[1410,153]],
+    [[150,498],[91,298],[168,203],[231,195]],
+    [[639,518],[635,650]], [[850,537],[993,517],[1067,553]],
+    [[809,347],[970,356],[1070,334]]
+  ].map(path => path.map(p => point(...p)));
   ctx.lineJoin = 'round';
   roads.forEach((points, i) => {
     ctx.beginPath();
@@ -173,18 +254,30 @@ function campusGuide(places) {
       block(0,42,140,48,43);
       return;
     }
-    block(x,-y,72,32,32);
-    block(x-27,-y+26,18,38,24);
-    if (i%2) block(x+26,-y+20,20,30,39);
+    const { code } = buildings[i];
+    if (code.startsWith('0')) {
+      block(x-9,-y,6,6,13);
+      block(x+9,-y,6,6,13);
+      return;
+    }
+    const large = ['N1','W2','W3','W7','E2','E6','N15','W11-1'].includes(code);
+    const wide = large || ['E10-1','E10-2','W10','W11-2','W12-1','N12'].includes(code);
+    const w = large ? 85 : wide ? 68 : 27 + rand()*14;
+    const h = large ? 32 : 14 + Math.floor(rand()*5)*4;
+    block(x,-y,w,16,h);
+    if (large || i%3 === 0) block(x-w/2+6,-y+14,12,22,h-4);
+    if (wide) block(x+w/2-6,-y+14,12,22,h-4);
+    if (['W3','E2'].includes(code)) block(x,-y+28,w,12,h);
+    if (code === 'W14') oval(x,-y,29,18,'#ceb999');
   });
-  const courts = hall ? [] : [[-443,-234],[-393,260],[-174,249],[-172,60],[8,146],[111,-108],[387,85],
-    [307,-284],[385,191],[205,7],[-203,-273],[-38,-261],[-59,-112],[-318,231],[-269,-274],
-    [156,154],[-144,111],[35,30],[434,-76],[-414,94],[34,-183],[-112,-272],[-257,67]];
-  for (const [x,z] of courts) {
-    const h = 12 + Math.floor(rand()*6)*4;
-    block(x,z,55+rand()*25,19,h);
-    block(x+25,z+21,16,39,h+4);
-    block(x-9,z+43,64,15,h-4);
+  if (!hall) {
+    // Residence halls and annexes share the same campus codes.
+    for (const [u,v] of [[557,108],[568,165],[649,135],[495,110],[604,158],
+      [1133,622],[1205,525],[1256,616],[375,815],[1480,736],[316,641],[946,463]]) {
+      const [x,z] = point(u,v);
+      block(x,z,35,15,26);
+      block(x+12,z+10,11,20,31);
+    }
   }
   const greens = ['#649652','#78a855','#508453','#8cba66'];
   const surface = ctx.getImageData(0,0,1200,900).data;
@@ -554,7 +647,12 @@ export function mount(stage, options) {
         picker.onchange = () => {
           destination = picker.value;
           closeCard();
-          if (controls) home();
+          if (controls && destination && window.babdodukSchool === 'cnu') {
+            const [x, y] = row(destination).at;
+            const target = new THREE.Vector3(x, 0, -y);
+            const offset = new THREE.Vector3().fromArray(state.model.camera.position).multiplyScalar(.46);
+            moveTo(target.clone().add(offset), target);
+          } else if (controls) home();
           renderPins();
         };
       }

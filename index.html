@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap&text=%20%21%2C%2F0123456789ACDFJLMNOPSWabcdegilnoprstuvwy%C2%B7%EA%B8%88%EA%B8%B0%EA%B9%8C%EB%8F%84%EB%91%91%EB%93%9C%EB%A8%B9%EB%B0%A5%EB%B0%A9%EB%B3%B4%EC%84%B8%EC%98%A4%EC%9B%94%EC%9E%90%EC%A4%91%EC%A7%80%EC%A7%84%EC%BB%B5%ED%94%88%ED%95%98%ED%96%89%ED%9E%88" rel="stylesheet" />
   <!-- @end content -->
   <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
-  <link rel="stylesheet" href="css/index.css?v=401ae0af71" />
+  <link rel="stylesheet" href="css/index.css?v=4b6b2cb218" />
 </head>
 <body class="page-home">
   <img src="images/og-babdoduk.png" alt="" width="1200" height="1200" loading="lazy" decoding="async" hidden />
@@ -66,13 +66,73 @@
 
   <template id="schoolEntry">
     <div class="school-entry">
-      <img src="images/avatar-babdoduk.png" width="80" height="80" alt="" />
+      <svg class="school-art-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <g id="school-sky">
+            <circle cx="229" cy="48" r="22" fill="#fff2b0"/>
+            <path fill="#fff" d="M-8 56q10-22 29-16c4-33 50-33 55 0q24-4 27 16Zm214 28q3-16 18-13c3-19 31-22 37-3q16-3 22 16Z"/>
+            <path d="M0 134Q46 80 128 132T300 105V200H0Z" fill="var(--hill)"/>
+            <path d="M0 115Q55 116 115 155T300 118V200H0Z" fill="var(--leaf)"/>
+            <path fill="#fff" d="M48 80q1 13 11 14-10 1-11 14-1-13-11-14 10-1 11-14m213 8q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10"/>
+            <path fill="var(--grass)" d="M0 169Q137 137 300 166V200H0Z"/>
+            <ellipse cx="150" cy="172" rx="77" ry="10" fill="#31263a" opacity=".14"/>
+            <path d="M28 167l-5-5m9 4 3-7m215 20 3-5m5 5 5-5" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="rice-friend" stroke="#362d37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+            <path fill="#fffef4" d="M88 121l33-53q30-45 60 0l32 53q26 49-28 49h-69q-53 0-28-49Z"/>
+            <path d="M90 140q-15-1-17-15m138 13q18-4 17-19" fill="none" stroke-width="6"/>
+            <path fill="#304547" d="M128 170v-25q0-6 6-6h32q6 0 6 6v25Z"/>
+            <g stroke="none" fill="#ffaaa1"><ellipse cx="116" cy="119" rx="10" ry="5"/><ellipse cx="184" cy="119" rx="10" ry="5"/></g>
+            <path d="M125 106v5m50-5v5" stroke-width="7"/>
+            <path d="M143 115q7 10 14 0" fill="none"/>
+          </g>
+        </defs>
+      </svg>
       <div id="schoolPicker">
         <h1 data-i18n="home.school.choose">학교를 선택하세요</h1>
-        <a href="/?school=kaist"><strong>KAIST</strong><span data-i18n="home.school.kaistInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
-        <a href="/?school=cnu"><strong data-i18n="home.school.cnu">충남대학교</strong><span data-i18n="home.school.cnuInfo">꽁밥 일정과 지도, 오늘의 학식</span></a>
-        <a href="/?school=hanbat"><strong data-i18n="home.school.hanbat">국립한밭대학교</strong><span data-i18n="home.school.hbInfo">학생회관 식단과 메뉴 뽑기</span></a>
-        <a href="/?school=hannam"><strong data-i18n="home.school.hannam">한남대학교</strong><span data-i18n="home.school.hnInfo">식당 안내와 단품 뽑기</span></a>
+        <p data-i18n="home.school.remember">다음부터는 선택한 학교로 바로 들어가요.</p>
+        <div class="school-grid">
+          <a href="/?school=kaist">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <use href="#school-sky"/>
+              <g class="school-mascot" stroke="#362d37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <use href="#rice-friend"/>
+                <path fill="#395da6" d="M117 55v20q33-11 66 0V55Z"/><path fill="#5487e1" d="M94 48l56-21 56 21-56 19Z"/><path d="M198 53v25" stroke="#f59c25"/><circle cx="198" cy="80" r="5" fill="#ffc542"/>
+              </g>
+            </svg>
+            <strong>KAIST</strong><span data-i18n="home.school.kaistInfo">본원 · 구성동</span>
+          </a>
+          <a href="/?school=cnu">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <use href="#school-sky"/>
+              <g class="school-mascot" stroke="#362d37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <use href="#rice-friend"/>
+                <path d="M89 117C75 22 225 22 211 117" fill="none" stroke-width="9"/><rect x="79" y="95" width="21" height="37" rx="10" fill="#ff9147"/><rect x="201" y="95" width="21" height="37" rx="10" fill="#ff9147"/><path d="M148 51q-24 0-24-23 23-1 24 23 5-31 33-31-2 29-33 31" fill="#70bd5e"/>
+              </g>
+            </svg>
+            <strong data-i18n="home.school.cnu">충남대학교</strong><span data-i18n="home.school.cnuInfo">대덕캠퍼스 · 궁동</span>
+          </a>
+          <a href="/?school=hanbat">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <use href="#school-sky"/>
+              <g class="school-mascot" stroke="#362d37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <use href="#rice-friend"/>
+                <path fill="#ff8356" d="M109 80q8-51 46-46 32 3 36 46Z"/><path fill="#ffb151" d="M106 78q43-17 99-5 20 6-5 11-42-6-94-6Z"/><path stroke="#fff4d4" d="M151 49v10m-5-5h10"/>
+              </g>
+            </svg>
+            <strong data-i18n="home.school.hanbat">국립한밭대학교</strong><span data-i18n="home.school.hbInfo">유성구 · 덕명동</span>
+          </a>
+          <a href="/?school=hannam">
+            <svg viewBox="0 0 300 200" aria-hidden="true">
+              <use href="#school-sky"/>
+              <g class="school-mascot" stroke="#362d37" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+                <use href="#rice-friend"/>
+                <path d="M147 53C117 17 97 44 116 62q17 12 31-9 30-42 45-11 4 33-45 11Z" fill="#ff7fa0"/><circle cx="150" cy="53" r="10" fill="#ffd667"/><path d="M97 108h9m88 0h9m-57 0h24"/><g fill="none"><circle cx="122" cy="108" r="16"/><circle cx="178" cy="108" r="16"/></g>
+              </g>
+            </svg>
+            <strong data-i18n="home.school.hannam">한남대학교</strong><span data-i18n="home.school.hnInfo">대덕구 · 오정동</span>
+          </a>
+        </div>
       </div>
     </div>
   </template>
@@ -414,13 +474,68 @@
         'home.cal.title': '오늘의 꽁밥',
         'home.cal.todayBtn': '오늘',
         'home.cal.upcoming': '다가오는 꽁밥',
-        'home.cnuAttribution': '충남대 대덕캠퍼스 · 건물 배치 약도',
+        'home.cnuAttribution': '대덕캠퍼스 · 건물 배치 약도',
         'home.cnuKicker': '충남대학교',
         'home.cnuNone': '확정된 꽁밥 일정이 없어요',
         'home.cnuSource': '{date} · 충남대 공식 식단',
         'home.cnuTitle': '충남대에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
         'home.ctaChoose': '오늘 뭐 먹지',
         'home.ctaToday': '오늘의 꽁밥 보기',
+        'home.daedeok.01': '정문',
+        'home.daedeok.02': '서문',
+        'home.daedeok.03': '동문',
+        'home.daedeok.E1-1': '국제교류본부',
+        'home.daedeok.E1-2': '정심화국제문화회관',
+        'home.daedeok.E1-3': '자연사박물관',
+        'home.daedeok.E10-1': '농업생명과학대학 1호관',
+        'home.daedeok.E10-2': '농업생명과학대학 2·3호관',
+        'home.daedeok.E11': '환경소재공학과 공장동',
+        'home.daedeok.E12': '농업과학기술센터',
+        'home.daedeok.E13': '직장어린이집',
+        'home.daedeok.E2': '공과대학 2호관',
+        'home.daedeok.E3': '공과대학 3호관',
+        'home.daedeok.E4': '공과대학 4호관',
+        'home.daedeok.E5-1': '융합교육혁신센터',
+        'home.daedeok.E6': '경상대학',
+        'home.daedeok.E6-1': '경상대학 별관',
+        'home.daedeok.E7': '대학본부',
+        'home.daedeok.E7-1': '입학본부',
+        'home.daedeok.E8': '농업생명공학관',
+        'home.daedeok.N10-1': '예술대학 음악 1호관',
+        'home.daedeok.N10-2': '예술대학 음악 2호관',
+        'home.daedeok.N10-3': '오케스트라홀',
+        'home.daedeok.N11': '생명시스템과학대학',
+        'home.daedeok.N12': '법학전문대학원',
+        'home.daedeok.N13-1': '수의과대학',
+        'home.daedeok.N13-2': '동물병원',
+        'home.daedeok.N13-3': '야생동물구조관리센터',
+        'home.daedeok.N15': '실내체육관',
+        'home.daedeok.N15-4': '무용실기실',
+        'home.daedeok.N15-6': '전문 선수 트레이닝센터',
+        'home.daedeok.N2': '정보화본부',
+        'home.daedeok.N2-1': '정보화본부 교육관',
+        'home.daedeok.N3': '학군단',
+        'home.daedeok.N4': '골프학습장',
+        'home.daedeok.N5-1': '학생생활관',
+        'home.daedeok.N5-2': '이인구인재관',
+        'home.daedeok.N8': '박물관',
+        'home.daedeok.N9-1': '예술대학 미술관',
+        'home.daedeok.N9-2': '예술대학 디자인관',
+        'home.daedeok.W10': '백마교양교육관',
+        'home.daedeok.W11-1': '자연과학대학 3호관',
+        'home.daedeok.W11-2': '자연과학대학 4호관',
+        'home.daedeok.W12-1': '사회과학대학',
+        'home.daedeok.W12-2': '사회과학대학 강의동',
+        'home.daedeok.W13': '약초원 관리동',
+        'home.daedeok.W14': '노천극장',
+        'home.daedeok.W15': '사범대학',
+        'home.daedeok.W2': '공과대학 5호관',
+        'home.daedeok.W3': '공과대학 1호관',
+        'home.daedeok.W4': '자연과학대학 2호관',
+        'home.daedeok.W5': '자연과학대학 1호관',
+        'home.daedeok.W6': '약학대학',
+        'home.daedeok.W8-1': '한누리회관',
+        'home.daedeok.W9': '공동실험실습관',
         'home.desk.habit': '식습관',
         'home.desk.health': '건강한 한 끼',
         'home.desk.tips': '요리 비법',
@@ -466,17 +581,18 @@
         'home.school.change': '학교 변경',
         'home.school.choose': '학교를 선택하세요',
         'home.school.cnu': '충남대학교',
-        'home.school.cnuInfo': '꽁밥 일정과 지도, 오늘의 학식',
+        'home.school.cnuInfo': '대덕캠퍼스 · 궁동',
         'home.school.facilities': '교내 식당 안내',
         'home.school.guide': '학교에서 공개한 정보로 연결됩니다.',
         'home.school.hanbat': '국립한밭대학교',
         'home.school.hannam': '한남대학교',
-        'home.school.hbInfo': '학생회관 식단과 메뉴 뽑기',
-        'home.school.hnInfo': '식당 안내와 단품 뽑기',
-        'home.school.kaistInfo': '꽁밥 일정과 지도, 오늘의 학식',
+        'home.school.hbInfo': '유성구 · 덕명동',
+        'home.school.hnInfo': '대덕구 · 오정동',
+        'home.school.kaistInfo': '본원 · 구성동',
         'home.school.menu': '학생식당 메뉴',
         'home.school.news': '학교 공지사항',
         'home.school.preview': '공식 식단과 공지 바로가기',
+        'home.school.remember': '다음부터는 선택한 학교로 바로 들어가요.',
         'home.school.staff': '교직원식당 메뉴',
         'home.title': 'KAIST에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
         'home.wc.cta.live': '지금 하기',
@@ -726,13 +842,68 @@
         'home.cal.title': 'Free food today',
         'home.cal.todayBtn': 'Today',
         'home.cal.upcoming': 'Coming up',
-        'home.cnuAttribution': 'CNU Daedeok · schematic map',
+        'home.cnuAttribution': 'Daedeok Campus · Schematic map',
         'home.cnuKicker': 'CNU',
         'home.cnuNone': 'No confirmed giveaways',
         'home.cnuSource': '{date} · CNU official menu',
         'home.cnuTitle': 'What should we eat<br /><span class="home-title-mark">at CNU today?</span>',
         'home.ctaChoose': 'What to eat',
         'home.ctaToday': 'See today\'s free food',
+        'home.daedeok.01': 'Main Gate',
+        'home.daedeok.02': 'West Gate',
+        'home.daedeok.03': 'East Gate',
+        'home.daedeok.E1-1': 'International Affairs',
+        'home.daedeok.E1-2': 'Jeongsimhwa International Cultural Center',
+        'home.daedeok.E1-3': 'Natural History Museum',
+        'home.daedeok.E10-1': 'Agriculture and Life Sciences 1',
+        'home.daedeok.E10-2': 'Agriculture and Life Sciences 2 & 3',
+        'home.daedeok.E11': 'Environmental Materials Workshop',
+        'home.daedeok.E12': 'Agricultural Science and Technology Center',
+        'home.daedeok.E13': 'Campus Daycare',
+        'home.daedeok.E2': 'Engineering 2',
+        'home.daedeok.E3': 'Engineering 3',
+        'home.daedeok.E4': 'Engineering 4',
+        'home.daedeok.E5-1': 'Convergence Education Innovation Center',
+        'home.daedeok.E6': 'Economics and Management',
+        'home.daedeok.E6-1': 'Economics and Management Annex',
+        'home.daedeok.E7': 'University Administration',
+        'home.daedeok.E7-1': 'Admissions',
+        'home.daedeok.E8': 'Agricultural Biotechnology',
+        'home.daedeok.N10-1': 'Music 1',
+        'home.daedeok.N10-2': 'Music 2',
+        'home.daedeok.N10-3': 'Orchestra Hall',
+        'home.daedeok.N11': 'Bioscience and Biotechnology',
+        'home.daedeok.N12': 'Law School',
+        'home.daedeok.N13-1': 'Veterinary Medicine',
+        'home.daedeok.N13-2': 'Veterinary Hospital',
+        'home.daedeok.N13-3': 'Wildlife Rescue Center',
+        'home.daedeok.N15': 'Gymnasium',
+        'home.daedeok.N15-4': 'Dance Studio',
+        'home.daedeok.N15-6': 'Athlete Training Center',
+        'home.daedeok.N2': 'IT Services',
+        'home.daedeok.N2-1': 'IT Education',
+        'home.daedeok.N3': 'ROTC',
+        'home.daedeok.N4': 'Golf Practice Range',
+        'home.daedeok.N5-1': 'Student Residence',
+        'home.daedeok.N5-2': 'Yi In-gu Hall',
+        'home.daedeok.N8': 'Museum',
+        'home.daedeok.N9-1': 'Fine Arts',
+        'home.daedeok.N9-2': 'Design',
+        'home.daedeok.W10': 'Baekma Hall',
+        'home.daedeok.W11-1': 'Natural Sciences 3',
+        'home.daedeok.W11-2': 'Natural Sciences 4',
+        'home.daedeok.W12-1': 'Social Sciences',
+        'home.daedeok.W12-2': 'Social Sciences Lecture Hall',
+        'home.daedeok.W13': 'Medicinal Herb Garden',
+        'home.daedeok.W14': 'Open-air Theater',
+        'home.daedeok.W15': 'Education',
+        'home.daedeok.W2': 'Engineering 5',
+        'home.daedeok.W3': 'Engineering 1',
+        'home.daedeok.W4': 'Natural Sciences 2',
+        'home.daedeok.W5': 'Natural Sciences 1',
+        'home.daedeok.W6': 'Pharmacy',
+        'home.daedeok.W8-1': 'Hannuri Hall',
+        'home.daedeok.W9': 'Joint Laboratory',
         'home.desk.habit': 'How we eat',
         'home.desk.health': 'A lighter plate',
         'home.desk.tips': 'Kitchen notes',
@@ -778,17 +949,18 @@
         'home.school.change': 'Change school',
         'home.school.choose': 'Choose your school',
         'home.school.cnu': 'Chungnam National University',
-        'home.school.cnuInfo': 'Free food calendar, map and daily menus',
+        'home.school.cnuInfo': 'Daedeok · Gung-dong',
         'home.school.facilities': 'Campus dining guide',
         'home.school.guide': 'These links open the university’s official pages.',
         'home.school.hanbat': 'Hanbat National University',
         'home.school.hannam': 'Hannam University',
-        'home.school.hbInfo': 'Student Union menu and meal picker',
-        'home.school.hnInfo': 'Dining guide and dish picker',
-        'home.school.kaistInfo': 'Free food calendar, map and daily menus',
+        'home.school.hbInfo': 'Yuseong · Deongmyeong-dong',
+        'home.school.hnInfo': 'Daedeok · Ojeong-dong',
+        'home.school.kaistInfo': 'Main · Guseong-dong',
         'home.school.menu': 'Student cafeteria menu',
         'home.school.news': 'University notices',
         'home.school.preview': 'Official menus and notices',
+        'home.school.remember': 'We’ll remember your school on this device.',
         'home.school.staff': 'Staff cafeteria menu',
         'home.title': 'What should we eat<br /><span class="home-title-mark">at KAIST today?</span>',
         'home.wc.cta.live': 'Play now',
@@ -870,7 +1042,7 @@
     })();
   </script>
   <script src="js/worldcup-gate.js?v=529b6a27b2"></script>
-  <script src="js/kaist-menu.js?v=77513786fe"></script>
+  <script src="js/kaist-menu.js?v=16542aa911"></script>
   <script src="js/ggongbab-select.js?v=7c434addcd"></script>
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
@@ -878,6 +1050,6 @@
   <script src="js/home-calendar.js?v=8875d5ef4f"></script>
   <script src="js/home.js?v=5aef772135"></script>
   <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>
-  <script type="module" src="js/home-map.js?v=8f04ed5512"></script>
+  <script type="module" src="js/home-map.js?v=b8f45b855c"></script>
 </body>
 </html>

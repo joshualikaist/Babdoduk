@@ -56,7 +56,12 @@ def test_school_entry(browser, width):
     if width == 360:
         page.click("#homeMapOpen")
     page.wait_for_selector(".home-map-note select")
-    assert page.locator(".home-map-note option").count() == 9
+    assert page.locator(".home-map-note option").count() == 64
+    for code, name in (("N13-1", "Veterinary Medicine"), ("E10-1", "Agriculture and Life Sciences")):
+        page.select_option(".home-map-note select", code)
+        page.locator(f'.home-map-pin[data-codes="{code}"]').click()
+        assert name in page.inner_text("#homeMapCard")
+        assert "campusmap03.pdf" in page.get_attribute("#homeMapCard a", "href")
     page.select_option(".home-map-note select", "E9")
     page.locator(".home-map-pin").click()
     assert "Student Hall 4" in page.inner_text("#homeMapCard")
