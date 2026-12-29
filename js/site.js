@@ -37,26 +37,37 @@
   };
   var school = new URLSearchParams(location.search).get('school');
   var isHome = !!document.getElementById('schoolEntry');
-  const validGuide = name => name === 'hanbat' || name === 'hannam';
+  const validGuide = name => name === 'hannam';
   if (isHome && location.pathname.endsWith('/') && school === null) {
     try { school = localStorage.getItem('babdoduk-school'); } catch (e) {}
-  } else if (isHome && (school === 'kaist' || school === 'cnu' || validGuide(school))) {
+  } else if (isHome && (school === 'kaist' || school === 'cnu' || school === 'hanbat' || validGuide(school))) {
     try { localStorage.setItem('babdoduk-school', school); } catch (e) {}
   } else if (school === null) school = 'kaist';
   var sharedPage = /\/(?:index|choose|ggongbab|event|history|mukbang|privacy)\.html$/.test(location.pathname);
   window.babdodukGuide = isHome && validGuide(school) ? school : null;
-  var cnu = school === 'cnu' && (isHome || sharedPage);
-  window.babdodukSchool = cnu ? 'cnu' : school === 'kaist' || !isHome ? 'kaist' : null;
-  if (cnu) {
+  var partner = (school === 'cnu' || school === 'hanbat') && (isHome || sharedPage);
+  window.babdodukPartner = partner;
+  window.babdodukSchool = partner ? school : school === 'kaist' || !isHome ? 'kaist' : null;
+  if (partner) {
+    if (school === 'hanbat') {
+      for (const pack of [STR.ko, STR.en]) {
+        for (const key of Object.keys(pack)) {
+          const original = key.replace(/^home\.hb/, 'home.cnu').replace(/^footer\.hb/, 'footer.cnu');
+          if (key !== original) pack[original] = pack[key];
+        }
+      }
+      document.body.classList.add('school-hanbat');
+      document.getElementById('cnuFreeExtras')?.remove();
+    } else document.getElementById('hanbatFreeExtras')?.remove();
     document.body.classList.add('school-cnu');
     document.querySelectorAll('a[href]').forEach(function (link) {
       var href = link.getAttribute('href');
       if (/^(index|choose|ggongbab|event|history|mukbang|privacy)\.html(#|$)/.test(href)) {
-        link.setAttribute('href', href.replace('.html', '.html?school=cnu'));
+        link.setAttribute('href', href.replace('.html', '.html?school=' + school));
       } else if (/^(my|tip)\.html$/.test(href)) {
         (link.closest('li') || link).remove();
       } else if (href === 'https://naver.me/5NeqUPzI') {
-        link.href = 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
+        link.href = school === 'hanbat' ? 'https://www.hanbat.ac.kr/cyber/tour/' : 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
         (link.querySelector('[data-i18n]') || link).dataset.i18n = 'nav.cnuMap';
       }
     });
@@ -72,7 +83,7 @@
     ['panel.html', 'nav.labPanel', '가상 평가단']
   ];
   var morePanel = document.getElementById('navMorePanel');
-  if (!cnu && location.hostname === LAB_HOST && morePanel) {
+  if (!partner && location.hostname === LAB_HOST && morePanel) {
     LAB_LINKS.forEach(function (link) {
       if (morePanel.querySelector('a[href="' + link[0] + '"]')) return;
       var a = document.createElement('a');

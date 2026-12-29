@@ -47,3 +47,7 @@ def test_meals_projection():
 
 def test_lab_menu_function():
     subprocess.run(["node", "tests/cnu_menu.cjs"], cwd=ROOT, check=True)
+
+
+def test_hanbat_weekly_menu():
+    subprocess.run(["node", "tests/hanbat_menu.cjs"], cwd=ROOT, check=True)

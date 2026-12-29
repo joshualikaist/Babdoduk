@@ -89,7 +89,8 @@ vec4 diffuseColor = vec4( base, opacity );`);
 }
 
 // Relative positions from CNU's Daedeok guide. Massing and landscaping are illustrative.
-function daedeok(places) {
+function campusGuide(places) {
+  const hall = window.babdodukSchool === 'hanbat';
   const buildings = places.map(([code, key, name, x, y]) => ({
     code, name, nameEn: window.BABDODUK_STR.en['cnu.' + key],
     at: [(x - 50) * 11, (50 - y) * 7.8], top: 38
@@ -103,7 +104,7 @@ function daedeok(places) {
   ground.height = 900;
   const ctx = ground.getContext('2d');
   ctx.translate(600, 450);
-  const edge = [[-542,-330],[-316,-379],[-188,-319],[35,-345],[202,-254],[395,-369],
+  const edge = hall ? [[-460,-225],[-350,-310],[410,-310],[470,210],[345,310],[-420,300]] : [[-542,-330],[-316,-379],[-188,-319],[35,-345],[202,-254],[395,-369],
     [529,-292],[465,-46],[527,217],[329,310],[248,379],[8,342],[-205,301],[-420,325],[-518,145],[-479,-35]];
   const outline = new Path2D();
   edge.forEach(([x,z]) => outline.lineTo(x,z));
@@ -117,14 +118,16 @@ function daedeok(places) {
     ctx.ellipse(x, z, w, h, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  oval(-406,-83,65,41,'#e4d8ac');
-  oval(-406,-83,58,36,'#77b6ce');
-  oval(211,259,82,53,'#d69c82');
-  oval(211,259,69,41,'#8cb377');
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = '#f7ecde';
-  ctx.strokeRect(161,230,100,58);
-  const roads = [
+  if (!hall) {
+    oval(-406,-83,65,41,'#e4d8ac');
+    oval(-406,-83,58,36,'#77b6ce');
+    oval(211,259,82,53,'#d69c82');
+    oval(211,259,69,41,'#8cb377');
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#f7ecde';
+    ctx.strokeRect(161,230,100,58);
+  }
+  const roads = hall ? [[[-500,202],[460,202]],[[0,200],[0,80]],[[-315,-310],[-315,300]],[[320,-330],[320,300]]] : [
     [[327,360],[138,89],[47,-22],[-123,-50],[-325,-12],[-510,62]],
     [[47,-22],[218,-45],[314,-138],[465,-210]],
     [[-123,-50],[-251,-166],[-273,-370]],
@@ -163,11 +166,18 @@ function daedeok(places) {
     ctx.fillRect(x-w/2,z-d/2,w,d);
   }
   buildings.forEach(({at:[x,y]},i) => {
+    if (hall) {
+      block(0,-42,474,150,74);
+      block(-196,64,84,116,68);
+      block(196,64,84,116,68);
+      block(0,42,140,48,43);
+      return;
+    }
     block(x,-y,72,32,32);
     block(x-27,-y+26,18,38,24);
     if (i%2) block(x+26,-y+20,20,30,39);
   });
-  const courts = [[-443,-234],[-393,260],[-174,249],[-172,60],[8,146],[111,-108],[387,85],
+  const courts = hall ? [] : [[-443,-234],[-393,260],[-174,249],[-172,60],[8,146],[111,-108],[387,85],
     [307,-284],[385,191],[205,7],[-203,-273],[-38,-261],[-59,-112],[-318,231],[-269,-274],
     [156,154],[-144,111],[35,30],[434,-76],[-414,94],[34,-183],[-112,-272],[-257,67]];
   for (const [x,z] of courts) {
@@ -230,8 +240,8 @@ export function mount(stage, options) {
   let renderer = null, scene = null, camera = null, controls = null, buildings = null, buildingMat = null, frame = 0, visible = true;
   let destroyed = false;
 
-  const guide = window.babdodukSchool === 'cnu' ? daedeok(window.BabdodukKaistMenu.cnuPlaces) : null;
-  let destination = '';
+  const guide = window.babdodukPartner ? campusGuide(window.BabdodukKaistMenu.cnuPlaces) : null;
+  let destination = window.babdodukSchool === 'hanbat' ? 'S2' : '';
   const tables = (guide ? Promise.resolve([guide, guide.model]) : Promise.all([
     fetch(BASE + 'buildings.json').then((r) => r.json()),
     fetch(BASE + 'model.json').then((r) => r.json()),
@@ -640,7 +650,7 @@ export function mount(stage, options) {
     if (guide) {
       const code = members[0].code;
       const meal = idOf(code) <= 5;
-      const href = meal ? 'ggongbab.html?school=cnu&amp;building=' + code + '#menu' :
+      const href = meal ? 'ggongbab.html?school=' + window.babdodukSchool + '&amp;building=' + code + '#menu' :
         'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1';
       return '<div class="home-map-card-head">' + placeHtml(members[0]) + close + '</div>' +
         '<div class="home-map-card-body"><a class="home-map-card-link" href="' + href + '">' +

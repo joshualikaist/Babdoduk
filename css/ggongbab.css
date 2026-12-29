@@ -266,3 +266,9 @@
 .cnu-map-link { display: inline-flex; align-items: center; min-height: 36px; margin-left: 0; }
 .km-expand + .cnu-map-link { margin-left: 10px; }
 .cnu-options .km-cta { min-height: 44px; margin: 0; }
+
+#hanbatDining { margin: 16px 0; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+#hanbatDining ul { margin: 12px 0; padding: 0; }
+#hanbatDining li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
+#hanbatDining b { text-align: right; }
+#hbResult { margin-inline-start: 8px; font-weight: 700; }

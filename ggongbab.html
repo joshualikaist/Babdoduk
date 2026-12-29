@@ -41,7 +41,7 @@
   </style>
   <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
   <link rel="stylesheet" href="css/app.css?v=a46b548c3b" />
-  <link rel="stylesheet" href="css/ggongbab.css?v=0794be2551" />
+  <link rel="stylesheet" href="css/ggongbab.css?v=1caa4cc841" />
 </head>
 <body>
   <header class="site-nav" role="banner">
@@ -83,6 +83,10 @@
       </div>
     </div>
     <div id="cnuExtras" hidden>
+      <div id="hanbatFreeExtras" hidden>
+        <a class="gg-btn" href="https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01" data-i18n="cnu.hbNews">한밭대 공지사항</a>
+        <p data-i18n="cnu.hbNotices">신청 대상과 음식 제공 여부를 학교 공지에서 확인하세요.</p>
+      </div>
       <div id="cnuFreeExtras">
         <a class="gg-btn" href="https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&amp;site_dvs_cd=kr&amp;menu_dvs_cd=0701" data-i18n="cnu.news">충남대 새소식</a>
         <details class="cnu-extra" id="cnuPrograms">
@@ -111,6 +115,49 @@
       <div id="cnuMenuExtras">
         <a class="gg-btn" id="cnuSource" href="https://mobileadmin.cnu.ac.kr/food/index.jsp" data-i18n="cnu.source">공식 식단</a>
         <small id="cnuChecked"></small>
+        <section id="hanbatDining" hidden>
+          <p data-i18n="cnu.hbInfo">S2 학생회관 1층 · 평일 백반 11:30~13:30, 단품 10:00~18:30. 공휴일 제외. 방학 중에는 2층 교직원식당을 운영하지 않아요.</p>
+          <button type="button" class="km-cta" id="hbDraw" data-i18n="cnu.hbDraw">단품 뽑기</button>
+          <output id="hbResult" aria-live="polite"></output>
+          <details class="cnu-extra">
+            <summary data-i18n="cnu.hbList">단품 메뉴와 가격</summary>
+            <p data-i18n="cnu.hbDate">12월 29일 기준 · 메뉴와 가격은 바뀔 수 있어요.</p>
+            <ul>
+              <li><span>(매콤)치킨마요</span><b>4,500원</b></li>
+              <li><span>(매콤)참치마요</span><b>4,500원</b></li>
+              <li><span>(매콤)스팸마요</span><b>4,800원</b></li>
+              <li><span>(매콤)대왕치킨마요</span><b>5,500원</b></li>
+              <li><span>(매콤)대왕참치마요</span><b>5,500원</b></li>
+              <li><span>(매콤)대왕스팸마요</span><b>6,100원</b></li>
+              <li><span>소불고기비빔밥</span><b>5,500원</b></li>
+              <li><span>오채참치비빔밥</span><b>5,500원</b></li>
+              <li><span>삼겹살고추장비빔밥</span><b>6,500원</b></li>
+              <li><span>김치볶음밥</span><b>5,000원</b></li>
+              <li><span>눈꽃치즈김치볶음밥</span><b>5,500원</b></li>
+              <li><span>삼겹살김치볶음밥</span><b>6,500원</b></li>
+              <li><span>한우우거지탕</span><b>7,000원</b></li>
+              <li><span>설렁탕</span><b>7,000원</b></li>
+              <li><span>묵은지삼겹살김치찌개</span><b>7,000원</b></li>
+              <li><span>삼겹살도시락(150g)</span><b>7,000원</b></li>
+              <li><span>삼겹살추가도시락(250g)</span><b>10,000원</b></li>
+              <li><span>카레레이스</span><b>5,000원</b></li>
+              <li><span>돈가스카레</span><b>6,800원</b></li>
+              <li><span>치킨카레</span><b>6,800원</b></li>
+              <li><span>수제옛날돈가스</span><b>7,500원</b></li>
+              <li><span>등심카츠</span><b>8,500원</b></li>
+              <li><span>유린기돈가스</span><b>8,500원</b></li>
+              <li><span>꼬마김밥</span><b>5줄 3,500원 / 7줄 4,700원 / 10줄 6,500원</b></li>
+              <li><span>떡볶이</span><b>5,000원</b></li>
+              <li><span>라면+밥or꼬마김밥2줄</span><b>5,000원</b></li>
+              <li><span>우동+밥or꼬마김밥2줄</span><b>5,000원</b></li>
+              <li><span>떡꼬치/새우꼬치볼</span><b>1,500원</b></li>
+              <li><span>소떡소떡</span><b>2,500원</b></li>
+              <li><span>치즈볼 5개</span><b>3,000원</b></li>
+              <li><span>계란후라이</span><b>700원</b></li>
+            </ul>
+            <a class="cnu-text" href="https://www.hanbat.ac.kr/kor/sub06_030302.do" data-i18n="cnu.hbOriginal">학생식당 원문</a>
+          </details>
+        </section>
         <details id="cnuBoardImage" class="cnu-extra" hidden>
           <summary data-i18n="cnu.hallImage">제1학생회관 메뉴판 · 적용일 미표기</summary>
           <img alt="" data-i18n-alt="cnu.hallImage" />
@@ -204,6 +251,16 @@
         'cnu.hall3': '제3학생회관',
         'cnu.hall4': '제4학생회관',
         'cnu.hallImage': '제1학생회관 메뉴판 · 적용일 미표기',
+        'cnu.hbDate': '12월 29일 기준 · 메뉴와 가격은 바뀔 수 있어요.',
+        'cnu.hbDraw': '단품 뽑기',
+        'cnu.hbHall': '학생회관 1층 학생식당',
+        'cnu.hbInfo': 'S2 학생회관 1층 · 평일 백반 11:30~13:30, 단품 10:00~18:30. 공휴일 제외. 방학 중에는 2층 교직원식당을 운영하지 않아요.',
+        'cnu.hbList': '단품 메뉴와 가격',
+        'cnu.hbMenu': '백반 식단표',
+        'cnu.hbMissing': '한밭대 공식 식단에서 확인하세요',
+        'cnu.hbNews': '한밭대 공지사항',
+        'cnu.hbNotices': '신청 대상과 음식 제공 여부를 학교 공지에서 확인하세요.',
+        'cnu.hbOriginal': '학생식당 원문',
         'cnu.humanities': '인문대학',
         'cnu.huss': '인문사회 HUSS 프로그램',
         'cnu.industry': '산학연교육연구관',
@@ -269,6 +326,9 @@
         'footer.groupFood': '먹을거리',
         'footer.groupFree': '꽁밥',
         'footer.groupRead': '소식',
+        'footer.hbDisclaimer': '밥도둑은 국립한밭대학교와 독립적으로 운영하는 비공식 사이트입니다.',
+        'footer.hbSources': '국립한밭대학교 공식 공지와 식단을 확인하세요.',
+        'footer.hbTagline': '한밭대 꽁밥과 학식을 한곳에서',
         'footer.history': '밥도둑 역사',
         'footer.menu': '학식',
         'footer.name': '밥도둑',
@@ -526,6 +586,16 @@
         'cnu.hall3': 'Student Hall 3',
         'cnu.hall4': 'Student Hall 4',
         'cnu.hallImage': 'Hall 1 menu board · undated',
+        'cnu.hbDate': 'As of Dec 29, 2026 · Items and prices may change.',
+        'cnu.hbDraw': 'Pick a dish',
+        'cnu.hbHall': 'Student cafeteria · Student Union, 1F',
+        'cnu.hbInfo': 'Student Union S2, 1F · Weekdays except holidays. Set lunch 11:30–13:30, à la carte 10:00–18:30. The staff hall upstairs closes during breaks.',
+        'cnu.hbList': 'À la carte menu and prices',
+        'cnu.hbMenu': 'Weekly set menu',
+        'cnu.hbMissing': 'Check the official Hanbat menu',
+        'cnu.hbNews': 'Hanbat announcements',
+        'cnu.hbNotices': 'Check eligibility and meal benefits in the original announcement.',
+        'cnu.hbOriginal': 'Student cafeteria guide',
         'cnu.humanities': 'Humanities',
         'cnu.huss': 'Humanities and Social Sciences programs',
         'cnu.industry': 'Industry–University Research',
@@ -591,6 +661,9 @@
         'footer.groupFood': 'Eat',
         'footer.groupFree': 'Free food',
         'footer.groupRead': 'News',
+        'footer.hbDisclaimer': 'Babdoduk is independent of Hanbat National University.',
+        'footer.hbSources': 'Check Hanbat’s official notices and menus.',
+        'footer.hbTagline': 'Hanbat giveaways and cafeteria menus',
         'footer.history': 'Our story',
         'footer.menu': 'Cafeteria menus',
         'footer.name': 'Babdoduk',
@@ -827,17 +900,17 @@
       }
     };
   </script>
-  <script src="js/site.js?v=5c1fdc85bc"></script>
+  <script src="js/site.js?v=bb764cf397"></script>
   <!-- @end i18n -->
 
-  <script src="js/kaist-menu.js?v=f89c21dafd"></script>
+  <script src="js/kaist-menu.js?v=cff0708cd7"></script>
   <script src="js/ggongbab-select.js?v=7c434addcd"></script>
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/ggongbab-public-feed.js?v=587d752da0"></script>
   <script src="js/babdoduk-auth-config.js?v=d4ae3cf317"></script>
-  <script src="js/babdoduk-account.js?v=4a0777139a"></script>
-  <script src="js/ggongbab-push.js?v=0b657adf9b"></script>
-  <script src="js/ggongbab.js?v=139f1c06de"></script>
+  <script src="js/babdoduk-account.js?v=b93d9d1b71"></script>
+  <script src="js/ggongbab-push.js?v=933e9540d0"></script>
+  <script src="js/ggongbab.js?v=657bdfe689"></script>
 </body>
 </html>

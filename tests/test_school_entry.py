@@ -210,3 +210,46 @@ def test_local_cnu_flow(browser, generation):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors
     page.close()
+
+
+def test_hanbat_navigation_and_isolation(browser):
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.set_default_timeout(6000)
+    page.clock.set_fixed_time("2026-12-29T12:00:00+09:00")
+    errors, feeds = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if url.hostname != 'campus.invalid' or url.path.startswith(('/api/', '/data/kaist-menu/', '/data/campus/')):
+            if url.hostname == 'campus.invalid':
+                feeds.append(url.path)
+            return route.abort()
+        file = (ROOT / (url.path.lstrip('/') or 'index.html')).resolve()
+        if ROOT in file.parents and file.is_file():
+            return route.fulfill(path=str(file))
+        return route.abort()
+
+    page.route('**/*', serve)
+    page.goto(BASE)
+    page.click('#schoolPicker a[href="/?school=hanbat"]')
+    page.wait_for_selector('#homeTitle')
+    page.goto(BASE)
+    assert '한밭대' in page.inner_text('#homeTitle')
+    page.click('#homeMapOpen')
+    page.click('.home-map-pin[data-codes="S2"]')
+    page.click('#homeMapCard a')
+    page.wait_for_selector('#hbDraw')
+    assert 'school=hanbat' in page.url
+    assert not page.evaluate('!!window.BabdodukAccount || !!window.BabdodukPush')
+    assert '소고기미역국' in page.inner_text('.km-card')
+    page.click('#hbDraw')
+    assert '원' in page.inner_text('#hbResult')
+    page.click('#foodHubTabFree')
+    assert page.is_visible('#hanbatFreeExtras')
+    assert not page.is_visible('#cnuFreeExtras')
+    page.click('.gg-choose-link')
+    page.wait_for_selector('#pickApp')
+    assert 'school=hanbat' in page.url
+    assert not errors and not feeds
+    page.close()

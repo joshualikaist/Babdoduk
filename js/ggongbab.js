@@ -20,13 +20,22 @@
     'bodyAttempted','bodyFetched','aiAttempted','aiCalls','fallbackCalls','aiErrors','aiSkippedDueToQuota',
     'likelyEvents','explicitFood','needsReview','notEvent','publicCount',
     'sourceDoorayCandidates','sourcePortalCandidates','sourcePublicCandidates'];
-  var cnu = window.babdodukSchool === 'cnu';
-  var TAB_KEY = cnu ? 'babdoduk-cnu-tab' : 'babdoduk-foodhub-tab';
-  var FILTER_KEY = cnu ? 'babdoduk-cnu-filter' : 'babdoduk-ggongbab-filter';
+  var cnu = window.babdodukPartner;
+  if (window.babdodukSchool === 'hanbat') {
+    const dining = document.getElementById('hanbatDining');
+    dining.hidden = false;
+    const items = dining.querySelectorAll('li');
+    dining.querySelector('button').onclick = () => {
+      const dish = items[Math.floor(Math.random() * items.length)];
+      dining.querySelector('output').textContent = dish.firstChild.textContent + ' · ' + dish.lastChild.textContent;
+    };
+  }
+  var TAB_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-tab' : 'babdoduk-foodhub-tab';
+  var FILTER_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-filter' : 'babdoduk-ggongbab-filter';
   function showExtras() {
     if (!cnu) return;
     document.getElementById('cnuExtras').hidden = false;
-    document.getElementById('cnuFreeExtras').hidden = state.activeSection !== 'free';
+    document.getElementById(window.babdodukSchool === 'hanbat' ? 'hanbatFreeExtras' : 'cnuFreeExtras').hidden = state.activeSection !== 'free';
     document.getElementById('cnuMenuExtras').hidden = state.activeSection !== 'menu';
   }
   var ARCHIVE_URL = 'data/ggongbab/archive/index.json';
@@ -813,7 +822,7 @@
     html += '<aside class="gg-choose" aria-labelledby="ggChooseTitle"><p class="gg-choose-title" id="ggChooseTitle">' + esc(t('gg.choose.title', '뭘 먹을지 아직 못 정했다면')) + '</p>';
     html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
-    if (cnu) root.querySelector('.gg-choose-link').search = '?school=cnu';
+    if (cnu) root.querySelector('.gg-choose-link').search = '?school=' + window.babdodukSchool;
     showExtras();
     if (focus) {
       var again = root.querySelector(focus);

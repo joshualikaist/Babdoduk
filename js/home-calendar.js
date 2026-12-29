@@ -346,7 +346,7 @@
     if (cell) cell.focus();
   }
 
-  var cnu = window.babdodukSchool === 'cnu';
+  var cnu = window.babdodukPartner;
   var L = cnu ? null : window.BabdodukLive;
   var savedStore = L ? L.createStore() : null;
   var P = L && window.BabdodukPush && !window.BabdodukPush.signedIn() ? window.BabdodukPush : null;

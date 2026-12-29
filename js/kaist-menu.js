@@ -1,7 +1,87 @@
 (function (global) {
   var MEALS = ['breakfast', 'lunch', 'dinner'];
-  var cnu = global.babdodukSchool === 'cnu';
-  var local = cnu && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
+  var hanbat = global.babdodukSchool === 'hanbat';
+  var cnu = global.babdodukPartner;
+  const hbWeek = [
+    {
+      "date": "2026-12-28",
+      "rows": [
+        {
+          "name": "학생회관",
+          "meal": "중식",
+          "audience": "학생",
+          "label": "백반(5500)",
+          "items": [
+            "백미밥",
+            "팽이두부장국",
+            "김치갈비찜",
+            "꼬미돈까스",
+            "콩자반",
+            "깍두기"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "rows": [
+        {
+          "name": "학생회관",
+          "meal": "중식",
+          "audience": "학생",
+          "label": "백반(5500)",
+          "items": [
+            "백미밥",
+            "소고기미역국",
+            "육즙가득볼카츠",
+            "김가루비빔국수",
+            "양배추샐러드",
+            "포기김치"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "rows": [
+        {
+          "name": "학생회관",
+          "meal": "중식",
+          "audience": "학생",
+          "label": "백반(5500)",
+          "items": [
+            "백미밥",
+            "시래기된장국",
+            "매운모둠돈육조림",
+            "숙주나물무침",
+            "츄러스고구마맛탕",
+            "포기김치"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "rows": [
+        {
+          "name": "학생회관",
+          "meal": "중식",
+          "audience": "학생",
+          "label": "백반(5500)",
+          "items": [
+            "참치김치밥버거",
+            "맑은콩나물국",
+            "떡볶이",
+            "오복지무침",
+            "치커리망고청샐러드",
+            "요구르트",
+            "깍두기"
+          ]
+        }
+      ]
+    }
+  ];
+  var local = cnu && !hanbat && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
   // Refreshed by scripts/stage_cnu_meals.py. Only dated menu rows are eligible.
   var labWeek = {
     "checked": "2026-12-29 03:24 KST",
@@ -380,9 +460,11 @@
   var KST_OFFSET = 9 * 60;
   const liveCnu = !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
   const refreshed = new Map();
-  if (liveCnu) {
+  if (liveCnu || hanbat) {
     const week = weekDates(ymd(toKst()));
-    cnuData = { days: labWeek.days.filter(day => week.includes(day.date)) };
+    cnuData = hanbat
+      ? { checked: '2026-12-29 13:18 KST', days: hbWeek.filter(day => week.includes(day.date)) }
+      : { days: labWeek.days.filter(day => week.includes(day.date)) };
   }
 
   function refreshCnu(date) {
@@ -390,7 +472,7 @@
     const prior = refreshed.get(date);
     if (prior && Date.now() < prior.expires) return prior.request;
     const entry = { expires: Date.now() + 3600000 };
-    entry.request = fetch('/api/cnu-menu?date=' + date, {
+    entry.request = fetch('/api/' + global.babdodukSchool + '-menu?date=' + date, {
       credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(7800)
     }).then(res => {
       if (!res.ok) throw new Error('unavailable');
@@ -406,7 +488,7 @@
     refreshed.set(date, entry);
     return entry.request;
   }
-  const places = [
+  const places = hanbat ? [['S2', 'hbHall', '학생회관', 50, 50]] : [
     ['W8-2', 'hall1', '제1학생회관', 37, 71],
     ['E5', 'hall2', '제2학생회관', 80, 68],
     ['N7', 'hall3', '제3학생회관', 32, 30],
@@ -425,7 +507,7 @@
       if (row.audience !== audience) continue;
       const place = places.find(p => p[2] === row.name);
       const meal = { '조식': 'breakfast', '중식': 'lunch', '석식': 'dinner' }[row.meal];
-      const id = 'cnu-' + (place ? place[0] : row.name);
+      const id = global.babdodukSchool + '-' + (place ? place[0] : row.name);
       let restaurant = restaurants.find(r => r.id === id);
       if (!restaurant) {
         restaurant = { id, building: place ? place[0] : '', name: row.name };
@@ -445,8 +527,8 @@
   var FAVORITES_KEY = 'babdoduk-menu-favorites';
   var MEAL_KEY = 'babdoduk-menu-meal';
   if (cnu) {
-    FAVORITES_KEY += '-cnu';
-    MEAL_KEY += '-cnu';
+    FAVORITES_KEY += '-' + global.babdodukSchool;
+    MEAL_KEY += '-' + global.babdodukSchool;
   }
 
   function t(key, fallback) {
@@ -711,7 +793,7 @@
         if (meal.kcal) html += '<span class="km-kcal">' + esc(meal.kcal) + '</span>';
         html += '</div>';
       }
-      if (cnu && resto.building) html += '<a class="km-expand cnu-map-link" href="/?school=cnu&amp;building=' +
+      if (cnu && resto.building) html += '<a class="km-expand cnu-map-link" href="/?school=' + global.babdodukSchool + '&amp;building=' +
         esc(resto.building) + '">' + esc(t('cnu.map')) + '</a>';
       return html + '</article>';
     }
@@ -813,16 +895,20 @@
         var selected = cnuData && cnuData.days.find(day => day.date === state.selected);
         if (checked && cnuData) checked.textContent = selected
           ? t('cnu.checked') + ' · ' + (selected.checked || cnuData.checked || labWeek.checked)
-          : t('cnu.unavailable');
+          : t(hanbat ? 'cnu.hbMissing' : 'cnu.unavailable');
         var source = document.getElementById('cnuSource');
-        if (source) source.href = 'https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=' + state.selected.replaceAll('-', '.');
-        if (!cnuData) html = '<div class="gg-state">' + esc(t('cnu.unavailable')) + '</div>';
-        else html += '<div class="cnu-options"><select id="cnuAudience" aria-label="' + esc(t('cnu.audience')) +
+        if (source && hanbat) {
+          source.dataset.i18n = 'cnu.hbMenu';
+          source.textContent = t('cnu.hbMenu');
+          source.href = 'https://www.hanbat.ac.kr/prog/carteGuidance/kor/sub06_030301/C1/calendar.do';
+        } else if (source) source.href = 'https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=' + state.selected.replaceAll('-', '.');
+        if (!cnuData) html = '<div class="gg-state">' + esc(t(hanbat ? 'cnu.hbMissing' : 'cnu.unavailable')) + '</div>';
+        else if (!hanbat) html += '<div class="cnu-options"><select id="cnuAudience" aria-label="' + esc(t('cnu.audience')) +
           '"></select><select id="cnuHall" aria-label="' + esc(t('cnu.hall')) +
           '"></select><button class="km-cta" id="cnuPick">' + esc(t('cnu.pick')) + '</button><output id="cnuPicked"></output></div>';
       }
       state.host.innerHTML = html;
-      if (cnuData) {
+      if (cnuData && !hanbat) {
         var audienceSelect = state.host.querySelector('#cnuAudience');
         var hallSelect = state.host.querySelector('#cnuHall');
         audienceSelect.add(new Option(t('cnu.student'), '학생'));
