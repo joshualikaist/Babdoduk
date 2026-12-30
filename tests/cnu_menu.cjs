@@ -36,4 +36,47 @@ async function run(changes) {
     html = page.replace(bad,'<div>');
     assert.equal((await run()).code,503);
   }
+
+  const before = calls;
+  for (const school of ['__proto__', 'yonsei', '', ['snu'], 'not-a-campus']) {
+    assert.equal((await run({query:{date, school}})).code, 400);
+  }
+  assert.equal(calls, before);
+
+  const fixtures = {
+    snu: ['snuco.snu.ac.kr', '<input name="date" class="datetime" value="2026-12-29">' +
+      '<td class="title">학생회관식당 (1)</td><td class="lunch">두부 : 5,000원<br />문의 12345678</td>'],
+    korea: ['www.korea.ac.kr', '<tr><th rowspan="4">2026.12.29. (화)</th>' +
+      '<td class="bdrLeft">중식</td><td class="left">두부</td></tr>' +
+      '<tr><th>2026.12.30.</th><td class="bdrLeft">중식</td><td class="left">다른날</td></tr>'],
+    skku: ['www.skku.edu', '<span class="oneday_date">2026.12.28 ~ 2027.01.03</span>' +
+      '<input id="srCategory" name="srCategory" value="L"><h5>은행골식당</h5>' +
+      '<div class="weeListWrap"><div>화(12.29)</div><pre>두부</pre></div>' +
+      '<div class="weeListWrap"><div>수(12.30)</div><pre>다른날</pre></div>'],
+    hanyang: ['fnb.hanyang.ac.kr', {date, shops: [{id:1, name:'학생식당'}],
+      menus: [{date, shopId:1, payload:'두부\n문의 12345678', name:'중식', internal:'private'}]}],
+    sogang: ['www.sogang.ac.kr', {statusCode:200, data:{menuList:[
+      {menuDate:'2026.12.29', menuInfo:[{menu:'두부', internal:'private'}, {category:'휴무', menu:'휴무일'}]}
+    ]}}]
+  };
+  for (const [school, [hostName, payload]] of Object.entries(fixtures)) {
+    global.fetch = async (url, opts) => {
+      assert.equal(new URL(url).hostname, hostName);
+      assert.equal(opts.redirect, 'error');
+      assert.equal(opts.method || 'GET', school === 'sogang' ? 'POST' : 'GET');
+      if (school === 'sogang') assert.deepEqual(JSON.parse(opts.body), {
+        configId:1, stDate:'2026.12.28', enDate:'2027.01.01'
+      });
+      const json = typeof payload !== 'string';
+      return new Response(json ? JSON.stringify(payload) : payload,
+        {headers:{'Content-Type':json ? 'application/json' : 'text/html'}});
+    };
+    const result = await run({query:{date, school}});
+    assert.equal(result.code, 200, school);
+    assert.equal(result.data.date, date);
+    assert.equal(result.data.rows.length, 1);
+    assert.deepEqual(result.data.rows[0].items, [school === 'snu' ? '두부 : 5,000원' : '두부']);
+    assert.ok(!JSON.stringify(result.data).includes('private'));
+    assert.equal((await run({query:{date:'2026-12-31', school}})).code, 503, school);
+  }
 })();

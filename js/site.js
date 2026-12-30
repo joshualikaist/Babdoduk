@@ -37,7 +37,51 @@
   };
   var school = new URLSearchParams(location.search).get('school');
   var isHome = !!document.getElementById('schoolEntry');
-  const partners = ['cnu', 'hanbat', 'hannam'];
+  const seoulCampuses = {
+    snu: {
+      map: 'https://map.snu.ac.kr/web/main.action',
+      notices: 'https://www.snu.ac.kr/snunow/events',
+      dining: 'https://snuco.snu.ac.kr/foodmenu/',
+      halls: ["63", "109", "75-1", "301", "302", "220"],
+      weekly: true
+    },
+    yonsei: {
+      map: 'https://admission.yonsei.ac.kr/seoul/upload/guide/20231230095301glgpca.pdf#page=62',
+      notices: 'https://www.yonsei.ac.kr/sc/254/subview.do',
+      dining: 'https://www.yonsei.ac.kr/sc/366/subview.do',
+      halls: ["207"],
+      weekly: false
+    },
+    korea: {
+      map: 'https://www.korea.ac.kr/campusMap/ko/view.do',
+      notices: 'https://www.korea.ac.kr/ko/566/subview.do',
+      dining: 'https://www.korea.ac.kr/ko/508/subview.do',
+      halls: ["A1", "A2"],
+      weekly: true
+    },
+    skku: {
+      map: 'https://www.skku.edu/skku/about/campusInfo/campusMap.do',
+      notices: 'https://www.skku.edu/skku/campus/skk_comm/notice01.do',
+      dining: 'https://www.skku.edu/skku/campus/support/welfare_11.do',
+      halls: ["1", "33", "20"],
+      weekly: true
+    },
+    sogang: {
+      map: 'https://admission3.sogang.ac.kr/upload/GUIDES/20231211100655A3C6GB.pdf#page=18',
+      notices: 'https://www.sogang.ac.kr/ko/story/notification-general',
+      dining: 'https://www.sogang.ac.kr/ko/menu-life-info',
+      halls: ["BW"],
+      weekly: true
+    },
+    hanyang: {
+      map: 'https://www.hanyang.ac.kr/documents/20122/223827120/map_seoul_kor.pdf/c488e526-760d-0827-ecac-36b746ae24bd?download=true&t=1772521578173',
+      notices: 'https://www.hanyang.ac.kr/notice_all',
+      dining: 'https://fnb.hanyang.ac.kr/fnbmMdMenu',
+      halls: ["105", "401", "804", "204"],
+      weekly: true
+    },
+  };
+  const partners = ['cnu', 'hanbat', 'hannam', ...Object.keys(seoulCampuses)];
   if (isHome && location.pathname.endsWith('/') && school === null) {
     try { school = localStorage.getItem('babdoduk-school'); } catch (e) {}
   } else if (isHome && (school === 'kaist' || partners.includes(school))) {
@@ -48,12 +92,14 @@
   window.babdodukPartner = partner;
   window.babdodukSchool = partner ? school : school === 'kaist' || !isHome ? 'kaist' : null;
   if (partner) {
-    window.babdodukCampusMap = {
+    const seoul = Object.hasOwn(seoulCampuses, school) ? seoulCampuses[school] : null;
+    window.babdodukSeoul = seoul;
+    window.babdodukCampusMap = seoul ? seoul.map : {
       hanbat: 'https://www.hanbat.ac.kr/cyber/tour/',
       hannam: 'https://www.hannam.ac.kr/data/building.html',
       cnu: 'https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120#page=1'
     }[school];
-    window.babdodukNotices = {
+    window.babdodukNotices = seoul ? seoul.notices : {
       hanbat: 'https://www.hanbat.ac.kr/bbs/BBSMSTR_000000000050/list.do?mno=sub07_01',
       hannam: 'https://www.hannam.ac.kr/kor/community/community_01_1.html',
       cnu: 'https://plus.cnu.ac.kr/_prog/_board/?code=sub07_0701&site_dvs_cd=kr&menu_dvs_cd=0701'
@@ -65,12 +111,12 @@
       }
     }
     if (school !== 'cnu') {
-      const prefix = school === 'hanbat' ? 'hb' : 'hn';
+      const prefix = seoul ? school : school === 'hanbat' ? 'hb' : 'hn';
       for (const pack of [STR.ko, STR.en]) {
         for (const key of Object.keys(pack)) {
           const [group, name] = key.split('.');
           if (['home', 'footer'].includes(group) && name.startsWith(prefix)) {
-            pack[group + '.cnu' + name.slice(2)] = pack[key];
+            pack[group + '.cnu' + name.slice(prefix.length)] = pack[key];
           }
         }
       }

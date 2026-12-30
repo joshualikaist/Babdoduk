@@ -1,5 +1,8 @@
 (function (global) {
   var MEALS = ['breakfast', 'lunch', 'dinner'];
+  const seoul = global.babdodukSeoul;
+  const school = global.babdodukSchool;
+  const yonsei = school === 'yonsei';
   var hannam = global.babdodukSchool === 'hannam';
   var hanbat = global.babdodukSchool === 'hanbat';
   var cnu = global.babdodukPartner;
@@ -82,7 +85,7 @@
       ]
     }
   ];
-  var local = cnu && !hannam && !hanbat && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
+  var local = school === 'cnu' && location.hostname === '127.0.0.1' && document.getElementById('cnuLocal');
   // Refreshed by scripts/stage_cnu_meals.py. Only dated menu rows are eligible.
   var labWeek = {
     "checked": "2026-12-29 03:24 KST",
@@ -457,11 +460,84 @@
       }
     ]
   };
+  // Verified public rows only. Never show a stored meal outside its date and KST week.
+  const seoulWeek = {
+    snu: [
+      { date: '2026-12-30', rows: [
+        {"name": "학생회관식당", "meal": "조식", "items": ["단호박카레(#) : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "학생회관식당", "meal": "중식", "items": ["안동식찜닭 : 6,000원", "어묵전골(#) : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "학생회관식당", "meal": "석식", "items": ["봄동비빔밥(#) : 6,000원", "꽁치무조림(#) : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "자하연식당 2층", "meal": "중식", "items": ["갈비떡찜&홍합탕 : 6,500원"], "label": "", "audience": "학생"},
+        {"name": "자하연식당 2층", "meal": "석식", "items": ["황태해장국&모듬왕만두 : 6,000원"], "label": "", "audience": "학생"},
+        {"name": "3식당", "meal": "중식", "items": ["뼈해장국&대왕메밀전병 : 6,000원", "코코넛밀크새우커리 : 6,000원"], "label": "", "audience": "학생"},
+        {"name": "301동식당", "meal": "조식", "items": ["장조림컵밥&두유 : 1,000원", "삼각김밥&비요뜨&두유: 1,000원", "즉석떡국OR즉석라면: 1,000원"], "label": "", "audience": "학생"},
+        {"name": "301동식당", "meal": "중식", "items": ["김치오므라이스&새우볼꼬치 : 6,500원", "(뚝)참치김치찌개&백순대 6,500원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "조식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "중식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "석식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+      ] },
+      { date: '2026-12-31', rows: [
+        {"name": "학생회관식당", "meal": "조식", "items": ["떡국(#) : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "학생회관식당", "meal": "중식", "items": ["목살김치찌개 : 6,000원", "뿌리채소영양밥&양념장(#) : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "학생회관식당", "meal": "석식", "items": ["설렁탕 : 3,000원"], "label": "", "audience": "학생"},
+        {"name": "자하연식당 2층", "meal": "중식", "items": ["쇠고기카레라이스 : 5,500원"], "label": "", "audience": "학생"},
+        {"name": "3식당", "meal": "중식", "items": ["쇠고기장조림버터비빔밥&양념떡꼬치 : 6,000원", "제육김치두루치기&온두부 : 6,000원"], "label": "", "audience": "학생"},
+        {"name": "301동식당", "meal": "조식", "items": ["베이컨김치후라이컵밥&두유 : 1,000원", "삼각김밥&2구반숙란&두유: 1,000원", "즉석떡국OR즉석라면: 1,000원"], "label": "", "audience": "학생"},
+        {"name": "301동식당", "meal": "중식", "items": ["안동찜닭덮밥&고구마크로켓: 6,500원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "조식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "중식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+        {"name": "220동식당", "meal": "석식", "items": ["김치우동나베 : 6,900원", "청양고추마요돈카츠 : 8,400원", "유부우동 : 5,500원", "매운돈카츠 : 7,900원", "새우튀김카레우동 : 6,900원", "등심까츠 : 6,900원", "왕돈까스 : 8,900원", "새우튀김옛날 등심돈까스 : 8,200원", "치즈돈까스 : 7,900원", "고구마 치즈돈까스 : 7,900원", "새우튀김 카레라이스 : 7,900원", "카레돈가츠 : 6,900원"], "label": "", "audience": "학생"},
+      ] },
+    ],
+    korea: [
+      { date: '2026-12-30', rows: [
+        {"name": "학생회관 학생식당", "meal": "중식", "items": ["닭갈비마제덮밥", "흑미밥", "꽃맛살샐러드", "우동장국", "배추김치", "그린샐러드&드레싱"], "label": "", "audience": "학생"},
+        {"name": "애기능생활관식당", "meal": "중식", "items": ["나시고랭 새우볼꼬치 쌀국수장국 단무지 배추김치 양배추샐러드"], "label": "", "audience": "학생"},
+      ] },
+      { date: '2026-12-31', rows: [
+        {"name": "학생회관 학생식당", "meal": "중식", "items": ["사골떡왕만두국", "오징어김치전", "도토리묵무침", "배추겉절이", "찹쌀유과", "그린샐러드&드레싱"], "label": "", "audience": "학생"},
+        {"name": "애기능생활관식당", "meal": "중식", "items": ["삼겹파채비빔면 왕만두찜 멸치육수 배추김치 양배추샐러드"], "label": "", "audience": "학생"},
+      ] },
+    ],
+    skku: [
+      { date: '2026-12-30', rows: [
+        {"name": "은행골식당", "meal": "중식", "items": ["돌솥비빔밥&계란후라이 6000", "갈비탕 8000", "은행골김치찌개 5000", "건강삼계탕 11000", "추어탕 8000", "치즈돈가스&감자튀김 6500", "남산왕돈가스 8000", "돈삼겹덮밥 6500", "돈가스카레덮밥 6500", "고추자장면 4800", "홍합짬뽕 6000", "새우볶음밥&자장소스 5500", "모듬탕수 3000"], "label": "", "audience": "학생"},
+        {"name": "금잔디식당", "meal": "중식", "items": ["닭곰탕", "쌀밥", "비엔나소세지볶음", "짜장면&계란프라이", "짬뽕국", "군만두"], "label": "", "audience": "학생"},
+      ] },
+      { date: '2026-12-31', rows: [
+        {"name": "은행골식당", "meal": "중식", "items": ["콩나물돈육불고기 5500", "갈비탕 8000", "은행골김치찌개 5000", "건강삼계탕 11000", "추어탕 8000", "치즈돈가스&감자튀김 6500", "남산왕돈가스 8000", "돈삼겹덮밥 6500", "돈가스카레덮밥 6500", "고추자장면 4800", "홍합짬뽕 6000", "새우볶음밥&자장소스 5500", "모듬탕수 3000"], "label": "", "audience": "학생"},
+        {"name": "금잔디식당", "meal": "중식", "items": ["철판닭가슴살볶음&콘치즈", "쌀밥", "유부장국", "소불고기필라프", "유부장국", "해쉬브라운&케찹"], "label": "", "audience": "학생"},
+      ] },
+    ],
+    sogang: [
+      { date: '2026-12-30', rows: [
+        {"name": "베르크만스우정원 학생식당", "meal": "중식", "items": ["(기본) 등심돈까스 / 체다치즈등심돈까스 / 갈릭디핑등심돈까스"], "label": "", "audience": "학생"},
+        {"name": "베르크만스우정원 학생식당", "meal": "중식", "items": ["쌀밥", "꼬치어묵국", "돈민찌카레라이스덮밥", "김말이칠리강정", "오이송송이(O)", "양배추샐러드&드레싱", "배추김치"], "label": "", "audience": "학생"},
+      ] },
+      { date: '2026-12-31', rows: [
+        {"name": "베르크만스우정원 학생식당", "meal": "중식", "items": ["(기본) 등심돈까스 / 체다치즈등심돈까스 / 갈릭디핑등심돈까스"], "label": "", "audience": "학생"},
+        {"name": "베르크만스우정원 학생식당", "meal": "중식", "items": ["쌀밥", "사골만두설렁탕", "감자떡완자조림", "베이컨양송이호박볶음", "부추겉절이(O)", "양배추샐러드&드레싱", "배추김치"], "label": "", "audience": "학생"},
+      ] },
+    ],
+    hanyang: [
+      { date: '2026-12-30', rows: [
+        {"name": "학생식당", "meal": "중식", "items": ["사골곰탕면 · 4800원"], "label": "", "audience": "학생"},
+        {"name": "학생식당", "meal": "중식", "items": ["김치참치비빔밥 · 4800원"], "label": "", "audience": "학생"},
+        {"name": "학생식당", "meal": "중식", "items": ["고구마치즈돈까스 · 4800원"], "label": "", "audience": "학생"},
+        {"name": "제2학생생활관 식당", "meal": "중식", "items": ["쌀밥 닭곰탕*소면 두부구이*양념장 달콤감자조림 콜라비야채겉절이 석박지 · 4800원"], "label": "", "audience": "학생"},
+        {"name": "생활과학관 식당", "meal": "석식", "items": ["크림함박스테이크 우동국물 쫄면무침 락교&단무지 김치2종 김가루조미밥 수정과 · 12000원"], "label": "", "audience": "학생"},
+        {"name": "제2학생생활관 식당", "meal": "석식", "items": ["쌀밥 햄가득부대찌개 들깨백불고기 동그랑땡*오미산적 치커리유자생채 알타리김치 · 4800원"], "label": "", "audience": "학생"},
+      ] },
+    ],
+  };
   var cnuData = local ? JSON.parse(local.textContent) : null;
   var KST_OFFSET = 9 * 60;
-  const liveCnu = !hannam && !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
+  const liveCnu = !hannam && !yonsei && !local && cnu && location.hostname === 'babdoduk-lab.vercel.app';
   const refreshed = new Map();
-  if (liveCnu || hanbat) {
+  if (seoul) {
+    const week = weekDates(ymd(toKst()));
+    cnuData = { checked: '2026-12-30 18:15 KST', days: (seoulWeek[school] || []).filter(d => week.includes(d.date)) };
+  } else if (liveCnu || hanbat) {
     const week = weekDates(ymd(toKst()));
     cnuData = hanbat
       ? { checked: '2026-12-29 13:18 KST', days: hbWeek.filter(day => week.includes(day.date)) }
@@ -473,7 +549,8 @@
     const prior = refreshed.get(date);
     if (prior && Date.now() < prior.expires) return prior.request;
     const entry = { expires: Date.now() + 3600000 };
-    entry.request = fetch('/api/' + global.babdodukSchool + '-menu?date=' + date, {
+    const endpoint = seoul ? '/api/cnu-menu?school=' + school + '&date=' : '/api/' + school + '-menu?date=';
+    entry.request = fetch(endpoint + date, {
       credentials: 'omit', redirect: 'error', signal: AbortSignal.timeout(7800)
     }).then(res => {
       if (!res.ok) throw new Error('unavailable');
@@ -489,7 +566,10 @@
     refreshed.set(date, entry);
     return entry.request;
   }
-  const places = hannam ? [['B1', 'hnHall', '멘사크리스티']] : hanbat ? [['S2', 'hbHall', '학생회관']] : [
+  const places = seoul ? seoul.halls.map(code => {
+    const key = school + 'Hall' + code;
+    return [code, key, global.BABDODUK_STR.ko['cnu.' + key]];
+  }) : hannam ? [['B1', 'hnHall', '멘사크리스티']] : hanbat ? [['S2', 'hbHall', '학생회관']] : [
     ['W8-2', 'hall1', '제1학생회관'],
     ['E5', 'hall2', '제2학생회관'],
     ['N7', 'hall3', '제3학생회관'],
@@ -499,6 +579,8 @@
     ['W7', 'humanities', '인문대학'],
     ['W1', 'industry', '산학연교육연구관']
   ];
+
+  const selectable = seoul ? places : places.slice(1, 5);
 
   // Translate the local CNU dining rows to the same restaurant/meal shape as KAIST.
   function cnuMenu(date, audience) {
@@ -723,7 +805,7 @@
     var hall = '';
     if (cnu) {
       var selectedBuilding = new URLSearchParams(location.search).get('building');
-      if (places.slice(1, 5).some(p => p[0] === selectedBuilding)) hall = selectedBuilding;
+      if (selectable.some(p => p[0] === selectedBuilding)) hall = selectedBuilding;
       options.getData = () => cnuMenu(today, audience);
       options.getDay = date => cnuMenu(date, audience);
     }
@@ -888,6 +970,10 @@
     }
     function render() {
       if (!state.host) return;
+      if (yonsei) {
+        state.host.innerHTML = '<div class="km-head"><h2>' + esc(t('cnu.yonseiTitle')) + '</h2></div>';
+        return;
+      }
       if (hannam) {
         state.host.innerHTML = '<div class="km-head"><h2>' + esc(t('cnu.hnHall')) + '</h2></div>' +
           '<p>' + esc(t('cnu.hnPortal')) + '</p>';
@@ -899,37 +985,45 @@
       if (cnu) {
         var checked = document.getElementById('cnuChecked');
         var selected = cnuData && cnuData.days.find(day => day.date === state.selected);
-        if (checked && cnuData) checked.textContent = selected
+        if (checked && seoul) checked.textContent = selected
+          ? t(selected.checked ? 'cnu.checked' : 'cnu.savedDay') + ' · ' + (selected.checked || cnuData.checked)
+          : t('cnu.unverified');
+        else if (checked && cnuData) checked.textContent = selected
           ? t('cnu.checked') + ' · ' + (selected.checked || cnuData.checked || labWeek.checked)
           : t(hanbat ? 'cnu.hbMissing' : 'cnu.unavailable');
         var source = document.getElementById('cnuSource');
-        if (source && hanbat) {
+        if (source && seoul) {
+          source.href = seoul.dining + (school === 'snu' || school === 'hanyang' ? '?date=' + state.selected : '');
+        } else if (source && hanbat) {
           source.dataset.i18n = 'cnu.hbMenu';
           source.textContent = t('cnu.hbMenu');
           source.href = 'https://www.hanbat.ac.kr/prog/carteGuidance/kor/sub06_030301/C1/calendar.do';
         } else if (source) source.href = 'https://mobileadmin.cnu.ac.kr/food/index.jsp?searchYmd=' + state.selected.replaceAll('-', '.');
         if (!cnuData) html = '<div class="gg-state">' + esc(t(hanbat ? 'cnu.hbMissing' : 'cnu.unavailable')) + '</div>';
-        else if (!hanbat) html += '<div class="cnu-options"><select id="cnuAudience" aria-label="' + esc(t('cnu.audience')) +
-          '"></select><select id="cnuHall" aria-label="' + esc(t('cnu.hall')) +
+        else if (!hanbat) html += '<div class="cnu-options">' +
+          (seoul ? '' : '<select id="cnuAudience" aria-label="' + esc(t('cnu.audience')) + '"></select>') +
+          '<select id="cnuHall" aria-label="' + esc(t('cnu.hall')) +
           '"></select><button class="km-cta" id="cnuPick">' + esc(t('cnu.pick')) + '</button><output id="cnuPicked"></output></div>';
       }
       state.host.innerHTML = html;
       if (cnuData && !hanbat) {
         var audienceSelect = state.host.querySelector('#cnuAudience');
         var hallSelect = state.host.querySelector('#cnuHall');
-        audienceSelect.add(new Option(t('cnu.student'), '학생'));
-        audienceSelect.add(new Option(t('cnu.staff'), '직원'));
-        audienceSelect.value = audience;
+        if (audienceSelect) {
+          audienceSelect.add(new Option(t('cnu.student'), '학생'));
+          audienceSelect.add(new Option(t('cnu.staff'), '직원'));
+          audienceSelect.value = audience;
+          audienceSelect.onchange = function () {
+            audience = this.value;
+            state.days = {};
+            state.data = options.getData();
+            selectDate(state.selected);
+            emit();
+          };
+        }
         hallSelect.add(new Option(t('cnu.allHalls'), ''));
-        places.slice(1, 5).forEach(p => hallSelect.add(new Option(t('cnu.' + p[1]), p[0])));
+        selectable.forEach(p => hallSelect.add(new Option(t('cnu.' + p[1]), p[0])));
         hallSelect.value = hall;
-        audienceSelect.onchange = function () {
-          audience = this.value;
-          state.days = {};
-          state.data = options.getData();
-          selectDate(state.selected);
-          emit();
-        };
         hallSelect.onchange = function () { hall = this.value; render(); };
         var pick = state.host.querySelector('#cnuPick');
         var choices = visibleRestaurants(options.getDay(state.selected));
@@ -1132,7 +1226,7 @@
     }
     load();
     updateCnuDay(today);
-    if (cnu && !hannam) {
+    if (cnu && !hannam && !yonsei) {
       const date = new URLSearchParams(location.search).get('date');
       if (date && date !== today) selectDate(date);
     }

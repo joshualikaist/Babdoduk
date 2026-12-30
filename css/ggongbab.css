@@ -272,3 +272,14 @@
 :is(#hanbatDining, #hannamDining) li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--color-divider); }
 :is(#hanbatDining, #hannamDining) b { text-align: right; }
 #hbResult, #hnResult { margin-inline-start: 8px; font-weight: 700; }
+
+#seoulDining { margin: 12px 0; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+#seoulDining p { margin: 8px 0; }
+#seoulDining h3 { margin: 18px 0 8px; font-size: 17px; }
+#seoulScope, #yonseiDining p { color: var(--color-ink-muted); font-size: 14px; }
+#campusHallLinks { display: flex; flex-wrap: wrap; gap: 8px; }
+#campusHallLinks a { min-height: 44px; height: auto; white-space: normal; }
+#yonseiDining ul { list-style: none; margin: 0; padding: 0; }
+#yonseiDining li { border-bottom: 1px solid var(--color-divider); padding: 8px 0; }
+#yonseiDining b { display: block; }
+#yonseiDining output { font-weight: 700; margin-inline-start: 8px; }

@@ -39,6 +39,7 @@
     var s = state.menu;
     if (s.status === 'loading') return setStatus(menuEl, 'loading', t('home.menu.loading', '학식 메뉴 확인 중'), '');
     if (s.status === 'error') return setStatus(menuEl, 'error', t('home.menu.error', '학식 메뉴를 불러오지 못했어요'), '');
+    if (window.babdodukSchool === 'yonsei') return setStatus(menuEl, 'ready', t('home.yonseiDining'), t('home.yonseiHours'));
     if (window.babdodukSchool === 'hannam') return setStatus(menuEl, 'ready', t('cnu.hnHall'), t('home.hnSource'));
     if (window.babdodukPartner && !M.cnuData) return setStatus(menuEl, 'empty', t('cnu.unavailable'), '');
     var now = F.nowKst();

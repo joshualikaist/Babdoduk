@@ -290,3 +290,80 @@ def test_student_union_navigation_and_isolation(browser, school, title, code, pr
     assert f'school={school}' in page.url
     assert not errors and not feeds
     page.close()
+
+
+@pytest.mark.parametrize("school,title,points,code,halls", [
+    ("snu", "서울대", 30, "63", 6),
+    ("yonsei", "연세대", 21, "207", 1),
+    ("korea", "고려대", 27, "A1", 2),
+    ("skku", "성균관대", 15, "1", 3),
+    ("sogang", "서강대", 27, "BW", 1),
+    ("hanyang", "한양대", 36, "105", 4),
+])
+def test_seoul_school_routes(browser, school, title, points, code, halls):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    page.set_default_timeout(4000)
+    errors, unexpected = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if url.hostname != "campus.invalid":
+            return route.abort()
+        if url.path.startswith(("/api/", "/data/kaist-menu/", "/data/ggongbab/", "/data/campus/")):
+            unexpected.append(url.path)
+            return route.abort()
+        path = (ROOT / (url.path.lstrip("/") or "index.html")).resolve()
+        if ROOT in path.parents and path.is_file():
+            return route.fulfill(path=str(path))
+        return route.abort()
+
+    page.route("**/*", serve)
+    page.clock.set_fixed_time("2026-12-30T12:00:00+09:00")
+    page.goto(BASE + "?school=choose")
+    assert page.locator("#schoolPicker a").count() == 10
+    page.focus(f'#schoolPicker a[href="/?school={school}"]')
+    page.keyboard.press("Enter")
+    page.wait_for_selector(f".school-{school} #homeTitle")
+    page.goto(BASE)
+    assert title in page.inner_text("#homeTitle")
+    assert "충남" not in page.inner_text("body")
+    menu = page.locator(".hc-campus-links a").first.get_attribute("href")
+    assert f"school={school}" in menu and menu.endswith("#menu")
+    assert ("date=2026-12-30" in menu) == (school != "yonsei")
+    page.click("#homeMapOpen")
+    page.wait_for_selector(".home-map-note select")
+    assert page.locator(".home-map-note option").count() == points + 1
+    page.select_option(".home-map-note select", code)
+    page.click(f'.home-map-pin[data-codes="{code}"]')
+    page.click("#homeMapCard a")
+    page.wait_for_selector("#campusHallLinks a")
+    assert f"school={school}&building={code}#menu" in page.url
+    assert page.locator("#campusHallLinks a").count() == halls
+    assert page.get_attribute("#cnuSource", "href").startswith("https://")
+    if school == "yonsei":
+        page.click("#yonseiDining button")
+        assert page.inner_text("#yonseiDining output")
+        assert not page.is_visible("#cnuPick")
+    else:
+        assert page.input_value("#cnuHall") == code
+        page.click("#cnuPick")
+        assert page.inner_text("#cnuPicked")
+        page.click(f'[data-km-fav="{school}-{code}"]')
+        assert page.evaluate("key => localStorage.getItem(key)", "babdoduk-menu-favorites-" + school)
+    page.click("#langToggle")
+    page.click("#foodHubTabFree")
+    assert page.is_visible("#seoulFreeExtras")
+    assert page.get_attribute("#seoulFreeExtras a", "href") == page.evaluate("window.babdodukNotices")
+    assert "CNU" not in page.inner_text("body")
+    page.click(".gg-choose-link")
+    page.wait_for_selector("#pickApp")
+    page.click("#schoolTools summary")
+    page.click("#dishDraw")
+    page.wait_for_selector("#dishDraw:enabled")
+    assert page.inner_text("#dishResult") and "Could not" not in page.inner_text("#dishResult")
+    page.fill("#schoolSplit input[name=total]", "10001")
+    page.click("#schoolSplit button")
+    assert page.inner_text("#schoolSplit output") == "₩5,001 + ₩5,000"
+    assert not unexpected and not errors
+    page.close()

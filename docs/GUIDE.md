@@ -11,6 +11,21 @@
 
 ## 실험 사이트의 학교별 공개 정보
 
+[학교 선택](https://babdoduk-lab.vercel.app/?school=choose)에서 서울권 6개교의 홈으로 이동한다. 선택한 학교는 이 브라우저에 저장하며 홈에서 바꿀 수 있다. 학교별 달력, 식당과 건물 찾기, 메뉴 뽑기, 정산을 제공한다. 약도의 위치는 학교 안내도 기준이다. 건물 모양과 도로는 설명용이며 길 찾기에는 원본 지도를 이용한다. 고려대 A 번호는 서비스 안에서만 쓰는 표식이다.
+
+| 캠퍼스 | 주요 지점 | 학교 공개 정보 |
+| --- | ---: | --- |
+| [서울대 관악캠퍼스](https://babdoduk-lab.vercel.app/?school=snu) | 30 | [식당](https://snuco.snu.ac.kr/foodmenu/) · [공지·행사](https://www.snu.ac.kr/snunow/events) · [안내도](https://student.snu.ac.kr/wp-content/uploads/sites/361/2026/01/campusmap.pdf) |
+| [연세대 신촌캠퍼스](https://babdoduk-lab.vercel.app/?school=yonsei) | 21 | [식당](https://www.yonsei.ac.kr/sc/366/subview.do) · [공지·행사](https://www.yonsei.ac.kr/sc/254/subview.do) · [안내도](https://admission.yonsei.ac.kr/seoul/upload/guide/20231230095301glgpca.pdf#page=62) |
+| [고려대 서울캠퍼스 · 안암](https://babdoduk-lab.vercel.app/?school=korea) | 27 | [식당](https://www.korea.ac.kr/ko/508/subview.do) · [애기능](https://www.korea.ac.kr/ko/504/subview.do) · [공지·행사](https://www.korea.ac.kr/ko/566/subview.do) · [안내도](https://oku.korea.ac.kr/attach/201908/1566890408481_0.pdf#page=107) |
+| [성균관대 인문사회과학캠퍼스](https://babdoduk-lab.vercel.app/?school=skku) | 15 | [식당](https://www.skku.edu/skku/campus/support/welfare_11.do) · [공지·행사](https://www.skku.edu/skku/campus/skk_comm/notice01.do) · [안내도](https://swb.skku.edu/_res/scc/etc/Map_seoul.pdf) |
+| [서강대 신촌 · 대흥동](https://babdoduk-lab.vercel.app/?school=sogang) | 27 | [식당](https://www.sogang.ac.kr/ko/menu-life-info) · [공지·행사](https://www.sogang.ac.kr/ko/story/notification-general) · [안내도](https://admission3.sogang.ac.kr/upload/GUIDES/20231211100655A3C6GB.pdf#page=18) |
+| [한양대 서울캠퍼스 · 행당동](https://babdoduk-lab.vercel.app/?school=hanyang) | 36 | [식당](https://fnb.hanyang.ac.kr/fnbmMdMenu) · [공지·행사](https://www.hanyang.ac.kr/notice_all) · [안내도](https://www.hanyang.ac.kr/documents/20122/223827120/map_seoul_kor.pdf/c488e526-760d-0827-ecac-36b746ae24bd?download=true&t=1772521578173) |
+
+2026년 12월 30일 확인 기준으로 연세대는 신촌 학생회관 식당 세 곳의 위치와 학기·방학 운영시간, 식당 뽑기를 제공한다. 일별 메뉴는 [연세대 통합앱 안내 6쪽](https://www.yonsei.ac.kr/bbs/sc/58/1016219/download.do#page=6)을 참고한다. 다른 다섯 학교는 실험 도메인에서만 `/api/cnu-menu?school=학교코드&date=YYYY-MM-DD`로 한국 시간 이번 주의 해당 날짜를 조회한다. 서울대 생협의 가격이 표시된 메뉴, 고려대 학생회관·애기능 학생식당, 성균관대 인사캠 세 식당의 점심, 서강대 BW관 점심, 한양대 서울캠퍼스 네 식당의 공개 메뉴가 대상이다. 학교가 게시한 일부 메뉴만 선별하며 메뉴명은 원문을 유지한다.
+
+학교 코드와 날짜만 받아 서버에 지정한 공식 공개 주소로 조회한다. 서강대는 학교 홈페이지의 주간 식단 조회에 고정 식당 번호와 월~금 날짜를 전송한다. 인증이나 쿠키 전달은 없다. 조회 실패 시 같은 날짜의 검토된 식단이 있을 때만 확인 시각과 함께 표시한다. 예비 자료는 `js/kaist-menu.js`의 `seoulWeek`에 있으며 주가 바뀌면 자동 제외한다. 연세대는 식단 조회를 호출하지 않는다. 학교 내부 포털·메일은 연동하지 않으며 공지 링크는 꽁밥 일정으로 집계하지 않는다.
+
 [국립한밭대](https://babdoduk-lab.vercel.app/?school=hanbat)는 학교별 홈·달력·학식·메뉴 뽑기·정산을 사용한다. 지도는 학생회관 S2를 나타내는 설명용 모형이다. [학생식당](https://www.hanbat.ac.kr/kor/sub06_030302.do)의 백반은 [교직원식당 주간표](https://www.hanbat.ac.kr/prog/carteGuidance/kor/sub06_030301/C1/calendar.do)와 동일하다. 방학 중 2층 교직원식당은 운영하지 않으므로 학생식당 1층 중식으로 안내한다. 실험 사이트의 api/hanbat-menu.js는 한국 기준 이번 주의 선택일만 허용한다. 학교가 공개한 주간표에서 주 시작일과 중식 구분을 확인하고 메뉴 항목만 선별한다. 주말·미등록·휴무는 빈 목록으로 남기며 조회 실패 시 같은 날짜의 검토된 예비 자료만 쓴다. 2026년 12월 29일 확인한 단품 31종은 날짜별 백반과 별도로 표시한다. 단품과 가격은 공식 안내 변경 시 다시 확인한다. 행사 원문은 학교 공지로 연결하며 검증 전에는 일정 수에 포함하지 않는다.
 
 [한남대](https://babdoduk-lab.vercel.app/?school=hannam)는 멘사크리스티 운영시간과 학기 중 단품 뽑기, 공식 공지를 제공한다. [오늘의 백반](https://www.hannam.ac.kr/kor/community/community_03_1.html)은 학교 포털 로그인 후 확인하며 공개 식단 API를 호출하지 않는다. 학교 선택과 언어는 브라우저에 저장한다.

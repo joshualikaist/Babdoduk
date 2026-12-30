@@ -517,7 +517,7 @@
       else text = t('home.cal.noRecord', '기록 없음');
       if (cnu) {
         const school = window.babdodukSchool;
-        const weekly = school !== 'hannam' && window.BabdodukKaistMenu.weekDates(state.todayIso).includes(iso);
+        const weekly = school !== 'hannam' && school !== 'yonsei' && window.BabdodukKaistMenu.weekDates(state.todayIso).includes(iso);
         const date = weekly ? '&amp;date=' + iso : '';
         html += '<div class="hc-campus-links"><a class="btn btn-secondary" href="ggongbab.html?school=' +
           school + date + '#menu">' + esc(t(weekly ? 'home.campusDining' : 'home.campusGuide')) + '</a>' +

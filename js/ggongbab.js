@@ -22,6 +22,47 @@
     'sourceDoorayCandidates','sourcePortalCandidates','sourcePublicCandidates'];
   var cnu = window.babdodukPartner;
   const extras = document.getElementById('cnuExtras');
+  const seoul = window.babdodukSeoul;
+  if (seoul) {
+    const school = window.babdodukSchool;
+    const label = (el, key) => {
+      el.dataset.i18n = key;
+      el.textContent = window.BABDODUK_STR[window.babdodukGetLang()][key];
+    };
+    const news = document.querySelector('#seoulFreeExtras a');
+    news.href = window.babdodukNotices;
+    label(news, 'cnu.' + school + 'News');
+    const dining = document.getElementById('seoulDining');
+    dining.hidden = false;
+    label(document.getElementById('campusDiningInfo'), 'cnu.' + school + 'Info');
+    const source = document.getElementById('cnuSource');
+    source.href = seoul.dining;
+    document.getElementById('koreaNatural').hidden = school !== 'korea';
+    const links = document.getElementById('campusHallLinks');
+    for (const code of seoul.halls) {
+      const link = document.createElement('a');
+      link.className = 'gg-btn';
+      link.href = '/?school=' + school + '&building=' + code;
+      link.append(code + ' · ');
+      const name = document.createElement('span');
+      label(name, 'cnu.' + school + 'Hall' + code);
+      link.append(name);
+      links.append(link);
+    }
+    if (!seoul.weekly) {
+      label(source, 'cnu.original');
+      document.getElementById('seoulScope').hidden = true;
+      const list = document.getElementById('yonseiDining');
+      list.hidden = false;
+      const options = [...list.querySelectorAll('li b')];
+      let last;
+      list.querySelector('button').onclick = () => {
+        const available = options.filter(opt => opt !== last);
+        last = available[Math.floor(Math.random() * available.length)];
+        label(list.querySelector('output'), last.dataset.i18n);
+      };
+    }
+  }
   if (window.babdodukSchool === 'hanbat') {
     const dining = document.getElementById('hanbatDining');
     dining.hidden = false;
@@ -50,7 +91,7 @@
   function showExtras() {
     if (!cnu) return;
     document.getElementById('cnuExtras').hidden = false;
-    document.getElementById(window.babdodukSchool + 'FreeExtras').hidden = state.activeSection !== 'free';
+    document.getElementById((seoul ? 'seoul' : window.babdodukSchool) + 'FreeExtras').hidden = state.activeSection !== 'free';
     document.getElementById('cnuMenuExtras').hidden = state.activeSection !== 'menu';
   }
   var ARCHIVE_URL = 'data/ggongbab/archive/index.json';
@@ -451,6 +492,7 @@
     return html + '</section>';
   }
   function metricHtml(now, menuSnap) {
+    if (seoul && !seoul.weekly) return '<p class="gg-counts">' + esc(t('cnu.yonseiTitle')) + '</p>';
     if (window.babdodukSchool === 'hannam') return '<p class="gg-counts">' + esc(t('cnu.hnGuide')) + '</p>';
     var freeN = todayUpcoming(now).length;
     menuSnap = menuSnap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, stale: true, restaurantCount: 0 });
@@ -478,6 +520,7 @@
     return html + '</div>';
   }
   function emptyMenuHtml(snap) {
+    if (seoul && !seoul.weekly) return esc(t('cnu.yonseiTitle'));
     if (window.babdodukSchool === 'hannam') return esc(t('cnu.hnHall'));
     var menuSnap = snap || (menuCtl && menuCtl.snapshot ? menuCtl.snapshot() : { status: state.menu.status, restaurantCount: 0, stale: true });
     if (menuSnap.status === 'loading' || state.menu.status === 'loading') return '';
