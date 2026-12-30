@@ -26,6 +26,14 @@
 
 학교 코드와 날짜만 받아 서버에 지정한 공식 공개 주소로 조회한다. 서강대는 학교 홈페이지의 주간 식단 조회에 고정 식당 번호와 월~금 날짜를 전송한다. 인증이나 쿠키 전달은 없다. 조회 실패 시 같은 날짜의 검토된 식단이 있을 때만 확인 시각과 함께 표시한다. 예비 자료는 `js/kaist-menu.js`의 `seoulWeek`에 있으며 주가 바뀌면 자동 제외한다. 연세대는 식단 조회를 호출하지 않는다. 학교 내부 포털·메일은 연동하지 않으며 공지 링크는 꽁밥 일정으로 집계하지 않는다.
 
+실험 서버에서 성균관대 연결 지연이나 서강대 인증서 오류가 발생하면 공식 공개 주간표를 별도로 검토할 수 있다. 로그인 없이 공개된 식단 응답 본문만 저장소 밖에 저장한다. 요청 헤더, 쿠키, 브라우저 세션 기록은 사용하지 않는다. 아래 도구는 네트워크 접속이나 배포 없이 해당 학교의 예비 식단만 준비한다. 확인 시각은 원문 확인 당시 한국 시간으로 지정하고, 변경된 메뉴를 날짜별로 대조한 뒤 `python scripts/sync_site_chrome.py`와 실험 배포 검사를 실행한다.
+
+```sh
+node scripts/stage_seoul_meals.cjs skku "2026-12-30 18:15 KST" /tmp/eunhaenggol.html /tmp/geumjandi.html /tmp/beopgoeul.html
+node scripts/stage_seoul_meals.cjs sogang "2026-12-30 18:15 KST" /tmp/public-menuList.json
+```
+
+
 [국립한밭대](https://babdoduk-lab.vercel.app/?school=hanbat)는 학교별 홈·달력·학식·메뉴 뽑기·정산을 사용한다. 지도는 학생회관 S2를 나타내는 설명용 모형이다. [학생식당](https://www.hanbat.ac.kr/kor/sub06_030302.do)의 백반은 [교직원식당 주간표](https://www.hanbat.ac.kr/prog/carteGuidance/kor/sub06_030301/C1/calendar.do)와 동일하다. 방학 중 2층 교직원식당은 운영하지 않으므로 학생식당 1층 중식으로 안내한다. 실험 사이트의 api/hanbat-menu.js는 한국 기준 이번 주의 선택일만 허용한다. 학교가 공개한 주간표에서 주 시작일과 중식 구분을 확인하고 메뉴 항목만 선별한다. 주말·미등록·휴무는 빈 목록으로 남기며 조회 실패 시 같은 날짜의 검토된 예비 자료만 쓴다. 2026년 12월 29일 확인한 단품 31종은 날짜별 백반과 별도로 표시한다. 단품과 가격은 공식 안내 변경 시 다시 확인한다. 행사 원문은 학교 공지로 연결하며 검증 전에는 일정 수에 포함하지 않는다.
 
 [한남대](https://babdoduk-lab.vercel.app/?school=hannam)는 멘사크리스티 운영시간과 학기 중 단품 뽑기, 공식 공지를 제공한다. [오늘의 백반](https://www.hannam.ac.kr/kor/community/community_03_1.html)은 학교 포털 로그인 후 확인하며 공개 식단 API를 호출하지 않는다. 학교 선택과 언어는 브라우저에 저장한다.

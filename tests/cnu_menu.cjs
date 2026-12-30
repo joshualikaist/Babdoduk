@@ -59,11 +59,24 @@ async function run(changes) {
       {menuDate:'2026.12.29', menuInfo:[{menu:'두부', internal:'private'}, {category:'휴무', menu:'휴무일'}]}
     ]}}]
   };
+  const stage = require('../scripts/stage_seoul_meals.cjs');
+  const snapshot = '  const seoulWeek = {\n    sogang: [\n    ],\n  };';
+  const files = [JSON.stringify(fixtures.sogang[1])];
+  const staged = stage('sogang', files, '2026-12-29 12:00 KST', snapshot);
+  assert.ok(staged.includes('두부') && !staged.includes('private'));
+  assert.throws(() => stage('sogang', files, '2027-01-05 12:00 KST', snapshot));
+  assert.throws(() => stage('skku', files, '2026-12-29 12:00 KST', snapshot));
+  const skkuPages = ['은행골식당','금잔디식당','법고을식당'].map(name =>
+    fixtures.skku[1].replace('은행골식당', name).replace('2027.01.03', '2027.01.02'));
+  const guide = stage('skku', skkuPages, '2026-12-29 12:00 KST', snapshot.replace('sogang', 'skku'));
+  assert.equal(guide.match(/두부/g).length, 3);
+
   for (const [school, [hostName, payload]] of Object.entries(fixtures)) {
     global.fetch = async (url, opts) => {
       assert.equal(new URL(url).hostname, hostName);
       assert.equal(opts.redirect, 'error');
       assert.equal(opts.method || 'GET', school === 'sogang' ? 'POST' : 'GET');
+      if (school === 'hanyang') assert.deepEqual(opts.headers, {'x-lang':'ko'});
       if (school === 'sogang') assert.deepEqual(JSON.parse(opts.body), {
         configId:1, stDate:'2026.12.28', enDate:'2027.01.01'
       });

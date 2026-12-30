@@ -175,6 +175,8 @@ const campuses = {
 async function readCampus(school, date, monday) {
   const results = await Promise.allSettled(campuses[school](date,monday).map(async ([url,project,name,body]) => {
     const options = body ? { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) } : {};
+    // The public Hanyang API resolves its Korean menu only with the language header.
+    if (project === hanyang) options.headers = { 'x-lang': 'ko' };
     const json = project === hanyang || project === sogang;
     const text = await readText(url, json ? 'application/json' : 'text/html', options);
     return project(text, date, name);
@@ -234,3 +236,6 @@ module.exports = async function handler(req, res) {
     return res.status(503).end();
   }
 };
+
+// Reuse the same public-field projection when reviewing a saved weekly source offline.
+module.exports.weeklySources = { skku: campuses.skku(), sogang: [['', sogang]] };
