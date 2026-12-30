@@ -47,7 +47,12 @@ node scripts/stage_seoul_meals.cjs sogang "2026-12-30 18:15 KST" /tmp/public-men
 ## 학교 선택과 충남대 로컬 검토
 
 작업 브랜치에서 처음 `/`를 열면 학교를 선택한다. 재방문 시 이 브라우저의 `babdoduk-school` 값을 사용한다.
-학교 변경은 `/?school=choose`, 학교별 직접 진입은 `/?school=kaist`, `/?school=cnu`, `/?school=hanbat`, `/?school=hannam`이다.
+학교 변경은 `/?school=choose`, 직접 진입은 `/?school=학교코드`다. 코드는 `kaist`, `cnu`, `hanbat`, `hannam`, `snu`, `yonsei`, `korea`, `skku`, `sogang`, `hanyang`이다.
+
+학교별 페이지는 한 디렉터리의 같은 HTML을 쓴다. `js/site.js`의 `campusPages`에 등록한 경로에 학교 코드를 붙이고 학식·지난 일정 같은 탭은 해시로 유지한다. 예를 들어 `ggongbab.html?school=snu#menu`, `my.html?school=snu`, `tip.html?school=snu`로 이동한다. 홈, 꽁밥, 메뉴 뽑기, 소식, 매거진, 역사, 월드컵, 개인정보처리방침에서도 학교 선택을 유지한다.
+
+KAIST 외 9개교에서는 내 일정, 식당 즐겨찾기, 저장한 지도 위치, 먹킷리스트가 학교별로 이 브라우저에만 남는다. 일정은 홈 달력과 꽁밥 탭에서 다시 열고, 마이 밥도둑에서 삭제하거나 ICS로 내려받는다. 한국 시간 기준 어제까지의 개인 일정은 `#past`에서 볼 수 있다. 개인 일정은 학교의 확정 행사와 따로 표시한다. 꽁밥 제보는 메일 앱에서 사용자가 직접 검토하고 발송하며 KAIST의 제보 DB, 계정 동기화, 푸시 알림을 호출하지 않는다. 주변 식당 검색은 학교 이름과 메뉴를 넣어 네이버 지도에서 찾는다. KAIST 인근 매장·가격표를 다른 학교 추천에 사용하지 않는다.
+
 [충남대 대덕](https://plus.cnu.ac.kr/Upl/kr/campusmap03.pdf?ver=20241120), [한밭대 덕명](https://www.hanbat.ac.kr/thumbnail/dataDetail/IPSI2_202609010902536280.pdf#page=74), [한남대 오정](https://ibsi.hannam.ac.kr/upload/BBS0004/20260529181230001.pdf#page=93) 약도는 학교 안내도에서 주요 지점의 상대 위치를 참고해 그렸다. 도로, 지형, 건물 형태와 높이는 설명용이며 실제 길찾기에는 학교 안내도를 이용한다.
 세 학교의 내부 공지는 연결 전이다. 달력에서 공식 공지와 식당 안내를 열 수 있고 충남대·한밭대는 이번 주에 한해 선택한 날짜를 식단 탭으로 전달한다.
 기존 `/index.html` 링크는 KAIST 홈으로 열리며 저장한 학교는 바꾸지 않는다.

@@ -87,7 +87,10 @@
   } else if (isHome && (school === 'kaist' || partners.includes(school))) {
     try { localStorage.setItem('babdoduk-school', school); } catch (e) {}
   } else if (school === null) school = 'kaist';
-  var sharedPage = /\/(?:index|choose|ggongbab|event|history|mukbang|privacy)\.html$/.test(location.pathname);
+  // A single set of routes for every school. Explicit links keep their campus even
+  // when another tab has since changed the remembered school.
+  const campusPages = ['index', 'choose', 'ggongbab', 'event', 'history', 'mukbang', 'privacy', 'my', 'tip', 'worldcup'];
+  const sharedPage = campusPages.some(name => location.pathname.endsWith('/' + name + '.html'));
   var partner = partners.includes(school) && (isHome || sharedPage);
   window.babdodukPartner = partner;
   window.babdodukSchool = partner ? school : school === 'kaist' || !isHome ? 'kaist' : null;
@@ -126,14 +129,71 @@
       if (other !== school) document.getElementById(other + 'FreeExtras')?.remove();
     }
     document.body.classList.add('school-cnu');
+    const url = (page, suffix = '') => page + '.html?school=' + school + suffix;
+    const text = key => STR[window.babdodukGetLang()][key === school ? 'nav.school.' + key : 'campus.' + key];
+    const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    const validDay = day => typeof day === 'string' && /^20\d\d-\d\d-\d\d$/.test(day) &&
+      Number.isFinite(Date.parse(day)) && new Date(day).toISOString().slice(0, 10) === day;
+    const keyOf = group => group === 'halls' ? 'babdoduk-menu-favorites-' + school : 'babdoduk-' + school + '-' + group;
+    const label = s => typeof s === 'string' && s.trim() && s.length <= 160 && !/[\r\n]/.test(s);
+    const validators = {
+      notes: r => r && /^[0-9a-f-]{36}$/.test(r.id) && validDay(r.date) && /^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) && label(r.name) && label(r.place),
+      dishes: r => r && label(r.name) && label(r.en),
+      places: r => r && typeof r.code === 'string' && /^[A-Za-z0-9-]{1,12}$/.test(r.code) && label(r.name) && label(r.en),
+      halls: r => typeof r === 'string' && r.startsWith(school + '-')
+    };
+    function read(group) {
+      const list = JSON.parse(localStorage.getItem(keyOf(group)) || '[]');
+      if (!Array.isArray(list) || !list.every(validators[group])) throw Error('invalid campus records');
+      return list;
+    }
+    function list(group) {
+      try { return read(group); } catch { return []; }
+    }
+    function change(group, item, remove = false) {
+      try {
+        const records = read(group);
+        if (!validators[group](item)) return false;
+        const same = r => group === 'places' ? r.code === item.code : group === 'dishes' ? r.name === item.name :
+          group === 'halls' ? r === item : r.id === item.id;
+        const next = records.filter(r => !same(r));
+        if (!remove) next.unshift(item);
+        localStorage.setItem(keyOf(group), JSON.stringify(next));
+        return true;
+      } catch { return false; }
+    }
+    function notes() {
+      return list('notes').sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+    }
+    function el(tag, value, cls) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (value) node.textContent = value;
+      return node;
+    }
+    function link(title, href) {
+      const a = el('a', title, 'campus-link');
+      a.href = href;
+      return a;
+    }
+    function noteList(items) {
+      const ul = el('ul', '', 'campus-list');
+      for (const item of items) {
+        const li = el('li');
+        const copy = el('div');
+        copy.append(el('strong', item.name), el('small', item.date + ' · ' + item.time + ' · ' + item.place));
+        li.append(copy, link(text('edit'), url('tip', '&edit=' + item.id)));
+        ul.append(li);
+      }
+      return ul;
+    }
+    const search = dish => 'https://map.naver.com/p/search/' + encodeURIComponent(STR.ko['nav.school.' + school] + ' ' + dish);
+    window.babdodukCampus = { school, search, text, url, today, validDay, list, change, notes, el, link, noteList };
     document.querySelectorAll('a[href]').forEach(function (link) {
       var href = link.getAttribute('href');
-      if (href === 'ggongbab.html#past') {
-        link.closest('li')?.remove();
-      } else if (/^(index|choose|ggongbab|event|history|mukbang|privacy)\.html(#|$)/.test(href)) {
-        link.setAttribute('href', href.replace('.html', '.html?school=' + school));
-      } else if (/^(my|tip)\.html$/.test(href)) {
-        (link.closest('li') || link).remove();
+      const page = href.split('.html')[0];
+      if (campusPages.includes(page) && (href === page + '.html' || href.startsWith(page + '.html#'))) {
+        link.setAttribute('href', url(page, href.slice(page.length + 5)));
       } else if (href === 'https://naver.me/5NeqUPzI') {
         link.href = window.babdodukCampusMap;
         (link.querySelector('[data-i18n]') || link).dataset.i18n = 'nav.cnuMap';
@@ -151,6 +211,17 @@
     ['panel.html', 'nav.labPanel', '가상 평가단']
   ];
   var morePanel = document.getElementById('navMorePanel');
+  if (partner && morePanel) {
+    for (const [key,href] of [['nav.nearby', 'https://map.naver.com/p/search/' +
+      encodeURIComponent(STR.ko['nav.school.' + school] + ' 맛집')], ['nav.changeSchool', '/?school=choose']]) {
+      const link = document.createElement('a');
+      link.className = 'nav-mega-link';
+      link.dataset.i18n = key;
+      link.href = href;
+      if (key === 'nav.nearby') { link.target = '_blank'; link.rel = 'noreferrer'; }
+      morePanel.append(link);
+    }
+  }
   if (!partner && location.hostname === LAB_HOST && morePanel) {
     LAB_LINKS.forEach(function (link) {
       if (morePanel.querySelector('a[href="' + link[0] + '"]')) return;
@@ -163,17 +234,17 @@
     });
   }
   var insta = document.getElementById('navInstagram');
-  if (window.babdodukSchool === 'kaist' && insta && !document.getElementById('navMy')) {
-    var signedIn = false;
-    try {
+  if ((partner || window.babdodukSchool === 'kaist') && insta && !document.getElementById('navMy')) {
+    var signedIn = partner;
+    if (!partner) try {
       for (var i = 0; i < localStorage.length; i++) {
         if (/^sb-[a-z0-9]+-auth-token$/.test(localStorage.key(i) || '')) signedIn = true;
       }
     } catch (e) {}
     var my = document.createElement('a');
-    my.id = 'navMy';
+    my.id = partner ? 'navCampusMy' : 'navMy';
     my.className = 'site-nav-insta site-nav-my';
-    my.href = 'my.html';
+    my.href = partner ? window.babdodukCampus.url('my') : 'my.html';
     my.setAttribute('data-i18n-aria-key', signedIn ? 'nav.myAria' : 'nav.loginAria');
     my.setAttribute('aria-label', signedIn ? '마이 밥도둑' : '로그인');
     if (/\/my\.html$/.test(location.pathname)) my.setAttribute('aria-current', 'page');

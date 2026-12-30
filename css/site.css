@@ -950,3 +950,75 @@ body::after {
 .starcal-yes { border: 1px solid var(--color-accent); background: var(--color-accent); color: #fff; }
 .starcal-no { border: 1px solid var(--color-divider); background: var(--color-surface); color: var(--color-ink); }
 .starcal-actions button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* School-specific plans, places and saved dishes share the site palette. */
+.campus-link, .campus-action, .campus-remove {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-align: start;
+  cursor: pointer;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.campus-action {
+  border-radius: 14px;
+  padding: 10px 18px;
+  justify-content: center;
+  background: var(--color-ink);
+  color: var(--color-surface);
+  text-decoration: none;
+}
+.campus-action[aria-pressed="true"] { background: var(--color-accent); color: white; }
+.campus-remove { color: var(--color-ink-muted); font-size: 13px; }
+:is(.campus-action, .campus-remove, .campus-link, .campus-plans summary):focus-visible {
+  outline: 3px solid var(--color-focus); outline-offset: 2px;
+}
+.campus-actions, .campus-list li {
+  display: flex;
+  align-items: center;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+}
+.campus-actions h2 { font-size: 18px; margin: 0 auto 0 0; }
+.campus-list { padding: 0; margin: 4px 0; list-style: none; }
+.campus-list li { padding-block: 8px; border-top: 1px solid var(--color-divider); }
+.campus-list li > :first-child { flex: 1 1 130px; min-width: 0; overflow-wrap: anywhere; }
+.campus-list small, .campus-form small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+.campus-plans, .campus-form {
+  margin: 18px 0;
+  border-radius: 22px;
+  background: var(--color-surface);
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: 0 2px 18px #3e26140c;
+  border: 1px solid var(--color-divider);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.campus-plans summary { padding: 12px 0; cursor: pointer; font-weight: 700; scroll-margin-top: 84px; }
+.campus-form { display: grid; gap: 14px; }
+.campus-form label { display: grid; gap: 6px; min-width: 0; font-weight: 700; }
+.campus-form input { width: 100%; min-width: 0; min-height: 48px; color-scheme: light; }
+.campus-fields { display: grid; gap: 12px; grid-template-columns: 1.25fr 1fr; }
+.campus-form p:empty { display: none; }
+.campus-form p { margin: 0; }
+.home-map-card-body .campus-link { display: flex; }
+.pick-result .campus-actions { justify-content: center; margin-top: 12px; }
+@media (max-width: 420px) {
+  .campus-fields { grid-template-columns: 1fr; }
+}

@@ -367,3 +367,96 @@ def test_seoul_school_routes(browser, school, title, points, code, halls):
     assert page.inner_text("#schoolSplit output") == "₩5,001 + ₩5,000"
     assert not unexpected and not errors
     page.close()
+
+
+def test_campus_plans_and_saved_items(browser):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, reduced_motion="reduce")
+    page.set_default_timeout(6000)
+    page.clock.set_fixed_time("2026-12-30T12:00:00+09:00")
+    errors, unexpected = [], []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        if (url.path.startswith(("/data/kaist-menu/", "/data/ggongbab/", "/api/"))
+                or "supabase" in route.request.url):
+            unexpected.append(url.path)
+            return route.abort()
+        if url.hostname != 'campus.invalid':
+            return route.abort()
+        f = (ROOT / (url.path.lstrip("/") or "index.html")).resolve()
+        if ROOT in f.parents and f.is_file():
+            return route.fulfill(path=str(f))
+        return route.abort()
+
+    page.route("**/*", serve)
+    page.goto(BASE + "?school=snu")
+    page.click("#homeMapOpen")
+    page.select_option(".home-map-note select", "62")
+    page.click('.home-map-pin[data-codes="62"]')
+    page.click("#homeMapCard .campus-link")
+    page.click(".home-map-dialog-close")
+    page.click('.hc-campus-links a[href^="tip.html"]')
+    assert page.input_value("#campus-when") == '2026-12-30'
+    page.fill('#campus-meal', '<img src=x> 간식')
+    page.fill('#campus-place', '도서관, 1층')
+    page.click('.campus-form button')
+    page.wait_for_url('**/tip.html?school=snu&edit=*')
+    page.fill('#campus-when', '2026-12-29')
+    page.click('.campus-form button')
+    assert len(page.evaluate("window.babdodukCampus.notes()")) == 1
+    page.click('#navCampusMy')
+    assert '<img src=x> 간식' in page.inner_text('#myApp')
+    assert not page.locator('#myApp img').count()
+    assert page.locator('#myApp a[href$="building=62"]').count() == 1
+    with page.expect_download() as download:
+        page.click('#myApp .campus-action')
+    cal = download.value.path().read_text()
+    assert 'DTSTART:20261229T030000Z' in cal and r'LOCATION:도서관\, 1층' in cal
+    page.click('.site-footer a[href="ggongbab.html?school=snu#past"]')
+    page.wait_for_selector('.campus-plans details[open] li')
+    assert '도서관' in page.inner_text('.campus-plans details')
+    page.click('#foodHubTabMenu')
+    page.click('[data-km-fav="snu-63"]')
+    page.goto(BASE + 'choose.html?school=snu')
+    assert page.evaluate("""() => {
+        const student = {id:'snu-63',building:'63',lunch:{items:['두부']}};
+        const other = {...student,id:'cnu-E9',building:'E9'};
+        const meals = BabdodukPick.servingMeals({restaurants:[student,other]}, 700);
+        return meals.length === 1 && meals[0].resto.id === student.id;
+    }""")
+    page.goto(BASE + 'my.html?school=snu')
+    assert page.locator('#myApp a[href$="building=63#menu"]').count() == 1
+    page.goto(BASE + 'my.html?school=skku')
+    assert not page.locator('#myApp .campus-list li').count()
+    page.goto(BASE + 'my.html?school=snu')
+    page.click('#langToggle')
+    assert 'Central Library' in page.inner_text('#myApp')
+    page.locator('#myApp .campus-remove').first.click()
+    page.get_by_role('button', name='Confirm deletion').click()
+    assert not page.evaluate("window.babdodukCampus.notes()")
+    assert not errors and not unexpected
+    page.close()
+
+
+@pytest.mark.parametrize("school", "cnu hanbat hannam snu yonsei korea skku sogang hanyang".split())
+def test_shared_school_directory(browser, school):
+    page = browser.new_page()
+    page.clock.set_fixed_time("2026-12-30T12:00:00+09:00")
+
+    def serve(route):
+        url = urlsplit(route.request.url)
+        path = (ROOT / url.path.lstrip("/")).resolve()
+        if url.hostname == "campus.invalid" and ROOT in path.parents and path.is_file():
+            return route.fulfill(path=str(path))
+        return route.abort()
+
+    page.route("**/*", serve)
+    page.goto(BASE + f"my.html?school={school}")
+    assert page.is_visible('#myApp .my-card')
+    for target in ['index', 'tip', 'my', 'ggongbab', 'mukbang', 'event', 'choose', 'history', 'privacy']:
+        assert page.locator(f'a[href="{target}.html?school={school}"]').count(), target
+    page.goto(BASE + f"tip.html?school={school}")
+    assert page.is_visible('.campus-form') and not page.locator('#tipForm').count()
+    assert not page.evaluate('window.BabdodukAccount || window.BabdodukPush || window.supabase')
+    page.close()

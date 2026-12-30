@@ -50,7 +50,10 @@
   function servingMeals(data, nowMinutes) {
     var out = [];
     ((data && data.restaurants) || []).forEach(function (resto) {
-      if (!MAIN_CAMPUS.test(String(resto.building || ''))) return;
+      if (window.babdodukPartner) {
+        if (!Menu.cnuPlaces.some(place => place[0] === resto.building) ||
+            resto.id !== window.babdodukSchool + '-' + resto.building) return;
+      } else if (!MAIN_CAMPUS.test(String(resto.building || ''))) return;
       MEALS.forEach(function (meal) {
         var m = resto[meal];
         if (!m || !Array.isArray(m.items) || !m.items.length) return;
@@ -455,6 +458,32 @@
         '<p class="pick-note">' + esc(t('pick.shopNote', '메뉴 이름으로 지도에서 식당을 찾아보세요.')) + '</p>' + credit;
     }
     els.result.innerHTML = html;
+    if (isCnu) {
+      const C = window.babdodukCampus;
+      const actions = C.el('div', '', 'campus-actions');
+      if (pick.dish) {
+        const item = {name:pick.dish.nameKo, en:pick.dish.nameEn || pick.dish.nameKo};
+        const save = C.el('button', '', 'campus-action');
+        const paint = () => {
+          const saved = C.list('dishes').some(r => r.name === item.name);
+          save.textContent = C.text(saved ? 'savedDish' : 'saveDish');
+          save.setAttribute('aria-pressed',String(saved));
+        };
+        paint();
+        save.onclick = () => {
+          if (C.change('dishes',item,save.getAttribute('aria-pressed') === 'true')) paint();
+          else save.textContent = C.text('failed');
+        };
+        const map = C.link(C.text('find'), C.search(item.name));
+        map.target = '_blank';
+        map.rel = 'noreferrer';
+        actions.append(save, map);
+      } else if (pick.meal && pick.meal.resto.building) {
+        actions.append(C.link(C.text('goMap'), C.url('index','&building=' + encodeURIComponent(pick.meal.resto.building))));
+      }
+      actions.append(C.link(C.text('goMy'),C.url('my')));
+      els.result.append(actions);
+    }
     els.result.hidden = false;
     if (relabel) return;
     els.status.textContent = fill(t('pick.landed', '오늘은 {name}!'), { name: name });

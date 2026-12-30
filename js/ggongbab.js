@@ -86,8 +86,47 @@
       result.textContent = last.textContent;
     };
   }
+  if (['hannam','yonsei'].includes(window.babdodukSchool)) {
+    const C = window.babdodukCampus;
+    const id = C.school + (seoul ? '-207' : '-B1');
+    const star = C.el('button', '', 'campus-link');
+    const paint = () => {
+      const saved = C.list('halls').includes(id);
+      star.setAttribute('aria-pressed',String(saved));
+      star.textContent = (saved ? '★ ' : '☆ ') + t(saved ? 'km.unfav' : 'km.fav', saved ? '즐겨찾기 해제' : '즐겨찾기');
+    };
+    star.onclick = () => {
+      if (C.change('halls',id,star.getAttribute('aria-pressed') === 'true')) paint();
+      else star.textContent = C.text('failed');
+    };
+    document.getElementById('cnuMenuExtras').prepend(star);
+    document.addEventListener('babdoduk-lang',paint);
+    paint();
+  }
   var TAB_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-tab' : 'babdoduk-foodhub-tab';
   var FILTER_KEY = cnu ? 'babdoduk-' + window.babdodukSchool + '-filter' : 'babdoduk-ggongbab-filter';
+  function renderCampusPlans() {
+    const C = window.babdodukCampus;
+    const pane = document.getElementById('foodHubFree');
+    const block = C.el('section', '', 'campus-plans');
+    const top = C.el('div', '', 'campus-actions');
+    top.append(C.el('h2', C.text('personal')), C.link('+ ' + C.text('add'), C.url('tip')),
+      C.link(C.text('goMy'), C.url('my')));
+    block.append(top);
+    const today = C.today();
+    const items = C.notes();
+    const upcoming = items.filter(r => r.date >= today);
+    const past = items.filter(r => r.date < today).reverse();
+    const archive = C.el('details');
+    const summary = C.el('summary', C.text('past') + ' · ' + past.length);
+    summary.id = 'ggArchiveTitle';
+    archive.append(summary, past.length ? C.noteList(past) : C.el('p', C.text('empty')));
+    archive.open = state.archive.expanded;
+    archive.ontoggle = () => { if (archive.isConnected) state.archive.expanded = archive.open; };
+    if (upcoming.length) block.append(C.noteList(upcoming));
+    block.append(archive);
+    pane.prepend(block);
+  }
   function showExtras() {
     if (!cnu) return;
     document.getElementById('cnuExtras').hidden = false;
@@ -887,6 +926,7 @@
     html += '<aside class="gg-choose" aria-labelledby="ggChooseTitle"><p class="gg-choose-title" id="ggChooseTitle">' + esc(t('gg.choose.title', '뭘 먹을지 아직 못 정했다면')) + '</p>';
     html += '<a class="gg-choose-link" href="choose.html">' + esc(t('gg.choose.cta', '오늘 뭐 먹지')) + '</a></aside>';
     root.innerHTML = html;
+    if (cnu) renderCampusPlans();
     if (cnu) root.querySelector('.gg-choose-link').search = '?school=' + window.babdodukSchool;
     if (cnu) root.querySelector('.gg-choose').before(extras);
     showExtras();
@@ -1308,6 +1348,12 @@
   });
   window.addEventListener('pagehide', pauseFeed);
   window.addEventListener('pageshow', resumeFeed);
+  if (cnu) {
+    window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === 'babdoduk-' + window.babdodukSchool + '-notes') render();
+    });
+  }
 
   try {
     var saved = JSON.parse(localStorage.getItem(FILTER_KEY) || 'null');

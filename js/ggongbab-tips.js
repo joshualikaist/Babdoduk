@@ -1,6 +1,93 @@
 (function () {
   'use strict';
 
+  if (window.babdodukPartner) {
+    const C = window.babdodukCampus;
+    const { text, url, el, link } = C;
+    const main = document.querySelector('.tip-page');
+    main.classList.add('campus-tip');
+    const query = new URLSearchParams(location.search);
+    const edit = query.get('edit');
+    const saved = C.notes().find(r => r.id === edit);
+    const id = saved ? saved.id : crypto.randomUUID();
+    const form = el('form', '', 'campus-form');
+    const fields = {};
+    const status = el('p');
+    status.setAttribute('role', 'status');
+    function field(key, type, initial) {
+      const label = el('label');
+      const input = el('input', '', 'tip-input');
+      input.type = type;
+      input.required = true;
+      input.maxLength = 100;
+      if (type === 'text') input.pattern = '.*\\S.*';
+      if (type === 'date') {
+        input.min = '2000-01-01';
+        input.max = '2099-12-31';
+      }
+      input.value = initial;
+      input.id = 'campus-' + key;
+      fields[key] = input;
+      label.append(el('span'), input);
+      return label;
+    }
+    const title = el('h1', '', 'page-title');
+    const lead = el('p', '', 'tip-lead');
+    const name = field('meal','text', saved?.name || '');
+    const place = field('place','text', saved?.place || '');
+    const when = field('when','date', saved?.date || (C.validDay(query.get('date')) ? query.get('date') : C.today()));
+    const time = field('time','time', saved?.time || '12:00');
+    const save = el('button', '', 'campus-action');
+    const draft = link('', '#');
+    const actions = el('div', '', 'campus-actions');
+    const privacy = el('small'), hint = el('small');
+    const back = link('', url('my'));
+    const campus = link('', url('index'));
+    const row = el('div', '', 'campus-fields');
+    row.append(when, time);
+    actions.append(save, draft);
+    form.append(name, place, row, privacy, actions, hint, status, back);
+    main.replaceChildren(campus, title, lead, form);
+    const render = () => {
+      campus.textContent = text(C.school) + ' · ' + text('home');
+      title.textContent = text('tipTitle');
+      lead.textContent = text('tipLead');
+      privacy.textContent = text('private');
+      hint.textContent = text('draftNote');
+      for (const [key, input] of Object.entries(fields)) input.previousSibling.textContent = text(key);
+      save.textContent = text('save');
+      draft.textContent = text('draft');
+      back.textContent = text('goMy') + ' →';
+      if (status.dataset.message) status.textContent = text(status.dataset.message);
+    };
+    function value() {
+      return { id, date:fields.when.value, time:fields.time.value, name:fields.meal.value.trim(), place:fields.place.value.trim() };
+    }
+    function message(key) {
+      status.dataset.message = key;
+      status.textContent = key ? text(key) : '';
+    }
+    if (edit && !saved) message('missing');
+    form.oninput = () => { message(''); draft.href = '#'; };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const ok = C.change('notes', value());
+      message(ok ? 'saved' : 'failed');
+      if (ok) history.replaceState(null, '', url('tip', '&edit=' + id));
+    };
+    draft.onclick = event => {
+      if (!form.reportValidity()) return event.preventDefault();
+      const item = value();
+      const subject = '[밥도둑] ' + text(C.school) + ' · ' + text('goTip');
+      const body = [item.name, item.date + ' ' + item.time + ' KST', item.place].join('\r\n');
+      draft.href = 'mailto:joshualisky@kaist.ac.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    };
+    document.addEventListener('babdoduk-lang', render);
+    render();
+    return;
+  }
+
+
   var SDK_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js';
   var SDK_INTEGRITY = 'sha384-iLddHTLokph6Omwoyid4XKxHaWa6w41BnoEj0q5oOrzmYPpHIKt1wyjReA7s//pP';
   var SUBMIT = 'ggongbab_submit_report';

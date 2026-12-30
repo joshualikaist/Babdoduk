@@ -524,3 +524,4 @@ input[type="date"].tip-input { appearance: none; -webkit-appearance: none; }
   .tip-input,
   .tip-drop { transition: none; }
 }
+.tip-page.campus-tip { max-width: 720px; }

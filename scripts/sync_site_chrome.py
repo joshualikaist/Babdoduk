@@ -63,10 +63,10 @@ LAB_RIBBON = [
 ]
 
 PAGES = {
-    "index.html": {"current": None, "home": "#", "strings": ("cnu", "home", "dish", "starcal", "push")},
-    "ggongbab.html": {"current": "ggongbab.html", "strings": ("cnu", "gg", "ggongbab", "km", "dish", "starcal", "push")},
+    "index.html": {"current": None, "home": "#", "strings": ("campus", "cnu", "home", "dish", "starcal", "push")},
+    "ggongbab.html": {"current": "ggongbab.html", "strings": ("campus", "cnu", "gg", "ggongbab", "km", "dish", "starcal", "push")},
     "mukbang.html": {"current": "mukbang.html", "strings": ("mg",)},
-    "choose.html": {"current": "choose.html", "strings": ("cnu", "pick",)},
+    "choose.html": {"current": "choose.html", "strings": ("campus", "cnu", "pick",)},
     "event.html": {"current": "event.html", "strings": ("event",)},
     "food.html": {"current": None, "lab": True, "strings": ("cal", "food")},
     "history.html": {"current": "history.html", "strings": ("history",)},
@@ -74,12 +74,12 @@ PAGES = {
     "lab.html": {"current": None, "lab": True, "strings": ("lab",)},
     "lab-ggongbab.html": {"current": None, "lab": True, "ribbon": True,
                           "strings": ("gg", "ggongbab", "km", "dish", "starcal")},
-    "tip.html": {"current": "tip.html", "strings": ("tip",)},
+    "tip.html": {"current": "tip.html", "strings": ("campus", "tip",)},
     "cardnews.html": {"current": "cardnews.html", "lab": True, "strings": ("cardnews",)},
     "panel.html": {"current": "panel.html", "lab": True, "strings": ("panel",)},
     "bobyak.html": {"current": None, "lab": True, "strings": ("bob",)},
     "monthly.html": {"current": "monthly.html", "lab": True, "strings": ("monthly",)},
-    "my.html": {"current": None, "strings": ("my", "push")},
+    "my.html": {"current": None, "strings": ("campus", "cnu", "my", "push")},
     "privacy.html": {"current": None, "strings": ("privacy",)},
 }
 

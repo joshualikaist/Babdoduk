@@ -20,7 +20,7 @@ function openDialog() {
 }
 function ensure() {
   if (map || loading || !stage) return;
-  loading = import('./campus-map.js?v=ee08ba64a4').then(({ mount }) => {
+  loading = import('./campus-map.js?v=3f6d794e5b').then(({ mount }) => {
     map = mount(stage, {
       lang, t,
       onOpen(id) {
@@ -48,7 +48,7 @@ if (stage) {
   if (openButton && dialog && typeof dialog.showModal === 'function') {
     openButton.hidden = false;
     if (phone.matches && window.babdodukPartner &&
-        new URLSearchParams(location.search).has('building')) openDialog();
+        (new URLSearchParams(location.search).has('building') || location.hash === '#homeMap')) openDialog();
     openButton.addEventListener('click', openDialog);
     dialog.addEventListener('close', () => {
       section.appendChild(frame);

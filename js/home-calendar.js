@@ -293,10 +293,12 @@
     var marks = '';
     for (var i = 0; i < dots; i++) marks += '<span class="hc-dot"></span>';
     for (var j = 0; j < rings; j++) marks += '<span class="hc-dot is-past"></span>';
+    const personal = window.babdodukCampus && state.personalDays && state.personalDays.has(iso);
+    if (personal) marks += '<span aria-hidden="true" class="hc-dot"></span>';
     var gift = counts.gifts ? '<span class="hc-gift' + (counts.giftsActive ? '' : ' is-past') + '" aria-hidden="true">🎁</span>' : '';
     return '<td class="' + cls.join(' ') + '" data-date="' + iso + '" tabindex="' + (iso === state.focus ? '0' : '-1') +
       '" aria-selected="' + (iso === state.selected ? 'true' : 'false') + '"' +
-      (iso === state.todayIso ? ' aria-current="date"' : '') + ' aria-label="' + esc(cellLabel(iso, counts)) + '">' +
+      (iso === state.todayIso ? ' aria-current="date"' : '') + ' aria-label="' + esc(cellLabel(iso, counts) + (personal ? ' · ' + window.babdodukCampus.text('personal') : '')) + '">' +
       '<span class="hc-num" aria-hidden="true">' + day + '</span><span class="hc-marks" aria-hidden="true">' + marks + '</span>' + gift + '</td>';
   }
 
@@ -324,6 +326,7 @@
     };
   }
   function renderGrid() {
+    if (window.babdodukCampus) state.personalDays = new Set(window.babdodukCampus.notes().map(r => r.date));
     var hadFocus = grid.body.contains(document.activeElement);
     var en = lang() === 'en';
     grid.title.textContent = monthLabel(state.view, state.todayIso);
@@ -534,6 +537,15 @@
       }).join('') + '</ul>' + (list.length >= SCROLL_FROM ? '</div>' : '');
     }
     els.day.innerHTML = html;
+    if (cnu) {
+      const C = window.babdodukCampus;
+      const day = C.notes().filter(r => r.date === iso);
+      const actions = els.day.querySelector('.hc-campus-links');
+      if (actions) {
+        actions.append(C.link('+ ' + C.text('add'), C.url('tip','&date=' + iso)));
+        if (day.length) actions.before(C.el('strong',C.text('personal')), C.noteList(day));
+      }
+    }
     els.day.hidden = false;
     fitScroll();
   }
@@ -863,6 +875,12 @@
   els.month.addEventListener('keydown', onKey);
   document.addEventListener('babdoduk-lang', render);
   document.addEventListener('babdoduk:show', function (e) { if (e.detail && e.detail.id) showEvent(e.detail.id); });
+  if (cnu) {
+    window.addEventListener('pageshow', e => { if (e.persisted) render(); });
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === 'babdoduk-' + window.babdodukSchool + '-notes') render();
+    });
+  }
   function listingKey() {
     return state.todayIso + '|' + Object.keys(state.days).sort().map(function (day) {
       return day + ':' + state.days[day].map(function (item) { return item.ev.id + (item.active ? '+' : '-'); }).join(',');

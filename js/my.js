@@ -1,6 +1,120 @@
 (function () {
   'use strict';
 
+  if (window.babdodukPartner) {
+    const C = window.babdodukCampus;
+    const { text, url, el, link } = C;
+    const app = document.getElementById('myApp');
+    const title = document.getElementById('myTitle');
+    const lead = document.querySelector('.my-lead');
+    title.removeAttribute('data-i18n');
+    lead.removeAttribute('data-i18n');
+    const schoolLink = link('', '/?school=choose');
+    title.before(schoolLink);
+    function section(key, action, href) {
+      const card = el('section', '', 'my-card');
+      const head = el('div', '', 'campus-actions');
+      head.append(el('h2', text(key), 'my-h2'), link(text(action) + ' →', href));
+      card.append(head);
+      app.append(card);
+      return card;
+    }
+    function remove(group, item, label) {
+      const button = el('button', text(group === 'notes' ? 'delete' : 'remove'), 'campus-remove');
+      button.setAttribute('aria-label', button.textContent + ' · ' + label);
+      button.onclick = () => {
+        if (group === 'notes' && !button.dataset.confirm) {
+          button.dataset.confirm = 'true';
+          button.textContent = text('confirm');
+          button.removeAttribute('aria-label');
+          button.onblur = () => { button.textContent = text('delete'); delete button.dataset.confirm; };
+          return;
+        }
+        if (!C.change(group, item, true)) { button.textContent = text('failed'); return; }
+        render();
+        schoolLink.focus({preventScroll:true});
+      };
+      return button;
+    }
+    function calendar(items) {
+      // UTC timestamps from Korean local times. User text is one escaped iCalendar value.
+      const stamp = d => d.toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z';
+      const clean = s => s.replace(/[\\,;]/g, '\\$&');
+      const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Babdoduk//Campus//KO'];
+      for (const r of items) {
+        lines.push('BEGIN:VEVENT','UID:' + r.id + '@babdodukms.com','DTSTAMP:' + stamp(new Date()),
+          'DTSTART:' + stamp(new Date(r.date + 'T' + r.time + ':00+09:00')),
+          'SUMMARY:' + clean(r.name),'LOCATION:' + clean(r.place),'END:VEVENT');
+      }
+      lines.push('END:VCALENDAR','');
+      const bytes = new TextEncoder();
+      const content = lines.map(line => {
+        let result = '', size = 0;
+        for (const ch of line) {
+          const n = bytes.encode(ch).length;
+          if (size + n > 75) { result += '\r\n '; size = 1; }
+          result += ch;
+          size += n;
+        }
+        return result;
+      }).join('\r\n');
+      const a = el('a');
+      a.download = 'babdoduk-' + C.school + '.ics';
+      a.href = URL.createObjectURL(new Blob([content], {type:'text/calendar;charset=utf-8'}));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+    function render() {
+      const lang = window.babdodukGetLang();
+      schoolLink.textContent = text(C.school) + ' · ' + text('change');
+      title.textContent = text('goMy');
+      lead.textContent = text('lead');
+      app.replaceChildren();
+      const plans = section('personal','add',url('tip'));
+      const items = C.notes();
+      if (items.length) {
+        const list = C.noteList(items);
+        items.forEach((r,i) => list.children[i].append(remove('notes', r, r.name)));
+        const exportButton = el('button', text('export'), 'campus-action');
+        exportButton.onclick = () => calendar(items);
+        plans.append(list, exportButton);
+      } else plans.append(el('p',text('empty'),'my-text'));
+      const halls = section('halls','goMenu',url('ggongbab','#menu'));
+      const places = section('places','goMap',url('index','#homeMap'));
+      const dishes = section('dishes','goPick',url('choose'));
+      const keys = {'W8-2':'hall1',E5:'hall2',N7:'hall3',E9:'hall4',N14:'life',B1:'hnHall',S2:'hbHall'};
+      for (const [group,card,empty] of [['halls',halls,'noHalls'],['places',places,'noPlaces'],['dishes',dishes,'noDishes']]) {
+        const ul = el('ul', '', 'campus-list');
+        for (const item of C.list(group)) {
+          const li = el('li');
+          let name, href;
+          if (group === 'halls') {
+            const code = item.slice(C.school.length + 1);
+            const key = window.babdodukSeoul ? C.school + 'Hall' + code : keys[code];
+            name = window.BABDODUK_STR[lang]['cnu.' + key];
+            if (!name) continue;
+            href = url('ggongbab','&building=' + encodeURIComponent(code) + '#menu');
+          } else if (group === 'places') {
+            name = item.code + ' · ' + (lang === 'en' ? item.en : item.name);
+            href = url('index','&building=' + item.code);
+          } else {
+            name = lang === 'en' ? item.en : item.name;
+            href = C.search(item.name);
+          }
+          li.append(link(name,href), remove(group,item,name));
+          ul.append(li);
+        }
+        card.append(ul.childElementCount ? ul : el('p',text(empty),'my-text'));
+      }
+    }
+    document.addEventListener('babdoduk-lang', render);
+    window.addEventListener('pageshow', render);
+    window.addEventListener('storage', render);
+    render();
+    return;
+  }
+
+
   var A = window.BabdodukAccount;
   var P = window.BabdodukPush || null;
   var L = window.BabdodukLive;

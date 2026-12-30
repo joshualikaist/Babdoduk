@@ -1157,6 +1157,23 @@ export function mount(stage, options) {
     else {
       state.selected = key;
       card.innerHTML = cardHtml(members);
+      if (guide) {
+        const C = window.babdodukCampus;
+        const r = row(members[0].code);
+        const item = {code:r.code, name:r.name, en:r.nameEn || r.name};
+        const save = C.el('button', '', 'campus-link');
+        const paint = () => {
+          const saved = C.list('places').some(p => p.code === item.code);
+          save.textContent = (saved ? '★ ' : '☆ ') + C.text(saved ? 'savedPlace' : 'savePlace');
+          save.setAttribute('aria-pressed', String(saved));
+        };
+        paint();
+        save.onclick = () => {
+          if (C.change('places', item, save.getAttribute('aria-pressed') === 'true')) paint();
+          else save.textContent = C.text('failed');
+        };
+        card.querySelector('.home-map-card-body').append(save);
+      }
       card.hidden = false;
       placeCard();
       if (focusCard) card.querySelector('.home-map-card-close').focus();

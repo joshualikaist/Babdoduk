@@ -30,7 +30,7 @@
        scripts/page_content.py. -->
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap&text=%20%21%2C%2F0123456789ACDFJLMNOPSWabcdegilnoprstuvwy%C2%B7%EA%B8%88%EA%B8%B0%EA%B9%8C%EB%8F%84%EB%91%91%EB%93%9C%EB%A8%B9%EB%B0%A5%EB%B0%A9%EB%B3%B4%EC%84%B8%EC%98%A4%EC%9B%94%EC%9E%90%EC%A4%91%EC%A7%80%EC%A7%84%EC%BB%B5%ED%94%88%ED%95%98%ED%96%89%ED%9E%88" rel="stylesheet" />
   <!-- @end content -->
-  <link rel="stylesheet" href="css/site.css?v=01c5b8bd8a" />
+  <link rel="stylesheet" href="css/site.css?v=1bd1c98220" />
   <link rel="stylesheet" href="css/index.css?v=b5f83f4ff5" />
 </head>
 <body class="page-home">
@@ -345,6 +345,47 @@
       ko: {
         docTitle: '밥도둑 Babdoduk',
         'a11y.scrollProgress': '페이지 스크롤 진행',
+        'campus.add': '일정 추가',
+        'campus.change': '학교 변경',
+        'campus.confirm': '삭제 확인',
+        'campus.delete': '삭제',
+        'campus.dishes': '먹킷리스트',
+        'campus.draft': '제보 메일 작성',
+        'campus.draftNote': '메일 앱에서 내용을 확인하고 직접 보내 주세요. 사진은 메일에 첨부할 수 있어요.',
+        'campus.edit': '일정 보기',
+        'campus.empty': '저장한 일정이 없어요.',
+        'campus.export': '캘린더 파일 받기',
+        'campus.failed': '저장할 수 없어요. 브라우저 저장 설정을 확인해 주세요.',
+        'campus.find': '주변 식당 찾기',
+        'campus.goMap': '캠퍼스 지도',
+        'campus.goMenu': '학식 보기',
+        'campus.goMy': '마이 밥도둑',
+        'campus.goPick': '오늘 뭐 먹지',
+        'campus.goTip': '꽁밥 제보',
+        'campus.halls': '즐겨찾는 식당',
+        'campus.home': '홈으로',
+        'campus.lead': '이 브라우저에 저장한 내 일정과 즐겨찾기예요.',
+        'campus.meal': '음식 또는 행사 이름',
+        'campus.missing': '저장된 일정을 찾지 못했어요.',
+        'campus.noDishes': '뽑은 메뉴를 먹킷리스트에 담아 보세요.',
+        'campus.noHalls': '학식 카드에서 별을 눌러 저장해 보세요.',
+        'campus.noPlaces': '지도에서 건물을 선택해 저장해 보세요.',
+        'campus.past': '지난 내 일정',
+        'campus.personal': '내 일정',
+        'campus.place': '장소',
+        'campus.places': '저장한 장소',
+        'campus.private': '저장한 일정은 이 기기에서만 보여요. 학교 공지나 개인정보를 그대로 옮기지 마세요.',
+        'campus.remove': '저장 해제',
+        'campus.save': '내 달력에 저장',
+        'campus.saveDish': '먹킷리스트에 저장',
+        'campus.savePlace': '장소 저장',
+        'campus.saved': '내 달력에 저장했어요.',
+        'campus.savedDish': '먹킷리스트에 저장됨',
+        'campus.savedPlace': '저장한 장소',
+        'campus.time': '시작 시간 (한국 시간)',
+        'campus.tipLead': '내 달력에 저장하거나 운영자에게 메일로 제보할 수 있어요.',
+        'campus.tipTitle': '꽁밥 일정 추가하기',
+        'campus.when': '날짜',
         'cnu.all': '모든 공지',
         'cnu.allHalls': '모든 식당',
         'cnu.audience': '이용 대상',
@@ -984,6 +1025,7 @@
         'home.yonseiKicker': '연세대학교',
         'home.yonseiSource': '{date} · 연세대 공개 식단',
         'home.yonseiTitle': '연세대에서<br /><span class="home-title-mark">오늘 뭐 먹지?</span>',
+        'nav.changeSchool': '학교 변경',
         'nav.choose': '오늘 뭐 먹지',
         'nav.cnuMap': '캠퍼스 안내도',
         'nav.event': '소식·이벤트',
@@ -1005,6 +1047,16 @@
         'nav.my': '마이 밥도둑',
         'nav.myAria': '마이 밥도둑',
         'nav.navAria': '주요 메뉴',
+        'nav.nearby': '주변 식당 찾기',
+        'nav.school.cnu': '충남대학교',
+        'nav.school.hanbat': '국립한밭대학교',
+        'nav.school.hannam': '한남대학교',
+        'nav.school.hanyang': '한양대학교',
+        'nav.school.korea': '고려대학교',
+        'nav.school.skku': '성균관대학교',
+        'nav.school.snu': '서울대학교',
+        'nav.school.sogang': '서강대학교',
+        'nav.school.yonsei': '연세대학교',
         'nav.tip': '꽁밥 제보',
         'nav.today': '오늘의 꽁밥',
         'nav.topAria': '맨 위로',
@@ -1037,6 +1089,47 @@
       en: {
         docTitle: 'Babdoduk',
         'a11y.scrollProgress': 'Page scroll progress',
+        'campus.add': 'Add a plan',
+        'campus.change': 'Change school',
+        'campus.confirm': 'Confirm deletion',
+        'campus.delete': 'Delete',
+        'campus.dishes': 'Food wishlist',
+        'campus.draft': 'Write a tip email',
+        'campus.draftNote': 'Review and send in your mail app. You can attach a photo there.',
+        'campus.edit': 'View plan',
+        'campus.empty': 'No saved plans yet.',
+        'campus.export': 'Download calendar',
+        'campus.failed': 'Could not save. Check your browser storage settings.',
+        'campus.find': 'Search nearby',
+        'campus.goMap': 'Campus map',
+        'campus.goMenu': 'See menus',
+        'campus.goMy': 'My Babdoduk',
+        'campus.goPick': 'Pick a dish',
+        'campus.goTip': 'Share a tip',
+        'campus.halls': 'Favorite cafeterias',
+        'campus.home': 'Home',
+        'campus.lead': 'Your plans and favorites are saved in this browser.',
+        'campus.meal': 'Meal or event',
+        'campus.missing': 'Could not find this saved plan.',
+        'campus.noDishes': 'Save a dish after you draw it.',
+        'campus.noHalls': 'Star a cafeteria on a menu card to save it.',
+        'campus.noPlaces': 'Select a building on the map to save it.',
+        'campus.past': 'My past plans',
+        'campus.personal': 'My plans',
+        'campus.place': 'Location',
+        'campus.places': 'Saved places',
+        'campus.private': 'Only visible on this device. Leave out private details and internal announcements.',
+        'campus.remove': 'Remove',
+        'campus.save': 'Save to my calendar',
+        'campus.saveDish': 'Save to wishlist',
+        'campus.savePlace': 'Save place',
+        'campus.saved': 'Saved to your calendar.',
+        'campus.savedDish': 'Saved to wishlist',
+        'campus.savedPlace': 'Saved place',
+        'campus.time': 'Start time (KST)',
+        'campus.tipLead': 'Save it to your calendar or email a tip to the organizer.',
+        'campus.tipTitle': 'Add a free meal',
+        'campus.when': 'Date',
         'cnu.all': 'All notices',
         'cnu.allHalls': 'All cafeterias',
         'cnu.audience': 'Diners',
@@ -1676,6 +1769,7 @@
         'home.yonseiKicker': 'Yonsei University',
         'home.yonseiSource': '{date} · Yonsei dining',
         'home.yonseiTitle': 'What should we eat<br /><span class="home-title-mark">at Yonsei?</span>',
+        'nav.changeSchool': 'Change school',
         'nav.choose': 'What to eat',
         'nav.cnuMap': 'Campus map',
         'nav.event': 'News & events',
@@ -1697,6 +1791,16 @@
         'nav.my': 'My Babdoduk',
         'nav.myAria': 'My Babdoduk',
         'nav.navAria': 'Main menu',
+        'nav.nearby': 'Search nearby',
+        'nav.school.cnu': 'Chungnam National University',
+        'nav.school.hanbat': 'Hanbat National University',
+        'nav.school.hannam': 'Hannam University',
+        'nav.school.hanyang': 'Hanyang University',
+        'nav.school.korea': 'Korea University',
+        'nav.school.skku': 'Sungkyunkwan University',
+        'nav.school.snu': 'Seoul National University',
+        'nav.school.sogang': 'Sogang University',
+        'nav.school.yonsei': 'Yonsei University',
         'nav.tip': 'Free food tips',
         'nav.today': 'Today\'s free food',
         'nav.topAria': 'Back to top',
@@ -1728,7 +1832,7 @@
       }
     };
   </script>
-  <script src="js/site.js?v=2e63230eae"></script>
+  <script src="js/site.js?v=c20ce76065"></script>
   <!-- @end i18n -->
   <script>
     (function () {
@@ -1755,9 +1859,9 @@
   <script src="js/ggongbab-live.js?v=8c3c3f68f3"></script>
   <script src="js/ggongbab-public-config.js?v=218d7dd851"></script>
   <script src="js/ggongbab-push.js?v=933e9540d0"></script>
-  <script src="js/home-calendar.js?v=4684813101"></script>
+  <script src="js/home-calendar.js?v=cda91faebb"></script>
   <script src="js/home.js?v=b4703e6b07"></script>
   <script type="importmap">{"imports": {"three": "./js/vendor/three-0.186.1/three.module.js"}}</script>
-  <script type="module" src="js/home-map.js?v=4a23bbe65d"></script>
+  <script type="module" src="js/home-map.js?v=66fd35b76e"></script>
 </body>
 </html>
