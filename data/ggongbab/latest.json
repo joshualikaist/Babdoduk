@@ -1,7 +1,45 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T17:20:35+09:00",
+  "generatedAt": "2026-12-31T08:01:20+09:00",
   "timezone": "Asia/Seoul",
-  "count": 0,
-  "events": []
+  "count": 1,
+  "events": [
+    {
+      "id": "57b3320f-023f-4c0b-b3a2-a76c9ff89961",
+      "title": "G-inK 환경소통창구 프로젝트",
+      "summary": "G-inK가 학내 환경 문제 제보를 받는 환경소통창구 프로젝트를 운영합니다. 환경 문제 제보 및 카드뉴스 공유 참여자 중 총 4명에게 엔제리너스 5,000원 모바일 금액권을 증정합니다.",
+      "startAt": "2027-02-28T23:59:00+09:00",
+      "endAt": null,
+      "dateText": "2027년 2월 28일(일)까지",
+      "timeText": "",
+      "location": {
+        "name": "",
+        "building": "",
+        "room": ""
+      },
+      "food": {
+        "provided": "false",
+        "type": "unknown",
+        "description": ""
+      },
+      "organizer": "G-inK (Green in KAIST)",
+      "eligibility": "환경 문제 제보 이벤트: 인스타그램 DM으로 환경 관련 제보를 보내주신 분 중 선착순 2명; 카드뉴스 공유 이벤트: 환경소통창구 카드뉴스를 공유하고 G-inK 계정을 태그해 주신 분 중 추첨 2명",
+      "registration": {
+        "required": "false",
+        "deadline": "2027-02-28T23:59:00+09:00",
+        "url": "https://www.instagram.com/green_in_kaist/"
+      },
+      "confidence": 0.98,
+      "sources": [
+        {
+          "type": "dooray",
+          "name": "Dooray"
+        }
+      ],
+      "giveaway": {
+        "provided": "true",
+        "description": "엔제리너스 5,000원 모바일 금액권"
+      }
+    }
+  ]
 }
