@@ -490,3 +490,33 @@ def test_inbox_answers_and_history_are_replaced_atomically_and_private(ops, monk
         note(root, "두 번째")
     assert (root / ".local" / tr.INBOX).read_text(encoding="utf-8") == before
     assert not [p for p in (root / ".local").rglob("*.tmp")]
+
+
+def test_telegram_mute_is_owner_only_and_never_authorizes_mail(ops):
+    from ggongbab import notify
+    root, build = ops
+    local = root / ".local"
+    oa.set_enabled(root, True, NOW)
+    run = Run()
+    agent, bot, seen, logs, clock = build(run=run)
+    at = NOW - 60.125
+    latch = local / oa.LATCH
+    incident = {"reason": "DOORAY_UNREAD_INVARIANT_BROKEN", "at": at}
+    latch.write_text(json.dumps(incident))
+    telegram = tr.Bot("t", "42")
+
+    def tap(data, sender=42):
+        return telegram.events([{"callback_query": {"id": "c", "data": data, "from": {"id": sender},
+                                                    "message": {"chat": {"id": 42}}}}])
+
+    assert tap(f"agent:ok:m{at}") == []
+    assert tap(f"agent:no:m{at}", sender=43) == []
+    assert tap(f"agent:no:m{at}") == [("agent", "no", f"m{at}", "c")]
+    oa.record_answer(local, "no", f"m{at - 0.125}", NOW)
+    agent.cycle()
+    assert not (local / notify.UNREAD_MUTE).exists()
+    oa.record_answer(local, "no", f"m{at}", NOW + 1)
+    agent.cycle()
+    assert notify.reviewed_unread(local, NOW)
+    assert "반복 알림만" in bot.said[-1] and json.loads(latch.read_text()) == incident
+    assert not run.did("radar-allow-unread") and not run.did("radar-recheck") and not seen

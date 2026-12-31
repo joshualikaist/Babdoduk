@@ -40,7 +40,7 @@ from typing import Callable, Literal, Optional
 from pydantic import BaseModel, ConfigDict
 
 from .ops_panel import CHOICES, Panel
-from .ops_storage import atomic_json, atomic_private, read_json
+from .ops_storage import OpsError, atomic_json, atomic_private, read_json
 
 HOME = "ops-agent"                      # .local/ops-agent/
 CONTROL = "ops-agent.json"              # .local/ops-agent.json: {"enabled": bool}
@@ -512,6 +512,20 @@ class Agent:
         ask_id = str(entry.get("id") or "")
         if ask_id in self.panel.items():
             self.chosen(ask_id, str(entry.get("action") or ""))
+            return
+        if ask_id.startswith("m"):
+            from .notify import mute_unread
+            if entry.get("action") != "no":
+                return
+            try:
+                muted = mute_unread(self.local, ask_id, self.now())
+            except OpsError:
+                self.say("이번 알림 설정을 저장하지 못했어요. 메일 잠금은 그대로예요.")
+                return
+            if muted:
+                self.say("🔕 이번 잠금의 반복 알림만 껐어요. 안 읽은 메일은 계속 보호하고 새 문제는 알려 드려요.")
+            else:
+                self.say("현재 잠금과 다른 알림이라 설정을 바꾸지 않았어요.")
             return
         if ask_id.startswith("u"):
             from .notify import unread_button_id

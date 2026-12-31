@@ -39,7 +39,8 @@ fixed list become `NO_SUCCESS_RECORDED`.
 **Local:**
 * Critical: after it has lasted 5 minutes (since 2026-10-29, the same wait as the toast, so a scan
   that is only late right after a wake, a login or a restart never reaches the phone), then a
-  reminder every 6 hours while it lasts.
+  reminder every 6 hours while it lasts. For a browser request during a Dooray scan the owner
+  can silence repeats for that one scan, keeping the unread safety latch active.
 * Warning: only after it has lasted 10 minutes, so a scan that is briefly late (for example after
   sleep) stays quiet.
 * Recovery: pushed only for something that was pushed.
@@ -188,3 +189,13 @@ owner confirms receipt; no mailbox/Portal title, private URL or ID is permitted.
 운영용 브라우저에서 직접 메일을 열면 수집 중 예상하지 않은 요청이 기록될 수 있다. 개인 메일은 별도의 개인 프로필에서 열고 운영용 탭은 그대로 둔다. 요청 감지 시각은 검사 시작 시각과 다를 수 있다.
 
 운영자가 해당 요청의 원인을 확인한 경우에만 운영 폴더의 `.local/unread-reviewed.json`에 해당 잠금의 숫자 `at` 값과 `reason` 값, `reviewed: true`를 저장한다. 요청 경로는 복사하지 않는다. 이 확인은 동일한 DOORAY_UNREAD_INVARIANT_BROKEN 사건의 재알림에만 적용한다. 첫 경보, 복구, 새 잠금, 인증·작업 중단은 유지한다. 잠금 자체와 읽지 않은 메일 처리 권한은 바뀌지 않는다.
+
+
+### 같은 잠금의 반복 알림만 끄기
+
+운영 PC에서 두레이 검사 중 브라우저 요청을 감지하면 안 읽은 메일 처리를 중지한다. 읽은 메일 수집은 계속할 수 있다. 자동 새로고침과 검사 시간이 겹쳤을 때도 요청이 생길 수 있으므로 경보만으로 사람이 메일을 열었다고 판단하지 않는다. 알림 하단에는 검사 시작 시각과 발송 시각이 따로 표시된다.
+
+- **🔕 이번 알림만 끄기 · 잠금 유지**를 누르면 해당 검사의 재알림만 멈춘다. 운영 PC의 텔레그램과 바탕화면에 적용된다. 원인 확인이나 읽기 허용을 대신하지 않는다.
+- **🔓 풀기**는 안 읽은 메일 보호를 해제하고 최근 메일을 다시 검사하는 별도의 동작이다. 원인이 불분명하면 누르지 않는다.
+- 운영 봇은 소유자가 보낸 버튼 응답만 처리한다. 알림을 끌 때 검사 시작 시각 전체를 대조하고 `.local/unread-muted.json`에 `at`, `reason`, `muted: true`만 저장한다. 이전 버튼은 새 잠금에 적용되지 않는다. 확인 파일이 손상되면 재알림을 계속한다.
+- 식별된 검사의 반복 알림만 제외하므로 첫 경보, 새 잠금, 읽음 상태 복구 실패, 로그인 만료, 수집 장애 및 복구는 계속 알린다. 기존 메시지에는 새 버튼이 생기지 않는다. 운영 사본의 알림 발송기, 텔레그램 수신기, 운영 에이전트가 모두 이 버전이어야 버튼을 사용할 수 있다.

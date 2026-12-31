@@ -471,3 +471,41 @@ def test_review_mutes_only_reminders_for_one_incident(tmp_path):
     assert policy.select([alert], NOW + 3)[0] == [alert]
     notify.atomic_json(tmp_path / notify.UNREAD_LATCH, dict(incident, reason="DOORAY_UNREAD_RESTORE_FAILED"))
     assert policy.select([alert], NOW + 61)[0] == [alert]
+
+
+def test_mute_is_bound_to_one_scan_and_does_not_swallow_other_alerts(tmp_path):
+    at = NOW - 7200.25
+    latch = tmp_path / notify.UNREAD_LATCH
+    incident = {"reason": "DOORAY_UNREAD_INVARIANT_BROKEN", "at": at}
+    notify.atomic_json(latch, dict(incident, requests=[["GET", "not-for-notification"]]))
+    alert = Alert.of("dooray_radar", "UNREAD_RADAR_DISABLED", 60, NOW)
+    notifier = notify.LocalTelegramNotifier(TOKEN, "42", local=tmp_path)
+    msg = notifier.render([alert], [])
+    assert "6시간" in msg and "not-for-notification" not in msg
+    rows = notifier.markup([alert])["inline_keyboard"]
+    assert rows[0][0]["callback_data"] == f"agent:no:m{at}"
+    assert rows[1][0]["callback_data"] == f"agent:ok:u{int(at)}"
+    before = latch.read_bytes()
+    assert notify.mute_unread(tmp_path, f"m{at}", NOW)
+    assert latch.read_bytes() == before
+    assert json.loads((tmp_path / notify.UNREAD_MUTE).read_text()) == dict(incident, muted=True)
+    policy = notify.PushPolicy(tmp_path / 'state.json')
+    first, _, state = policy.select([alert], NOW)
+    assert first == [alert]
+    policy.commit(state, notify.SENT, NOW)
+    later = NOW + 6 * 3600
+    assert not policy.select([alert], later)[0]
+    for reason in ("AUTH_EXPIRED", "WORKER_NOT_RUNNING"):
+        other = Alert.of("dooray_radar", reason, 60, later)
+        assert policy.select([other], later)[0] == [other]
+    assert policy.select([], later)[1] == ["dooray_radar"]
+    notify.atomic_json(latch, dict(incident, at=at + 0.1))
+    assert not notify.mute_unread(tmp_path, f"m{at}", later)
+    assert policy.select([alert], later)[0] == [alert]
+    notify.atomic_json(latch, dict(incident, reason="DOORAY_UNREAD_RESTORE_FAILED"))
+    assert len(notifier.markup([alert])["inline_keyboard"]) == 1
+    assert not notify.mute_unread(tmp_path, f"m{at}", later)
+    notify.atomic_json(latch, incident)
+    (tmp_path / notify.UNREAD_MUTE).write_text("broken")
+    (tmp_path / 'unread-reviewed.json').write_text("broken")
+    assert policy.select([alert], later)[0] == [alert]

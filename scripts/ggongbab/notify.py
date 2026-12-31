@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Callable, Iterable, Optional
 
 from .alerts import ACTIONS, SEVERITIES, Alert
-from .ops_storage import atomic_json, read_json
+from .ops_storage import OpsError, atomic_json, read_json
 
 KST = timezone(timedelta(hours=9))
 TELEGRAM_API = "https://api.telegram.org"
@@ -118,7 +118,13 @@ class LocalTelegramNotifier(TelegramNotifier):
         return self.login_button and any(a.action == "login" for a in changes)
 
     def render(self, changes, recovered) -> str:
-        return format_phone(changes, recovered, login_button=self._login(changes))
+        text = format_phone(changes, recovered, login_button=self._login(changes))
+        if self.local and any(a.action == "review_unread" for a in changes):
+            incident = unread_incident(self.local)
+            if incident:
+                stamp = datetime.fromtimestamp(incident["at"], KST).strftime("%m-%d %H:%M")
+                text += f"\n잠긴 검사 시작 · {stamp} (해결 전에는 6시간마다 다시 알려요)"
+        return text
 
     def markup(self, changes) -> Optional[dict]:
         rows = []
@@ -127,6 +133,10 @@ class LocalTelegramNotifier(TelegramNotifier):
             rows += request_markup()["inline_keyboard"]
         unread = unread_button_id(self.local) if self.local is not None else None
         if unread and any(a.action == "review_unread" for a in changes):
+            incident = unread_incident(self.local)
+            if incident:
+                rows.append([{"text": "🔕 이번 알림만 끄기 · 잠금 유지",
+                              "callback_data": f"agent:no:m{incident['at']}"}])
             rows.append([{"text": "🔓 풀기", "callback_data": f"agent:ok:{unread}"}])
         return {"inline_keyboard": rows} if rows else None
 
@@ -159,17 +169,46 @@ def _post(request, opener) -> str:
     return AUTH_FAILED if status in (401, 403, 404) else REJECTED
 
 
-def reviewed_unread(local: Path, now: float) -> bool:
-    """Acknowledge a single operator-reviewed incident without unlocking the mailbox."""
+UNREAD_LATCH = "radar-unread-disabled.json"
+UNREAD_MUTE = "unread-muted.json"
+
+
+def unread_incident(local: Path) -> Optional[dict]:
+    """The scan timestamp and reason only. Never copy the browser request list."""
     try:
         latch = read_json(local / UNREAD_LATCH, {})
-        ack = read_json(local / "unread-reviewed.json", {})
-        at = latch.get("at")
-        return (latch.get("reason") == "DOORAY_UNREAD_INVARIANT_BROKEN"
-                and type(at) in (int, float) and 0 < at <= now and ack.get("at") == at
-                and ack.get("reason") == latch["reason"] and ack.get("reviewed") is True)
-    except (AttributeError, OSError, TypeError, ValueError):
+    except OpsError:
+        return None
+    at = latch.get("at")
+    if (latch.get("reason") == "DOORAY_UNREAD_INVARIANT_BROKEN"
+            and type(at) in (int, float) and 0 < at < 100_000_000_000):
+        return {"at": at, "reason": latch["reason"]}
+    return None
+
+
+def mute_unread(local: Path, button: str, now: float) -> bool:
+    """The button binds to the full original timestamp, even within the same second."""
+    incident = unread_incident(local)
+    if not incident or incident["at"] > now or button != f"m{incident['at']}":
         return False
+    atomic_json(local / UNREAD_MUTE, dict(incident, muted=True))
+    return True
+
+
+def reviewed_unread(local: Path, now: float) -> bool:
+    """An explicit mute does not certify that the operator diagnosed the cause."""
+    incident = unread_incident(local)
+    if not incident or incident["at"] > now:
+        return False
+    for filename, flag in ((UNREAD_MUTE, "muted"), ("unread-reviewed.json", "reviewed")):
+        try:
+            ack = read_json(local / filename, {})
+        except OpsError:
+            continue
+        if (ack.get(flag) is True and ack.get("at") == incident["at"]
+                and ack.get("reason") == incident["reason"]):
+            return True
+    return False
 
 
 class PushPolicy:
@@ -206,7 +245,7 @@ class PushPolicy:
                     try:
                         at = read_json(self.path.parent / UNREAD_LATCH, {}).get("at")
                         due = type(at) in (int, float) and float(sent_at) < at <= now
-                    except (AttributeError, OSError, TypeError, ValueError):
+                    except (OpsError, AttributeError, OSError, TypeError, ValueError):
                         pass
             if eligible and due:
                 changes.append(a)
@@ -308,7 +347,7 @@ PHONE_TODO = {
     "restart_worker": "\"다시 켜 줘\"라고 보내기",
     "open_browser": "클로드에게 \"크롬 꺼졌대\"라고 알리기",
     "review_contract": "클로드에게 \"화면 바뀌었대\"라고 알리기",
-    "review_unread": "직접 메일을 열었다면 아래 「🔓 풀기」, 아니면 \"왜 멈췄어?\"라고 보내기",
+    "review_unread": "직접 열었다면 「🔓 풀기」, 기억이 안 나면 잠금을 유지하고 \"왜 멈췄어?\"라고 보내기",
     "investigate": "\"무슨 일이야?\"라고 보내기",
     "check_dispatch": "없어요. 계속되면 클로드에게 알리기",
     "check_actions": "클로드에게 알리기",
@@ -337,9 +376,6 @@ def format_phone(changes: Iterable[Alert], recovered: Iterable[str] = (), *, log
     stamp = datetime.fromtimestamp(time.time() if now is None else now, KST).strftime("%m-%d %H:%M")
     tail = (PHONE_ASK + " · " if changes else "") + f"{stamp} {source}"
     return "\n\n".join(blocks) + "\n\n" + tail
-
-
-UNREAD_LATCH = "radar-unread-disabled.json"
 
 
 def unread_button_id(local: Path) -> Optional[str]:

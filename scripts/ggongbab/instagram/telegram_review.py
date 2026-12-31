@@ -266,6 +266,7 @@ class Bot:
                 match = re.fullmatch(r"ig:(ok|no|edit):([A-Za-z0-9_]{1,40})", data)
                 tip = re.fullmatch(rf"tip:(ok|no|edit):({TIP_ID})", data)
                 agent = re.fullmatch(rf"agent:(ok|no|see):({ASK_ID})", data)
+                mute = re.fullmatch(r"agent:no:(m[0-9]{9,11}(?:\.[0-9]{1,9})?)", data)
                 held = re.fullmatch(rf"held:(ok|no):({TIP_ID})", data)
                 if match:
                     out.append(("button", match.group(1), match.group(2), callback.get("id")))
@@ -273,6 +274,8 @@ class Bot:
                     out.append(("tip", tip.group(1), tip.group(2), callback.get("id")))
                 elif agent:
                     out.append(("agent", agent.group(1), agent.group(2), callback.get("id")))
+                elif mute:
+                    out.append(("agent", "no", mute.group(1), callback.get("id")))
                 elif held:
                     out.append(("held", held.group(1), held.group(2), callback.get("id")))
                 elif data == LOGIN_CALLBACK:

@@ -54,6 +54,11 @@ do. Developer work goes in `for_next_session`; the next Claude session reads it 
 The ✅/❌ taps reach the agent through the radar, because one bot has one `getUpdates` reader. The radar
 writes them to `.local/ops-agent/answers.jsonl` (`record_answer`), which the path unit also watches.
 
+The owner can also choose **🔕 이번 알림만 끄기 · 잠금 유지** on a Dooray browser-request alert.
+The Telegram receiver accepts `agent:no:m<scan timestamp>` only from the owner. The agent compares
+the timestamp with the current latch and writes a separate local reminder preference. This path
+never calls the model, unlocks mail or runs a recheck. See [operator alerts](GGONGBAB_ALERTS.md).
+
 ## The review panel's results and the owner's choices
 
 Owner, 2026-12-24: the agent had answered that there was nothing to decide while the panel had left two
