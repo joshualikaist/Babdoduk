@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "date": "2027-01-01",
   "dateLabel": "1월 1일",
-  "fetchedAt": "2026-12-31T00:11:43+09:00",
+  "fetchedAt": "2026-12-31T17:02:56+09:00",
   "source": "https://www.kaist.ac.kr/kr/html/campus/053001.html",
   "status": "AVAILABLE",
   "coverage": {
@@ -117,7 +117,7 @@
         "hours": "",
         "items": [
           "쌀밥",
-          "황태무국5,6",
+          "건새우무국5,6",
           "해물완자전*케찹12,1,5,6,16,17",
           "돈채호박볶음10,5,6",
           "도시락김",
