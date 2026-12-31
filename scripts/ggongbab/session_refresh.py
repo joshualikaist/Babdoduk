@@ -23,7 +23,7 @@ from typing import Optional
 from urllib.parse import urlsplit
 
 from .easy_login import LOCK, Page, page_kind
-from .ops_storage import OpsError, SafeLog, atomic_json, read_json
+from .ops_storage import OpsError, SafeLog, atomic_json, dooray_tab_lock, read_json
 
 STATE = "session-refresh-state.json"
 LOG = "ops-session-refresh.log"
@@ -37,7 +37,7 @@ CODES = frozenset({
     "SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_PORTAL_NO_TAB",
     "SESSION_REFRESH_PORTAL_LOGGED_OUT", "SESSION_REFRESH_PORTAL_SESSION_ENDED",
     "SESSION_REFRESH_MAIL_RELOADED", "SESSION_REFRESH_MAIL_NO_TAB", "SESSION_REFRESH_MAIL_LOGGED_OUT",
-    "SESSION_REFRESH_MAIL_SESSION_ENDED",
+    "SESSION_REFRESH_MAIL_SESSION_ENDED", "SESSION_REFRESH_MAIL_BUSY",
     "SESSION_REFRESH_TOO_SOON", "SESSION_REFRESH_BUSY", "SESSION_REFRESH_BROWSER_UNAVAILABLE",
     "SESSION_REFRESH_OPS_DISABLED",
 })
@@ -119,23 +119,42 @@ def refresh(local: Path, port: int, *, mail_host: str, targets, cdp, now=time.ti
         codes.append("SESSION_REFRESH_PORTAL_LOGGED_OUT" if portal_state == "out" else "SESSION_REFRESH_PORTAL_NO_TAB")
     if mail is None:
         codes.append("SESSION_REFRESH_MAIL_LOGGED_OUT" if mail_state == "out" else "SESSION_REFRESH_MAIL_NO_TAB")
-    if portal is not None or mail is not None:
-        state["runs"].append(started)       # a run that touched a tab counts, whatever happens next
+
+    def count_run():
+        state["runs"].append(started)       # reserve before touching the first tab
         atomic_json(local / STATE, state)
+
+    def reload_mail(client):
+        with dooray_tab_lock(local) as acquired:
+            if not acquired:
+                return "SESSION_REFRESH_MAIL_BUSY"
+            # The Portal reload may have changed the mail tab since discovery.
+            _, current = mail_tab(targets(port), mail_host)
+            if current is None or current["id"] != mail["id"]:
+                return "SESSION_REFRESH_MAIL_SESSION_ENDED"
+            if portal is None:
+                count_run()
+            page = Page(client, mail["id"])
+            try:
+                page.reload()
+            finally:
+                # A timed-out CDP reply may still mean the reload was sent.
+                sleep(MAIL_SETTLE_SECONDS)
+            after, _ = mail_tab(targets(port), mail_host)
+            return "SESSION_REFRESH_MAIL_RELOADED" if after == "reload" else "SESSION_REFRESH_MAIL_SESSION_ENDED"
+
+    if portal is not None or mail is not None:
         try:
             with cdp(port) as client:
                 if portal is not None:
+                    count_run()
                     Page(client, portal["id"]).reload()
                     sleep(PORTAL_SETTLE_SECONDS)
                     after, _ = portal_tab(targets(port))
                     codes.append("SESSION_REFRESH_PORTAL_RELOADED" if after == "reload"
                                  else "SESSION_REFRESH_PORTAL_SESSION_ENDED")
                 if mail is not None:
-                    Page(client, mail["id"]).reload()
-                    sleep(MAIL_SETTLE_SECONDS)
-                    after, _ = mail_tab(targets(port), mail_host)
-                    codes.append("SESSION_REFRESH_MAIL_RELOADED" if after == "reload"
-                                 else "SESSION_REFRESH_MAIL_SESSION_ENDED")
+                    codes.append(reload_mail(client))
         except OpsError:
             codes.append("SESSION_REFRESH_BROWSER_UNAVAILABLE")
     state["last"] = {"at": started, "codes": codes, "minutes_since_login": minutes_since_login(local, started)}

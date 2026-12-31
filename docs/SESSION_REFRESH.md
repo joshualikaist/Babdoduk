@@ -29,6 +29,14 @@ or answer anything of the MFA (docs/PORTAL_EASY_LOGIN_ASSIST.md stays as it is, 
   that touched a tab, or a fifteenth in 24 hours, does nothing (`SESSION_REFRESH_TOO_SOON`).
 * It takes the Easy Login lock, so it never runs during a login attempt (`SESSION_REFRESH_BUSY`). It does nothing while
   the ops are switched off (`ops-control.json`, `SESSION_REFRESH_OPS_DISABLED`).
+* A one-off Dooray recheck and the timer share the OS lock on `.local/dooray-recheck-refresh.lock`.
+  When a recheck owns it, the timer skips only the mail tab (`SESSION_REFRESH_MAIL_BUSY`). The Portal
+  can still refresh. A skipped mail-only run does not use the refresh budget. When the timer owns it,
+  the recheck waits up to 45 seconds and exits unsuccessfully if still busy (`DOORAY_RECHECK_BUSY`).
+  The timer checks that the original mail tab still qualifies and holds the lock through the 20-second
+  settle even if the reload reply times out. The recheck acquires it before attaching and releases it
+  after disconnecting. Ordinary background scans keep their existing schedule. This never clears the
+  unread safety latch or exempts any browser requests from the guard.
 * Fixed reason codes only, in `.local/ops-session-refresh.log` (`SESSION_REFRESH_PORTAL_RELOADED`,
   `..._PORTAL_NO_TAB`, `..._PORTAL_LOGGED_OUT`, `..._PORTAL_SESSION_ENDED`, `..._MAIL_RELOADED`, `..._MAIL_NO_TAB`,
   `..._MAIL_LOGGED_OUT`, `..._MAIL_SESSION_ENDED`, `..._BROWSER_UNAVAILABLE`). The state file

@@ -107,7 +107,7 @@ def run(tmp_path, headers, *, requests=(), writer=None, dispatch=None, opener=No
     code = radar.run_radar(files, session_factory=session_factory, writer=writer, list_mails=list_mails,
                            mail_host=HOST, heartbeat=lambda *a: beats.append(a), dispatch=dispatch,
                            max_cycles=kw.pop("max_cycles", 1), clock=kw.pop("clock", lambda: T0),
-                           sleep=lambda _: None, log=logs.append, opener=opener, **kw)
+                           sleep=kw.pop("sleep", lambda _: None), log=logs.append, opener=opener, **kw)
     return code, files, writer, beats, logs
 
 
@@ -459,3 +459,50 @@ def test_a_start_that_fails_before_the_first_scan_is_recorded_for_status_and_ale
     assert radar.CONFIG_REQUIRED in (tmp_path / ".local/ops-radar.log").read_text(encoding="utf-8")
     a = alerts.radar_alert(runtime, running=False, enabled=True, unread_disabled=False, now=T0)
     assert (a.severity, a.reason, a.action) == ("critical", "CONFIGURATION_REQUIRED", "fix_config")
+
+
+def test_recheck_owns_the_mail_tab_during_scan_and_releases_on_guard_failure(tmp_path, monkeypatch):
+    files = radar.RadarFiles(tmp_path)
+    original = radar.scan_once
+    checks = []
+
+    def scan(*args, **kwargs):
+        with radar.dooray_tab_lock(files.local) as acquired:
+            checks.append(acquired)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(radar, "scan_once", scan)
+    _, files, _, _, logs = run(tmp_path, [], recheck_days=1, requests=[("POST", "/v2/wapi/mails/read")])
+    assert checks == [False] and radar.INVARIANT in logs and not files.unread_allowed()
+    with radar.dooray_tab_lock(files.local) as acquired:
+        assert acquired
+
+
+def test_recheck_waits_for_refresh_and_fails_closed_if_still_busy(tmp_path):
+    files = radar.RadarFiles(tmp_path)
+    files.disable_unread(radar.INVARIANT, T0 - 60)
+    before = files.unread_latch.read_bytes()
+    with radar.dooray_tab_lock(files.local) as held:
+        assert held
+        code, files, _, beats, logs = run(tmp_path, [], recheck_days=1, enabled=False)
+        assert code != 0 and not beats and logs == ["DOORAY_RECHECK_BUSY"]
+        assert not files.runtime_state().get("last_success")
+    assert files.unread_latch.read_bytes() == before
+    assert run(tmp_path, [], recheck_days=1, enabled=False)[0] == 0
+    assert files.unread_latch.read_bytes() == before
+
+
+def test_recheck_proceeds_after_an_in_flight_refresh_finishes(tmp_path):
+    from contextlib import ExitStack
+
+    files = radar.RadarFiles(tmp_path)
+    waits = []
+    with ExitStack() as refresh:
+        assert refresh.enter_context(radar.dooray_tab_lock(files.local))
+
+        def settle(seconds):
+            waits.append(seconds)
+            refresh.close()
+
+        code, _, _, beats, _ = run(tmp_path, [], recheck_days=1, enabled=False, sleep=settle)
+    assert code == 0 and waits == [1] and beats[-1][0] == "healthy"

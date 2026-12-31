@@ -186,3 +186,46 @@ def test_the_worker_action_and_the_two_hour_timer_are_installed_by_name():
     assert "OnCalendar=*-*-* 00/2:07:00" in timer  # every second hour around the clock, the owner sleeps 03:00-10:00
     service = (ROOT / "scripts/linux/babdoduk-session-refresh.service").read_text(encoding="utf-8")
     assert "Type=oneshot" in service and "ggongbab_workers.py session-refresh" in service and "NoNewPrivileges=yes" in service
+
+
+def test_recheck_skips_only_the_mail_refresh_and_does_not_spend_a_mail_only_run(local):
+    with sr.dooray_tab_lock(local) as held:
+        assert held
+        codes, browser, clock = run(local, [MAIL])
+        assert codes == ["SESSION_REFRESH_PORTAL_NO_TAB", "SESSION_REFRESH_MAIL_BUSY"]
+        assert not browser.attached and not clock.slept
+        assert read_json(local / sr.STATE, {})["runs"] == []
+        codes, browser, clock = run(local, [PORTAL, MAIL])
+        assert codes == ["SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_MAIL_BUSY"]
+        assert browser.reloads == ["s-p"] and clock.slept == [sr.PORTAL_SETTLE_SECONDS]
+    assert run(local, [MAIL], now=NOW + 7200)[1].reloads == ["s-m"]
+
+
+@pytest.mark.parametrize("timeout", [False, True])
+def test_mail_refresh_holds_lock_through_settle_even_if_the_reply_times_out(local, timeout):
+    observed = []
+
+    def check_lock(seconds):
+        with sr.dooray_tab_lock(local) as held:
+            observed.append((seconds, held))
+
+    class Checked(Browser):
+        def call(self, method, *args, **kwargs):
+            if method == "Page.reload":
+                check_lock(0)
+                if timeout:
+                    raise OpsError()
+            return super().call(method, *args, **kwargs)
+
+    codes = sr.refresh(local, 9224, mail_host=MAIL_HOST, targets=lambda _: [MAIL], cdp=Checked(),
+                       now=lambda: NOW, sleep=check_lock)
+    assert codes[-1] == ("SESSION_REFRESH_BROWSER_UNAVAILABLE" if timeout else "SESSION_REFRESH_MAIL_RELOADED")
+    assert observed == [(0, False), (sr.MAIL_SETTLE_SECONDS, False)]
+    with sr.dooray_tab_lock(local) as held:
+        assert held
+
+
+def test_do_not_reload_mail_tab_that_changed_to_login_while_portal_reloaded(local):
+    codes, browser, _ = run(local, [PORTAL, MAIL], [PORTAL, IDP])
+    assert codes == ["SESSION_REFRESH_PORTAL_RELOADED", "SESSION_REFRESH_MAIL_SESSION_ENDED"]
+    assert browser.attached == ["p"]

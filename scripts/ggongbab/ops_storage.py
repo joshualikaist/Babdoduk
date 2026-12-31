@@ -1,12 +1,14 @@
 """Small atomic operational files and bounded allowlist-only logs under .local."""
 from __future__ import annotations
 
+from contextlib import contextmanager, ExitStack
 import json
 import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
 import tempfile
+import time
 
 from .ops_policy import REASONS, reason
 from .portal_list_state import ListStateError, poller_lock
@@ -66,6 +68,29 @@ def atomic_private(path, data) -> None:
     finally:
         if temporary and os.path.exists(temporary):
             os.unlink(temporary)  # only our newly created temporary file
+
+
+@contextmanager
+def dooray_tab_lock(local: Path, *, retries=0, sleep=time.sleep):
+    """Exclude a timed mail reload from a one-off recheck, including browser settling.
+    The regular Radar holds its own process lock even while idle, so it cannot serve this purpose.
+    """
+    with ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(poller_lock(local / "dooray-recheck-refresh.lock"))
+            except ListStateError:
+                if retries > 0:
+                    retries -= 1
+                    sleep(1)
+                    continue
+                yield False
+                return
+            except OSError:
+                yield False
+                return
+            break
+        yield True
 
 
 def lock_held(path):

@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import re
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -32,7 +32,7 @@ from typing import Callable, Optional
 from urllib.parse import urlparse
 
 from .config import KST
-from .ops_storage import atomic_json, read_json
+from .ops_storage import atomic_json, dooray_tab_lock, read_json
 from .prefilter import DENY, classify
 from .web.exit_codes import AgentError, AuthRequired, UiContractError
 from .web.mail_detail import MailOpener, MailUnavailable, UnreadRestoreFailed
@@ -46,6 +46,7 @@ OVERLAP_SECONDS = 1800
 FIRST_WINDOW_SECONDS = 86400
 MAX_ROWS = 200
 RECHECK_MAX_DAYS = 14
+RECHECK_WAIT_SECONDS = 45  # leave time for an in-flight reload and its 20 s settle
 RECHECK_MAX_ROWS = 1000
 FLASH_KEEP_SECONDS = 6 * 3600
 DETAIL_PATH = re.compile(r"/v\d+/wapi/mails/\d{6,}")
@@ -308,7 +309,12 @@ def run_radar(files: RadarFiles, *, session_factory: Callable, writer, list_mail
                 if not browser_running():
                     raise ConnectionError(BROWSER)
                 state = AgentState.load(files.mail_state)
-                with session_factory() as session:
+                with ExitStack() as stack:
+                    if recheck_days and not stack.enter_context(
+                            dooray_tab_lock(files.local, retries=RECHECK_WAIT_SECONDS, sleep=sleep)):
+                        log("DOORAY_RECHECK_BUSY")
+                        return 1
+                    session = stack.enter_context(session_factory())
                     guard = RequestGuard(session.context, mail_host)
                     with guard.watching():
                         result = scan_once(session, state, writer, list_mails=list_mails, now=now, since=since,
