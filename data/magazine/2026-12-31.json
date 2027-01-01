@@ -5,22 +5,22 @@
   "rules": "lanes-v1",
   "featured": {
     "title": "2027년 외식 키워드 ‘슬림 다이닝·멀티 텍스쳐’…‘가성비·취향’ 중요",
-    "summary": "2027년 외식 트렌드(Ⅰ탄)한국농수산식품유통공사(aT)는 지난 29일 내년 외식산업의 주요 변화와 소비 흐름을 전망한 ‘2027년 외식 트렌드’ 10대 키워드를 발표했다.",
     "source": "식품외식경제",
-    "sourceId": "news-foodbank",
-    "candidateId": "c_b2819034127f2485",
     "url": "http://www.foodbank.co.kr/news/articleView.html?idxno=69013",
     "medium": "news",
-    "discoveredAt": "2026-12-31T16:50:53+09:00",
-    "publishedAt": "2026-12-31T23:30:00+09:00",
     "image": "http://www.foodbank.co.kr/news/thumbnail/202612/69013_30884_117_v150.jpg",
+    "category": "trend",
+    "publishedAt": "2026-12-31T23:30:00+09:00",
+    "discoveredAt": "2026-12-31T16:50:53+09:00",
+    "sourceId": "news-foodbank",
+    "candidateId": "c_b2819034127f2485",
     "imageSource": "source_page_og",
+    "summary": "2027년 외식 트렌드(Ⅰ탄)한국농수산식품유통공사(aT)는 지난 29일 내년 외식산업의 주요 변화와 소비 흐름을 전망한 ‘2027년 외식 트렌드’ 10대 키워드를 발표했다.",
+    "heroKind": "trend",
     "trendEvidence": [
       "explicit_source_claim",
       "corroborated"
-    ],
-    "category": "trend",
-    "heroKind": "trend"
+    ]
   },
   "lanes": {
     "trend": {
@@ -28,16 +28,16 @@
       "items": [
         {
           "title": "2026년 외식업계 10대 뉴스, “역대급 불황에 자영업 위기 심화”",
-          "summary": "2026년 외식업계는 생존의 압박과 새로운 성장의 가능성이 교차한 한 해였다.",
           "source": "식품외식경제",
-          "sourceId": "news-foodbank",
-          "candidateId": "c_25524bec28bc9a40",
           "url": "http://www.foodbank.co.kr/news/articleView.html?idxno=69014",
           "medium": "news",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2027-01-01T00:09:00+09:00",
           "image": "http://www.foodbank.co.kr/news/thumbnail/202612/69014_30901_371_v150.jpg",
+          "publishedAt": "2027-01-01T00:09:00+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "news-foodbank",
+          "candidateId": "c_25524bec28bc9a40",
           "imageSource": "source_page_og",
+          "summary": "2026년 외식업계는 생존의 압박과 새로운 성장의 가능성이 교차한 한 해였다.",
           "trendEvidence": [
             "explicit_source_claim",
             "corroborated"
@@ -45,14 +45,14 @@
         },
         {
           "title": "bhc ‘콰삭모짜킹’ 50만 개 팔렸다… 출시 3개월 만에 판매 돌풍",
-          "summary": "SNS에서 입소문을 탄 bhc의 화제 메뉴 ‘콰삭모짜킹’이 출시 3개월 만에 누적 판매량 50만 개를 돌파했다.",
           "source": "푸드아이콘",
-          "sourceId": "news-foodicon",
-          "candidateId": "c_5c469e265ef3c550",
           "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36969",
           "medium": "news",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
           "publishedAt": "2026-12-31T18:21:00+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_5c469e265ef3c550",
+          "summary": "SNS에서 입소문을 탄 bhc의 화제 메뉴 ‘콰삭모짜킹’이 출시 3개월 만에 누적 판매량 50만 개를 돌파했다.",
           "trendEvidence": [
             "explicit_source_claim",
             "sales_data"
@@ -60,42 +60,42 @@
         },
         {
           "title": "[신년사] 김유리 한국영양학회장 “창립 60주년, 새로운 100년 향해 도약”",
-          "summary": "한국영양학회 회장 이화여자대학교 식품영양학과 교수 김유리입니다.",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_3f479894292570dc",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121629",
           "medium": "news",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
           "publishedAt": "2026-12-31T18:02:15+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_3f479894292570dc",
+          "summary": "한국영양학회 회장 이화여자대학교 식품영양학과 교수 김유리입니다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "2026년 식품업계 10대 뉴스, “설탕·밀가루·전분 담합 적발, GMO 완전표시제 전격 시행”",
-          "summary": "올해 식품업계는 고물가와 중동전쟁으로 인한 원재료비·물류비 상승 등이 지속되면서 어려움을 겪었다.",
           "source": "식품외식경제",
-          "sourceId": "news-foodbank",
-          "candidateId": "c_3dfb23cfe0263bff",
           "url": "http://www.foodbank.co.kr/news/articleView.html?idxno=69012",
           "medium": "news",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
           "publishedAt": "2026-12-31T23:03:00+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "news-foodbank",
+          "candidateId": "c_3dfb23cfe0263bff",
+          "summary": "올해 식품업계는 고물가와 중동전쟁으로 인한 원재료비·물류비 상승 등이 지속되면서 어려움을 겪었다.",
           "trendEvidence": [
             "corroborated"
           ]
         },
         {
           "title": "식품 단체, 연말 청소년·저소득 가정에 따뜻한 사랑 나눔",
-          "summary": "연말을 맞아 식품 관련 단체에서 온정의 손길을 베풀고 있어 주목을 끌고 있다.",
           "source": "식품음료신문",
-          "sourceId": "news-thinkfood",
-          "candidateId": "c_f96068222e40cc7e",
           "url": "https://www.thinkfood.co.kr/news/articleView.html?idxno=201952",
           "medium": "news",
-          "discoveredAt": "2026-12-22T16:27:49+09:00",
           "publishedAt": "2026-12-21T17:40:16+09:00",
+          "discoveredAt": "2026-12-22T16:27:49+09:00",
+          "sourceId": "news-thinkfood",
+          "candidateId": "c_f96068222e40cc7e",
+          "summary": "연말을 맞아 식품 관련 단체에서 온정의 손길을 베풀고 있어 주목을 끌고 있다.",
           "trendEvidence": [
             "corroborated"
           ]
@@ -107,60 +107,60 @@
       "items": [
         {
           "title": "이게 어렵다면 제 머리털 다 뽑으셔도 좋습니다.",
-          "summary": "초간단 대패제육덮밥을 만들어 보자 [재료] 대패삼겹살, 대파, 매운 갈비 양념, 밥, 계란 [만드는 법] 1. 팬에 대패삼겹살 200g과 잘게 썬 대파 흰 부분을 넣는다.",
           "source": "자취요리신",
-          "sourceId": "yt-jachwiyorisin",
-          "candidateId": "c_a92e125d57ad9365",
           "url": "https://www.youtube.com/watch?v=_BhOjRyen7A",
           "medium": "youtube",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-30T20:22:22+09:00",
           "image": "https://i.ytimg.com/vi/_BhOjRyen7A/hqdefault.jpg",
-          "imageSource": "youtube_thumbnail"
+          "publishedAt": "2026-12-30T20:22:22+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_a92e125d57ad9365",
+          "imageSource": "youtube_thumbnail",
+          "summary": "초간단 대패제육덮밥을 만들어 보자 [재료] 대패삼겹살, 대파, 매운 갈비 양념, 밥, 계란 [만드는 법] 1. 팬에 대패삼겹살 200g과 잘게 썬 대파 흰 부분을 넣는다."
         },
         {
           "title": "뽈뽀 만들기｜매쉬포테이토와 마늘 오일을 곁들인 스페인식 문어구이 레시피",
-          "summary": "뽈뽀는 문어를 올리브오일에 노릇하게 구워 먹는 스페인식 문어 요리입니다.",
           "source": "기록하는 인간 (요리)",
-          "sourceId": "blog-cultureagora",
-          "candidateId": "c_059872521a818b6f",
           "url": "https://cultureagora.tistory.com/480",
           "medium": "blog",
+          "publishedAt": "2026-12-31T07:00:53+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T07:00:53+09:00"
+          "sourceId": "blog-cultureagora",
+          "candidateId": "c_059872521a818b6f",
+          "summary": "뽈뽀는 문어를 올리브오일에 노릇하게 구워 먹는 스페인식 문어 요리입니다."
         },
         {
           "title": "아들이 좋아하는 메뉴로 차려낸 집밥 한 상, 무전과 삼치구이",
-          "summary": "아들이 좋아하는 메뉴로 차려낸 집밥 한 상, 무전과 삼치구이 한식을 먹고 자라서 그런지 가리는 음식 없이 무엇이든 잘 먹는 우리 아들입니다.",
           "source": "고요한 산사의 풍경소리 (집밥)",
-          "sourceId": "blog-heysukim114",
-          "candidateId": "c_764fac72a0924f65",
           "url": "https://heysukim114.tistory.com/entry/%EC%95%84%EB%93%A4%EC%9D%B4-%EC%A2%8B%EC%95%84%ED%95%98%EB%8A%94-%EB%A9%94%EB%89%B4%EB%A1%9C-%EC%B0%A8%EB%A0%A4%EB%82%B8-%EC%A7%91%EB%B0%A5-%ED%95%9C-%EC%83%81-%EB%AC%B4%EC%A0%84%EA%B3%BC-%EC%82%BC%EC%B9%98%EA%B5%AC%EC%9D%B4",
           "medium": "blog",
+          "publishedAt": "2026-12-31T00:00:15+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T00:00:15+09:00"
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_764fac72a0924f65",
+          "summary": "아들이 좋아하는 메뉴로 차려낸 집밥 한 상, 무전과 삼치구이 한식을 먹고 자라서 그런지 가리는 음식 없이 무엇이든 잘 먹는 우리 아들입니다."
         },
         {
           "title": "군고구마가 남았다면, 크렘브륄레 어때요? How to Make Sweet Potato Crème Brûlée with 5 Ingredients",
-          "summary": "다음에 고구마 구우실 때 하나 더 구워 두세요.",
           "source": "쿠킹트리 Cooking tree",
-          "sourceId": "yt-cookingtree",
-          "candidateId": "c_f7dd03b2b9096904",
           "url": "https://www.youtube.com/watch?v=_CA34q4unTY",
           "medium": "youtube",
+          "publishedAt": "2026-12-28T20:00:34+09:00",
           "discoveredAt": "2026-12-29T17:03:58+09:00",
-          "publishedAt": "2026-12-28T20:00:34+09:00"
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_f7dd03b2b9096904",
+          "summary": "다음에 고구마 구우실 때 하나 더 구워 두세요."
         },
         {
           "title": "5 Minute Nacho Cheese Sauce",
-          "summary": "Whenever I’m in need of a serious pick-me-up, I make this homemade Nacho Cheese Sauce recipe, and all feels right with…",
           "source": "Budget Bytes",
-          "sourceId": "blog-budgetbytes",
-          "candidateId": "c_4683ac59043b6f12",
           "url": "https://www.budgetbytes.com/5-minute-nacho-cheese-sauce/",
           "medium": "blog",
+          "publishedAt": "2026-12-28T23:30:00+09:00",
           "discoveredAt": "2026-12-29T17:03:58+09:00",
-          "publishedAt": "2026-12-28T23:30:00+09:00"
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_4683ac59043b6f12",
+          "summary": "Whenever I’m in need of a serious pick-me-up, I make this homemade Nacho Cheese Sauce recipe, and all feels right with…"
         }
       ]
     },
@@ -169,60 +169,60 @@
       "items": [
         {
           "title": "[신년사] 정우식 한국식품영양과학회장 “식품ㆍ영양 과학의 융합과 소통으로 건강한 미래를 함께 열겠습니다”",
-          "summary": "2027년 정미년(丁未年) 희망찬 새해를 맞아 식품저널 애독자 여러분의 가정과 일터에 건강과 행복이 가득하고, 새해에 계획하신 모든 일들이 뜻대로 이루어지길 기원합니다.올해로 창간 30주년을 맞는 식품저널은…",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_f45fb7b8995a5966",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121628",
           "medium": "news",
-          "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T18:02:15+09:00",
           "image": "https://cdn.foodnews.co.kr/news/thumbnail/202612/121628_88307_1929_v150.jpg",
-          "imageSource": "source_page_og"
+          "publishedAt": "2026-12-31T18:02:15+09:00",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "sourceId": "news-foodnews",
+          "candidateId": "c_f45fb7b8995a5966",
+          "imageSource": "source_page_og",
+          "summary": "2027년 정미년(丁未年) 희망찬 새해를 맞아 식품저널 애독자 여러분의 가정과 일터에 건강과 행복이 가득하고, 새해에 계획하신 모든 일들이 뜻대로 이루어지길 기원합니다.올해로 창간 30주년을 맞는 식품저널은…"
         },
         {
           "title": "장윤정 “건강검진서 혈당 이상”…저당 소스 챙기면서 ‘주 5일 술’ 괜찮을까?",
-          "summary": "가수 장윤정이 건강검진에서 혈당 수치가 높게 나온 이후 식단 관리에 나섰다고 밝혀 눈길을 끈다.지난 27일 방송된 JTBC ‘냉장고를 부탁해’에 출연한 장윤정은 집 안에 냉장고만 총 5대에 달한다며 내부를 공개했다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_81b2a87286f00976",
           "url": "https://kormedi.com/2933323/",
           "medium": "news",
+          "publishedAt": "2026-12-29T21:05:00+09:00",
           "discoveredAt": "2026-12-30T16:49:30+09:00",
-          "publishedAt": "2026-12-29T21:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_81b2a87286f00976",
+          "summary": "가수 장윤정이 건강검진에서 혈당 수치가 높게 나온 이후 식단 관리에 나섰다고 밝혀 눈길을 끈다.지난 27일 방송된 JTBC ‘냉장고를 부탁해’에 출연한 장윤정은 집 안에 냉장고만 총 5대에 달한다며 내부를 공개했다."
         },
         {
           "title": "[신년사] 송진선 대한영양사협회장 “지속 가능한 건강사회 구현에 기여”",
-          "summary": "식품저널 독자 여러분, 2027년 정미년(丁未年) 새해가 밝았습니다.",
           "source": "식품저널",
-          "sourceId": "news-foodnews",
-          "candidateId": "c_90ba3ccf8e0e2b68",
           "url": "http://www.foodnews.co.kr/news/articleView.html?idxno=121626",
           "medium": "news",
+          "publishedAt": "2026-12-31T18:02:15+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T18:02:15+09:00"
+          "sourceId": "news-foodnews",
+          "candidateId": "c_90ba3ccf8e0e2b68",
+          "summary": "식품저널 독자 여러분, 2027년 정미년(丁未年) 새해가 밝았습니다."
         },
         {
           "title": "“식욕 조절 효과도”… 최화정이 꼭 구비한다는 ‘이 음식’, 뭘까?",
-          "summary": "건강한 식습관을 유지하려면 평소 집에 어떤 음식을 두는지도 중요하다.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_5140df91c4f43501",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/30/2026123001901.html",
           "medium": "news",
+          "publishedAt": "2026-12-31T04:00:00+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T04:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_5140df91c4f43501",
+          "summary": "건강한 식습관을 유지하려면 평소 집에 어떤 음식을 두는지도 중요하다."
         },
         {
           "title": "\"같은 단백질인데 결과는 딴판\"… 대사증후군 키운 '이 음식'",
-          "summary": "같은 단백질이라도 어떤 식품으로 먹느냐에 따라 대사증후군 유병 양상이 달라진다는 국내 연구 결과가 나왔다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_8150f03575a1af6f",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=72028",
           "medium": "news",
+          "publishedAt": "2026-12-31T05:00:00+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T05:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_8150f03575a1af6f",
+          "summary": "같은 단백질이라도 어떤 식품으로 먹느냐에 따라 대사증후군 유병 양상이 달라진다는 국내 연구 결과가 나왔다."
         }
       ]
     },
@@ -231,58 +231,58 @@
       "items": [
         {
           "title": "하루 3800보 걷는 사람…치매 위험 25% 낮았다",
-          "summary": "\"걷기는 가장 훌륭한 약이다.\"(Walking is man's best medicine.) - 히포크라테스 - 사진=클립아트코리아 치매 예방에 있어 식습관은 매우 중요하다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_19b8bb97f00b97bc",
           "url": "https://kormedi.com/2933805/",
           "medium": "news",
+          "publishedAt": "2026-12-31T16:00:00+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T16:00:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_19b8bb97f00b97bc",
+          "summary": "\"걷기는 가장 훌륭한 약이다.\"(Walking is man's best medicine.) - 히포크라테스 - 사진=클립아트코리아 치매 예방에 있어 식습관은 매우 중요하다."
         },
         {
           "title": "노란색 카레에 후추 쳐서 먹으면…강황이 체중 감량에 도움 되는 이유",
-          "summary": "강황이 들어간 카레에 후추를 뿌려 먹으면 강황 속 커큐민 섭취를 늘릴 수 있다.",
           "source": "코메디닷컴",
-          "sourceId": "news-kormedi",
-          "candidateId": "c_4e23c6c05f9f7aa8",
           "url": "https://kormedi.com/2934258/",
           "medium": "news",
+          "publishedAt": "2026-12-31T09:05:00+09:00",
           "discoveredAt": "2026-12-31T16:50:53+09:00",
-          "publishedAt": "2026-12-31T09:05:00+09:00"
+          "sourceId": "news-kormedi",
+          "candidateId": "c_4e23c6c05f9f7aa8",
+          "summary": "강황이 들어간 카레에 후추를 뿌려 먹으면 강황 속 커큐민 섭취를 늘릴 수 있다."
         },
         {
           "title": "“햄 대신 먹어야겠네”… 암 사망 위험 낮춘 ‘닭고기’",
-          "summary": "가공육 대신 닭고기·생선 섭취 시 사망 위험 낮아.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_326a756f42cc55d4",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/29/2026122901823.html",
           "medium": "news",
+          "publishedAt": "2026-12-29T15:30:00+09:00",
           "discoveredAt": "2026-12-29T17:03:58+09:00",
-          "publishedAt": "2026-12-29T15:30:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_326a756f42cc55d4",
+          "summary": "가공육 대신 닭고기·생선 섭취 시 사망 위험 낮아."
         },
         {
           "title": "“짜게 먹는 것보다 위험할지도”… 과일 안 먹는 사람, 주의",
-          "summary": "국제 공동 연구팀, 204개 국가·지역 자료 분석.",
           "source": "헬스조선",
-          "sourceId": "news-healthchosun",
-          "candidateId": "c_a5405f0d09a02c8b",
           "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122302232.html",
           "medium": "news",
+          "publishedAt": "2026-12-28T03:00:00+09:00",
           "discoveredAt": "2026-12-28T16:56:32+09:00",
-          "publishedAt": "2026-12-28T03:00:00+09:00"
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_a5405f0d09a02c8b",
+          "summary": "국제 공동 연구팀, 204개 국가·지역 자료 분석."
         },
         {
           "title": "삶이 힘들다면 토마토를 먹어라?… 3개월간 매일 섭취해보니",
-          "summary": "토마토를 꾸준히 먹으면 신체 건강과 사회적 관계 등 삶의 질 일부 영역이 개선될 수 있다는 연구 결과가 나왔다.",
           "source": "하이닥 헬시라이프",
-          "sourceId": "news-hidoc-healthylife",
-          "candidateId": "c_d49bb68eda4a2073",
           "url": "https://news.hidoc.co.kr/news/articleView.html?idxno=71505",
           "medium": "news",
+          "publishedAt": "2026-12-28T03:00:00+09:00",
           "discoveredAt": "2026-12-28T16:56:32+09:00",
-          "publishedAt": "2026-12-28T03:00:00+09:00"
+          "sourceId": "news-hidoc-healthylife",
+          "candidateId": "c_d49bb68eda4a2073",
+          "summary": "토마토를 꾸준히 먹으면 신체 건강과 사회적 관계 등 삶의 질 일부 영역이 개선될 수 있다는 연구 결과가 나왔다."
         }
       ]
     }
