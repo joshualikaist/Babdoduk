@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "weekStart": "2026-12-28",
   "weekEnd": "2027-01-03",
-  "generatedAt": "2027-01-01T15:51:04+09:00",
+  "generatedAt": "2027-01-02T02:17:42+09:00",
   "timezone": "Asia/Seoul",
   "days": [
     {
@@ -45,14 +45,14 @@
       "available": true,
       "restaurantCount": 5,
       "status": "AVAILABLE",
-      "fetchedAt": "2027-01-01T15:51:04+09:00"
+      "fetchedAt": "2027-01-02T02:17:42+09:00"
     },
     {
       "date": "2027-01-03",
       "available": true,
       "restaurantCount": 4,
       "status": "AVAILABLE",
-      "fetchedAt": "2027-01-01T15:51:04+09:00"
+      "fetchedAt": "2027-01-02T02:17:42+09:00"
     }
   ]
 }
