@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T19:58:02+09:00",
+  "generatedAt": "2027-01-01T15:08:55+09:00",
   "timezone": "Asia/Seoul",
   "windowDays": 30,
-  "count": 19,
+  "count": 17,
   "events": [
     {
       "id": "8ab10c8e-1bcc-44ce-9e9d-16689fcf993c",
@@ -621,66 +621,6 @@
         "text": "제조AX 및 AI팩토리에 관심있는 기업/기관 관계자",
         "basis": "stated"
       }
-    },
-    {
-      "id": "632b8723-d7d0-49fb-bb3b-2c98f9bced26",
-      "title": "[카카오 AI 돛 X KAIST] 창업세미나 '미래를 향해, 가능성의 항해'",
-      "summary": "카카오 AI 돛 창업세미나로, AI 기술 트렌드와 창업 인사이트 및 카카오의 창업지원 프로그램을 소개한다. 참석자 전원에게 런치박스와 기념품을 제공한다.",
-      "startAt": "2026-12-02T12:00:00+09:00",
-      "endAt": "2026-12-02T14:00:00+09:00",
-      "dateText": "2026년 12월 2일(수)",
-      "timeText": "12:00~14:00",
-      "location": {
-        "name": "크래프톤 SoC 빌딩",
-        "building": "E3-5",
-        "room": "210호 대형강의실"
-      },
-      "food": {
-        "provided": "true",
-        "type": "lunchbox",
-        "description": "런치박스(점심 식사)",
-        "source": "text"
-      },
-      "organizer": "카카오 AI 돛",
-      "eligibility": "AI 및 기술 창업에 관심 있는 KAIST 학부생, 대학원생, 연구원 및 예비 창업자; 선착순 100명",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ],
-      "audience": {
-        "text": "AI 및 기술 창업에 관심 있는 KAIST 학부생, 대학원생, 연구원 및 예비 창업자",
-        "basis": "stated"
-      }
-    },
-    {
-      "id": "40375e40-f990-435f-af46-3b6639432a20",
-      "title": "첫수융합포럼",
-      "summary": "원자력및양자공학과와 뇌인지과학과가 공동 개최하는 융합포럼으로, 영어로 진행되며 Tracing the Mind: From Molecules to Behavior를 주제로 한다. 간식이 제공된다.",
-      "startAt": "2026-12-02T12:00:00+09:00",
-      "endAt": "2026-12-02T13:00:00+09:00",
-      "dateText": "2026년 12월 2일(수)",
-      "timeText": "12:00~13:00",
-      "location": {
-        "name": "창의학습관",
-        "building": "E11",
-        "room": "101호"
-      },
-      "food": {
-        "provided": "true",
-        "type": "snack",
-        "description": "간식",
-        "source": "text"
-      },
-      "organizer": "원자력및양자공학과와 뇌인지과학과",
-      "eligibility": "",
-      "sources": [
-        {
-          "type": "dooray",
-          "name": "Dooray"
-        }
-      ]
     }
   ]
 }
