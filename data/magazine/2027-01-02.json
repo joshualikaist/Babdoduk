@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T14:56:31+09:00",
+  "rules": "lanes-v1",
+  "featured": {
+    "title": "“혈당 잡고 근육 지킨다”…아침에 ‘이 반찬’ 먹었더니 포만감까지, 뭐길래?",
+    "summary": "아침 식사에 단백질 식품과 식이섬유가 풍부한 반찬을 먹으면 혈당과 근육 건강을 관리하면서 포만감도 유지할 수 있다.",
+    "source": "코메디닷컴",
+    "sourceId": "news-kormedi",
+    "candidateId": "c_d456761407f4442b",
+    "url": "https://kormedi.com/2933926/",
+    "medium": "news",
+    "discoveredAt": "2027-01-02T14:56:31+09:00",
+    "publishedAt": "2027-01-02T08:01:00+09:00",
+    "image": "https://kormedi.com/wp-content/uploads/2026/12/gettyimages-a13083873-1-edited.jpg",
+    "imageSource": "feed_media",
+    "category": "health",
+    "heroKind": "pick"
+  },
+  "lanes": {
+    "trend": {
+      "lead": "요즘 사람들이 뭘 먹고 있는지",
+      "items": [
+        {
+          "title": "\"덜 먹되 제대로 먹는다\"…2027년 식탁엔 '슬림 다이닝'·'GLP-1 푸드노믹스'",
+          "summary": "2027년에는 높은 물가 탓에 외식 때 시키는 양을 줄이고, 적게 먹더라도 영양은 제대로 챙기려는 사람이 많아질 것이라는 전망이 잇따르고 있다.",
+          "source": "포커스타임즈",
+          "sourceId": "web-exa-habit",
+          "candidateId": "c_6c306e106cb95f91",
+          "url": "https://focustimes.co.kr/View.aspx?No=4379700",
+          "medium": "blog",
+          "discoveredAt": "2027-01-01T15:40:18+09:00",
+          "publishedAt": "2026-12-30T11:11:38+09:00",
+          "trendEvidence": [
+            "explicit_source_claim",
+            "sales_data",
+            "corroborated"
+          ]
+        },
+        {
+          "title": "건강에 좋대서 먹었는데, ‘가짜’ 있다고?…발사믹 식초 구분하는 3가지 방법",
+          "summary": "발사믹 식초는 항산화 효과가 있고 혈당 관리에도 도움이 되는 것으로 알려져 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_6ebfae56521f0fce",
+          "url": "https://kormedi.com/2933578/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T16:01:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim"
+          ]
+        },
+        {
+          "title": "K-바이오 투톱 \"매출 5조시대 연다\"…제약사는?",
+          "summary": "셀트리온과 삼성바이오로직스가 지난해 처음 나란히 연매출 5조원을 넘어선 것으로 전망된다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_ad83eeae1e4be466",
+          "url": "https://www.newsis.com/view/NISX20261231_0003931022",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T13:01:00+09:00",
+          "trendEvidence": [
+            "sales_data"
+          ]
+        },
+        {
+          "title": "한파에 꽁꽁 언 몸…속부터 따뜻하게 해주는 음식 8가지",
+          "summary": "단백질 식품과 고추 같은 매운 음식은 몸에서 열을 생성시켜 일시적으로 체온을 올리는 데 도움이 된다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_d15488a62f65c879",
+          "url": "https://kormedi.com/2935110/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T10:05:00+09:00",
+          "trendEvidence": [
+            "explicit_source_claim"
+          ]
+        },
+        {
+          "title": "노로바이러스 환자 급증…\"약도 없어, 예방이 답\"",
+          "summary": "노로바이러스 환자가 최근 연속 증가하는 가운데, 바이러스에 감염되지 않도록 예방하고 통증과 고생을 덜기 위해 증상 완화에 신경 쓰는 것이 중요하다.",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_c15ca9c036d61506",
+          "url": "https://www.newsis.com/view/NISX20261230_0003930049",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T18:01:00+09:00",
+          "trendEvidence": [
+            "corroborated"
+          ]
+        }
+      ]
+    },
+    "tips": {
+      "lead": "밥이 더 맛있어지는 작은 조리 팁",
+      "items": [
+        {
+          "title": "평생 먹어본 떡국 중에 가장 맛있습니다.",
+          "summary": "초간단 갈비탕 우유 떡국을 만들어 보자 [재료] 갈비탕, 우유, 떡국 떡, 계란, 대파, 김 가루 [만드는 법] 1. 냄비에 갈비탕 1팩(400g)과 우유 2/3컵(약 120ml)을 넣는다.",
+          "source": "자취요리신",
+          "sourceId": "yt-jachwiyorisin",
+          "candidateId": "c_0e948cbe5ef8978e",
+          "url": "https://www.youtube.com/watch?v=qGwryNzcmkg",
+          "medium": "youtube",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T20:10:14+09:00"
+        },
+        {
+          "title": "티라미수를 식빵으로 만들면?☕️ 크림 가득 폭신한 탕종 우유 식빵 만들기",
+          "summary": "폭신한 탕종 우유식빵 사이에 마스카포네 크림을 채워 티라미수 우유식빵을 만들어 봤어요.",
+          "source": "쿠킹트리 Cooking tree",
+          "sourceId": "yt-cookingtree",
+          "candidateId": "c_e1794059c6edcdbe",
+          "url": "https://www.youtube.com/watch?v=bQy9ksUZFTY",
+          "medium": "youtube",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T20:00:29+09:00"
+        },
+        {
+          "title": "시누이 집밥을 본 딸의 반응",
+          "summary": "",
+          "source": "고요한 산사의 풍경소리 (집밥)",
+          "sourceId": "blog-heysukim114",
+          "candidateId": "c_a13e02e2bb60f3c5",
+          "url": "https://heysukim114.tistory.com/entry/%EC%8B%9C%EB%88%84%EC%9D%B4-%EC%A7%91%EB%B0%A5%EC%9D%84-%EB%B3%B8-%ED%83%88%EC%9D%98-%EB%B0%98%EC%9D%91",
+          "medium": "blog",
+          "discoveredAt": "2026-12-29T17:03:58+09:00",
+          "publishedAt": "2026-12-29T12:30:08+09:00"
+        },
+        {
+          "title": "2026년을 보내며, 올 한 해도 감사했습니다!",
+          "summary": "",
+          "source": "알고 보면 (방송 레시피)",
+          "sourceId": "blog-seon1982",
+          "candidateId": "c_a0492aace8d02625",
+          "url": "https://seon1982.tistory.com/4194",
+          "medium": "blog",
+          "discoveredAt": "2026-12-31T16:50:53+09:00",
+          "publishedAt": "2026-12-31T00:00:24+09:00"
+        },
+        {
+          "title": "Pork Fried Rice",
+          "summary": "Pork Fried Rice is one of my ultimate comfort foods, and I love it any time of the day!",
+          "source": "Budget Bytes",
+          "sourceId": "blog-budgetbytes",
+          "candidateId": "c_089e86d981a3bfb1",
+          "url": "https://www.budgetbytes.com/pork-fried-rice/",
+          "medium": "blog",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T23:30:00+09:00"
+        }
+      ]
+    },
+    "health": {
+      "lead": "맛도 포기하지 않는 건강식",
+      "items": [
+        {
+          "title": "“견과류, 종류에 따라 영양은 천차만별”…가장 몸에 좋은 견과류 1위는?",
+          "summary": "견과류 중 가장 영양 성분이 뛰어난 견과류로는 아몬드가 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_fdc23ef758d459a2",
+          "url": "https://kormedi.com/2934226/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T12:01:00+09:00"
+        },
+        {
+          "title": "그리, 3주 만에 4.4kg 감량...식단 안 하고 ‘이렇게’ 뺐다?",
+          "summary": "그리가 연말 다이어트에 성공해 역삼각형 근육질 상체를 뽐냈다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_a73c6682313bb883",
+          "url": "https://kormedi.com/2933849/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T18:03:00+09:00"
+        },
+        {
+          "title": "주먹밥에 참치·햄 대신 넣으세요… 단백질·식이섬유 더합니다",
+          "summary": "간단하게 한 끼를 해결하고 싶을 때 주먹밥을 만들어 먹는다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_29c104e64a17f3be",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/31/2026123101646.html",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T07:00:00+09:00"
+        },
+        {
+          "title": "장윤정, 콜레스테롤 수치 낮추려 “1년 안 먹었다”는 음식… 뭐야?",
+          "summary": "폐경 전후 체지방 늘고 제지방량 감소.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_c3310fc8afe2af7b",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/23/2026122302008.html",
+          "medium": "news",
+          "discoveredAt": "2026-12-26T16:08:29+09:00",
+          "publishedAt": "2026-12-26T08:00:00+09:00"
+        },
+        {
+          "title": "새해 첫 수산물, 홍합·뱀장어",
+          "summary": "겨울철 살이 통통하게 오르는 홍합과 비타민 A 등 영양소가 풍부한 뱀장어가 새해 첫 이달의 수산물로 선정됐다.",
+          "source": "대한급식신문",
+          "sourceId": "news-fsnews",
+          "candidateId": "c_1547aa376900989c",
+          "url": "http://www.fsnews.co.kr/news/articleView.html?idxno=63084",
+          "medium": "news",
+          "discoveredAt": "2027-01-01T15:40:18+09:00",
+          "publishedAt": "2027-01-01T05:19:41+09:00"
+        }
+      ]
+    },
+    "habit": {
+      "lead": "잘 먹는 법에 대한 작은 이야기",
+      "items": [
+        {
+          "title": "뇌 노화 늦추려면 식단부터 바꿔라…치매 예방에 도움 되는 5가지 두뇌 식품",
+          "summary": "폴리페놀, 토코페롤 등의 항산화 성분이 풍부한 호두는 노화와 함께 감퇴할 수 있는 뇌 기능을 유지하는데 도움을 주는 식품으로 꼽힌다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_f2bb960cef4bd5f0",
+          "url": "https://kormedi.com/2935119/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T11:05:00+09:00"
+        },
+        {
+          "title": "건강한 60㎏ 노인 하루 60~72g…겨울철 최소 두 끼는 '단백질 반찬' 올려라",
+          "summary": "이준형 인턴 기자 = 활동량이 줄고 감염병에 노출되기 쉬운 겨울철에는 근육량 유지와 면역력 방어를 위해 하루 세 끼 중 최소 두 끼 이상 단백질 반찬을 챙겨 먹고, 식후 가벼운 움직임을 병행해야 한다는 전문가의…",
+          "source": "뉴시스",
+          "sourceId": "news-newsis-health",
+          "candidateId": "c_e72735af37345d5a",
+          "url": "https://www.newsis.com/view/NISX20261231_0003930904",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T18:00:00+09:00"
+        },
+        {
+          "title": "아침에 견과류, 그릭요거트 함께 먹었더니... 체중에 어떤 변화가?",
+          "summary": "요구르트에 견과류, 블루베리, 브로콜리 등을 넣으면 단백질, 칼슘, 비타민 C 등 영양소를 보강할 수 있다.",
+          "source": "코메디닷컴",
+          "sourceId": "news-kormedi",
+          "candidateId": "c_8024cb8405921351",
+          "url": "https://kormedi.com/2935034/",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-01T19:12:00+09:00"
+        },
+        {
+          "title": "화장실 가기 힘들 때, 연구로 증명된 '변비 완화 식품' 3가지 먹어보자",
+          "summary": "변비로 배변이 어렵거나 배가 더부룩하다면 식단부터 살펴볼 필요가 있다.",
+          "source": "헬스조선",
+          "sourceId": "news-healthchosun",
+          "candidateId": "c_8067fd71d57feefe",
+          "url": "https://health.chosun.com/site/data/html_dir/2026/12/31/2026123101567.html",
+          "medium": "news",
+          "discoveredAt": "2027-01-02T14:56:31+09:00",
+          "publishedAt": "2027-01-02T12:00:00+09:00"
+        },
+        {
+          "title": "매일 먹는 밥에 식이섬유를 더했더니…혈당·콜레스테롤 지표 개선",
+          "summary": "평소 먹는 밥에 수용성 식이섬유인 구아검가수분해물을 추가한 식단을 제공한 결과 공복혈당과 혈중 콜레스테롤 등 주요 건강지표에서 긍정적인 변화가 관찰됐다.",
+          "source": "푸드아이콘",
+          "sourceId": "news-foodicon",
+          "candidateId": "c_e019f6a06305492b",
+          "url": "http://www.foodicon.co.kr/news/articleView.html?idxno=36961",
+          "medium": "news",
+          "discoveredAt": "2026-12-30T16:49:30+09:00",
+          "publishedAt": "2026-12-30T20:11:28+09:00"
+        }
+      ]
+    }
+  }
+}
